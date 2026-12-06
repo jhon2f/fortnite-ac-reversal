@@ -1,5 +1,7 @@
 # 14 — Workflow, verification checklist, and audit corrections
 
+**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Driver TimeDateStamp 0x6AFBE7DD = 2026-11-20 20:06:21 UTC; `FortniteClient-Win64-Shipping_EAC_EOS.exe` latest signed 2026-11-26; EOSSDK latest signed 2026-11-09.
+
 How to approach reversing EAC against Fortnite, the environment setup, the specific values you must verify against your pulled binaries, and an audit of specific claims elsewhere in this repo.
 
 ---
@@ -229,7 +231,9 @@ Claims that cross-check against multiple independent sources:
 
 **Verification against v3.2.0.0 era**: Correct.
 
-**Verification against Nov 20 2026 build**: **NOT CORRECT ANYMORE.** The driver has rotated to a MurmurHash3-style finalizer: `0xFF51AFD7ED558CCD` with 1176 sites. SplitMix64's `0x9E3779B185EBCA87` has 0 sites in the new driver. The agent DLL (`b.dll`) also uses the MurmurHash3-style finalizer for its primary hash-dispatch (see doc 15 Part 6.3); the 4 residual splitmix64 sites in `b.dll` are leftovers in non-dispatch paths, not a second active hash function. Driver and agent now share the same finalizer.
+**Verification against Nov 20 2026 driver build (TDS 0x6AFBE7DD)**: **NOT CORRECT ANYMORE.** The driver has rotated off splitmix64 — `0x9E3779B185EBCA87` has 0 sites in the new driver. The replacement finalizer is a **custom variant** that reuses MurmurHash3's `0xFF51AFD7ED558CCD` as `M1` but reuses `M1` twice (no `M2`), takes a variable right-shift derived from the top-4 bits of the first multiply output, and XORs the original input back into the terminator — it is **not** standard Murmur3 fmix64. 1,132/1,176 image-wide call sites in the driver confirm the custom-variant structure (cycle 2 G022). The agent DLL (`b.dll`) uses the same custom variant for its primary hash-dispatch (see doc 15 Part 6.3); the 4 residual splitmix64 sites in `b.dll` are leftovers in non-dispatch paths, not a second active hash function. Driver and agent now share the same finalizer shape.
+
+**Important corollary (cycle 2 G022):** the ~1,059 imm64 constants previously flagged elsewhere in this repo as "unresolved hash preimages" ARE NOT hash outputs. They are per-call-site salts/multipliers that get `imul`'d with the hash output of a runtime register input to produce a composite table index. 51M hash evaluations × 11 schemes × 3 transforms yielded zero preimages for them because no preimage exists — they were never on the hash output path.
 
 ### Secure Boot PCR mapping
 
@@ -425,7 +429,7 @@ All claims about `spoof.sys` are **string-verified**.
 
 **Source:** researcher's claimed month-long analysis.
 
-**Verification:** The **structure** of claims (hash-dispatch + VMProtect protection + 46-module manifest + HWID formatter location) is **internally consistent** and consistent with other public EAC RE work. Note: the specific splitmix64 constant MinaMeow found was ROTATED to a MurmurHash3-style constant in the Nov 20 2026 build; the mechanism is unchanged but the specific constant is different.
+**Verification:** The **structure** of claims (hash-dispatch + VMProtect protection + 46-module manifest + HWID formatter location) is **internally consistent** and consistent with other public EAC RE work. Note: the specific splitmix64 constant MinaMeow found was ROTATED out of the Nov 20 2026 driver build; the replacement is a custom finalizer variant (see Part 5 "Hash-dispatch finalizer constant" above). The mechanism (hash-indexed dispatch) is unchanged but the finalizer shape and specific constants are different.
 
 Specific offsets should be treated as **the specific researcher's build-specific findings** rather than universal truths. Current builds may have moved offsets. The **techniques** are reliably present; the **numbers** are per-build.
 
@@ -471,13 +475,13 @@ Specific UC threads that provided corrections / additions to this repo. Attribut
 
 ### Correction landed — Nov 20 2026 Fortnite EAC update binary analysis
 
-The Nov 20 2026 Fortnite EAC update was dumped and byte-level analyzed. Multiple prior claims in this repo turned out to be wrong when checked against the actual shipped binaries. Full findings in `C:\Users\Vblak\Downloads\eac\REVERSAL_FINDINGS.txt` + `REVERSAL_FINDINGS_PASS2.txt` on the research machine.
+The Nov 20 2026 driver build (TDS 0x6AFBE7DD) + Nov 26 2026 Fortnite client build (`FortniteClient-Win64-Shipping_EAC_EOS.exe`, SHA256 `ece78de4…24283b`) were dumped and byte-level analyzed across cycles 1-3 against the installed-Fortnite-on-reference-host corpus. Multiple prior claims in this repo turned out to be wrong when checked against the actual shipped binaries. Full findings in `<local-research-notes>` on the research machine.
 
 **Corrections landed in this cycle:**
 
 1. **Hash attribution fix** — MinaMeow's `0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9` is the SERVICE EXE (`EasyAntiCheat_EOS.exe`, 1 MB, 32-bit PE32 — see doc 15 Part 11), not the driver as she wrote. The 40,189,592-byte (~38 MB) size she quoted matches neither the 1 MB service EXE nor the 46 MB driver and should be disregarded as a mismeasurement. Real driver hash in Nov 20 build: `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b` (46 MB).
 
-2. **Hash-dispatch algorithm swap** — Driver no longer uses splitmix64 (constant `0x9E3779B185EBCA87` → 0 sites in new driver). Now uses a MurmurHash3-style finalizer with constant `0xFF51AFD7ED558CCD` (1176 sites). Hash-reverse tables derived against MinaMeow's constant are broken.
+2. **Hash-dispatch algorithm swap** — Driver no longer uses splitmix64 (constant `0x9E3779B185EBCA87` → 0 sites in new driver). Now uses a **custom** finalizer variant (not standard Murmur3 fmix64) that reuses `0xFF51AFD7ED558CCD` as `M1` twice, variable right-shift derived from top-4 bits of first multiply output, XOR-with-input terminator; 1,132/1,176 image-wide call sites confirm (cycle 2 G022). Hash-reverse tables derived against MinaMeow's splitmix64 constant are broken; so are any tables that assumed standard Murmur3 fmix64.
 
 3. **No Ed25519 anywhere** — exhaustive OID scan of all 4 binaries found zero Ed25519 (`06 03 2B 65 70`) matches. Prior claims that rules.bin signatures / driver SELF_CHECK / agent init all use Ed25519 are **wrong**. Actual signing is **RSA** (12 RSA pubkey OIDs in driver alone) with possibly ECDSA-P256 for alternate paths.
 
@@ -491,11 +495,11 @@ The Nov 20 2026 Fortnite EAC update was dumped and byte-level analyzed. Multiple
 
 8. **Three user-mode components confirmed** — not two. Launcher wrapper (`a.dll` / `packed.dll`, 36 MB, signed, named 5-letter exports) + scanner agent (`b.dll` / `EasyAntiCheat_EOS.dll`, 24 MB, UNSIGNED, ZERO IMPORTS, 5 ordinal exports) + service/setup (`EasyAntiCheat_EOS.exe`, 32-bit, 1 MB). The agent having zero imports is the smoking-gun proof of manual-map architecture.
 
-9. **EAC runs its own private CA** — strings in agent DLL reference `Anti-Cheat Integrity CA11` (root), `Anti-Cheat Integrity Intermediate CA1`, `Anti-Cheat Integrity Intermediate CA10`. EAC signs its own internal artifacts (game catalogs, scanner modules, server session attestations) with this CA. Not previously documented in the repo.
+9. **EAC runs its own private CA** — strings in agent DLL reference `Anti-Cheat Integrity Intermediate CA1` and `Anti-Cheat Integrity Intermediate CA10`. EAC signs its own internal artifacts (game catalogs, scanner modules, server session attestations) with this CA. **Byte-anchored correction (cycle 3 live):** an earlier revision of this doc called the root `Anti-Cheat Integrity CA11`; that label was a parse artifact. The byte directly following `CA1` in the DER blob is `0x31`, which is simultaneously the start of the next ASN.1 SET-OF tag and the ASCII character `'1'`, producing an apparent `CA11` when the string is read as flat ASCII. The real intermediate CN is `Anti-Cheat Integrity Intermediate CA1`. Not previously documented correctly in the repo.
 
 10. **Per-game `game.bin` hash catalogue** — agent DLL contains strings referencing a `game.bin` file. Semantic: each title ships a hash catalog of its own files, signed by EAC's CA. Validated at scan time. Errors: `error_catalogue_corrupted`, `error_catalogue_not_found`, `executable_not_hashed`. Not previously documented.
 
-11. **New signing cert** — thumbprint `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8`, DigiCert Trusted G4 CA, valid Feb 2026 → Feb 2029. Replaces prior Nov 2025 cert.
+11. **Current signing cert (cycle 3 live-verified)** — thumbprint `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8`, serial `098C9339B51A60B6D52F36B70B5FAAA7`, leaf CN `Epic Games Inc.`, chain `Epic Games Inc. → DigiCert G4 CodeSigning CA1 → DigiCert Trusted Root G4`. NotBefore 2026-02-02, NotAfter 2029-02-01. TSA `DigiCert Timestamp Responder 2026 1`. CAB-F EV policy OID `2.23.140.1.3`. One HSM-backed EV CS key signs all 6 current Epic PEs. **Correction to earlier revisions:** any prior claim that the current live leaf is `EasyAntiCheat Oy` is byte-refuted — only the legacy `EasyAntiCheat_EOS_Setup.exe` still carries that cert (expired 2026-10-29, still valid via timestamp). Live code-signing identity today is `Epic Games Inc.`.
 
 12. **Explicit tool blacklist in launcher** — 20+ literal process/driver name blocks in packed.dll `.rdata`. Documented in [doc 12 Part 1.5](12-cheat-detection.md#part-1.5--launcher-wrapper-explicit-tool-blacklist-nov-20-2026).
 

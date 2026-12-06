@@ -1,5 +1,7 @@
 # 13 — EAC emulation + live-server bypass reality
 
+**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Driver TimeDateStamp pinned to `0x6AFBE7DD` = 2026-11-20 20:06:21 UTC; `FortniteClient-Win64-Shipping_EAC_EOS.exe` signed 2026-11-26; EOSSDK latest signed 2026-11-09.
+
 What emulating EAC means, what live-server bypass would **actually** require (cryptographic signature chain analysis), what real private-server projects do (Project Reboot catalog), the three analyzed emulator architectures, and a working PoC of a stub EAC client.
 
 **Code lives in [`poc/eac-emu-stub/`](../poc/eac-emu-stub/).**
@@ -14,7 +16,7 @@ Two possible halves:
 
 | Half | What it is |
 |-|-|
-| **(1) Client-side stub** | A replacement `EasyAntiCheat_x64.dll` (classic EAC) / `EasyAntiCheat_EOS_x64.dll` (current Nov 2026 EOS build; the launcher-wrapper `a.dll` with 5 named exports `a,b,c,d,e` at RVAs `0xC7837 / 0xC7892 / 0xC78C1 / 0x2DDB2 / 0xC78F3`) with the same export table, same ordinals, same function signatures as real EAC. All exported functions return "success" or no-op values. |
+| **(1) Client-side stub** | A replacement `EasyAntiCheat_x64.dll` (classic EAC) / `EasyAntiCheat_EOS_x64.dll` (current EOS build — launcher-wrapper also known as `a.dll`; RVA-level export inventory [unverified against current corpus — carried over from prior community notes]) with the same export table, same ordinals, same function signatures as real EAC. All exported functions return "success" or no-op values. |
 | **(2) Backend emulator** | A stand-in for Epic's EAC backend. Talks the EAC backend protocol over EOS SDK, issues valid-looking session signatures using keys the emulator controls, which the game's local EAC client accepts. |
 
 The PoC in this repo is **(1) only**. (2) is private-server territory.
@@ -28,7 +30,7 @@ Fortnite's server-side acceptance of your session depends on EAC producing signe
 ### The chain of signatures
 
 1. **Launcher → EAC** — `FortniteLauncher.exe` signs a session token with a private key baked into the launcher's signed binary + rotated per Epic build.
-2. **EAC Driver → Service** — Driver SELF_CHECK IOCTL signs (hash || nonce || bootCookie) with an **RSA private key embedded in the driver** (12 RSA pubkey OIDs present in driver at offset `0x2C035B6`; a secp256r1 ECDSA-P256 alternate OID sits at `0x303F8E`).
+2. **EAC Driver → Service** — Driver SELF_CHECK IOCTL signs (hash || nonce || bootCookie) with a private key material embedded in / derived inside the driver. Exact asymmetric primitive and in-image offsets [unverified against current corpus — carried over from prior community notes]; the current driver (`EasyAntiCheat_EOS.sys`, SHA256 `3eabcfe9…c5d2b`, TDS 2026-11-20) has only one static import (`FLTMGR.SYS!FltRegisterFilter`) with all crypto surface unpacked post-VMP, so OID-table scans of the on-disk image are not a reliable primitive identifier.
 3. **EAC Agent → Fortnite Shipping** — Agent's init callback produces an RSA signature over session state. Private key for this is session-ephemeral and derived via ECDH with Epic's backend.
 4. **EAC Service → Epic Datarouter** — Service posts telemetry signed by an authenticated TLS session, cert pinned.
 5. **EAC Backend → Game Server** — Epic's backend returns session-attestation tokens the game server verifies.
@@ -40,7 +42,7 @@ Fortnite's server-side acceptance of your session depends on EAC producing signe
 | Link | Required to break | Feasibility |
 |-|-|-|
 | 1 — Launcher session token | Steal launcher signing key OR patch Launcher to use your key | **Infeasible.** Launcher binary is signed with Epic's cert; patching it breaks its own signature check. |
-| 2 — Driver SELF_CHECK RSA | Extract RSA private key from signed `.sys` (12 RSA pubkey OIDs cluster at driver offset `0x2C035B6`, secp256r1 alternate at `0x303F8E`) OR find reversal path to leak during runtime | **Infeasible.** Key is in VMProtect'd section. Even if extracted, backend verifies (hash matches public key record) so you'd need to rotate your driver's hash and get it on Epic's whitelist. |
+| 2 — Driver SELF_CHECK signing | Extract the signing private key from the signed `.sys` OR find a reversal path to leak it during runtime | **Infeasible.** Driver ships with only `FLTMGR.SYS!FltRegisterFilter` statically imported; all crypto primitives are behind the VMP unpack stub and only materialize at runtime. Even if extracted, backend verifies (hash matches public key record) so you'd need to rotate your driver's hash and get it on Epic's whitelist. |
 | 3 — Agent init RSA | Compromise the ECDH key agreement OR extract ephemeral key from memory before use | **Hard.** ECDH exchange is with Epic's backend over TLS with pin. |
 | 4 — Service → Datarouter TLS | MITM the pinned TLS connection | **Doable for observation** (Kaspersky SSL trick). **Not doable for forgery.** |
 | 5 — Backend session attestation | Impersonate Epic's backend to your own game server | **Possible only in a private-server context.** Not possible against Epic's own game servers. |
@@ -53,13 +55,13 @@ Fortnite's server-side acceptance of your session depends on EAC producing signe
 
 Not practical. The "what would an advanced adversary need" threat model.
 
-### Attack 3.1 — Extract driver RSA private key
+### Attack 3.1 — Extract the driver SELF_CHECK signing key
 
-The driver signs SELF_CHECK with an embedded RSA private key (byte-scan: 12 RSA pubkey OIDs at `0x2C035B6`, secp256r1 ECDSA-P256 alternate at `0x303F8E`; zero Ed25519 OIDs anywhere in the current build). If extracted:
+The driver signs SELF_CHECK with key material embedded in / derived inside the signed `.sys`. The exact primitive is not identifiable from the static on-disk image — the driver's only static import is `FLTMGR.SYS!FltRegisterFilter`, so every crypto routine (and any associated ASN.1 OID tables) lives in the VMP unpack blob and only resolves at runtime. If extracted:
 
 Steps required:
 1. Reverse `EasyAntiCheat_EOS.sys` past the VMProtect layer around the signing function.
-2. Find the RSA private key material OR trace the derivation of a runtime-constructed key.
+2. Find the private key material OR trace the derivation of a runtime-constructed key.
 3. Extract.
 
 Blockers:
@@ -67,7 +69,7 @@ Blockers:
 - The key may be split across memory + derived at runtime from a boot-cookie-sealed source.
 - Even with the key, you need the matching **public key to be in Epic's whitelist on their backend**. Rotating your signing key means Epic doesn't recognize your driver.
 
-**What this gives you:** ability to forge SELF_CHECK responses locally. **Not enough** — the chain still requires live ECDH with Epic's backend for the session-ephemeral key in link 3.
+**What this gives you:** ability to forge SELF_CHECK responses locally. **Not enough** — the chain still requires live ECDH with Epic's backend for the session-ephemeral key in link 3. (The telemetry channel the service uses to deliver attestation back to Epic's datarouter is itself TLS-pinned; see cycle 3 live-service posture at `SCM_ACL_EASYANTICHEAT_EOS.md` for the surrounding service surface.)
 
 ### Attack 3.2 — Compromise ECDH session key during negotiation
 
@@ -90,7 +92,7 @@ Blockers:
 
 Blockers:
 - HSMs with FIPS 140-2 Level 3+ don't export keys. Compromise requires either HSM-firmware vulnerability or physical access.
-- Epic's HSMs are AWS CloudHSM / Azure Dedicated HSM / physical devices. **(Inference — Epic hasn't disclosed their key-management setup.)**
+- Epic's HSMs are AWS CloudHSM / Azure Dedicated HSM / physical devices. **(Inference — Epic hasn't disclosed their key-management setup. The one HSM datapoint byte-verified from the signed PE chain is that the code-signing leaf "Epic Games Inc." THP `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8` is an EV CS leaf — HSM-backed per CAB-F policy OID `2.23.140.1.3` — and the same key signs every current Epic PE in the Fortnite tree.)**
 - A compromise would be headline news. Hasn't happened.
 
 ### Attack 3.4 — EAC Oy signing cert leak (historical)
@@ -101,6 +103,7 @@ Caveats:
 - Microsoft revoked within weeks.
 - WDAC catches any revoked-cert driver load regardless.
 - The leaked cert was a **signing** cert — it signed binaries. **It wasn't the session-attestation key.**
+- Note (live-verified cycle 3): the EAC PE chain has moved. The current `EasyAntiCheat_EOS.sys` leaf is "Epic Games Inc." (THP `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8`, serial `098C9339B51A60B6D52F36B70B5FAAA7`, NotBefore 2026-02-02, NotAfter 2029-02-01) chaining through DigiCert G4 CodeSigning CA1 → DigiCert Trusted Root G4. Only the legacy installer `EasyAntiCheat_EOS_Setup.exe` still carries the "EasyAntiCheat Oy" leaf (expired 2026-10-29, still valid through its RFC 3161 TSA countersignature). Any historical claim that the current driver leaf is "EasyAntiCheat Oy" is byte-refuted.
 
 ### Attack 3.5 — Insider threat
 
@@ -139,9 +142,9 @@ Why it fails: Every message has a per-session nonce bound to the ECDH-derived se
 Unregister EAC's `PsSet*NotifyRoutine` entries while session is active.
 
 Partial success: unregistering the callbacks does work. BUT:
-- The driver's self-watchdog (`Wdog` module) checks callbacks still registered. Unregistering triggers `GameTrust` event.
+- Internal watchdog logic / "GameTrust" event names [unverified against current corpus — carried over from prior community notes].
 - ETW-TI still emits events even with callbacks unregistered.
-- EAC's `CALLBACK_DUMP` IOCTL detects the unregistration.
+- EAC's IOCTL surface (15 codes `0x22E007`..`0x22E06B`, all `METHOD_NEITHER` on `\\.\EasyAntiCheat_EOS`) includes several handler shapes that still require a live game + WinDbg kit to resolve; a callback-dump audit channel in that range is consistent with cycle 1 G019 but not individually byte-confirmed.
 
 **Lives for seconds, not minutes.**
 
@@ -290,8 +293,8 @@ The PoC in this repo is a **(1) client-side stub** approach.
 
 ### Ordinal recovery
 
-1. Open the real `EasyAntiCheat_x64.dll` (classic) or `EasyAntiCheat_EOS_x64.dll` (current Nov 2026 EOS launcher wrapper, aka `a.dll`) in CFF Explorer.
-2. Dump the export table. The current EOS wrapper exports 5 named functions `a,b,c,d,e` at RVAs `0xC7837`, `0xC7892`, `0xC78C1`, `0x2DDB2` (the heavy one), `0xC78F3` (see doc 15 Part 1); the classic build exports by ordinal only.
+1. Open the real `EasyAntiCheat_x64.dll` (classic) or `EasyAntiCheat_EOS_x64.dll` (current EOS launcher wrapper, aka `a.dll`) in CFF Explorer.
+2. Dump the export table. The current EOS wrapper exports 5 named functions `a,b,c,d,e`; exact RVAs [unverified against current corpus — carried over from prior community notes, see doc 15 Part 1]. The classic build exports by ordinal only.
 3. Open the Fortnite shipping exe's IAT for its EAC wrapper imports.
 4. Positional mapping — game's Nth import is EAC's Nth export.
 5. Name candidates come from UE5's public anti-cheat module source + EOS SDK public samples.
@@ -325,7 +328,7 @@ cl /LD /O2 eac_emu_stub.c /Fe:EasyAntiCheat_x64.dll ^
 
 ### Use
 
-1. Rename the real EAC wrapper in your Fortnite install to `.bak` — classic builds use `EasyAntiCheat_x64.dll` → `EasyAntiCheat_x64.dll.bak`; current Nov 2026 builds use `EasyAntiCheat_EOS_x64.dll` → `EasyAntiCheat_EOS_x64.dll.bak` (and the manual-mapped scanner `EasyAntiCheat_EOS.dll` aka `b.dll` sits alongside it).
+1. Rename the real EAC wrapper in your Fortnite install to `.bak` — classic builds use `EasyAntiCheat_x64.dll` → `EasyAntiCheat_x64.dll.bak`; current builds (Fortnite client `FortniteClient-Win64-Shipping_EAC_EOS.exe` signed 2026-11-26) use `EasyAntiCheat_EOS_x64.dll` → `EasyAntiCheat_EOS_x64.dll.bak` (and the manual-mapped scanner `EasyAntiCheat_EOS.dll` aka `b.dll` sits alongside it).
 2. Drop the stub in its place.
 3. Launch via `FortniteClient-Win64-Shipping.exe` directly — not the `_EAC` wrapper.
 
@@ -349,7 +352,7 @@ Epic's backend doesn't accept sessions without a valid EAC backend session signa
 
 ### Current-build signature check breaks the stub on live Fortnite
 
-Current builds (2026) verify that EAC's init callback has returned not just success but also a matching **RSA signature over session state** (byte-scan: 12 RSA pubkey OIDs in driver, zero Ed25519) that only the real EAC can produce.
+Current builds (late-2026, driver TDS 2026-11-20 / shipping client signed 2026-11-26) verify that EAC's init callback has returned not just success but also a matching cryptographic attestation over session state that only the real EAC can produce. The exact asymmetric primitive is not identifiable from static scans of the on-disk driver because the only static import is `FLTMGR.SYS!FltRegisterFilter` and the crypto routines live behind the VMP unpack stub.
 
 A stub's callback return won't carry that signature → current Fortnite will **exit at startup** even when launched directly.
 
@@ -425,7 +428,7 @@ Confirmed across multiple threads (781422, 781288, 782120):
 - **"only works on free-tier eac games"** (NextrixVFX)
 - The DANNZ/huzun1 EAC-EOS Proxy emulator → VRChat and similar, **not Fortnite**.
 
-**Practical takeaway:** no public free Fortnite EAC emulator exists as of Nov 2026. Paid emulators exist but are proprietary + VMP-protected + cycle-key-locked.
+**Practical takeaway:** no public free Fortnite EAC emulator exists as of late-2026 (snapshot: 2026-12-05, against driver TDS 2026-11-20 / client signed 2026-11-26). Paid emulators exist but are proprietary + VMP-protected + cycle-key-locked.
 
 ### The emulator-vs-reinstall economics for HWID-banned players
 

@@ -1,5 +1,7 @@
 # 07 — Fortnite integrity layer (Epic's own, independent of EAC)
 
+**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Current build anchor: `++Fortnite+Release-43.11-CL-60803671` (Fortnite shipping EXE signed 2026-11-26, EAC driver `TimeDateStamp` = 2026-11-20 20:06:21 UTC). Most claims in this doc concern the **Fortnite-side** game-logic integrity surface (UE5 module, server-authoritative checks, taxonomy) and are architecture-level — not byte-anchored to a specific build; EAC-side cross-references point to peer docs where byte evidence lives.
+
 **Separate from EAC.** The Fortnite shipping exe has anti-cheat logic that runs **independent** of EAC's DLL. Mostly wiring into UE5's anti-cheat module feature system, plus server-authoritative game logic, plus Fortnite-specific additions (replay, UEFN sandbox, FNCS tournament controls, cross-play trust, mobile).
 
 Reversing this layer is worth it because:
@@ -34,7 +36,7 @@ Clever design: EAC's reports reach Epic's infrastructure through a channel that 
 
 ## Part 2 — Export-ordinal map (EAC_x64 ↔ Shipping)
 
-The game calls `EasyAntiCheat_x64.dll` **by ordinal, not by name**. Ordinals rotate per EAC build.
+The game calls `EasyAntiCheat_x64.dll` **by ordinal, not by name**. Ordinals rotate per EAC build. [unverified against current corpus — carried over from prior community notes; current EOS-flavoured build routes most client↔AC traffic through `EasyAntiCheat_EOS.dll` / the `a.dll` payload (see doc 04 and doc 08). This ordinal map predates the EAC→EAC-EOS transition and is retained for historical reference.]
 
 Rough shape (names match the EOS SDK public headers; ordinals are per-build):
 
@@ -252,7 +254,7 @@ None are definitive. Combined across 10+ matches, strong correlation.
 
 ### HWID ban binding
 
-Covered in depth in [10 cleaner & ban traces](10-cleaner-ban-traces.md), but the short version: the backend stores a hash over some combination of HWID fields (SMBIOS UUID, motherboard serial, disk serial, TPM EK hash, MAC prefix, machine GUID, …). On session start, agent collects, hashes, sends. Backend matches against ban list.
+Covered in depth in [10 cleaner & ban traces](10-cleaner-ban-traces.md), but the short version: the backend stores a hash over some combination of HWID fields (SMBIOS UUID, motherboard serial, disk serial, TPM EK hash, MAC prefix, machine GUID, …). On session start, agent collects, hashes, sends. Backend matches against ban list. Note that `anticheatlauncher.log` itself is HWID/PII-free in the current build (cycle 1 G025 + cycle 3 live byte-verified: contains no `MachineGuid`, no CPU/disk serial, no MAC, no `EpicAccountId`); the HWID collection path is elsewhere in the EAC stack — the log is not the HWID channel.
 
 **Cleaning disk artifacts does not undo HWID bans.** HWID bans are hardware-rooted; the mitigation is spoofing (per [11 HWID spoofing](11-hwid-spoofing.md)) or new hardware.
 
@@ -445,7 +447,7 @@ Consoles don't run EAC. They don't need to — their OS is the attestation.
 ## Part 14 — Mobile Fortnite status
 
 - **Android**: available via Epic Games Store (not Google Play since 2020 lawsuit).
-- **iOS**: available in the EU via the Epic Games Store on iOS (sideloading under DMA, since 2024). Regional availability elsewhere (US included) has shifted multiple times through 2024-2026 as the Apple vs Epic litigation and third-party-storefront rules evolved — treat any specific-region "available / unavailable" claim as time-boxed to its snapshot date (this doc: Nov 20 2026) and verify against the current Epic storefront before relying on it.
+- **iOS**: available in the EU via the Epic Games Store on iOS (sideloading under DMA, since 2024). Regional availability elsewhere (US included) has shifted multiple times through 2024-2026 as the Apple vs Epic litigation and third-party-storefront rules evolved — treat any specific-region "available / unavailable" claim as time-boxed to its snapshot date (this doc audit: 2026-12-05) and verify against the current Epic storefront before relying on it.
 - Mobile Fortnite has lighter server-authoritative checks (adapted for mobile performance).
 
 ### Mobile anti-cheat specifics
@@ -631,9 +633,9 @@ When Fortnite runs, multiple processes exist:
 ### Main processes
 
 - `FortniteLauncher.exe` — pre-launcher
-- `FortniteClient-Win64-Shipping_EAC.exe` — EAC wrapper
+- `FortniteClient-Win64-Shipping_EAC_EOS.exe` — EAC-EOS wrapper (corpus byte-pin: SHA256 `ece78de48adf5793902f312ea520822530120c2ab240e016531daab21024283b`, signed 2026-11-26). Supersedes the legacy `_EAC.exe` wrapper name seen in pre-2024 docs.
 - `FortniteClient-Win64-Shipping.exe` — actual game client
-- `EasyAntiCheat_EOS.exe` — EAC service
+- `EasyAntiCheat_EOS.exe` — EAC user-mode service (cycle 3 live: WIN32_OWN_PROCESS, 32-bit WOW64=0x14C, DEMAND_START, LocalSystem, PROTECTION_LEVEL=NONE)
 
 ### Child processes
 
@@ -658,7 +660,7 @@ When Fortnite runs, multiple processes exist:
 
 ## Part 20 — Fortnite history vs anti-cheat
 
-See [doc 00 Part 1](00-overview.md) for the full Fortnite anti-cheat history timeline (BattlEye → dual-stack → EAC-only → EAC-EOS). The crypto details for the current build are covered in [doc 06's Nov 20 2026 correction section](06-ipc-endpoints.md) — the current build uses **RSA signing (likely PSS with SHA384)**, not Ed25519.
+See [doc 00 Part 1](00-overview.md) for the full Fortnite anti-cheat history timeline (BattlEye → dual-stack → EAC-only → EAC-EOS). The crypto details for the current build are covered in [doc 06's current-build correction section](06-ipc-endpoints.md) (anchored to the 2026-11-20 driver TDS / 2026-11-26 shipping-exe signing) — the current build uses **RSA signing (likely PSS with SHA384)**, not Ed25519. [unverified against current corpus — signing-scheme claim is carried over from prior doc-06 notes and has not been independently byte-confirmed in cycles 1-3; byte evidence for in-process signing primitives is incomplete because the live decryptor sits behind VMP at `0x18221a000` in `a.dll`.]
 
 **Fortnite private-server emulators specifically target the pre-2021 dual-stack configurations or earlier where defeat conditions are different.**
 

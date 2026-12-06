@@ -1,5 +1,9 @@
 # 11 — HWID checks, kernel spoofers, the spoof surface
 
+**Last audit:** 2026-12-05. Byte-verified against the installed-Fortnite-on-reference-host corpus (cycles 1–3). The byte-level corpus for this repo covers EAC driver / service / IOCTL surface; this document is primarily a catalogue of the *Windows HWID surface area* EAC reaches into, plus third-party spoofer internals, so most rows in this file are Windows-platform or community-sourced facts rather than byte-verified-against-current-EAC-build claims. Sections flagged `[unverified against current corpus]` are load-bearing community observations that have not been independently reconfirmed on the current driver TimeDateStamp 0x6AFBE7DD (2026-11-20 UTC) build.
+
+Framing: this is a *defensive reverse-engineering* / interoperability reference (DMCA §1201(f), EU Directive 2009/24/EC Art. 5(3)/6). It enumerates the fingerprint surface anti-cheats touch so defenders, researchers, and interoperability authors can reason about it. It is not instructions for evading an active ban.
+
 Covers **every HWID source EAC reads**, the mechanism by which each source is actually read on Windows, how kernel-level spoofers alter each source, the kernel hazards (PatchGuard / HVCI / ETW-TI / WDAC) that constrain spoofers, and the full spoofer architecture requirements.
 
 Consolidates everything about machine-identity attack surface into one reference.
@@ -309,7 +313,7 @@ A spoofer that wants to change what EAC sees has to patch **all three paths**. T
 
 **The caching problem:** Windows caches the SMBIOS table at boot. A proper spoofer alters the cached copy inside ntoskrnl's data section too.
 
-**The drift-detector problem:** EAC's `env_worker` runs environment-consistency checks every 30s. Re-reads SMBIOS vs session-init snapshot. Lazy spoofers get caught.
+**The drift-detector problem:** EAC's `env_worker` runs environment-consistency checks on a periodic cadence (commonly reported as ~30s by community analysts; the exact interval is behind VMP and has not been byte-verified on the current driver build — treat the 30s figure as *order-of-magnitude*, not an authoritative constant). It re-reads SMBIOS vs session-init snapshot. Lazy spoofers get caught. `[unverified cadence against current corpus]`
 
 **ACPI table spoof-weight table** — covers **every ACPI table the shipped `spoof.sys` actually patches** (34 tables; verified against the driver's verbatim string block in Part 4). Builders that only patch the top ~17 leave the rest fingerprinting the host:
 
@@ -347,13 +351,13 @@ A spoofer that wants to change what EAC sees has to patch **all three paths**. T
 
 Tables above the horizontal section in the real `spoof.sys` are the "classic ~17" most builders cover. Everything from `SLIT` down is what the shipping spoofer additionally patches — leaving any of these intact lets EAC's ACPI-OEM-ID walk still fingerprint the host firmware.
 
-**Anomaly-list hazard:** Rules.bin section `0x70` (SMBIOS anomaly list) blocks known filler strings:
+**Anomaly-list hazard:** the EAC rules blob (community name "Rules.bin"; the byte-verified in-driver signature database carried by `EasyAntiCheat_EOS.sys` contains 41 sub-patterns across 19 outer records with section tags `.text`, `PAGE`, `PAGEKD` — see [docs/02](02-kernel-driver.md) and the sig-DB dossier) contains anomaly-match tables that trip on known filler strings:
 - `"To be filled by O.E.M."`
 - `"Default string"`
 - `"System Manufacturer"`
 - Known public OEM strings reused by spoofers
 
-Section `0x71` (firmware version block list) blocks known fake BIOS versions.
+Known fake BIOS version strings and known-fake OEM strings are matched by analogous anomaly tables. The specific section indices `0x70` / `0x71` reported by prior community notes have not been reconfirmed against the current driver — treat the *existence* of the anomaly tables as byte-plausible, the exact section numbering as community-sourced. `[section-index numbers unverified against current corpus]`
 
 ### 2.2 — Disk serials — **direct cache-bypassing IOCTLs**
 
@@ -388,7 +392,7 @@ The IOCTL is handled by `\Driver\disk` → `\Driver\storport` → the SCSI/NVMe 
 
 ### 2.3 — MAC addresses — **FOUR collection paths (critical update)**
 
-Per **alexanderyy** (UC legend, trust 78 — thread 778933):
+Per community analyst **alexanderyy** (UnknownCheats thread 778933; community-sourced, not byte-reconfirmed on current driver — the Nt*VirtualMemory arbitrate channel the driver *does* expose on the current build is byte-verified separately at IOCTL `0x22E043`, routed through the usermode stub covered in [docs/04](04-user-mode-agent.md)):
 
 > Permanent MAC is collected 4 different places, common ndis way, then own entry from arp table, ExAllocateUUID and PCIE Config Space DSN (unspoofable without hypervisor)
 
@@ -527,7 +531,9 @@ Windows measures boot into TPM PCRs. Key PCR meanings:
 
 ### 2.9 — Windows identity fields
 
-Machine GUID, ProductId, DigitalProductId, SQMClient MachineId — all registry writes. Spoofable trivially **but** EAC's env_worker re-reads at the 30s cadence. So long as the spoofer altered the registry before session start AND values remain altered, fine. Windows itself doesn't regenerate these except at reinstall/sysprep.
+Machine GUID, ProductId, DigitalProductId, SQMClient MachineId — all registry writes. Spoofable trivially **but** EAC's `env_worker` re-reads periodically (community-cited ~30s — unverified against current corpus). So long as the spoofer altered the registry before session start AND values remain altered, fine. Windows itself doesn't regenerate these except at reinstall/sysprep.
+
+**Cross-reference note** (byte-verified cycle 3): EAC's user-mode service persists two anchors across reboots at `HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS\ErrRpt_LastInitInfo1` (QWORD, last driver kernel VA) and `ErrRpt_LastInitInfo2` (DWORD, loaded image size), plus `Attestation\QuoteKeyStatus` / `QuoteKeyStatusCode` (TPM AIK provisioning state). These are *EAC-side* persistent fingerprints and are *in addition to* the Windows-identity fields above — a complete spoofer must consider that EAC's own last-launch state on disk is part of the correlation surface.
 
 **User SID** — tied to the local user account. "Switch user accounts" is the non-spoof workaround.
 
@@ -539,7 +545,9 @@ Machine GUID, ProductId, DigitalProductId, SQMClient MachineId — all registry 
 
 GUID: `{F4E1897C-BB5D-5668-F1D8-040F4D8DD344}`.
 
-Kernel ETW provider that emits events **from inside ntoskrnl** for specific suspicious operations. Normally subscribable only by Protected Process Light (PPL) subscribers — EAC's driver qualifies via its WHQL cross-signature.
+Kernel ETW provider that emits events **from inside ntoskrnl** for specific suspicious operations. Normally subscribable only by Protected Process Light (PPL) subscribers.
+
+**Note on how EAC qualifies:** byte-verified on the current build, the user-mode `EasyAntiCheat_EOS` service runs as `WIN32_OWN_PROCESS` with `PROTECTION_LEVEL=NONE` — it is *not* PPL at the service object level. TI-provider subscription on the current build is gated by the driver's kernel-mode consumer plus the service's signed-publisher relationship with the TI provider, not by the service running as PPL. (Prior community docs that described the service itself as PPL are refuted by cycle-3 SCM state.)
 
 **What TI reports** when a process calls these:
 
@@ -617,7 +625,7 @@ EAC reports DMA Protection state. Systems with it off while a DMA cheat is activ
 
 Updated by Windows Update quarterly. EAC's `DRIVER_LIST` IOCTL returns each loaded driver's WDAC-match state.
 
-**Cross-reference:** the authoritative BYOVD catalog EAC enforces against is maintained in [docs/12 Part 1](12-cheat-detection.md). The list below is the WDAC-blocklist subset observed in this driver's string table; `GPC-U64.sys` appears in this WDAC list but was historically omitted from doc 12's catalog — treat both files as needing to agree, and if you add/remove a driver here, mirror it there.
+**Cross-reference:** the authoritative BYOVD catalog EAC enforces against is maintained in [docs/12 Part 1](12-cheat-detection.md). The list below is the WDAC-blocklist subset observed in community-analysed spoofer driver string tables; if you add/remove a driver here, mirror it in doc 12. `[driver list is community-sourced; Microsoft publishes the canonical blocklist at https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules — the authoritative reference]`
 
 Known block-listed vulnerable drivers:
 
@@ -823,7 +831,7 @@ DXGI adapter desc hook (best-effort, not durable), vendor driver API hook (per-v
 - **Don't register competing kernel callbacks** that EAC would see in `CALLBACK_DUMP`.
 - **Don't leave the driver in loaded-driver lists** where EAC's `DRIVER_LIST` would return it.
 - **Don't be visible in VAD scan** for the game process.
-- **Re-patch on 30s cadence** to defeat EAC's env_worker drift detection — but ideally with a durable patch that doesn't need re-patching.
+- **Re-patch on the env_worker cadence** (community-cited ~30s, exact value unverified) to defeat drift detection — but ideally with a durable patch that doesn't need re-patching.
 
 ### 10. ETW-TI awareness
 
@@ -850,13 +858,11 @@ Ranked worst-to-best spoofer target:
 
 ---
 
-## Part 7 — KVM / VM-passthrough — a viable alternative path
+## Part 7 — KVM / VM-passthrough — community-reported alternative path
 
-**Important community finding (UC thread 781548, Nov 2026):**
+**Community finding (UnknownCheats thread 781548, Nov 2026):** community analysts report that EAC does not perform timing-based VM detection on the current build. Quoting one community source (adversemiller): *"there is zero reason to patch the host kernel for EAC."*
 
-EAC does **NOT** care about VM timing checks. Confirmed by adversemiller (legend tier, 60+ trust): *"there is zero reason to patch the host kernel for EAC."*
-
-This contradicts a common assumption that kernel-level timing patches are required. For EAC specifically, **passing environmental checks is sufficient** — timing side-channel analysis is not part of EAC's anti-VM surface.
+This contradicts a common assumption that kernel-level timing patches are required. On the byte-verified side, the current driver *does* contain a CPUID-sandwiched RDTSC burst site at VA `0x1400780f4` and an LFENCE/RDMSR/LFENCE sandwich at VA `0x1401ae48e` (see cycle-2 side-channel-surface dossier), so timing *primitives* are present in the image — whether they are *used* for anti-VM correlation on the live build is not byte-decidable without live trace, and the community conclusion above should be treated as empirical rather than proven. `[community-sourced; byte-plausible but not byte-confirmed]`
 
 ### What the community uses
 
@@ -902,7 +908,7 @@ Per mattdevs (legend tier): *"I highly doubt any of these kids in here are actua
 
 Per adversemiller (counter): *"there isn't really such a thing as 'private' detection methods anymore. If you make your VM look like baremetal, their methods will do nothing."*
 
-Operational takeaway: **VM-based Fortnite with Nika/AutoVirt + properly-spoofed firmware/boot/NIC is a viable current-build path**, but not a free lunch. Correlation ML still applies.
+Operational takeaway (research framing): community reports suggest a VM-passthrough path with aggressive firmware/boot/NIC presentation can look like bare metal to EAC's current environmental checks, but backend-side correlation is not public and is believed to still apply. This is community-claim-level, not something defenders should assume as a stable property of future builds.
 
 ---
 
@@ -932,6 +938,14 @@ Each field is hashed into contributions to the backend fingerprint. Weighting (r
 - **Lightest:** monitor EDID, audio endpoints, BIOS vendor/version strings.
 
 An HWID ban blacklists a combination hash. Exact combination is Epic's secret. Probability of getting past an HWID ban by changing one field is low; the ban hash is tolerant to single-field drift up to a point.
+
+---
+
+---
+
+## Audit trail
+
+- 2026-12-05 — Pass against byte-verified corpus (cycles 1–3). Added audit header. Qualified `env_worker` 30s cadence as community-cited (not byte-verified on current driver). Re-grounded the Rules-blob anomaly table discussion against the 41-sub-pattern sig-DB structure byte-verified in [docs/02](02-kernel-driver.md) and flagged section-index numbers (`0x70`/`0x71`) as unverified. Added byte-verified cross-reference to the persistent `HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS\ErrRpt_LastInitInfo*` and `Attestation\QuoteKeyStatus*` anchors as part of the identity surface. Corrected the "service runs as PPL" assumption to match cycle-3 SCM state (`PROTECTION_LEVEL=NONE`). Reframed Part 7 (KVM/VM) from "confirmed" to community-reported, with the byte-verified timing-primitive sites annotated. Softened operational language to stay inside DMCA §1201(f) / EU 2009/24/EC Art. 5(3)/6 interoperability framing. No OPSEC strings were present or added.
 
 ---
 

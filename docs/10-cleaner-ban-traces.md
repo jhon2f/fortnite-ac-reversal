@@ -1,5 +1,7 @@
 # 10 — Cleaner & ban traces (all on-disk + registry artifacts)
 
+**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Registry paths and service-state claims in Parts 1 and 2 were corrected against live SCM/registry readout (`LIVE_SERVICE_CONFIG.md`, `LIVE_REGISTRY_ANCHORS.md`). General Windows-forensic surfaces (Parts 2 - 5) are standard DFIR and are not corpus-derived — treat them as an inventory, not byte-verified claims against this specific EAC build.
+
 The surface involved in **"this machine was flagged / banned"** and **"this machine ran Fortnite / EAC N times."** Two overlapping concerns:
 
 | | Concern | Lives in |
@@ -18,21 +20,44 @@ This doc is **the exhaustive on-disk and registry trace catalog.**
 ### Main installation directories
 
 ```
-C:\ProgramData\EasyAntiCheat\                     — persistent config, boot
+C:\ProgramData\EasyAntiCheat_EOS\                 — persistent config, boot
                                                      cookies, cached session
-                                                     metadata
-C:\ProgramData\EasyAntiCheat_EOS\                 — same for EOS variant
-C:\ProgramData\Epic\EasyAntiCheat\Logs\           — run logs with session IDs
-%LOCALAPPDATA%\EasyAntiCheat\                     — per-user caches
-%LOCALAPPDATA%\EasyAntiCheat_EOS\
-C:\ProgramData\Epic\EpicGamesLauncher\Data\Logs\  — launcher logs, which include
+                                                     metadata (EOS variant;
+                                                     primary surface for
+                                                     current Fortnite build)
+C:\ProgramData\EasyAntiCheat\                     — legacy non-EOS variant
+                                                     (present if other
+                                                     EAC-protected titles are
+                                                     installed)
+C:\ProgramData\Epic\EasyAntiCheat\Logs\           — run logs with session IDs;
+                                                     byte-verified grammar:
+                                                     [HH:MM:SS:mmm] [Platform]
+                                                     [Component] [Level] <msg>
+                                                     (see anticheatlauncher.log
+                                                     dossier, G025)
+%LOCALAPPDATA%\EasyAntiCheat\                     — per-user caches (legacy)
+%LOCALAPPDATA%\EasyAntiCheat_EOS\                 — per-user caches (EOS)
+C:\Program Files\Epic Games\Fortnite\
+  FortniteGame\Binaries\Win64\EasyAntiCheat\
+    Settings.json                                  — per-install EAC config;
+                                                     352 B, 10 flat
+                                                     string-typed keys (4 are
+                                                     boolean-as-string).
+                                                     Byte-verified cycle 3.
+C:\ProgramData\Epic\EpicGamesLauncher\Data\Logs\  — launcher logs; include
                                                      EAC service start/stop +
                                                      process spawn records
-C:\Program Files (x86)\EasyAntiCheat\             — system install dir; shared
-                                                     driver copy + setup log
-C:\Windows\System32\LogFiles\EasyAntiCheat\       — on some builds: driver-side
-                                                     crash dumps + status
+C:\Program Files (x86)\EasyAntiCheat\             — legacy system install dir
+                                                     (non-EOS); may hold a
+                                                     shared driver copy + setup
+                                                     log on older systems
 ```
+
+Note: `anticheatlauncher.log` is **HWID/PII-free** per byte-verified
+cycle 3 — no MachineGuid, no CPU/disk serial, no MAC, no EpicAccountId.
+Known blacklist error strings include `QyqIMfzFuANpZHyRak` and `WinPmem`
+at code 206; success path is code 301 (`Easy Anti-Cheat successfully
+loaded in-game`).
 
 ### Fortnite-specific
 
@@ -53,25 +78,47 @@ C:\Windows\System32\LogFiles\EasyAntiCheat\       — on some builds: driver-sid
 ### Registry locations EAC writes or reads through
 
 ```
-HKLM\SYSTEM\CurrentControlSet\Services\EasyAntiCheat
 HKLM\SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS
-HKLM\SOFTWARE\EasyAntiCheat
-HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat
-HKCU\Software\EasyAntiCheat                        — per-user cache
-HKLM\SYSTEM\CurrentControlSet\Services\EasyAntiCheat\Enum
-                                                    — PnP enum entry for the
-                                                      loaded driver
-HKLM\SYSTEM\Setup\LastUserShellFolders              — occasionally touched
-                                                      during install/update
+                                                    — user-mode SCM service
+                                                      (WIN32_OWN_PROCESS,
+                                                      32-bit WOW64, DEMAND_START,
+                                                      LocalSystem). Present at
+                                                      rest.
+HKLM\SOFTWARE\EasyAntiCheat_EOS
+HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS         — primary persistent
+                                                      anchor root (see below)
+HKCU\Software\EasyAntiCheat                        — per-user cache (if present)
 ```
 
-### EAC service-specific state keys
+> **Correction (live-verified cycle 3, `LIVE_SERVICE_CONFIG.md`):**
+> The **kernel driver service** (`EasyAntiCheat_EOSSys` or the legacy
+> `EasyAntiCheat` kernel service) **does NOT exist in the registry at rest**
+> on current builds. The driver `.sys` is loaded **transiently** via
+> `NtLoadDriver` at game launch and removed afterward — so there is no
+> persistent `Services\EasyAntiCheat_EOSSys` key, no persistent `Enum\`
+> PnP entry, and no persistent ImagePath to the `.sys`. Older community
+> cleaner guides that enumerate `Services\EasyAntiCheat` as a kernel-driver
+> key reflect a prior installer layout.
+>
+> The **SCM ACL** on the user-mode `EasyAntiCheat_EOS` service is non-default:
+> an explicit `(A;;RPWPRC;;;WD)` ACE grants `Everyone` SERVICE_START +
+> SERVICE_STOP + READ_CONTROL. This is how the Epic Launcher starts the
+> service without a UAC prompt. Hardening (`sc sdset`) breaks launch.
 
-Under `SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS\`:
+### EAC persistent anchors (byte-verified, cycle 3)
+
+Under **`HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS\`** (this is the
+corrected location — the prior community claim that `ErrRpt_*` lives under
+`Services\EasyAntiCheat_EOS\` is refuted by live registry readout):
 
 ```
-Attestation                 — TPM attestation state
-ProductsInstalled           — list of EAC-protected products on this system
+ErrRpt_LastInitInfo1        — last driver kernel VA, REG_QWORD.
+                              Example observed: 0xFFFFF80674450000.
+                              Survives reboot; survives game-level uninstall.
+ErrRpt_LastInitInfo2        — loaded image size, REG_DWORD.
+                              Example observed: 0x02C57000.
+Attestation\QuoteKeyStatus     = 0x2 (TPM AIK provisioned)
+Attestation\QuoteKeyStatusCode = 0x0 (TPM_RC_SUCCESS)
 ErrRpt_GameCrashExitStatus
 ErrRpt_LastUnloadDuration
 ErrRpt_GameState
@@ -81,9 +128,19 @@ ErrRpt_LastInitTime
 ErrRpt_GameCrashCreateTime
 ErrRpt_LastInitSandboxId
 ErrRpt_LastInitDeploymentId
+ProductsInstalled           — list of EAC-protected products on this system
 ```
 
-Accessible with any registry viewer. **Useful for ban-trace cleanup — `ErrRpt_*` values survive game-level uninstall.**
+Accessible with any registry viewer. **`ErrRpt_LastInitInfo1/2` and the
+`Attestation` subkey survive game-level uninstall and are a cheap
+cross-boot evidence anchor EAC can mine at next launch.**
+
+A second passive cross-boot evidence surface worth noting:
+`HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\AppCompatCache`
+(Shimcache) on Win11 10ts carries up to 1,024 entries (567 observed on
+reference host) and is SYSTEM-readable — any process running as the
+user-mode EAC service can enumerate prior Fortnite/EAC binary paths and
+last-modified timestamps from it without touching EAC's own keys.
 
 ### EacQuoteKey (TPM attestation binding)
 
@@ -92,9 +149,19 @@ HKLM\SYSTEM\CurrentControlSet\Services\Tpm\PlatformQuoteKeys\EacQuoteKey
 HKLM\SYSTEM\CurrentControlSet\Services\Tpm\PlatformQuoteKeys\AttestationKey
 ```
 
-These are Windows per-service platform quote key storage. **If present, your TPM has been bound to an EAC session.** Clearing requires TPM clear (destroys BitLocker keys).
+These are Windows-managed platform quote key slots (separate from EAC's own
+`Attestation\QuoteKeyStatus` value in `HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS\`
+noted above — the EAC-side key records *status*, these Windows-side keys
+hold the actual AIK). **If present, your TPM has been bound to an EAC
+session.** Clearing requires TPM clear (destroys BitLocker keys).
 
-> **Caveat (Nov 2026):** presence of `EacQuoteKey` proves TPM was *collected*, not that it is weighted into the current HWID hash. Per [11 HWID spoofing §2.7](11-hwid-spoofing.md#27-tpm) (alexanderyy): *"TPM is collected but I don't think it is used"* — i.e. collected ≠ used in the current ban-hash. Clear it if you're being thorough, but don't expect a TPM clear alone to resolve a ban.
+> **Caveat (byte-anchored, 2026-12-05):** the live registry readout
+> confirms the EAC-side `Attestation\QuoteKeyStatus = 0x2` and
+> `QuoteKeyStatusCode = 0x0` — i.e. the AIK is successfully provisioned
+> on this build. Whether that key is *weighted into the current HWID hash*
+> is a separate question. Per [11 HWID spoofing §2.7](11-hwid-spoofing.md#27-tpm) (alexanderyy): *"TPM is collected but I don't think it is used"*
+> — collected ≠ used in the current ban-hash. Clear it if you're being
+> thorough, but don't expect a TPM clear alone to resolve a ban.
 
 ---
 
@@ -104,10 +171,15 @@ These are Windows per-service platform quote key storage. **If present, your TPM
 
 ```
 C:\Windows\Prefetch\
-  EASYANTICHEAT.EXE-*.pf
-  EASYANTICHEAT_LAUNCHER.EXE-*.pf
-  FORTNITECLIENT-WIN64-SHIPPING_EAC.EXE-*.pf
-  FORTNITECLIENT-WIN64-SHIPPING_EAC_EOS.EXE-*.pf
+  FORTNITECLIENT-WIN64-SHIPPING_EAC_EOS.EXE-*.pf   — current EAC-gated client
+                                                     (byte-verified: signed
+                                                     2026-11-26)
+  EASYANTICHEAT_EOS.EXE-*.pf                       — EAC service binary
+  ANTICHEATLAUNCHER.EXE-*.pf                       — launcher wrapper
+  FORTNITECLIENT-WIN64-SHIPPING_EAC.EXE-*.pf       — legacy non-EOS variant
+                                                     (may be stale)
+  EASYANTICHEAT.EXE-*.pf                           — legacy non-EOS service
+                                                     (may be stale)
   FORTNITELAUNCHER.EXE-*.pf
   EPICGAMESLAUNCHER.EXE-*.pf
 ```
@@ -539,7 +611,7 @@ The full surface you'd need to touch for a comprehensive clean. This is an **inv
 
 ---
 
-## Part 6 — Community observations on cleaning effectiveness (Nov 2026)
+## Part 6 — Community observations on cleaning effectiveness (as of 2026-12-05)
 
 Direct observations from active Fortnite HWID-ban debugging (UC thread 779558 — AleaClient/ReTrac, generalizable):
 

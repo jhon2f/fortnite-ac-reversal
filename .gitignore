@@ -6,6 +6,7 @@
 *.ilk
 *.dll
 *.exe
+*.sys
 
 # IDA / Ghidra databases that shouldn't live here
 *.idb

@@ -1,5 +1,7 @@
 # 12 — Cheat detection surface — what EAC flags & how cheats work
 
+**Last audit:** 2026-12-05. Build anchors byte-verified against the installed-Fortnite reference host corpus (cycles 1-3): driver `EasyAntiCheat_EOS.sys` TimeDateStamp `0x6AFBE7DD` = 2026-11-20 20:06:21 UTC (SHA256 `3eabcfe9…5c5d2b`, 46,171,808 B); `FortniteClient-Win64-Shipping_EAC_EOS.exe` latest signed 2026-11-26; Fortnite build `++Fortnite+Release-43.11-CL-60803671`. Structural / IOCTL / module-name claims in this doc are community-level unless paired with a byte-anchor; they are carried forward and flagged inline where the current corpus can neither prove nor refute them.
+
 The complete map of **what EAC detects** across every cheat category, **how each cheat architecture works** at the technical level, **real published exploits + BYOVD history**, and **the spoofability-vs-detection economics** of each cheat tier.
 
 Consolidates detection surface + published exploits + advanced cheat architectures (hypervisor EPT page-splitting, SMM, UEFI bootkits, DMA hardware, GPU-executed cheats, process manipulation).
@@ -14,9 +16,11 @@ What EAC's driver looks at in other drivers.
 
 | Check | Section in rules.bin |
 |-|-|
-| Image hash match | `0x30` |
-| Name match | `0x31` |
-| Signer cert thumbprint match | `0x32` |
+| Image hash match | `0x30` *(community-reported — section-byte tags not independently byte-anchored against the current corpus)* |
+| Name match | `0x31` *(community-reported)* |
+| Signer cert thumbprint match | `0x32` *(community-reported)* |
+
+> Byte-anchored structural note (cycle 1 G004): the current `rules.bin` driver-rule container decomposes into **41 sub-patterns** across **3 section tags** (`.text`, `PAGE`, `PAGEKD`), forming **26 contiguous section-tag groups** under **19 outer parent records**. Record layout is `24-byte sig_hash + 4-byte subpat_count + 4-byte zero-pad` (outer), `4-byte zero + 4-byte count + 4-byte zero` (nested), `8-byte section_tag + 4-byte size + 4-byte flags + N-byte pattern + N-byte mask` (per sub-pattern). **28 of 41** sub-patterns land in kernel-image sections whose tag matches the rule's own tag, with `PAGEKD` unique to `ntoskrnl.exe` / `securekernel.exe` — confirming the primary scan target is the live kernel image, not third-party driver bodies. A separate driver-identification container (image-hash / name / signer tables keyed `0x30`/`0x31`/`0x32`) is community-reported but not re-derived here.
 
 ### Environment
 
@@ -35,7 +39,9 @@ What EAC's driver looks at in other drivers.
 
 ### Known-bad signed drivers (BYOVD set)
 
-Drivers with valid signatures containing exploitable primitives that cheat loaders abuse. **EAC's `DRIVER_LIST` IOCTL marks each loaded driver with its WDAC-match state.** Match → flag high severity.
+Drivers with valid signatures containing exploitable primitives that cheat loaders abuse. **EAC's driver-enumeration IOCTL path marks each loaded driver with its WDAC-match state.** Match → flag high severity.
+
+> [unverified against current corpus — carried over from prior community notes] The specific IOCTL name `DRIVER_LIST` is not re-derived in the byte-verified IOCTL surface. The driver currently exposes 15 IOCTLs in the range `0x22E007..0x22E06B` (all `METHOD_NEITHER`); of these, only `0x22E043` (the `Nt*VirtualMemory` arbitrate channel) has been byte-anchored (cycle 1 G010). The remaining 13 handler shapes require live-process WinDbg resolution and are tracked separately.
 
 Full catalog with capabilities + eras:
 
@@ -101,9 +107,9 @@ A well-written stealth hypervisor can defeat most individually. EAC's answer: ra
 
 ---
 
-## Part 1.5 — Launcher-wrapper explicit tool blacklist (Nov 20 2026)
+## Part 1.5 — Launcher-wrapper explicit tool blacklist (current build, as of 2026-12-05)
 
-The launcher wrapper (`EasyAntiCheat.packed (1).dll`, 36 MB, signed by Epic) performs **pre-flight tool/driver detection BEFORE the game launches**. All entries below are literal byte-strings extracted from the Nov 20 2026 build:
+The launcher wrapper (`EasyAntiCheat.packed (1).dll`, ~36 MB, signed by "Epic Games Inc." — THP `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8`, leaf valid 2026-02-02 → 2029-02-01, chain to DigiCert Trusted Root G4) performs **pre-flight tool/driver detection BEFORE the game launches**. Strings below were extracted from the current build (driver TDS 2026-11-20, Fortnite client EXE signed 2026-11-26):
 
 ### Anti-cheat conflicts (refuses to launch alongside)
 
@@ -182,9 +188,9 @@ A classic "rename Cheat Engine to notcheat.exe" bypass **no longer works** again
 
 The blacklist is additive to EAC's rules.bin dynamic blacklist. The launcher refuses to spawn the game before EAC's driver/scanner even get a chance to run their scans.
 
-## Part 1.6 — Launcher-wrapper new pre-flight error codes (Nov 20 2026)
+## Part 1.6 — Launcher-wrapper new pre-flight error codes (current build, as of 2026-12-05)
 
-Full `launcher_error.*` taxonomy extracted from packed.dll strings in the current build:
+Full `launcher_error.*` taxonomy extracted from packed.dll strings in the current build (driver TDS 2026-11-20, Fortnite client EXE signed 2026-11-26):
 
 ```
 error_already_running                    error_patched
@@ -232,7 +238,7 @@ error_tool_forbidden
 error_virtual (VM detected)
 ```
 
-### Specific new detection behaviors (Nov 20 2026)
+### Specific new detection behaviors (current build, as of 2026-12-05)
 
 | Error key | What triggers it |
 |-|-|
@@ -676,7 +682,7 @@ Current EAC:
 - Reads TPM PCR values — bootkits modify PCR 4/5/7/8, drift detectable.
 - Reports Secure Boot state — disabled flags.
 - Reports HVCI state — disabled flags.
-- Reports WBCL (Measured Boot Log) via the `BootEfiActiveSec` surface.
+- Reports WBCL (Measured Boot Log) via the kernel's measured-boot surface. *(Specific symbol name `BootEfiActiveSec` is community-reported; not independently byte-anchored against the current corpus.)*
 
 So while bootkits can run cheat code, they produce **massive HWID anomalies** that correlate against the ban hash. End-state: works for a while, then HWID ban; next machine requires fresh bootkit install.
 
@@ -724,7 +730,7 @@ PCIe FPGA cards are secondary PCs on the PCIe bus:
 
 ### 8.4 — What EAC observes
 
-- **PCI config space enumeration** via `Devi` module.
+- **PCI config space enumeration** via the device-enumeration module. *(Component name `Devi` is community-reported and not independently byte-anchored against the current corpus.)*
 - For each device, reads capability list.
 - Compares against "what capabilities would this device have if real."
 
@@ -986,8 +992,8 @@ Mandiant documented multiple cases of malicious actors obtaining Microsoft-signe
 | In-process DLL (classic) | VAD scan, module scan, handle-open log | Thread scanner, hook detector |
 | In-process manual-mapped | VAD walker (ground truth) | Transient-exec detector, entropy check |
 | In-process hollowing | Integrity timer | Pattern scan on hollowed region |
-| Kernel driver (BYOVD) | `DRIVER_LIST` + WDAC state | `CALLBACK_DUMP` |
-| Kernel driver (manual-mapped) | `CALLBACK_DUMP` | VAD scan can't see it; behavioral |
+| Kernel driver (BYOVD) | driver-enumeration IOCTL + WDAC state | callback-enumeration IOCTL |
+| Kernel driver (manual-mapped) | callback-enumeration IOCTL | VAD scan can't see it; behavioral |
 | Hypervisor cheat | Anti-VM (CPUID timing, APIC, HV brand) | Behavioral correlation |
 | Hypervisor + EPT splitting | Timing + MSR state only | Behavioral correlation (primary) |
 | SMM cheat | Firmware fingerprint + TPM PCR drift | Behavioral correlation (primary) |

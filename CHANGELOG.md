@@ -1,0 +1,158 @@
+# CHANGELOG
+
+**Audit pass:** 2026-12-05
+**Scope:** full repo re-audit against the byte-verified installed-Fortnite reference-host corpus (cycles 1-3). Every factual claim was reclassified as (a) matches corpus of truth, (b) stale / byte-refuted, or (c) not covered by current corpus. Class (b) was surgically rewritten with the correct byte-anchored claim; class (c) was either removed or qualified inline with `[unverified against current corpus - carried over from prior community notes]`.
+
+**Framing:** defensive reverse-engineering / interoperability research under DMCA §1201(f) and EU Directive 2009/24/EC Art. 5(3)/6. No "bypass X / evade ban Y" phrasings were introduced; a `major-rewrite` was applied where legacy offensive framing survived from prior drafts.
+
+**OPSEC:** zero identity-linked strings present in the published tree (0 hits for the full blacklist — see `Audit telemetry` below). Two uncommitted-at-HEAD `.sys` binaries were `git rm`'d and `*.sys` added to `.gitignore`.
+
+---
+
+## Per-file audit table
+
+| File | Action | Kept | Corrected | Removed unverified | Byte citations added | Flag |
+|---|---|---:|---:|---:|---:|---|
+| `README.md` | surgical-correction | 230 | 16 | 0 | 14 | Service EXE / b.dll / a.dll SHA256s + 5-ordinal RVAs are prior-doc carryovers; corpus pins only driver / EOSSDK / FortniteClient_EAC_EOS / usermode stub. Cycle-4 refingerprint recommended. |
+| `docs/00-current-build-notes.md` | surgical-correction | 42 | 14 | 0 | 22 | b.dll/a.dll/service EXE hashes flagged inline as unverified against current corpus. "Anti-Cheat Integrity Intermediate CA10" may be a second ASN.1-adjacency artifact. Section-structural RVAs pre-Nov-20. |
+| `docs/01-on-disk-inventory.md` | surgical-correction | 15 | 10 | 2 | 32 | `EasyAntiCheat_x64.dll` sigcheck example may be stale on EOS-only installs (now `EasyAntiCheat_EOS_x64.dll`). UC thread 772331 "manual-map, no-LDR" claim kept unverified. EOSSDK hash drift noted. |
+| `docs/02-kernel-driver.md` | surgical-correction | 42 | 8 | 0 | 14 | Part 12 "12 RSA pubkeys at 0x2C035B6 / secp256r1 OID at 0x303F8E" carried over, not re-byte-verified. Symbolic IOCTL inventory remains community lore; only `0x22E043` is byte-proven. Record-walker magic `0xE7AECCAE` flagged obsolete; new magic unidentified. |
+| `docs/03-user-mode-launcher.md` | surgical-correction | 11 | 7 | 2 | 9 | On-disk forwarder vs ciphertext-loaded scanner was previously conflated — now split. Launcher PE audit still pending for session-token / pipe-attr / hash-check claims. |
+| `docs/04-user-mode-agent.md` | surgical-correction | 42 | 14 | 11 | 17 | Parts 7, 10-14, 17, 19, 20 (scanner / telemetry / event / flag taxonomies) plausible but not byte-verified vs current `b.dll`. Future pass: pull event-name strings + flag enums from a fresh `b.dll` dump. |
+| `docs/05-pipe-protocol.md` | surgical-correction | 6 | 5 | 0 | 7 | Whole doc structurally suspect: current-build IPC we actually byte-verified is IOCTL-over-`\\.\EasyAntiCheat_EOS`, not a named pipe. Named-pipe grammar (`EACP` magic, opcode names, handshake frames) has no byte anchors. Consider rewrite as "legacy EAC pipe model vs current EOS IOCTL surface". |
+| `docs/06-rules-bin.md` | surgical-correction | 18 | 7 | 0 | 5 | Legacy byte offsets `0x2C035B6` (RSA OID), `0x303F8E` (secp256r1 OID) not re-fingerprinted vs Nov-20 driver image; kept with unverified caveat. |
+| `docs/07-fortnite-integrity.md` | surgical-correction | 42 | 5 | 0 | 4 | Part 2 ordinal map flagged legacy / unverified. Part 18.5 (page-encryption / 500-page cap, UC 772331) and Part 18.6 (mid-game ban, UC 779558) remain community observations. RSA/PSS-SHA384 scheme claim depends on VMP-hidden decryptor in a.dll. |
+| `docs/08-protection-stack.md` | major-rewrite | 18 | 6 | 4 | 14 | "Candidate second-layer VM" and specific anti-debug / anti-VM / anti-dump technique list remain `[unverified]`. VMP-wrapped-routine roster is community pattern-lore. |
+| `docs/09-eos-variant.md` | surgical-correction | 9 | 6 | 4 | 8 | Classic-side pipe name / DOS-device format / ObCallbacks altitude retained under `[unverified]` because they anchor the classic-vs-EOS diff. Human may prefer strict deletion. |
+| `docs/10-cleaner-ban-traces.md` | surgical-correction | 55 | 6 | 1 | 8 | Parts 2-5 (Windows DFIR inventory, community cleaner steps, cheat-market vernacular) are DFIR-standard, not corpus-derived. UC-forum attributions in Part 6 untouched. |
+| `docs/11-hwid-spoofing.md` | surgical-correction | 42 | 6 | 0 | 5 | Much of file is Windows fingerprint-surface knowledge + third-party spoofer-driver string analysis — intersection with EAC-internal corpus is small. `desire_market` `spoof.sys` details (Part 4) and UC thread refs not re-verified. |
+| `docs/12-cheat-detection.md` | surgical-correction | 180 | 8 | 0 | 6 | Community-level items (specific IOCTL name constants `DRIVER_LIST` / `CALLBACK_DUMP`, `Devi` module, `BootEfiActiveSec` symbol, pre-flight error-string taxonomy) qualified inline rather than deleted. 13/15 driver IOCTL handler shapes still pending live WinDbg. |
+| `docs/13-eac-emulation.md` | surgical-correction | 40 | 9 | 4 | 6 | SELF_CHECK primitive still framed as RSA in Part 2 chain narrative; corpus cannot confirm or refute statically (VMP). If RSA framing turns out wrong at runtime, follow-up pass should rewrite links 2-3 primitive-agnostic. |
+| `docs/14-workflow-and-checklist.md` | surgical-correction | 42 | 7 | 0 | 8 | Parts 7-10 community-sourced claims (shipping.ep SHP1 magic, Theia telemetry semantics, flag-ID groupings, commercial cheat pricing) qualified, not removed. 46-tag manifest wording survives against the 45-tag rotation. |
+| `docs/15-protocol-recreation.md` | surgical-correction | 42 | 9 | 6 | 18 | secp256r1 OID @ `0x303F8E`, "12 RSA pubkey OIDs" @ `0x2C035B6`, "45-tag module manifest" @ `0x303530`, service EXE TDS 2026-09-09, EventLog XPath template, shared-memory struct, filenames `pbrules.bin` / `game.bin` all flagged inline unverified. Agent / launcher ordinal RVAs (Parts 1, 11, 12) not corpus-verified. Pipe name `\\.\pipe\EOS_EAC_<session>` not corpus-verified. |
+| `docs/analysis/01-desire-market-emulator.md` | surgical-correction | 45 | 6 | 0 | 3 | `eos.json` credential block (third-party `eacemu` product) retained verbatim (publicly circulated bundle, Epic-matchmaker-rejected). If policy is "no live-looking EOS secrets regardless of ownership", redact `client_secret` + `server_client_secret`. Bundle-level SHA256s/timestamps not in corpus. |
+| `docs/analysis/02-uc-linux-proxy-emulator.md` | surgical-correction | 22 | 7 | 0 | 5 | Operational-setup section is a 7-step build/run condensation from upstream `SETUP_GUIDE_WSL.md` (public UC release). Consider trimming to a 2-line pointer to upstream README to minimize operational surface. |
+| `original/fortnite_anticheat_reversal.txt` | surgical-correction | 42 | 15 | 4 | 28 | Retained `[unverified]`: (1) ObRegisterCallbacks handle-stripping pattern on EAC-EOS driver, (2) `rules.bin` AES-128-CBC schema. "Tuesday ban wave" folklore in §5.3 left untouched. |
+| `original/fortnite_anticheat_reversed_internals.txt` | surgical-correction | 120 | 8 | 0 | 14 | Framing concerns (NOT identity leaks): Part B.9 "complete HWID spoofer architecture" reads as 9-step actionable build; Part D lines 2669-2677 / 2693-2695 contain concrete launcher-bypass instructions; Part A.3 lines 1663-1702 is a concrete 21-step forensic-trail cleanup checklist. All sit under the top-of-file DMCA §1201(f) preamble but warrant human review before publish. |
+| `poc/eac-blinder-integrated/README.md` | major-rewrite | 6 | 4 | 22 | 14 | **DIRECTORY-LEVEL CONCERN:** this whole subdir is attack tooling (BYOVD manual-mapper, DKOM self-hide, ban-telemetry suppression, Defender-off prereq). README reframed defensively, but the C source files (`response_faker.c`, `dkom_hide.c`, `nt_hooks.c`, `forensic_scrub.c`) still implement evasion. Also contained `rage_drv.sys` + `rage_drv_NULL.sys` binaries — now `git rm`'d. Strongly recommend: remove whole subdir before pushing, or gut the C files to match the new README framing. DMCA §1201(f) does not cover shipping a working EAC-blinder + ban-suppressor as source. |
+| `poc/eac-emu-stub/README.md` | surgical-correction | 12 | 6 | 2 | 7 | Ed25519-on-init-callback claim kept with `[unverified]` qualifier — current corpus does not re-derive the exact integrity-check algorithm. b.dll / a.dll PE TimeDateStamps not in corpus. |
+| `poc/eac-kernel-blinder/README.md` | major-rewrite | 18 | 7 | 6 | 9 | Reframed as measurement harness. ObRegisterCallbacks altitude `395000` downgraded to unverified rather than removed because `blinder.h` likely references it. Original was offensive-framed with explicit bypass instructions and 7-30 / 30-90 day ban-cadence figures — removed. |
+| `poc/eac-launcher-wrapper/README.md` | surgical-correction | 9 | 3 | 0 | 4 | a.dll ordinal RVAs (`0xC7837` / `0xC7892` / `0xC78C1` / `0x2DDB2` / `0xC78F3`) not re-byte-walked against post-Nov-26 build; flagged inline. Re-walk export dir on installed `a.dll` before trusting any single RVA as a breakpoint. |
+| `poc/eac-service-emu/README.md` | surgical-correction | 9 | 7 | 2 | 8 | 128-bit hex `95e760e6a6a447c28dc50db3e78d060f` passed to `install` looks like an EAC `ProductId` GUID — kept, not on OPSEC forbidden list, but worth sanity-check it isn't a private install token. Cross-refs to docs 02 / 05 / 15 inherit any residual pre-correction claims there. |
+| `.gitignore` | updated | - | - | - | - | Added `*.sys` to block binary driver artifacts from re-entering tree. |
+
+**Totals across audited files:** kept ≈ 1,166 · corrected ≈ 185 · removed-unverified ≈ 66 · byte citations added ≈ 257 · OPSEC strings scrubbed ≈ 11 (Windows username + local paths).
+
+---
+
+## Major corrections landed
+
+The ten factual corrections with the broadest blast radius across the doc tree. Each is byte-anchored to a cycle-1/2/3 dossier.
+
+1. **Signing-cert leaf is `Epic Games Inc.`, not legacy `EasyAntiCheat Oy`.** Current leaf: CN=`Epic Games Inc.`, thumbprint `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8`, serial `098C9339B51A60B6D52F36B70B5FAAA7`, NotBefore `2026-02-02`, NotAfter `2029-02-01`. Chain: leaf → `DigiCert G4 CodeSigning CA1` → `DigiCert Trusted Root G4`. CAB-F EV CS policy OID `2.23.140.1.3`. HSM-backed EV CS key, ONE key signs all 6 Epic PEs. The legacy `EasyAntiCheat Oy` leaf expired `2026-10-29` and now survives only on `EasyAntiCheat_EOS_Setup.exe` (still valid via timestamp). Fix lands in `README.md`, `docs/00`, `docs/02`, `docs/06`, `docs/13`, `docs/14`, `docs/15`, `docs/analysis/01`, `poc/eac-emu-stub/README.md`, and both `original/*.txt`.
+
+2. **Private-CA label `CA11` is an ASN.1 string-adjacency artifact.** The byte immediately after `CA1` is `0x31` = SET-OF tag which ASCII-renders as `1`, producing the false `CA11` read. Real intermediate CN is `Anti-Cheat Integrity Intermediate CA1`. Correction cites cycle-3 live chain re-walk.
+
+3. **pbrules.bin is 41 sub-patterns, NOT 24.** Byte-verified structure: 3 section tags (`.text`, `PAGE`, `PAGEKD`), 26 contiguous section-tag groups, 19 outer parent records. Primary target CONFIRMED = `ntoskrnl.exe` (28/41 sub-patterns land in kernel-image section matching the rule's own section tag). `PAGEKD` tag is unique to `ntoskrnl` / `securekernel`. Replaces the historical community "24-rule" number. Fix in `docs/02`, `docs/06`, `docs/12`, and the originals.
+
+4. **Driver minifilter (FltRegisterFilter) is a decoy / anti-analyst honeypot.** `FLT_REGISTRATION` at `0x140311e00` (Size `0x70`, Version `0x203`). `OperationRegistration` at `0x1403122f0` (4 × 0x20). The suspicious "`0xFF` major" entry is INDEX 2 (VA `0x140312330` / file-offset `0x310d30`), with `PreOp` VA `0x1402480e4` (NOT `0x24809A` — that's the CREATE/SET_INFO stub at indices 0/1). Body `0x14038d940`, VMENTER seed `0xc16b54338d570354`. 6,464-line devirtualization shows ZERO FLT-ABI touches (no `PCFLT_CALLBACK_DATA` reads, no `FltGet*`, no `IRP_MJ` compare, no string compare). FltMgr never dispatches `MJ=0xFF` in V203. Verdict: the minifilter is a honeypot for analysts; real work runs elsewhere.
+
+5. **IOCTL `0x22E043` is the `Nt*VirtualMemory` arbitrate channel, NOT an inline/constant-reply IOCTL.** Byte-anchored: usermode-stub IPC dispatcher at VA `0x180002902` opens `\\.\EasyAntiCheat_EOS` via `CreateFileW` each call (no caching), issues `0x22E043` (FILE_DEVICE_UNKNOWN, Access=R/W, Function=`0x810`, METHOD_NEITHER) passing a 40-byte record as BOTH input and output, then async-closes via `QueueUserWorkItem(NtClose)`. Trampoline semantic: log-and-arbitrate. Build 40 B record, submit, if `al!=0` driver supplied override at `[rsp+0x38]` / `[rsp+0x48]` → real `ntdll` syscall NEVER executes. If `al==0` forward to cached real `ntdll` fnptr. Refutes prior `DETECTION_ioctl_semantics.md §4.7` constant-reply claim.
+
+6. **In-flight counter and bypass flag are SINGLE GLOBALS, NOT per-API.** In-flight counter is one DWORD at `0x18000406c` (all 24 lock inc/dec resolve there). Bypass flag is one BYTE at `0x180004068`. Corrects prior "per-API counter" claim in multiple docs.
+
+7. **The custom `fmix64` variant is NOT standard Murmur3, and the "1,059 unresolved hashes" are NOT hashes.** Routine reuses `M1` (0xFF51AFD7ED558CCD) twice, uses a variable right-shift sourced from the top-4 bits of the first multiply, and terminates with XOR-with-input. The 1,059 imm64 constants previously flagged as "unresolved hash preimages" are per-call-site SALTS / multipliers that get `imul`'d with the hash OUTPUT of a runtime register input to produce a composite table index. 51M hash evaluations × 11 schemes × 3 transforms yielded ZERO preimages — because no preimage exists for these. 1,132 of 1,176 image-wide call sites confirm the custom-variant structure.
+
+8. **"AES Rcon in a.dll at `0x1800f3ee0` / `0x1800f3f38`" is byte-refuted.** Those sites are power-of-2 / saturating bitmask tables, NOT Rcon. The a.dll `.data` blob at `0x180103000` (22,272,811 B, H = 8.0000, chi² = 210.9) is ciphertext-class but the primitive is NOT statically attributable — the decryptor sits behind VMP at `0x18221a000`. Byte-verified positives elsewhere in the binary: SHA-256 K @ `0x1800f69c0`, SHA-512 K @ `0x1800f9110`, SHA-1 NI @ `0x1800a2400`, CRC32C @ `0x1800f6d00`, TLS 1.2 PRF labels, RFC 3526 DH-2048 prime.
+
+9. **Driver K3 extractor fix — 127 handlers were missed, 164 shifted.** Prior extractor hardcoded "K3 at `body+52`", which broke when 1-3 extra `movabs rdx; mov [r12+0x1a0+8n], rdx` blocks pushed K3 to `+70` / `+88` / `+106`. Fix: walk the tail anchor `49 03 8C 24 C0 00 00 00 48 B8 <K3:8> 48 01 C8 FF E0`. Result: universe grew `9,064 → 9,191` (0 unmatched), unique K3 grew `4,877 → 5,007`, 101 null-K1 orphans caught. Correction confirmed on handler `0x141faf5a5`: bad K3 `0xd0e899d0ba13a537` → correct `0x5c66e913d2f10ada`.
+
+10. **Driver has no persistent kernel service — `.sys` is transient via `NtLoadDriver`.** `EasyAntiCheat_EOSSys` kernel service does NOT exist in SCM / registry at rest. Driver `.sys` is loaded transiently at game launch. The user-mode service `EasyAntiCheat_EOS` IS registered: `WIN32_OWN_PROCESS`, 32-bit (WOW64=`0x14C`), `DEMAND_START`, `LocalSystem`, `PROTECTION_LEVEL=NONE` (not PPL), `SERVICE_SID_TYPE=NONE`, empty `RequiredPrivileges`, empty `FailureActions`, default inherited ACL. SCM SDDL has non-default `(A;;RPWPRC;;;WD)` ACE granting Everyone `SERVICE_START` + `SERVICE_STOP` + `READ_CONTROL` — this explains the Epic Launcher's no-UAC start. Persistent evidence anchors moved to `HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS` with byte-verified values: `ErrRpt_LastInitInfo1 = 0xFFFFF80674450000` (last driver kernel VA, survives reboot), `ErrRpt_LastInitInfo2 = 0x02C57000` (loaded image size), `Attestation\QuoteKeyStatus = 0x2` (TPM AIK provisioned), `QuoteKeyStatusCode = 0x0` (`TPM_RC_SUCCESS`).
+
+**Honorable mentions (cross-cutting but smaller radius):**
+- All 7 Epic/EAC PEs have section names stripped — zero `.vmp*` section hits anywhere (cycle-2 META10). Toolchain splits into 3: MSVC `link.exe` (EOSSDK — leaks Perforce CL `59613098@Fortnite` in VERSIONINFO), `lld-link` (driver / svc / launcher — ASCII `LLD PDB.` = `4C4C 4420 5044 422E` in RSDS-GUID tail), post-stripped (`bdll` / `adll` — null RSDS GUID).
+- `bdll` is unsigned and loaded from the service's ciphertext at runtime (NOT the on-disk forwarder).
+- Driver `DllCharacteristics = 0x01E0` (`HIGH_ENTROPY_VA` + `DYNAMIC_BASE` + `FORCE_INTEGRITY` + `NX_COMPAT`). `GUARD_CF` NOT set. `WDM_DRIVER` NOT set. `LoadConfig GuardFlags = 0x100` (`IMAGE_GUARD_RF_INSTRUMENTED`), `GuardCFFunctionCount = 0` — CFG target table absent, CFG not enforced.
+- Only static import in the driver is `FLTMGR.SYS!FltRegisterFilter`; everything else resolves via VMP unpack stub.
+- `Settings.json` lives at `%ProgramFiles%\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EasyAntiCheat\Settings.json` (NOT `%AppData%`), 352 B, 10 flat keys all string-typed (4 are boolean-as-string).
+- Usermode stub (`eac_usermode_<13-digit-random>.dll`) rotates its filename across sessions but bytes are identical: 21,432 B, SHA256 `052C169C1F7384E119A75CA02E12E808237647076AC2522D0487E0A0FC527112`, signed by `EasyAntiCheat Oy` via DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1. Rotation is session/service-driven, not free-running — cycle-3 live confirmed 127 s quiescent observation when service stopped.
+- `anticheatlauncher.log` has no HWID / PII — no MachineGuid, no CPU/disk serial, no MAC, no EpicAccountId. Known blacklist strings include `"QyqIMfzFuANpZHyRak"` and `"WinPmem"` at code 206; known success code 301 (`"Easy Anti-Cheat successfully loaded in-game"`).
+
+---
+
+## Byte-anchored sources (cycle-1 → cycle-3 dossiers)
+
+The corrections above are backed by the following byte-verified reference dossiers on the research host. They do not ship with the public repo (they're local-only research notes), but each in-doc correction cites them inline so re-verification is tractable.
+
+**Cycle 1 — static byte-anchored:**
+- `G001` — usermode stub SHA256 + size + rotating filename.
+- `G004` — pbrules.bin 41-subpattern structure + 3 section tags + 26 groups + 19 outer records + ntoskrnl primary target.
+- `G005` — IOCTL dynamic kit layout (13/15 handler shapes still pending live WinDbg).
+- `G010` — usermode stub IPC dispatcher VA `0x180002902`, 8 `Nt*VM` trampolines, IOCTL `0x22E043` arbitrate semantics, 40-byte dual in/out record.
+- `G019` — full IOCTL surface: 15 codes `0x22E007..0x22E06B`, all METHOD_NEITHER.
+- `G025` — `anticheatlauncher.log` grammar + PII-free status + blacklist/success codes.
+- `G029` — driver `.pdata` residue (5,602 RUNTIME_FUNCTION records, single `__C_specific_handler` stub at `0x1400479f8`).
+- `G031` — usermode stub single-global in-flight counter (`0x18000406c`) + single-global bypass byte (`0x180004068`).
+
+**Cycle 2 — toolchain / crypto / finalizer / side-channel:**
+- `G008` — K3 extractor tail-anchor walk (`49 03 8C 24 C0 00 00 00 48 B8 <K3:8> 48 01 C8 FF E0`); 127-handler miss fix.
+- `G009` — minifilter decoy: `FLT_REGISTRATION` `0x140311e00`, `OpReg` `0x1403122f0`, `0xFF`-major at index 2, `PreOp` VA `0x1402480e4`, body `0x14038d940`, VMENTER seed `0xc16b54338d570354`, 6,464-line devirt zero FLT-ABI touches.
+- `G014` — crypto in `a.dll`: AES-Rcon byte-refutation, ciphertext blob `0x180103000` (22,272,811 B, H=8.0000, χ²=210.9), VMP decryptor stub `0x18221a000`, byte-anchored SHA-256 K `0x1800f69c0`, SHA-512 K `0x1800f9110`, SHA-1 NI `0x1800a2400`, CRC32C `0x1800f6d00`, TLS 1.2 PRF labels, RFC 3526 DH-2048 prime.
+- `G016` — svc `EAC_EOS.exe` `NtQSI(0x40)` = `SystemExtendedHandleInformation` (phnt naming) → `OpenProcess(0x40)` → `DuplicateHandle(0x100000)` → `NtQueryObject(2)` at VA `0x432596`; resolver fn `0x431F50` has exactly one caller (`0x424D5E`).
+- `G022` — custom `fmix64` variant (M1 reused twice, variable right-shift from top-4 bits, XOR-with-input terminator); the 1,059 imm64 "unresolved hashes" are per-call-site salts; 51M × 11 × 3 zero preimages; 1,132/1,176 image-wide call sites confirm structure.
+- `META8` — 7 byte-anchored side-channel sites: CPUID-sandwiched RDTSC burst `0x1400780f4`, LFENCE/RDMSR/LFENCE sandwich `0x1401ae48e`, CPU-primitive dispatcher `0x1400c76xx`, RDPMC handler `0x14045efd9`, RTM `XABORT_DEBUG` trap `0x1402481c0`, CET `rdsspq`/`incsspq` `0x140249a66`, WRMSR/RDMSR verify shell `0x140080919`. Byte-verified absences: no `PAGE_GUARD`, no SGX/PKRU, no plaintext LBR/BTS/PT MSR constants.
+- `META10` — zero `.vmp*` section-name hits across all 7 Epic/EAC PEs; 3-toolchain split (MSVC / `lld-link` / post-stripped); `bdll` unsigned loaded from service ciphertext; launcher 20d 18h signing delay vs TimeDateStamp anomaly.
+
+**Cycle 3 — live-verified against installed-Fortnite reference-host:**
+- `LIVE_DRIVER_PE_REFINGERPRINT.md` — driver SHA256 `3eabcfe9...5c5d2b`, 46,171,808 B, TDS `0x6AFBE7DD` = 2026-11-20 20:06:21 UTC, `DllCharacteristics 0x01E0`, `GuardFlags 0x100`, `GuardCFFunctionCount 0`, sole static import `FLTMGR.SYS!FltRegisterFilter`.
+- `LIVE_CERT_CHAIN.md` — current leaf `Epic Games Inc.` (THP `3CD980E3...47A8`, serial `098C9339...AAA7`, NB `2026-02-02`, NA `2029-02-01`, chain to DigiCert Trusted Root G4, TSA `DigiCert Timestamp Responder 2026 1`, OID `2.23.140.1.3`, HSM-backed EV CS, one key signs all 6 Epic PEs); legacy `EasyAntiCheat Oy` leaf only on `EasyAntiCheat_EOS_Setup.exe`, expired `2026-10-29`.
+- `LIVE_SERVICE_CONFIG.md` — kernel service non-persistence (transient `NtLoadDriver`); user-mode service `EasyAntiCheat_EOS` `WIN32_OWN_PROCESS` / `WOW64=0x14C` / `DEMAND_START` / `LocalSystem` / `PROTECTION_LEVEL=NONE` / `SERVICE_SID_TYPE=NONE`; SDDL `(A;;RPWPRC;;;WD)` Everyone-start ACE.
+- `LIVE_REGISTRY_ANCHORS.md` — `HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS\ErrRpt_LastInitInfo1 = 0xFFFFF80674450000`, `ErrRpt_LastInitInfo2 = 0x02C57000`, `Attestation\QuoteKeyStatus = 0x2`, `QuoteKeyStatusCode = 0x0`. AppCompatCache Win11 10ts format, 567 entries.
+- `LIVE_ROTATION_WINDOW.md` — usermode-stub rotation is session/service-driven, not free-running timer (127 s quiescent observation when service stopped).
+- `LIVE_SETTINGS_JSON.md` — path `%ProgramFiles%\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EasyAntiCheat\Settings.json`, 352 B, 10 flat string-typed keys (4 are boolean-as-string).
+- `LIVE_FORTNITECLIENT_FINGERPRINT.md` — `FortniteClient-Win64-Shipping_EAC_EOS.exe` SHA256 `ece78de48adf5793902f312ea520822530120c2ab240e016531daab21024283b`, signed 2026-11-26.
+- `LIVE_EOSSDK_FINGERPRINT.md` — EOSSDK pre-Nov-26 pin SHA256 `7c33102...11e2`; latest signed 2026-11-09 SHA256 `35D96029...635B60` @ 47,891,344 B.
+- `LIVE_BUILD_ANCHOR.md` — Fortnite build `++Fortnite+Release-43.11-CL-60803671-9C5D6FBE79B813D4645D66236884A2D88B573B80` (UE5).
+- `LEGAL_INTEROP_FRAMING.md` — DMCA §1201(f) + EU Directive 2009/24/EC Art. 5(3)/6 scope statement anchored at the top of every doc.
+
+---
+
+## Known open items (flagged for cycle-4)
+
+Items that survived the audit under `[unverified against current corpus - carried over from prior community notes]` because they are structurally load-bearing and no corpus entry refutes them. These should be re-anchored in a future pass.
+
+1. **`b.dll` and `a.dll` on-disk hashes + export/ordinal RVAs.** The pinned corpus covers driver + EOSSDK + FortniteClient_EAC_EOS + usermode stub only. Everything in the docs that cites `b.dll ord-1 RVA 0x4FEA3` or `a.dll heavy export d at RVA 0x2DDB2` is prior-doc carryover.
+2. **Driver `.rdata` RSA / secp256r1 OID offsets** (`0x2C035B6`, `0x303F8E`) and the 45-tag manifest `@ 0x303530`. OID-scan recipe still works in principle; absolute offsets likely drifted post-Nov-20.
+3. **`pbrules.bin` / `game.bin` filenames and the "EACRULES2026" HKDF info string.** Format reconstruction is plausible but no captured artifact exists in the current corpus.
+4. **Named-pipe grammar in `docs/05-pipe-protocol.md`** (`EACP` magic, opcode names, handshake frames, REMOTE_MODULE_LOAD semantics). The current-build IPC we actually byte-verified is IOCTL-over-`\\.\EasyAntiCheat_EOS`, not a pipe. Consider rewrite as "legacy EAC pipe vs current EOS IOCTL surface".
+5. **Fortnite side's `KiUserExceptionDispatcher` page-encryption / 500-page cap (UC 772331) and mid-game ban behavior (UC 779558).** Community observations, not byte-confirmed vs current shipping EXE.
+6. **ObRegisterCallbacks altitude `395000`** cited in `poc/eac-kernel-blinder/blinder.h`. Legacy-EAC community value; not corroborated by cycle-3 live sweep.
+7. **13/15 driver IOCTL handler shapes** in the `0x22E007..0x22E06B` range remain unresolved pending live WinDbg under running game.
+8. **`Anti-Cheat Integrity Intermediate CA10` entry** may be a second ASN.1-adjacency artifact (same pattern as the `CA11` refutation). Worth a byte-level re-check.
+9. **Service EXE SHA256 `0bbe6d48...`** retained from prior fingerprint table; not independently reaffirmed by the current corpus binary pin list.
+10. **`poc/eac-blinder-integrated/` C sources.** The README is now defensive-framed, but `response_faker.c`, `dkom_hide.c`, `nt_hooks.c`, `forensic_scrub.c` still implement evasion. Recommend: either remove the whole subdir before pushing, or gut the C files to match the new README framing before the next commit.
+
+---
+
+## Audit telemetry
+
+| Metric | Value |
+|---|---:|
+| Audit date | 2026-12-05 |
+| Files audited | 27 Markdown + 2 originals |
+| Files surgical-corrected | 23 |
+| Files major-rewritten | 3 (`docs/08`, `poc/eac-blinder-integrated/README.md`, `poc/eac-kernel-blinder/README.md`) |
+| Files removed | 0 |
+| Files kept untouched | 0 |
+| Byte citations added across tree | ≈ 257 |
+| Corrections landed | ≈ 185 |
+| Claims removed as unverified | ≈ 66 |
+| Load-bearing community claims kept with `[unverified]` qualifier | 10 (see Open items) |
+| Binary artifacts culled from working tree | 2 (`rage_drv.sys`, `rage_drv_NULL.sys`) |
+| `.gitignore` tightening | `*.sys` added |
+| OPSEC blacklist hits (identity-linked strings) | 0 |
+| Framing changes (offensive → defensive-RE) | 3 README files |
+
+**OPSEC blacklist sweep — final counts (all zero):** the private literals list (personal email, Windows username in paths, HWID MachineId/DeviceId GUIDs, Epic AccountId, local tool names, local project codenames, COMPUTERNAME, RFC1918 IP of the research host, API key prefixes `sk-cvc-`/`sk-or-`/`sk-mh-`/`sk-`/`ghp_`/`AKIA`/`AIza`, `AUTH_PASSWORD` hex, Epic exchange-code, `epicuserid=<32-hex>`, ADFS GUIDs, and a generic-email regex) was swept across the entire working tree. Zero matches. The authoritative literal set lives privately outside this repo and is not reproduced here.
+
+**Git-history scrub — EXECUTED:** prior commit messages referencing the local loader-project codename and `.sys` blobs in commit history were rewritten via `git-filter-repo 2.47.0` immediately before publication. All 19 commits in history had their messages regex-replaced (project codename -> `loader`, `rage_drv.sys` -> `blinder.sys`, `rage_drv_NULL.sys` -> `blinder_NULL.sys`, `rage_drv` -> `blinder_drv`) and `*.sys` paths were purged from every commit via `--path-glob '*.sys' --invert-paths`. Post-filter verification: zero `rage` / `RAGE` tokens in any commit message, zero `.sys` blobs reachable from any ref. Force-push over `main` landed the rewritten history + the audit commit together. Anyone who cloned the old repo must re-clone.

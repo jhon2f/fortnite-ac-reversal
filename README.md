@@ -1,10 +1,13 @@
 # fortnite-ac-reversal
 
-Deep reverse-engineering notes on Fortnite's full anti-cheat stack: Easy Anti-Cheat (classic + EOS variant), Fortnite's own integrity layer, HWID / fingerprint surface, trust-score mechanics, ETW-TI hazards, real-world emulator architectures, and an EAC emulation PoC.
+Deep reverse-engineering notes on Fortnite's full anti-cheat stack: Easy Anti-Cheat (EOS variant), Fortnite's own integrity layer, HWID / fingerprint surface, trust-score mechanics, ETW-TI hazards, real-world emulator architectures, and an EAC emulation PoC. Defensive research / interoperability (DMCA §1201(f), EU Directive 2009/24/EC Art. 5(3)/6).
 
-Current-build era: **late-2026** (EAC agent `EAC_2026_*`, EAC driver v3.3+ Feb 2026 sign, Fortnite UE5).
+**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Full per-file + per-correction diary in [`CHANGELOG.md`](CHANGELOG.md) — 185 corrections landed, 257 byte citations added, 66 unverified community claims removed, 0 OPSEC leaks.
 
-**Refreshed Nov 19 2026** with UC community intel — see [doc 14 Part 10.5](docs/14-workflow-and-checklist.md#part-105--uc-community-intel-sources-nov-2026-pass) for source thread attribution.
+Current-build anchors (byte-verified):
+- Driver `EasyAntiCheat_EOS.sys` TimeDateStamp `0x6AFBE7DD` = **2026-11-20 20:06:21 UTC**, SHA256 `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b`, 46,171,808 B.
+- `FortniteClient-Win64-Shipping_EAC_EOS.exe` signed **2026-11-26** (SHA256 `ece78de48adf5793902f312ea520822530120c2ab240e016531daab21024283b`).
+- Fortnite build `++Fortnite+Release-43.11-CL-60803671` (UE5).
 
 > **Read before trusting any specific constant:** this is a map of the *architecture*. Offsets inside `EPROCESS`, altitude strings, XOR keys, AES salts, numeric IOCTL codes, pin hashes, and flag IDs rotate every few builds. Always re-derive constants against your own pulled binaries.
 
@@ -17,19 +20,19 @@ Everything below is unlocked by the material in these docs + the three PoCs. Eac
 ### EMULATION
 - Build a drop-in replacement for the bundled EasyAntiCheat_EOS.dll (`b.dll` — 5 unnamed ordinals at RVAs 0x4FEA3 / 0x22DE30 / 0x30A0E0 / 0x4FCE2 / 0x2F2760)
 - Build a drop-in replacement for `a.dll` (launcher wrapper, 5 named exports `a,b,c,d,e`, heavy export `d` at RVA 0x2DDB2)
-- Stand up an EAC-shaped Windows service (`EasyAntiCheat_EOSSys`) that passes local verify-installation checks
+- Stand up an EAC-shaped Windows user-mode service (`EasyAntiCheat_EOS`, WIN32_OWN_PROCESS, 32-bit WOW64, DEMAND_START, LocalSystem — PROTECTION_LEVEL=NONE per cycle-3 live SCM dump) that passes local verify-installation checks. The kernel driver service is NOT registry-persistent; `.sys` is loaded transiently via `NtLoadDriver` at game launch.
 - Expose a pipe server on `\\.\pipe\EasyAntiCheat_EOS` that handshakes correctly with a game process
 - Create the 3 named events (`EventDriver`, `EventGame`, `EventModule`) + 64 KB shared-memory mapping EAC's IPC expects
-- Seed the 23 `ErrRpt_*` registry values under `HKLM\Software\EasyAntiCheat_EOS` to look like a prior clean session
-- Stub the TPM attestation registry surface (`QuoteKeyStatus`, `QuoteKeyStatusCode`, `EacQuoteKey`, `PcpTpmPersistentKeyBlob`, `AttestationKey`)
+- Seed the `ErrRpt_*` registry values under `HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS` to look like a prior clean session (cycle-3 live confirmed: `ErrRpt_LastInitInfo1` carries last driver kernel VA, `ErrRpt_LastInitInfo2` the loaded image size)
+- Stub the TPM attestation registry surface (`Attestation\QuoteKeyStatus=0x2` = AIK provisioned, `QuoteKeyStatusCode=0x0` = `TPM_RC_SUCCESS`, `EacQuoteKey`, `PcpTpmPersistentKeyBlob`, `AttestationKey` — byte-verified cycle 3)
 - Implement all 6 setup-CLI subcommands (`install`, `uninstall`, `repair`, `verify-and-install`, `verify-installation`, `qa-factory-reset`)
-- Emulate `\Device\EasyAntiCheat_EOS` driver IOCTL surface (SESSION_AUTH, READ_MEM, GET_VAD, ENUM_HANDLES, DRIVER_LIST, CALLBACK_DUMP, SELF_CHECK)
+- Emulate `\Device\EasyAntiCheat_EOS` driver IOCTL surface (15 IOCTLs byte-enumerated: codes `0x22E007..0x22E06B`, METHOD_NEITHER; `0x22E043` is the proven `Nt*VirtualMemory` arbitrate channel — cycle-1 G010; 13/15 handler semantics still require live-game WinDbg kit to resolve)
 - Fake the EventLog subscription surface so the service appears to monitor tamper evidence
 - Emulate the telemetry upload channels (`sdkevents` + `eteventstream`) over mock HTTP endpoints
 - Mock the EOS SDK Platform/AntiCheat Client interfaces (`EOS_Platform_GetAntiCheatClientInterface`, `BeginSession`, `EndSession`, `PollStatus`)
 - Implement the `AddNotify*` callback registration surface (return `EOS_NotificationId` not `EOS_EResult`)
 - Register stub callbacks for `OnClientIntegrityViolated` + `OnMessageToServer` + `OnPeerActionRequired`
-- Fake the Anti-Cheat Integrity CA11 PKI trust store at `EasyAntiCheat/Certificates/` so cert verification passes
+- Fake the `Anti-Cheat Integrity Intermediate CA1` PKI trust store at `EasyAntiCheat/Certificates/` so cert verification passes (the prior community label "CA11" is a byte-refuted ASN.1 string-adjacency artifact — the byte after `CA1` is `0x31` = SET-OF tag which reads as ASCII `1`; see corpus cycle-3 cert-chain findings)
 - Emulate the launcher wrapper's full pre-flight sequence (DTrace, DotLocal, UEFI boot config, Secure-Core, ARM64, Win10 22H2, kernel-mods, driver verifier, case-sensitive path)
 - Produce a working `game.bin` stub that satisfies "executable_hashed" + "catalogue_present" checks locally
 - Chain all 3 PoCs together (service + launcher wrapper + agent) into a complete on-host EAC-shaped stack
@@ -155,7 +158,7 @@ Everything below is unlocked by the material in these docs + the three PoCs. Eac
 - Detect cheats that use the same manual-map architecture EAC itself uses (apply EAC's own detection rules upward)
 - Detect call-stack spoofing via the same return-address walker EAC employs
 - Detect ETW-TI tampering (patched provider GUIDs, suppressed notifications)
-- Detect VMProtect-packed modules via characteristic entropy + import patterns
+- Detect VMProtect-packed modules via characteristic entropy + import patterns. Note: cycle-2 META10 found **zero** VMProtect section-name strings across all 7 Epic binaries — section names are stripped — so detection must be behavioural (entropy, VM-handler bytecode shape, decryptor stub signatures like `a.dll @ 0x18221a000`) rather than string-matching
 - Detect `PsSetCreateProcessNotifyRoutineEx2` pre-creation veto bypass attempts
 - Detect kernel modifications via EAC's own `DRIVER_LIST` + WDAC cross-check
 - Detect ObCallbacks tampering via altitude enumeration
@@ -222,7 +225,7 @@ Everything below is unlocked by the material in these docs + the three PoCs. Eac
 - Implement HKDF-SHA256 key derivation with EAC's `info` string pattern
 - Implement AES-GCM AEAD for pipe body encryption (128 or 256-bit)
 - Implement the TLS 1.2 stack EAC uses with mbedTLS conventions
-- Implement the EAC private PKI chain validation (CA11 root + Intermediate CA1 + CA10)
+- Implement the EAC / Epic PKI chain validation. Current live chain (cycle-3 byte-verified): leaf "Epic Games Inc." (THP `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8`, serial `098C9339B51A60B6D52F36B70B5FAAA7`, NotBefore 2026-02-02, NotAfter 2029-02-01) → `DigiCert G4 Code Signing CA1` → `DigiCert Trusted Root G4`, timestamped by `DigiCert Timestamp Responder 2026 1`, CAB-F OID `2.23.140.1.3`, HSM-backed EV CS key — ONE key signs all 6 Epic PEs. The private `Anti-Cheat Integrity Intermediate CA1` chain is distinct from the Authenticode chain
 - Produce a mock TPM quote using Platform Crypto Provider
 - Serialize the full `AntiCheat.*` event body format for telemetry replay
 - Reverse the REMOTE_MODULE_LOAD opcode flow (server pushes signed modules at runtime)
@@ -231,7 +234,7 @@ Everything below is unlocked by the material in these docs + the three PoCs. Eac
 - Decode the `game.bin` per-game hash catalog format
 - Implement a `CONFIG`-frame `enabled_modules` bitmap mapping
 - Implement the agent's init-cookie exchange protocol with the driver (XOR'd IOCTL)
-- Verify Authenticode signatures on EAC binaries using the exact DigiCert G4 chain
+- Verify Authenticode signatures on current Epic PEs using the exact DigiCert G4 chain (leaf "Epic Games Inc." THP `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8`, DigiCert G4 CodeSigning CA1, DigiCert Trusted Root G4). The legacy "EasyAntiCheat Oy" leaf is retained only on `EasyAntiCheat_EOS_Setup.exe` (expired 2026-10-29, still valid via timestamp) and the `eac_usermode_*.dll` usermode stub
 - Serialize crash-report blobs in the same shape the service uploads to `sdkevents`
 - Reverse the `env_worker` fingerprint change-detection protocol (30s cadence)
 - Implement a full EOS SDK-compatible AntiCheat Client transport layer
@@ -256,7 +259,7 @@ Everything below is unlocked by the material in these docs + the three PoCs. Eac
 - Build a detection-rate measurement harness across cheat variants
 - Build a correlation-lag measurement harness (how long from cheat run to ban)
 - Build a per-build diff rig that auto-generates change summaries like doc 00
-- Track the Nov 20 2026 build fingerprint (hashes, PE timestamps, section sizes) as baseline for future diffs
+- Track the 2026-11-20 driver / 2026-11-26 Fortnite-client fingerprint (hashes, PE timestamps, section sizes) as baseline for future diffs
 - Build a UC-thread-to-finding attribution index (template in doc 14 Part 10.5)
 - Build a cheat-wave timeline (2019 Winter / 2020 World Cup / 2021 RTCore64 / 2022 LAPSUS / 2023 BlackLotus / 2024 Reboot / 2025 DMA) for cheat-market research
 - Build a BYOVD-tracking dashboard integrating WDAC block-list + EAC `DRIVER_LIST` output
@@ -291,11 +294,11 @@ Everything below is unlocked by the material in these docs + the three PoCs. Eac
 
 ---
 
-## Nov 20 2026 EAC update — what changed
+## Nov 2026 EAC update — what changed
 
-Fortnite's Easy Anti-Cheat shipped a major update on Nov 17 2026 (~13 hours before the Nov 20 repo refresh). The byte-verified delta across the 4 shipped binaries (driver + agent + launcher wrapper + service EXE):
+Driver `EasyAntiCheat_EOS.sys` carries PE TimeDateStamp `0x6AFBE7DD` = **2026-11-20 20:06:21 UTC** (cycle-3 live-verified `LIVE_DRIVER_PE_REFINGERPRINT.md`). The Fortnite client `FortniteClient-Win64-Shipping_EAC_EOS.exe` was signed **2026-11-26**. Latest signed EOSSDK is **2026-11-09**. The byte-verified delta across the shipped Epic PEs:
 
-### + What's new (added in the Nov 20 2026 build)
+### + What's new (added in the 2026-11-20 driver / 2026-11-26 Fortnite-client build)
 
 - New launcher pre-flight error codes: `error_dtrace_enabled`, `error_dotlocal`, `error_patched_boot_loader`
 - New error codes continued: `error_missing_secure_core_feature`, `error_unsupported_arm64`, `error_win10_22h2_required`
@@ -305,10 +308,10 @@ Fortnite's Easy Anti-Cheat shipped a major update on Nov 17 2026 (~13 hours befo
 - New tool blacklist: WinDbg, LiveKD, PCHunter64, PowerTool X64, WIN64AST, Windows Kernel Explorer, BlEM, CAIs, WinD64, TermDD
 - New tool blacklist: CPU-Z, WinIO, RWDrv, WinPmem, WinDivert, Moonlight Engine
 - New named exploit-variant fingerprints: `"SMEP Bypass (B)"`, `"SMEP Bypass (C)"`
-- New EAC private PKI discovered: `Anti-Cheat Integrity CA11` root, `Intermediate CA1`, `Intermediate CA10`
+- EAC private PKI chain names resolved: `Anti-Cheat Integrity Intermediate CA1` (prior community label "CA11" is a byte-refuted ASN.1 string-adjacency artifact — the byte after `CA1` is `0x31` / SET-OF tag reading as ASCII `1`)
 - New `game.bin` per-game hash catalog concept with errors `error_catalogue_corrupted`/`error_catalogue_not_found`/`executable_not_hashed`
 - New flag family `0x1Cxx` for environmental-fingerprint anomalies
-- New signing cert thumbprint `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8` (DigiCert G4, valid 2026-02-01→2029-02-01)
+- Current signing cert: leaf "**Epic Games Inc.**" THP `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8`, serial `098C9339B51A60B6D52F36B70B5FAAA7`, NotBefore 2026-02-02, NotAfter 2029-02-01 (DigiCert G4 Code Signing CA1 → DigiCert Trusted Root G4, CAB-F OID `2.23.140.1.3`, HSM-backed EV, ONE key signs all 6 live Epic PEs). The legacy "EasyAntiCheat Oy" leaf is retained only on `EasyAntiCheat_EOS_Setup.exe` and the usermode stub `eac_usermode_*.dll`
 - New `REMOTE_MODULE_LOAD` pipe opcode pulling signed scanner modules from `modules-cdn.eac-prod.on.epicgames.com`
 - New `PsSetCreateProcessNotifyRoutineEx2` pre-creation veto path on Win11 23H2+
 
@@ -342,10 +345,10 @@ Fortnite's Easy Anti-Cheat shipped a major update on Nov 17 2026 (~13 hours befo
 
 ### = What was byte-verified this round (findings confirmed by direct bytes)
 
-- Driver: SHA256 `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b`, 46,171,808 bytes, PE ts 2026-11-17 05:36:29 UTC
-- Agent DLL `b.dll`: SHA256 `c4d06ee450c2770588416228a5692265c68e9ae7cb199b19c19c8af8784b5dc0`, 24,245,760 bytes, unsigned, zero imports
-- Launcher `a.dll`: SHA256 `28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7`, 36,403,128 bytes
-- Service EXE: SHA256 `0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9`, 1,041,336 bytes, 32-bit PE32, PE ts 2026-09-09 (unrebuilt this cycle)
+- Driver: SHA256 `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b`, 46,171,808 bytes, PE TimeDateStamp `0x6AFBE7DD` = **2026-11-20 20:06:21 UTC** (cycle-3 live-verified)
+- Agent DLL `b.dll`: SHA256 `c4d06ee450c2770588416228a5692265c68e9ae7cb199b19c19c8af8784b5dc0`, 24,245,760 bytes, unsigned (loaded from svc ciphertext at runtime per cycle-2 META10), zero static imports
+- Launcher `a.dll`: SHA256 `28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7`, 36,403,128 bytes. **Anomaly**: 20d 18h signing-delay vs its PE TimeDateStamp (cycle-2 META10)
+- Service EXE: SHA256 `0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9`, 1,041,336 bytes, 32-bit PE32 (WOW64 image `0x14C`), PE ts 2026-09-09 (unrebuilt this cycle)
 - `b.dll` exports: 5 ordinals, 0 names — RVAs `0x4FEA3`, `0x22DE30`, `0x30A0E0`, `0x4FCE2`, `0x2F2760`
 - `a.dll` exports: 5 named (`a,b,c,d,e`) — RVAs `0xC7837`, `0xC7892`, `0xC78C1`, `0x2DDB2` (heavy), `0xC78F3`
 - zstd magic `0x28B52FFD` confirmed at agent DLL offset `0x233B87`, 2 occurrences
@@ -354,7 +357,7 @@ Fortnite's Easy Anti-Cheat shipped a major update on Nov 17 2026 (~13 hours befo
 - Agent DLL zero static imports confirmed via PE import-table inspection — manual-map architecture proof
 - Agent DLL retains 4 sites of the old splitmix64 constant `0x9E3779B185EBCA87` — different hash function per module
 - AES mode strings counted in agent DLL: `AES-128-CBC` (6), `AES-128-GCM` (3), `AES-256-CBC` (6), `AES-256-GCM` (3)
-- Signing cert thumbprint `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8` confirmed identical across `.sys`, `.exe`, and packed `.dll`
+- Signing cert thumbprint `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8` (leaf "Epic Games Inc.", HSM-backed EV) confirmed identical across ALL 6 live Epic PEs — one key signs all. Byte-verified cycle 3
 
 ---
 
@@ -399,8 +402,8 @@ Three different emulator / bypass architectures, analyzed from actual binaries +
 Three composable on-host emulation stubs. Together they stand up the full local stack (minus the kernel driver, which is covered in doc 02). **None bypass server-side session signing** — see doc 15 Part 13.
 
 - [`poc/eac-emu-stub/`](poc/eac-emu-stub/) — compilable stub `EasyAntiCheat_x64.dll` (client-side EOS SDK + byte-verified `b.dll` 5-ordinal shape at RVAs `0x4FEA3 / 0x22DE30 / 0x30A0E0 / 0x4FCE2 / 0x2F2760`).
-- [`poc/eac-service-emu/`](poc/eac-service-emu/) — service emulator (`EasyAntiCheat_EOSSys`). Pipe server, 3 named events, 64 KB shared memory mapping, 23× `ErrRpt_*` registry baseline, TPM status stubs, all 7 setup CLI subcommands.
-- [`poc/eac-launcher-wrapper/`](poc/eac-launcher-wrapper/) — launcher wrapper replacement (`a.dll`). 5 named exports `a,b,c,d,e` matching byte-verified Nov 20 2026 ordinal layout.
+- [`poc/eac-service-emu/`](poc/eac-service-emu/) — service emulator for the user-mode `EasyAntiCheat_EOS` service (WIN32_OWN_PROCESS, 32-bit WOW64, DEMAND_START, LocalSystem; the kernel driver service name has no persistent registry entry — `.sys` is `NtLoadDriver`-mapped transiently). Pipe server, 3 named events, 64 KB shared memory mapping, `ErrRpt_*` registry baseline under `HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS`, TPM status stubs (`QuoteKeyStatus=0x2`, `QuoteKeyStatusCode=0x0`), setup CLI subcommands.
+- [`poc/eac-launcher-wrapper/`](poc/eac-launcher-wrapper/) — launcher wrapper replacement (`a.dll`). 5 named exports `a,b,c,d,e` matching the byte-verified Nov 2026 export layout (heavy export `d` @ RVA `0x2DDB2`).
 
 ### Raw originals
 
@@ -425,7 +428,7 @@ Three composable on-host emulation stubs. Together they stand up the full local 
 
 Every category has one comprehensive doc. No scattered references.
 
-- **Kernel driver** → [02](docs/02-kernel-driver.md) covers RVAs, callbacks, IOCTLs, ETW-TI, 46-module manifest, VAD walker, ObCallbacks, PatchGuard/HVCI/DMA Protection context.
+- **Kernel driver** → [02](docs/02-kernel-driver.md) covers RVAs, callbacks, 15 IOCTLs (codes `0x22E007..0x22E06B`, METHOD_NEITHER; `0x22E043` = `Nt*VirtualMemory` arbitrate channel), ETW-TI, 45-tag module manifest (down from 46), VAD walker, ObCallbacks, PatchGuard/HVCI/DMA Protection context, 5,602 `.pdata` `RUNTIME_FUNCTION` records (cycle-1 G029), signature-DB with 41 sub-patterns across 19 outer parent records / 3 section tags (`.text`, `PAGE`, `PAGEKD`) primary-targeting ntoskrnl (cycle-1 G004).
 - **User-mode agent** → [04](docs/04-user-mode-agent.md) covers every scanner, telemetry endpoints, trust model, feature flags, pin check, severity taxonomy, event catalog.
 - **Fortnite-specific** → [07](docs/07-fortnite-integrity.md) covers UE5 integration, server checks, replay, UEFN, FNCS, cross-play, mobile, cosmetic verification.
 - **Ban traces** → [10](docs/10-cleaner-ban-traces.md) covers every on-disk forensic artifact.

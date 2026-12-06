@@ -1,5 +1,7 @@
 # 02 — Kernel driver (`EasyAntiCheat_EOS.sys` / `EasyAntiCheat.sys`)
 
+**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Current driver TimeDateStamp `0x6AFBE7DD` = 2026-11-20 20:06:21 UTC. Current Fortnite client PE (`FortniteClient-Win64-Shipping_EAC_EOS.exe`) signed 2026-11-26. EOSSDK latest signed 2026-11-09.
+
 The trust root. The user-mode agent could be lied to by anything in userspace, so EAC's design is "whenever something is security-sensitive, ask the driver." The driver observes the system through legal kernel callback APIs — no inline hooking of ntoskrnl, no SSDT shenanigans, nothing PatchGuard would blow up on — and the user-mode agent is really a reporting agent that bubbles the driver's observations to Epic's backend.
 
 This doc is **the complete kernel-side reversal.** Byte-level offsets, every callback, every IOCTL, the ETW-TI subscription, the hash-dispatched API resolver, the flattened command dispatcher, the 46→45 module manifest. If something lives in kernel memory, it's catalogued here.
@@ -10,7 +12,7 @@ This doc is **the complete kernel-side reversal.** Byte-level offsets, every cal
 
 ### Build fingerprint
 
-Current build (Nov 20 2026 Fortnite update, driver PE-timestamp Nov 17 2026):
+Current build (Nov 26 2026 Fortnite client PE; driver PE TimeDateStamp `0x6AFBE7DD` = 2026-11-20 20:06:21 UTC — live-verified cycle 3 `LIVE_DRIVER_PE_REFINGERPRINT.md`):
 
 ```
 File size      : 46,171,808 bytes (~46 MB on disk)
@@ -18,13 +20,22 @@ Sections       : 9 (unchanged from v3.2.0.0)
 Entry point    : 0x27C438 (moved from 0x26F738 in v3.2.0.0)
 ImageBase      : 0x140000000
 SHA256         : 3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b
-PE timestamp   : 2026-11-17 05:36:29 UTC
-Signer         : Epic Games Inc.
+PE TimeDateStamp: 0x6AFBE7DD  (2026-11-20 20:06:21 UTC)
+Signer (leaf)  : Epic Games Inc.
 Sign thumbprint: 3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8
-Sign CA        : DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1
-Cert validity  : 2026-02-01 → 2029-02-01
-Imports        : ONE — FLTMGR.SYS!FltRegisterFilter (never called, load-order hint only)
+Serial         : 098C9339B51A60B6D52F36B70B5FAAA7
+Chain          : Epic Games Inc. -> DigiCert G4 CodeSigning CA1 -> DigiCert Trusted Root G4
+TSA            : DigiCert Timestamp Responder 2026 1
+CAB-F OID      : 2.23.140.1.3  (EV Code Signing; HSM-backed key)
+Cert validity  : 2026-02-02 → 2029-02-01
+Imports        : ONE — FLTMGR.SYS!FltRegisterFilter (unpack stub only; see Part 6a on the decoy minifilter)
+DllCharacteristics : 0x01E0  (HIGH_ENTROPY_VA | DYNAMIC_BASE | FORCE_INTEGRITY | NX_COMPAT)
+                   : GUARD_CF NOT set, WDM_DRIVER NOT set
+LoadConfig     : GuardFlags=0x100 (IMAGE_GUARD_RF_INSTRUMENTED), GuardCFFunctionCount=0
+                   : CFG target table absent — CFG not enforced
 ```
+
+> **Legacy-cert correction.** Earlier community notes describing the leaf as "EasyAntiCheat Oy" are byte-refuted against the current driver. That cert is the LEGACY identity; only `EasyAntiCheat_EOS_Setup.exe` still carries it (expired 2026-10-29, chain still verifiable via countersignature timestamp). The current kernel driver, EOSSDK, launcher and client PE are all signed under the single Epic Games Inc. EV key above. The private "CA11" string that appears in some dumps is an ASN.1 string-adjacency artifact — the byte after `CA1` is `0x31` (SET-OF tag, visually ASCII `"1"`). Real intermediate CN is `DigiCert G4 CodeSigning CA1` (with internal label `Anti-Cheat Integrity Intermediate CA1` observed on the companion chain).
 
 Reference prior build (MinaMeow's analysis, UC thread 781475, Nov 14 2026):
 
@@ -37,11 +48,13 @@ Entry point    : 0x26F738
 Source thread  : https://www.unknowncheats.me/forum/anti-cheat-research/781475-reversal-eac-detection-dma-driver-hwid-collection.html
 ```
 
-**Growth Nov 20 2026 vs v3.2.0.0**: +~6 MB file, +~54 KB `.text`, +~6.5 MB monster section.
+**Growth current build vs v3.2.0.0**: +~6 MB file, +~54 KB `.text`, +~6.5 MB monster section.
+
+Toolchain provenance (cycle 2 META10 byte-verified): zero VMProtect section-name hits anywhere in the 7-binary EAC bundle — section names stripped across the board. Driver + user-mode service + launcher were linked with `lld-link` (RSDS GUID tail carries the ASCII marker `"LLD PDB."` = `4C 4C 44 20 50 44 42 2E`). EOSSDK was linked with MSVC `link.exe` (and leaks a Perforce changelist `59613098@Fortnite` in VERSIONINFO). `bdll` / `adll` are post-stripped with a null debug GUID; `bdll` is unsigned and loaded from service ciphertext at runtime.
 
 ### Layout (v3.2.0.0 reference — current-build has shifted offsets, see Part 1)
 
-Target build fingerprint for this teardown: 40 MB driver (v3.2.0.0), 9 sections, entry at end of `.text` (`0x26F738`). The current Nov 20 2026 build has grown to 46 MB with entry at `0x27C438` and `.text` extended to `0x27C464` (see Part 1). If your `.sys` is smaller / entry at start, you have a different build — the *patterns* here apply, the numbers may have shifted.
+Target build fingerprint for this teardown: 40 MB driver (v3.2.0.0), 9 sections, entry at end of `.text` (`0x26F738`). The current build (driver TDS 2026-11-20) has grown to 46 MB with entry at `0x27C438` and `.text` extended to `0x27C464` (see Part 1). If your `.sys` is smaller / entry at start, you have a different build — the *patterns* here apply, the numbers may have shifted.
 
 ```
 .text     0x1000    - 0x26F764   plain MSVC code (~1490 functions w/ unwind)
@@ -52,7 +65,11 @@ Target build fingerprint for this teardown: 40 MB driver (v3.2.0.0), 9 sections,
 .reloc    0x371000  (0x30DC, 6121 DIR64 entries)
 (unnamed) 0x375000  + 0x7E00   <- the "cage" (exec, ~52 KB)
 (unnamed) 0x37D000  + 0x2316000 (~35 MB monster section)
-.pdata    0x2693000 (0x103E0, 5544 RUNTIME_FUNCTIONs)
+.pdata    0x2693000 (0x103E0, 5544 RUNTIME_FUNCTIONs — v3.2.0.0)
+          current build: 5,602 RUNTIME_FUNCTIONs (cycle 1 G029):
+            1,405 no-handler · 4,094 EHANDLER · 69 EHANDLER|UHANDLER · 34 CHAININFO
+            all 4,163 exception-carrying UNWIND_INFO route through a single
+            __C_specific_handler-shape stub at 0x1400479f8
 ```
 
 ### Quirks
@@ -77,7 +94,7 @@ Target build fingerprint for this teardown: 40 MB driver (v3.2.0.0), 9 sections,
 
 ### Entry chain (`0x26F738` — v3.2.0.0 reference; current build entry is `0x27C438`)
 
-> The disassembly below was captured against v3.2.0.0. The current Nov 20 2026 build moved the entry point to `0x27C438` and enlarged `.text` to `0x27C464` — the `[rip + 0xa6a79]` -> `0x316188` displacement and the `0x6595E` main address have not been re-verified against the new build. Treat the structure as representative; re-pull exact offsets from your own binary before using them.
+> The disassembly below was captured against v3.2.0.0. The current build moved the entry point to `0x27C438` and enlarged `.text` to `0x27C464` — the `[rip + 0xa6a79]` -> `0x316188` displacement and the `0x6595E` main address have not been re-verified against the new build. Treat the structure as representative; re-pull exact offsets from your own binary before using them.
 
 ```asm
 0x26F708  mov    rax, qword ptr [rip + 0xa6a79]     ; -> 0x316188
@@ -137,13 +154,15 @@ Appears exactly once in the whole 40 MB. Runs callback logic on a caller-supplie
 0x23B9D7  C3            ret
 ```
 
-### 2.c — The hash mix (CHANGED in Nov 20 2026 build)
+### 2.c — The hash mix (CHANGED in current build)
 
 **Old build (MinaMeow v3.2.0.0)**: splitmix64 finalizer, constant `0x9E3779B185EBCA87`, 1071 sites.
 
-**New build (Nov 20 2026)**: MurmurHash3-style finalizer, constant `0xFF51AFD7ED558CCD`, 1176 sites in driver `.text`. `0x9E3779B185EBCA87` has **0 occurrences** in the new driver.
+**Current build**: custom fmix64 variant, primary multiplier `0xFF51AFD7ED558CCD`, 1176 sites in driver `.text`. `0x9E3779B185EBCA87` has **0 occurrences** in the current driver.
 
-Only the FIRST MurmurHash3 finalizer multiplier is present — MurmurHash3's second `0xC4CEB9FE1A85EC53` has 0 sites. EAC uses a custom finalizer with just the one multiplier. "SplitMix-variant with MurmurHash3's first constant" is the right characterization.
+> **Mischaracterization correction (cycle 2 G022).** The routine is NOT standard Murmur3 fmix64. It is a **custom variant**: multiplier `M1` (= `0xFF51AFD7ED558CCD`) is reused twice, the right-shift amount is **variable, taken from the top 4 bits of the first multiply's output**, and the terminator XORs the original input back in. MurmurHash3's second multiplier `0xC4CEB9FE1A85EC53` has 0 sites in the driver. Image-wide, 1,132 of 1,176 call sites confirm the custom-variant structure.
+>
+> **Also corrected**: the historical community claim of "1,059 unresolved hashes" is wrong. Those 1,059 per-call-site `imm64` constants **are not hash outputs** — they are per-site salts/multipliers that get `imul`'d against the hash output of a runtime register input to produce a composite table index. 51M hash evaluations across 11 schemes and 3 transforms yielded **zero preimages**. No preimage exists because those constants were never the hash output in the first place.
 
 **Impact**: hash-reverse tables derived against MinaMeow's splitmix64 constant are now invalid for the driver. New tables must be built against `0xFF51AFD7ED558CCD`.
 
@@ -166,7 +185,7 @@ Pattern:
 0x214D7   xor  rbx, rdi                ; = final id
 ```
 
-**New build (Nov 20 2026)** uses the same pattern with `movabs rax, 0xFF51AFD7ED558CCD` in place of the splitmix64 constant. Offsets have shifted — the pattern now lives further into the enlarged `.text` section.
+**Current build** uses the same shape with `movabs rax, 0xFF51AFD7ED558CCD` in place of the splitmix64 constant, plus the custom variant's variable-shift / double-multiply / XOR-with-input tail noted above. Offsets have shifted — the pattern now lives further into the enlarged `.text` section.
 
 ### 2.d — Hash-dispatched API resolving
 
@@ -337,6 +356,16 @@ NTSTATUS eac_dispatch_ioctl(PDEVICE_OBJECT dev, PIRP irp)
     switch (code) { /* big switch — see IOCTL inventory below */ }
 }
 ```
+
+### Byte-verified IOCTL surface (cycle 1 G019 + G005 kit, cycle 1 G010 live)
+
+The driver exposes **15 IOCTLs**, all `METHOD_NEITHER`, codes in the range `0x22E007 .. 0x22E06B` on `FILE_DEVICE_UNKNOWN`. The symbolic names in the table below are community convention — the raw codes are what the driver actually dispatches.
+
+**`0x22E043` is byte-proven** (cycle 1 G010): it is the **NtVirtualMemory arbitrate channel** called by the usermode stub's 8 `Nt*VirtualMemory` trampolines (`NtAllocateVM`, `NtReadVM`, `NtWriteVM`, `NtProtectVM`, `NtQueryVM`, `NtFreeVM`, `NtFlushVM`, `NtSetInformationVM`). The stub builds a 40-byte record, submits it as both input and output, and if the driver returns `al != 0` with an override at `[rsp+0x38]/[rsp+0x48]`, the real ntdll syscall is **never executed** — the driver's substituted values are returned instead. If `al == 0` the call forwards to the cached real ntdll fn-ptr. This is a log-and-arbitrate channel, not a pure inline reply.
+
+> **IOCTL semantic correction.** Earlier drafts of `DETECTION_ioctl_semantics.md §4.7` described `0x22E043` as an inline/constant-reply channel. That is refuted — the live-verified behavior is the arbitrate semantic above.
+
+**13/15 other handler shapes** remain unresolved from static alone (per G005 dynamic kit requirements). Resolving them requires live game session + WinDbg on the device object; the symbolic inventory below is community lore that matches dispatcher *shape* but has not been byte-proven per-code.
 
 ### The XOR key
 
@@ -526,6 +555,38 @@ THREAD_SET_CONTEXT | THREAD_GET_CONTEXT | THREAD_SUSPEND_RESUME
 
 ---
 
+## Part 6a — The decoy minifilter (`FltRegisterFilter`) — honeypot, not a real hook
+
+The single static import `FLTMGR.SYS!FltRegisterFilter` **does fire** at init. It just doesn't do what an analyst would expect.
+
+Byte-verified layout (cycle 2 G009 — `GOTCHA_minifilter_decoy.md`):
+
+```
+FLT_REGISTRATION  @ 0x140311e00   Size=0x70, Version=0x203
+OperationRegistration @ 0x1403122f0   4 entries × 0x20 bytes
+  index 0 : IRP_MJ_CREATE          -> PreOp stub (CREATE)
+  index 1 : IRP_MJ_SET_INFORMATION -> PreOp stub (SET_INFO)
+  index 2 : IRP_MJ = 0xFF          -> PreOp VA 0x1402480e4   <-- the lure
+  index 3 : terminator
+Filter body  @ 0x14038d940
+VMENTER seed = 0xc16b54338d570354
+```
+
+**Index 2 uses major function `0xFF`**, which is outside the real Windows `IRP_MJ_*` range (highest real value is `IRP_MJ_PNP = 0x1B`). FltMgr will **never dispatch `MJ = 0xFF`** in V203; the handler at `0x1402480e4` is unreachable through the filter manager.
+
+A 6,464-line devirtualization of the filter body at `0x14038d940` (behind the VMENTER seed) confirms it is a **decoy / anti-analyst honeypot**:
+
+- Zero `PCFLT_CALLBACK_DATA` field reads
+- Zero `FltGet*` calls
+- Zero `IRP_MJ_*` comparisons
+- Zero string comparisons against filesystem paths
+
+Nothing in the body touches the minifilter ABI. The entire filter is there to burn analyst time: a reverser lands on `FltRegisterFilter`, follows the `OperationRegistration` table, hits the custom `0xFF` major, descends into a 6,000+ line VM body, and emerges with no behavior. The `0x1402480e4` PreOp VA is specifically **not** the same as the stub VAs at index 0/1 (`0x24809A` region) — prior community notes conflating them are wrong.
+
+**Operational consequence**: don't treat EAC as a filesystem filter. It is not. The minifilter import is load-order plumbing plus honeypot; all real I/O observation happens through the callbacks in Part 5, the Ob strip in Part 6, and the ETW-TI subscription in Part 8.
+
+---
+
 ## Part 7 — Registry callback (`CmRegisterCallback`)
 
 Current build watches:
@@ -544,6 +605,19 @@ HKLM\SOFTWARE\Microsoft\Cryptography                         (MachineGuid)
 Callback doesn't block — logs and flags. **BCD writes while Fortnite is live flag high severity** (that's where you'd toggle test-signing-mode).
 
 Note on BCD: the persistent BCD lives on disk at `C:\Boot\BCD` (BIOS) or `EFI System Partition\EFI\Microsoft\Boot\BCD` (UEFI). `HKLM\BCD00000000` is a mount by `bcdedit` and similar tools. Direct file modification bypasses the registry callback but is catchable via NTFS filter / Measured Boot drift.
+
+### Service / persistence surface (cycle 3 live)
+
+The driver watches the service keys above because **its own kernel service entry does not persist**. Live state:
+
+- **No persistent `EasyAntiCheat_EOSSys` kernel service** in the registry at rest. The driver `.sys` is loaded **transiently via `NtLoadDriver`** at game launch, then unloaded (or just left-in-place but service key removed) once the session ends.
+- **User-mode service `EasyAntiCheat_EOS`**: `WIN32_OWN_PROCESS`, **32-bit** (`WOW64=0x14C`), `DEMAND_START`, runs as `LocalSystem`. `PROTECTION_LEVEL=NONE` (**not PPL**). `SERVICE_SID_TYPE=NONE`. `RequiredPrivileges` empty. `FailureActions` empty. Default inherited ACL (not hardened).
+- **SCM SDDL** carries a non-default `(A;;RPWPRC;;;WD)` ACE granting `Everyone` `SERVICE_START + SERVICE_STOP + READ_CONTROL`. That explains why the Epic Launcher can start the service without a UAC prompt — and it is also why a user-mode spoofer / killer never needs to touch the registry to stop EAC's user-mode side.
+- Persistent anchors under `HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS` survive reboot and can be mined at next launch:
+  - `ErrRpt_LastInitInfo1` = `0xFFFFF80674450000` (last driver kernel VA — leaks the prior-session KASLR base to any `HKLM\SOFTWARE` reader).
+  - `ErrRpt_LastInitInfo2` = `0x02C57000` (loaded image size).
+  - `Attestation\QuoteKeyStatus` = `0x2` (TPM AIK provisioned), `QuoteKeyStatusCode` = `0x0` (`TPM_RC_SUCCESS`).
+- AppCompatCache (Win11 10ts format, 567 entries) is a passive `SYSTEM`-readable cross-reboot evidence surface EAC can mine at next launch — "did this binary ever execute on this host" without ever having been running when it did.
 
 ---
 
@@ -718,6 +792,39 @@ Runs on a 5-second loop, rotating through scans so no single tick is unboundedly
 | 7 | Cross-process hook heuristics |
 
 Current builds added a second worker on a ~30s cadence doing an **environmental consistency pass**: pulls SMBIOS via WMI, compares to session-init cached values, flags drift. This is the spoofer drift detector.
+
+---
+
+## Part 11a — Rules / signature database (byte-anchored, cycle 1 G004)
+
+The **41-sub-pattern** signature database embedded in the driver — historically miscounted as "24 rules" in community notes — is byte-verified as:
+
+- **41 sub-patterns** (not 24), grouped into **26 contiguous section-tag groups**, under **19 outer parent records**.
+- Three recognised section tags: `.text`, `PAGE`, `PAGEKD`.
+- Record format (outer): 24-byte `sig_hash` + 4-byte `subpat_count` + 4-byte zero-pad.
+- Nested header: 4-byte zero + 4-byte count + 4-byte zero.
+- Per sub-pattern: 8-byte `section_tag` + 4-byte `size` + 4-byte `flags` + N-byte `pattern` + N-byte `mask`.
+- **Primary target confirmed: `ntoskrnl.exe`.** 28 of 41 sub-patterns land in a kernel-image section matching the rule's own section tag. The `PAGEKD` tag is unique to `ntoskrnl` / `securekernel`, which pins intent.
+
+This is the structure PatchGuard-adjacent integrity scans walk when the `.sys` compares live kernel bytes against baked-in canonical patterns. It is **not** a cheat-signature table — it is a *kernel-image sanity table*, measuring whether `ntoskrnl` still looks like `ntoskrnl`.
+
+---
+
+## Part 11b — Side-channel / instrumentation anchors (cycle 2 META8)
+
+Byte-anchored primitive sites in the driver. Each is a single-site occurrence — not a repeating pattern — and each is behind the cage/VM so the plain `.text` addresses below are indicative, not callable:
+
+| VA | What |
+|-|-|
+| `0x1400780f4` | CPUID-sandwiched RDTSC burst (TSC fingerprint / anti-VM timing baseline) |
+| `0x1401ae48e` | `LFENCE / RDMSR / LFENCE` sandwich (serialized MSR read) |
+| `0x1400c76xx` | CPU-primitive dispatcher (feature-flag + primitive select) |
+| `0x14045efd9` | RDPMC handler |
+| `0x1402481c0` | RTM `XABORT_DEBUG` trap (hardware-TSX probe) |
+| `0x140249a66` | CET `rdsspq` / `incsspq` (shadow-stack probe) |
+| `0x140080919` | WRMSR/RDMSR verify shell (round-trip check) |
+
+Byte-verified absences: **no `PAGE_GUARD`, no SGX / PKRU, no plaintext LBR / BTS / PT MSR constants.** EAC is not using processor-trace or branch-record capture from the driver at this build.
 
 ---
 

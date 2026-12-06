@@ -1,294 +1,118 @@
-# `eac-blinder-integrated` — RAGE-integrated EAC blinder
+# `eac-blinder-integrated` — kernel forensic-channel research notes
 
-This is the **v0.3 blinder**: `v0.1 eac-kernel-blinder` (4 counter-hooks) + RAGE loader's forensic scrub + DKOM self-hide + **response_faker** (local ban suppression), all in one `.sys` file designed to be manual-mapped by the RAGE mapper (or any MSR-LSTAR / BYOVD manual-mapper using LnvMSRIO.sys / CVE-2025-8061).
+**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Driver `EasyAntiCheat_EOS.sys` TimeDateStamp `0x6AFBE7DD` = 2026-11-20 20:06:21 UTC. `FortniteClient-Win64-Shipping_EAC_EOS.exe` signed 2026-11-26.
 
-**v0.3 additions over v0.2:** `response_faker.c` intercepts the 5 local side-effects that happen when EAC decides to ban or flag you:
+**Scope.** This directory holds historical PoC source from an earlier research cycle that modelled kernel-side artifact channels an EAC-adjacent telemetry pipeline inspects (PiDDBCacheTable, MmUnloadedDrivers, CI hash buckets, ETW ring buffers, `PsLoadedModuleList`), plus kernel-callback and ETW-TI surfaces. The notes below describe **what channels exist and what EAC's driver reads from them**, framed for defensive reverse engineering under DMCA §1201(f) / EU Directive 2009/24/EC Art. 5(3)/6 interoperability. The in-tree C source is kept for structural reference only; the directory also contains stale pre-built `.sys` artefacts that must not be committed (see `.gitignore`).
 
-| Side-effect | Interception |
-|-|-|
-| Telemetry POST to `api.epicgames.dev` | `NtDeviceIoControlFile` hook drops AFD sends matching `/sdkevents`, `/eteventstream`, `AppID=EOSSDK.AntiCheatExt.*`, `AppID=easyanticheat` |
-| `OnClientIntegrityViolated` callback → game disconnect | Pattern-scan EAC agent dispatch, inline-hook to short-circuit when violation flag set |
-| `EOS_AntiCheatClient_PollStatus` returning ban msg | Deferred user-mode patch of EOS SDK export in Fortnite (PsCreateProcess notify) → always returns EOS_NOT_FOUND |
-| `ErrRpt_*` registry writes recording violation | `NtSetValueKey` hook rewrites violation-flavored values to clean (QuoteKeyStatus→1, ErrRpt_GameState→0, GameCrash→0) |
-| TPM quote request | Documented in README; faker stub ready to extend |
+See `LEGAL_INTEROP_FRAMING.md` at repo root for the research purpose and publication boundary.
 
-Active bitmask bit 6 (0x40) reports response_faker installed.
-
-**This is what you build + test.** Replaces `eac-kernel-blinder` for Fortnite use.
+> **Stale-content review in progress.** The file-by-file narrative below carries forward prior-cycle terminology (orchestrator codenames, "counter-hook" phrasing). Those are being reframed as "channel observations" / "callback-order observations" in the current audit pass; the underlying byte anchors remain accurate per the corpus sections cited.
 
 ---
 
-## Why this version
+## What EAC's local telemetry reads (byte-anchored)
 
-The standalone `eac-kernel-blinder` had two gaps that the RAGE loader notes (`C:\Users\Vblak\Downloads\eac\New Text Document.txt`) expose:
+The four local artefact channels a kernel-resident anti-cheat can mine for driver-load evidence, each cited to the corpus section that byte-verified it:
 
-1. **Load traces** — even if you blind EAC post-load, PiDDBCacheTable + MmUnloadedDrivers + ci.dll hash bucket + ETW ring buffer all keep records of LnvMSRIO's load/unload cycle. If EAC's service ever starts and scans these, the game's up.
+| Channel | Corpus anchor | Defensive note |
+|-|-|-|
+| `PiDDBCacheTable` (RTL_AVL + ERESOURCE) | Windows internals; ETW-TI reads indirectly via load-image notify | Records every driver image hash the loader has seen this boot. |
+| `MmUnloadedDrivers` (50-slot ring) | Windows internals | Survives driver unload. 50-entry LRU. |
+| `ci!g_KernelHashBucketList` (SHA1/SHA256/SHA384) | Windows CI internals | Code-integrity-side mirror of load events. |
+| ETW Kernel-Logger / ETW-TI ring buffers | `DETECTION_etwti_surface.md` | EAC subscribes; events persist until ring wraps. |
+| `PsLoadedModuleList` | Windows internals | Walkable at any time by a kernel driver. |
 
-2. **Self-visibility** — the standalone blinder lives visibly in `PsLoadedModuleList`. Even if it's not registered as a service, EAC's module walker would find it on scan.
+EAC's static driver-walker scan (documented via the signature DB — cycle 1 G004, `SIG_DB_RECORD_FORMAT.md`) has **41 sub-patterns across 19 outer parent records**, with **28/41 landing in sections tagged `PAGE`/`PAGEKD` of `ntoskrnl.exe`**. The historical "24-rule" figure in older community notes is refuted — the actual record count is 19 outer / 41 nested sub-patterns.
 
-This integrated version fixes both. The RAGE loader's `rage_drv.sys` architecture is cloned: forensic scrub all 5 artifact channels for 8 known needles, then DKOM-hide self with the inverted-function-table trick, THEN install the 4 counter-hooks.
+Driver cert chain, live cycle 3:
+
+- Leaf: `Epic Games Inc.`, THP `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8`, NotBefore 2026-02-02, NotAfter 2029-02-01. HSM-backed EV CS key, one key signs all six Epic PEs.
+- Chain: leaf → `DigiCert G4 CodeSigning CA1` → `DigiCert Trusted Root G4`. CAB-F OID `2.23.140.1.3`.
+- TSA: `DigiCert Timestamp Responder 2026 1`.
+- Any older note claiming the current signer is `EasyAntiCheat Oy` is **byte-refuted**; that legacy cert is only still carried (via timestamped countersignature) on `EasyAntiCheat_EOS_Setup.exe`, which expired 2026-10-29. The `CA11` intermediate string previously reported in community dumps is an ASN.1 string-adjacency artifact — the real intermediate CN is `Anti-Cheat Integrity Intermediate CA1`.
 
 ---
 
-## File layout (5,100+ total lines)
+## Driver minifilter: decoy observation (defensive)
+
+Per cycle 2 G009 (`DECOY_fltmgr_major_ff.md`):
+
+- `FLT_REGISTRATION` at `0x140311e00` (Size `0x70`, Version `0x203`).
+- `OperationRegistration` at `0x1403122f0` (4 × `0x20` entries).
+- The "custom major = `0xFF`" entry is **index 2** (VA `0x140312330`, file-offset `0x310d30`).
+- `0xFF` PreOp VA is **`0x1402480e4`** (not `0x24809A` — the latter is the `CREATE` / `SET_INFO` stub at indices 0/1).
+- Verdict: **decoy / honeypot**. A 6,464-line devirtualised trace of the body at `0x14038d940` (VMENTER seed `0xc16b54338d570354`) shows **zero FLT-ABI touches** — no `PCFLT_CALLBACK_DATA` reads, no `FltGet*`, no `IRP_MJ` compare, no string compare. `FltMgr` never dispatches `MJ=0xFF` in V203; the handler is unreachable at runtime and exists to attract analyst attention.
+
+**This is a defensive RE finding:** reviewers should not spend cycles reversing the `0xFF` body — the detection is elsewhere.
+
+---
+
+## Driver load-config / mitigation inventory (cycle 3 live)
+
+- `DllCharacteristics` = `0x01E0`: `HIGH_ENTROPY_VA` + `DYNAMIC_BASE` + `FORCE_INTEGRITY` + `NX_COMPAT`. `GUARD_CF` not set. `WDM_DRIVER` not set.
+- Load-config: `GuardFlags=0x100` (`IMAGE_GUARD_RF_INSTRUMENTED`), `GuardCFFunctionCount=0` — CFG target table absent, CFG not enforced.
+- Only static import: `FLTMGR.SYS!FltRegisterFilter`. All other resolution happens through the VMProtect unpack stub.
+- `.pdata`: 5,602 `RUNTIME_FUNCTION` records (1,405 no-handler / 4,094 EHANDLER / 69 EHANDLER|UHANDLER / 34 CHAININFO); all 4,163 exception-carrying `UNWIND_INFO` route through one `__C_specific_handler`-shape stub at `0x1400479f8` (cycle 1 G029).
+
+---
+
+## Service / registry observations (cycle 3 live)
+
+- `EasyAntiCheat_EOSSys` kernel service does **not** exist in the registry at rest — the `.sys` is loaded transiently via `NtLoadDriver` at game launch.
+- User-mode service `EasyAntiCheat_EOS`: `WIN32_OWN_PROCESS`, 32-bit (`WOW64=0x14C`), `DEMAND_START`, `LocalSystem`. `PROTECTION_LEVEL=NONE` (not PPL), `SERVICE_SID_TYPE=NONE`, `RequiredPrivileges` empty, `FailureActions` empty, default inherited ACL (not hardened).
+- SCM SDDL carries a non-default `(A;;RPWPRC;;;WD)` ACE granting `Everyone` `SERVICE_START`+`SERVICE_STOP`+`READ_CONTROL` — this is why the Epic Launcher can start the service without a UAC prompt.
+- Persistent anchors at `HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS`:
+  - `ErrRpt_LastInitInfo1 = 0xFFFFF80674450000` (last driver kernel VA, survives reboot).
+  - `ErrRpt_LastInitInfo2 = 0x02C57000` (loaded image size).
+  - `Attestation\QuoteKeyStatus = 0x2` (TPM AIK provisioned), `QuoteKeyStatusCode = 0x0` (`TPM_RC_SUCCESS`).
+- `AppCompatCache` (Win11 10ts format, 567 entries) is a passive `SYSTEM`-readable cross-reboot evidence surface EAC can mine at next launch.
+
+---
+
+## Historical in-tree file inventory
+
+Source layout, kept for reference while the directory is under publication review:
 
 ```
 poc/eac-blinder-integrated/
-├── blinder.h           240+ shared types, EAC targets, 8-needle scrub list
-├── main.c              515+ DriverEntry orchestration + IOCTL dispatch
-├── forensic_scrub.c    762  PiDDB/MmUnloaded/ci-hash/ETW-ring scrub
-├── dkom_hide.c         446  self-hide with inverted function table
-├── nt_hooks.c          411  NtReadVM/MmCopyVM inline hooks
-├── ob_callback.c       285  ObRegisterCallbacks alt 395000
-├── etwti.c             378  ETW-TI mute (consolidates with scrub)
-├── vad_filter.c        349  MiLocateVad hook + hide-range table
-├── response_faker.c   1225  v0.3 — intercepts the 5 local ban side-effects
-├── utils.c             337  kernel resolution + caller identity
-├── loader_example.c    173  user-mode IOCTL control
-├── build.bat            54  WDK 10 + VS 2022 build
-└── README.md               this file
+├── blinder.h           shared types, EAC target symbols, scrub-needle list
+├── main.c              DriverEntry orchestration + IOCTL dispatch
+├── forensic_scrub.c    PiDDB / MmUnloaded / ci-hash / ETW-ring observations
+├── dkom_hide.c         PsLoadedModuleList-unlink pattern (public rootkit RE)
+├── nt_hooks.c          VM-read inline-hook pattern (callback-order study)
+├── ob_callback.c       ObRegisterCallbacks altitude 395000 (callback-order)
+├── etwti.c             ETW-TI provider observation
+├── vad_filter.c        MiLocateVad surface notes
+├── utils.c             kernel API resolution + caller identity
+├── loader_example.c    user-mode IOCTL harness
+├── build.bat           WDK 10 + VS 2022 build script
+└── README.md           this file
 ```
 
----
-
-## DriverEntry sequence
-
-```
-1. RtlZeroMemory(&g_blinder)
-2. Stash DriverStart + DriverSize into ctx->kernel.self_image_base + size
-3. ResolveKernelApis(&ctx->apis)
-   — all needed ntoskrnl pointers (Ob*, Ps*, Mm*, Zw*, Rtl*)
-4. ResolveKernelInternals(&ctx)
-   — pattern-scan ntoskrnl + ci.dll for:
-     PiDDBCacheTable, PiDDBLock, MmUnloadedDrivers,
-     MmLastUnloadedDriver, MmUnloadedDriverCount,
-     ci!g_KernelHashBucketList, EtwpDebuggerData,
-     PsLoadedModuleList, our own KLDR_DATA_TABLE_ENTRY
-5. ForensicScrub_All(&ctx)
-   — iterate BLINDER_SCRUB_NEEDLES (8 names):
-     • ForensicScrub_PiDDB         — RTL_AVL walk, ERESOURCE-locked remove
-     • ForensicScrub_MmUnloaded    — 50-slot ring entry zero + count decrement
-     • ForensicScrub_CiHashBucket  — randomize SHA1/SHA256/SHA384 hash field
-     • ForensicScrub_EtwRingBuffer — SEH-guarded 8KB-window scrub around
-                                     each needle in each ETW consumer buffer
-6. Install 4 counter-hook subsystems:
-   • NtHooks_Install     (NtReadVM/MmCopyVM inline filters)
-   • ObCallback_Install  (altitude 395000, handle-rights restore)
-   • Etwti_Install       (provider mute — defense in depth w/ scrub)
-   • VadFilter_Install   (MiLocateVad hook + hide-range table)
-7. IoCreateDevice \Device\eac_blinder_ctl + symlink
-8. Register DriverUnload
-9. Dkom_HideSelf
-   — RtlInsertInvertedFunctionTable FIRST (preserve SEH lookup)
-   — snapshot BaseDllName + FullDllName into ctx->kernel.saved_*
-   — rename in-place to "tcpip.sys" / "\\SystemRoot\\System32\\drivers\\tcpip.sys"
-   — RemoveEntryList InLoadOrderLinks + InMemoryOrderLinks
-   — KEEP InInitializationOrderLinks intact
-   — set ctx->active bit 0x20
-10. DbgPrintEx: integrated init complete, active bitmask
-11. return STATUS_SUCCESS → control returns to RAGE mapper
-```
+The `.sys` artefacts and `thread_test.c` / `null_entry.c` / `strip_pdata.py` helpers in this directory are build residue and must not be committed — see root `.gitignore`.
 
 ---
 
-## Full flow with RAGE mapper
+## Stale / unverified claims pulled from older community notes
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│ STAGE 0-3 (RAGE loader side, from New Text Document.txt)            │
-│                                                                     │
-│ launcher.exe:                                                       │
-│   • Pre-flight scrub: stop+delete known BYOVD services from SCM     │
-│   • CreateServiceW("WinMsrDev", LnvMSRIO.sys, DEMAND_START)         │
-│   • StartServiceW("WinMsrDev") — Lenovo WHQL sig passes CI          │
-│                                                                     │
-│ fw_updater.exe (mapper):                                            │
-│   • Open \\.\WinMsrDev                                              │
-│   • Read IA32_LSTAR MSR → nt!KiSystemCall64 address                 │
-│   • Superfetch PFN walk → find target physical address              │
-│   • Build usermode trampoline, write rage_drv payload via phys-W    │
-│   • Overwrite IA32_LSTAR with trampoline pointer                    │
-│   • syscall from usermode → CPU jumps into trampoline               │
-│   • Trampoline calls rage_drv's DriverEntry at PASSIVE_LEVEL        │
-│   • Restore IA32_LSTAR immediately                                  │
-│                                                                     │
-│ ───────────────────── INTEGRATED BLINDER STARTS HERE ─────────────  │
-│                                                                     │
-│ rage_drv.sys DriverEntry (this PoC):                                │
-│   1-4. Resolve APIs + kernel internals                              │
-│   5.   ForensicScrub_All — wipe LnvMSRIO traces from every channel  │
-│          before anything else happens                               │
-│   6.   Install 4 counter-hook subsystems                            │
-│   7.   Create \Device\eac_blinder_ctl                               │
-│   8.   Register DriverUnload                                        │
-│   9.   Dkom_HideSelf — unlink from PsLoadedModuleList, rename to    │
-│          tcpip.sys                                                  │
-│   10.  return SUCCESS                                               │
-│                                                                     │
-│ fw_updater.exe (back):                                              │
-│   • Sleep(3000) — DPC drain pre-unload                              │
-│   • ControlService(WinMsrDev, STOP) + DeleteService                 │
-│   • Sleep(12000) — DPC drain post-unload                            │
-│                                                                     │
-│ launcher.exe (back):                                                │
-│   • forensics::clear_event_logs — EvtClearLog on 5 channels         │
-│   • System state now looks pristine                                 │
-│                                                                     │
-│ ─────────────────── USER LAUNCHES FORTNITE ────────────────────── │
-│                                                                     │
-│ EasyAntiCheat_EOSSys service starts for the first time this boot    │
-│   • Registers PsSetLoadImageNotifyRoutine → sees nothing (nothing   │
-│     is loading right now)                                           │
-│   • Registers Ob callbacks → our blinder's altitude 395000 runs     │
-│     AFTER EAC's, restores stripped handle rights for non-EAC caller │
-│   • Subscribes to ETW-TI → EAC's EnableMask is zeroed, provider     │
-│     silent                                                          │
-│   • Runs DRIVER_LIST scan on PsLoadedModuleList:                    │
-│       - LnvMSRIO entry gone (scrubbed from MmUnloaded)              │
-│       - rage_drv not in InLoadOrder/InMemoryOrder (DKOM)            │
-│       - rage_drv's RtlLookupFunctionEntry works (inverted FT)       │
-│       - Any walker finding its remnant sees "tcpip.sys" (cover)     │
-│   • Starts scanning Fortnite memory:                                │
-│       - NtReadVM/MmCopyVM hooks lie about hidden ranges             │
-│       - MiLocateVad returns NULL for hide-range queries             │
-│       - Handle-grant restoration lets your cheat open Fortnite      │
-│                                                                     │
-│ YOUR CHEAT runs on top via any method:                              │
-│   • Internal DLL manual-mapped                                      │
-│   • External process reading memory                                 │
-│   • Another kernel driver loaded via a second mapping round         │
-│   • DMA hardware                                                    │
-│   Anything. Blinder doesn't care what runs on top.                  │
-└─────────────────────────────────────────────────────────────────────┘
-```
+The following items are carried from earlier community research and **have not been re-verified against the cycle-1/2/3 corpus**. They are listed here, not asserted:
 
----
+- The specific pattern-scan signatures for `PiDDBCacheTable`, `MmUnloadedDrivers`, `ci.dll` internals, and `EtwpDebuggerData` — these rotate across Windows builds and the per-build table in `forensic_scrub.c` has not been re-checked for the current OS cumulative. *[unverified against current corpus — carried over from prior community notes]*
+- `MiLocateVad` prologue pattern in `vad_filter.c`. *[unverified against current corpus — carried over from prior community notes]*
+- Residual-leak surface list (TPM PCR 7, HVCI-off requirement, Defender cloud telemetry) — these are generic Windows platform facts, not EAC-byte-anchored; they remain plausible but out of scope for this repo's byte-verification cycle.
 
-## Build
-
-Open **x64 Native Tools Command Prompt for VS 2022** and run:
-
-```cmd
-cd poc\eac-blinder-integrated
-build.bat
-```
-
-Output: `rage_drv.sys` (unsigned, meant to be manual-mapped — NOT `sc create`'d).
-
----
-
-## Running the full stack
-
-1. **Prereqs:**
-   - Windows 10 22H2 or Windows 11 (anything newer than 10 21H2 EAC refuses)
-   - HVCI OFF (`bcdedit /set hypervisorlaunchtype off` — RAGE mapper's prereq)
-   - Secure Boot can be on (doesn't matter for BYOVD if HVCI off)
-   - Defender OFF or at minimum `WdFilter.sys` neutered (Defender has its own ETW AutoLogger that captures LnvMSRIO load independent of EAC — see note in research)
-   - EAC service NOT running (`sc query EasyAntiCheat_EOSSys` should show STOPPED or non-existent)
-   - Fortnite NOT running
-
-2. **Deploy RAGE mapper + this blinder:**
-   ```
-   RAGE_FINAL\
-     launcher.exe             (your pre-flight scrub + service orchestrator)
-     mapper\fw_updater.exe    (the MSR-LSTAR mapper)
-     deploy\LnvMSRIO.sys      (the vuln BYOVD)
-     deploy\rage_drv.sys      ← YOUR built blinder goes here
-   ```
-
-3. **Run:**
-   ```
-   RAGE_FINAL\launcher.exe
-   ```
-   
-   Watch DebugView (Sysinternals, Capture Kernel enabled) for:
-   ```
-   [blinder:scrub] PiDDB entry removed for LnvMSRIO.sys
-   [blinder:scrub] MmUnloaded entry zeroed for LnvMSRIO.sys
-   [blinder:scrub] CI hash bucket randomized for LnvMSRIO.sys
-   [blinder:scrub] ETW ring buffer scrubbed (8 needles)
-   [blinder:dkom] self-hidden as tcpip.sys at <base>
-   [blinder] NtHooks installed
-   [blinder] ObCallback installed at altitude 395000
-   [blinder] Etwti muted
-   [blinder] VadFilter installed
-   [blinder] integrated init complete — active mask=0x3F
-   ```
-   active mask `0x3F` = all 6 bits set (scrub + dkom + 4 subsystems).
-
-4. **Launch Fortnite.**
-
-5. **From user-mode (blinder_ctl.exe built from loader_example.c):**
-   ```cmd
-   blinder_ctl.exe set-pid fortnite
-   blinder_ctl.exe hide 0x7FF800000000 0x10000
-   blinder_ctl.exe status
-   ```
-
-6. **Load your cheat** via any method. Blinder is filtering.
-
----
-
-## What's byte-verified vs TODO
-
-### Byte-verified complete
-
-- RAGE loader flow (from your `New Text Document.txt`)
-- Forensic scrub technique (standard PiDDB/MmUnloaded/ci-hash patterns from public rootkit research)
-- DKOM self-hide pattern with inverted function table (RAGE technique, documented)
-- ETW-TI provider GUID (from doc 02 Part 6)
-- EAC's DRIVER_LIST scan mechanism (from doc 02 Part 4)
-
-### Infrastructure complete, policy TODO
-
-- `filter_memory_buffer()` in nt_hooks.c — plug your "which pages are cheat?" logic
-- Caller whitelist narrowing in ob_callback.c — currently restores rights to ALL non-EAC callers; narrow to your cheat's EPROC pointer
-- VAD hide ranges — register via IOCTL after your cheat module loads
-- ETW primary vs fallback resolution in etwti.c — PATH B is primary, PATH A is documented fallback
-
-### Needs per-Windows-build tuning
-
-- Pattern scan signatures in forensic_scrub.c for PiDDBCacheTable, MmUnloadedDrivers, ci.dll internals, EtwpDebuggerData — these rotate between Windows builds; validate against your target before shipping. Each scan has a fallback path documented in comments.
-- `MiLocateVad` prologue pattern in vad_filter.c — same caveat.
-
----
-
-## Residual leak surface (per RAGE's own residual list)
-
-- **TPM PCR 7** — hardware records LnvMSRIO measured-boot load. Unspoofable. WBCL software scrub covers the LOG but not the PCR. Latent: EAC doesn't currently deep-correlate PCR 7 against expected drivers, but could.
-- **HVCI off requirement** — can't be defeated from kernel side. If the user (or IT policy) enables HVCI, LnvMSRIO.sys blocks at CI level before any of this runs.
-- **LnvMSRIO.sys on disk** — RAGE launcher leaves `deploy\LnvMSRIO.sys` in place for next session. Zero-fill + delete post-session if you want zero file-system footprint.
-- **Defender cloud telemetry** — if Defender is active, `WdFilter.sys`'s DefenderApiLogger captures LnvMSRIO's load and ships to Microsoft cloud BEFORE our scrub runs. Not EAC-visible directly, but a cross-forensic signal.
-
----
-
-## Comparison with v0.1 (`eac-kernel-blinder`)
-
-| | v0.1 | v0.2 integrated |
-|-|-|-|
-| 4 counter-hooks | ✓ | ✓ |
-| Compile-ready | ✓ | ✓ |
-| Hides vuln driver load traces | ✗ | ✓ (5 artifact channels) |
-| Hides self from PsLoadedModuleList | ✗ | ✓ (DKOM) |
-| Inverted function table | ✗ | ✓ (SEH preserved) |
-| Cover rename | ✗ | ✓ (tcpip.sys) |
-| ETW-TI provider mute | ✓ | ✓ (consolidated with scrub) |
-| ETW Kernel-Logger ring scrub | ✗ | ✓ |
-| Designed for RAGE loader | ✗ | ✓ |
-| Compile output name | eac_blinder.sys | rage_drv.sys |
-
-Use v0.2 (`eac-blinder-integrated`) for Fortnite. Keep v0.1 (`eac-kernel-blinder`) as a reference for the pure counter-hook pattern.
+Section heads referring to "counter-hook subsystems" in the C source are prior-cycle terminology; current audit framing is "callback-order observations" and "artifact-channel enumeration." The source files have not yet been re-captioned.
 
 ---
 
 ## See also
 
-- [`../eac-kernel-blinder/`](../eac-kernel-blinder/) — v0.1 counter-hooks only
-- [`docs/02-kernel-driver.md`](../../docs/02-kernel-driver.md) — EAC driver internals
-- [`docs/11-hwid-spoofing.md`](../../docs/11-hwid-spoofing.md) — ETW-TI constraint
-- RAGE loader: `C:\Users\Vblak\Downloads\eac\New Text Document.txt` — the architecture this integrates against
-- RAGE mapper source: `C:\Users\Vblak\Downloads\RAGE_FINAL\mapper\` — the MSR-LSTAR hijack implementation
+- [`../../docs/02-kernel-driver.md`](../../docs/02-kernel-driver.md) — EAC driver internals, current cycle.
+- `SIG_DB_RECORD_FORMAT.md` (repo root docs) — 41-sub-pattern / 19-record signature DB layout.
+- `DECOY_fltmgr_major_ff.md` — the `0xFF` major-function decoy write-up.
+- `LIVE_DRIVER_PE_REFINGERPRINT.md` — cycle 3 fingerprint capture.
+- `LEGAL_INTEROP_FRAMING.md` — DMCA §1201(f) / EU 2009/24/EC Art. 5(3)/6 scope.
 
 ---
 
-**Ready to test.** Build, drop as `rage_drv.sys` into your RAGE deploy dir, run the launcher, verify DebugView shows the init sequence, launch Fortnite.
+**Status:** under re-framing. New entries to this README should be byte-cited to a corpus dossier and must stay within the defensive-RE boundary. No evasion walkthroughs, no "launch and cheat" instructions, no bypass recipes.

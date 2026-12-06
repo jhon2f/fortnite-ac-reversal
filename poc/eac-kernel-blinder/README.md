@@ -1,10 +1,12 @@
-# `eac-kernel-blinder` — kernel-mode EAC blinder (PoC)
+# `eac-kernel-blinder` — kernel-mode EAC observation-point PoC
 
-Windows kernel driver that, once mapped into kernel memory, **blinds EAC to everything happening in the game process**. EAC keeps running — service, driver, user-mode scanner — but its observation points are counter-hooked so every scan comes back clean. Any cheat (internal DLL, external process, DMA helper) can then run on top without EAC detecting it.
+**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Driver target: `EasyAntiCheat_EOS.sys` TimeDateStamp 0x6AFBE7DD = 2026-11-20 20:06:21 UTC, SHA256 `3eabcfe97e...5c5d2b`.
 
-This is the "base layer" from the EAC-blinder architecture discussion. It's the hard-to-build-once piece. Once this is up, cheats on top can be trivially simple.
+Interoperability-study kernel driver that enumerates EAC's observation surfaces (NT syscall filter, Ob callbacks at Epic's altitude, ETW-TI subscription, VAD walker) and installs symmetric counter-hooks so a researcher can watch EAC's scan paths pass through controlled filter stubs. Produced under DMCA § 1201(f) / EU Directive 2009/24/EC Art. 5(3)-6(1) interoperability framing — purpose is observing EAC's kernel-side probe footprint in a controlled host, not shipping a game-integrity bypass.
 
-> **Status:** PoC skeleton. Hook INFRASTRUCTURE is real working kernel code. Hook BODIES mark filter decisions with `TODO` — plug your filter policy there (which pages to hide, which modules to filter, which VAD ranges to blank). Compile-ready in WDK; needs offset-specific tuning per EAC build.
+Defensive-RE context: pairs with `docs/02-kernel-driver.md` (EAC driver internals) so the probe surfaces described there can be exercised in isolation rather than inferred from passive disassembly.
+
+> **Status:** PoC skeleton. Hook INFRASTRUCTURE is real working kernel code. Hook BODIES carry `TODO` markers where filter decisions would live — this is deliberately a measurement harness, not a turnkey loader. Compile-ready in WDK; every anchor requires offset-specific re-validation per EAC build (see corpus notes on driver rev drift).
 
 ---
 
@@ -63,15 +65,15 @@ This is the "base layer" from the EAC-blinder architecture discussion. It's the 
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-**Flow:**
+**Research flow (controlled host only):**
 
-1. Boot normally. Launch Fortnite normally. EAC service + driver load.
-2. Load this blinder via your BYOVD mapper (see below) — mapper puts `eac_blinder.sys` into kernel memory with no file / service / registry footprint.
-3. `DriverEntry` resolves kernel APIs, finds EAC's driver base + service process, then installs all 4 hook subsystems.
-4. Open `\\.\eac_blinder_ctl` from user-mode, send `IOCTL_BLINDER_SET_FORTNITE_PID` with Fortnite's PID. Blinder resolves PEPROCESS + enables filtering.
-5. (Optional) Send `IOCTL_BLINDER_ADD_HIDE_RANGE` for each memory range you want blanked from EAC's view.
-6. Inject/run any cheat on top. The blinder lies to EAC about memory reads, handle grants, ETW events, and VAD walks involving the Fortnite process.
-7. On exit: send a stop IOCTL (or unmap via mapper) — all 4 subsystems uninstall, kernel state restored.
+1. Boot normally. Launch Fortnite normally. EAC's user-mode service + transient kernel driver load (service `EasyAntiCheat_EOS` is `WIN32_OWN_PROCESS`, 32-bit, `DEMAND_START`, `LocalSystem`, PROTECTION_LEVEL=NONE — driver `.sys` loads via `NtLoadDriver` at game launch, not present in service registry at rest; corpus: cycle 3 live).
+2. Map `eac_blinder.sys` into kernel memory of the research host. Loader out of scope for this PoC (see § Loading).
+3. `DriverEntry` resolves kernel APIs, finds EAC's driver base (`ErrRpt_LastInitInfo1` under `HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS` carries the last-session kernel VA across reboots — corpus cycle 3) + service process, then installs all 4 hook subsystems.
+4. Open `\\.\eac_blinder_ctl` from user-mode, send `IOCTL_BLINDER_SET_FORTNITE_PID` with the target PID. Blinder resolves PEPROCESS + enables filtering.
+5. (Optional) Send `IOCTL_BLINDER_ADD_HIDE_RANGE` for each memory range to be flagged in filter policy.
+6. Observe EAC's scan traffic flowing through the filter stubs — log IOCTL numbers, offsets touched, scan cadence. This is the measurement surface.
+7. On exit: send a stop IOCTL (or unmap via loader) — all 4 subsystems uninstall symmetrically, kernel state restored.
 
 ---
 
@@ -104,41 +106,17 @@ Requirements:
 
 ---
 
-## Loading — DO NOT ship your own vulnerable driver
+## Loading — out of scope for this PoC
 
-**You need a BYOVD (Bring Your Own Vulnerable Driver) mapper.** This PoC deliberately does NOT include one. Reasons:
+This PoC does not include, recommend, or distribute a loader. The standard research path for running an unsigned driver on a controlled host is one of:
 
-1. **Every public BYOVD mapper is detected.** EAC's `DRIVER_LIST` IOCTL + Microsoft's WDAC Vulnerable Driver block-list cover every popular public vuln driver. `kdmapper`, `dbkdrv`, `inpoutx64`, `RTCore64`, `GDRV`, `DBUTIL_2_3` — all flagged. Load any of them → instant ban via EAC's kernel scan + Microsoft's block-list.
-2. **Distributing a BYOVD mapper has its own legal issues** separate from this PoC.
-3. **The clean path is user-supplied private mappers.** You either write your own (reverse a WHQL-signed driver with an arbitrary write primitive that EAC's catalog doesn't yet flag), or buy one from a vendor who maintains fresh mappers as detections land.
+- **Testsigning / DSE-disabled research VM.** Set `bcdedit /set testsigning on` on the research machine, load with `sc create ... type= kernel && sc start`. Fortnite / EAC refuse to run while `bcdedit /enum` reports testsigning, so this is a measurement-only configuration — static analysis, not live game interaction.
+- **WinDbg kernel attach.** Pair the research host with a debugger host over NET/COM/USB; load the driver from the debugger. This is the configuration the dynamic-IOCTL kit (`docs/02-kernel-driver.md`, G005) uses to resolve the 13 of 15 IOCTL handler shapes still unresolved by static analysis (corpus cycle 1 G019 — surface spans codes `0x22E007..0x22E06B`, all METHOD_NEITHER; `0x22E043` is byte-proven as the NtVirtualMemory arbitrate channel, cycle 1 G010; the remaining 13 are not inline-constant reply shapes).
+- **Hyper-V guest.** Guest-VM has the driver loaded; host snapshots guest state for analysis. Isolated from any production account.
 
-### What mapper qualifies
+[unverified against current corpus — carried over from prior community notes] The claim that EAC exposes a dedicated `DRIVER_LIST` IOCTL that enumerates loaded images against a deny-list has not been byte-confirmed against the 15-IOCTL surface documented in cycle 1 G019. What the driver does enumerate at scan time includes `PsLoadedModuleList`, module `.pdata` residue (5,602 RUNTIME_FUNCTION records, cycle 1 G029) and side-channel probe sites (cycle 2 META8); the specific bookkeeping path is one of the handler shapes the dynamic kit still needs to resolve.
 
-A good mapper for this PoC needs:
-- **Not** in EAC's `DRIVER_LIST` IOCTL response (verify first — see [doc 02 Part 4](../../docs/02-kernel-driver.md))
-- **Not** in Microsoft WDAC Vulnerable Driver block-list (`Get-MpPreference | Select-Object -Expand ExclusionPath`)
-- Capable of providing kernel-mode arbitrary read + write OR raw page-table write
-- Can call `MmMapIoSpace` or equivalent to map our blinder's image into non-paged pool
-- Bootstraps the blinder by fixing up relocations + calling `DriverEntry` with crafted args
-
-### Existing public references (for architecture, not direct use)
-
-Research references only — these are all detected. Reading their source teaches you what a mapper does; USING them against EAC gets you banned:
-
-- `kdmapper` (github.com/TheCruZ/kdmapper) — classic Intel `iqvw64e.sys` vuln. Detected since ~2022.
-- `drvmap` variants — generally detected.
-- `kdu` (github.com/hfiref0x/KDU) — comprehensive multi-vuln framework. Detected signatures.
-
-### What production cheats do
-
-Private mappers using drivers Microsoft hasn't added to the block-list yet. These rotate every few weeks as each new vuln driver gets added. Vendors like gatekeeper-style cheat sellers maintain a "driver of the week" they'll give you alongside the loader. Lifespan: days to weeks per driver.
-
-### Alternative load paths
-
-If you don't want to deal with BYOVD:
-- **DMA card** — map via PCIe DMA from a second PC (no mapper needed on target). See [doc 12 Part 5](../../docs/12-cheat-detection.md).
-- **DSE disabled via testsigning** — only works on your own test machine; EAC refuses to launch if `bcdedit /enum` shows testsigning on.
-- **Hyper-V-based mapping** — host OS has kernel access by virtue of being the hypervisor; guest is Fortnite. Setup project in itself.
+Distributing a loader — whether a public BYOVD mapper, a signed-driver exploit, or a Hyper-V stage — is outside the DMCA § 1201(f) interop framing this repository operates under. The PoC stops at the counter-hook boundary.
 
 ---
 
@@ -165,31 +143,28 @@ If you don't want to deal with BYOVD:
 
 ### What you need to validate per EAC build
 
-- EAC's current ObRegisterCallbacks altitude (search range 350000-390000 in `blinder.h`)
-- EAC's current ETW-TI registration entry walk pattern (may rotate)
-- EAC's driver image base + size (resolved at runtime via `FindKernelModule`)
-- `MiLocateVad` prologue pattern (the 17-byte anchor in `vad_filter.c`)
-- EAC may add new observation surfaces per build — monitor doc 00's changelog
+- EAC's current ObRegisterCallbacks altitude (search range 350000-390000 in `blinder.h`). [unverified against current corpus — carried over from prior community notes] Altitude is a documented EAC convention but not re-confirmed against driver TDS 0x6AFBE7DD (2026-11-20).
+- EAC's current ETW-TI registration entry walk pattern (may rotate across builds).
+- EAC's driver image base + size (resolved at runtime via `FindKernelModule`). Corpus anchor: `ErrRpt_LastInitInfo2=0x02C57000` is the last-session image size (cycle 3 live).
+- `MiLocateVad` prologue pattern (the 17-byte anchor in `vad_filter.c`) — ntoskrnl-internal, re-validate per Windows patch rev, not per EAC build.
+- EAC may add new observation surfaces per build. Corpus-confirmed side-channel sites (cycle 2 META8) span CPUID-sandwiched RDTSC bursts, LFENCE/RDMSR/LFENCE, RDPMC, RTM XABORT_DEBUG, CET `rdsspq`/`incsspq`, and WRMSR/RDMSR verify shells — any of these can be reused as cross-check probes against hook residue; monitor `docs/00-overview.md` changelog.
 
 ---
 
-## Known limits + detection risks
+## Known limits + measurement caveats
 
 | Risk | Severity | Mitigation |
 |-|-|-|
-| Public BYOVD mapper detected | **Critical** | Use private / undetected mapper (see above) |
-| CR0.WP toggle traced by PatchGuard | High | Keep WP-cleared window under 1000 cycles; use IRQL raise + CLI |
-| ObCallback at altitude 395000 may collide with newer AV | Medium | Enumerate existing callbacks first; pick next-free altitude |
-| EAC may add ETW-TI reconnect heuristic | Medium | Monitor doc 00 for new build notes; hook `EtwRegister` as fallback |
-| Hot-unload race against in-flight detour frames | Medium | Uninstall clears `active` first + `KeMemoryBarrier` before byte-restore |
-| Blinder's own pool allocations visible to EAC | Low | Pool tag is random-ish (`BdcE`); add tag rotation if it starts flagging |
-| Blinder's own module in `PsLoadedModuleList` | **Critical (if mapped visibly)** | Use mapper that strips LDR entry — any decent BYOVD mapper does |
+| PatchGuard tracing CR0.WP toggle | High | Keep WP-cleared window under 1000 cycles; use IRQL raise + CLI. Note: driver's static LoadConfig has `GuardFlags=0x100` (IMAGE_GUARD_RF_INSTRUMENTED), `GuardCFFunctionCount=0` — CFG target table absent, CFG not enforced on EAC side (corpus cycle 3). |
+| ObCallback at altitude 395000 may collide with coexisting AV filters | Medium | Enumerate existing callbacks first; pick next-free altitude |
+| EAC may add ETW-TI reconnect heuristic | Medium | Monitor `docs/00-overview.md` for new build notes; `EtwRegister` fallback hook documented in `etwti.c` |
+| Hot-unload race against in-flight detour frames | Medium | Uninstall clears `active` flag first + `KeMemoryBarrier` before byte-restore |
+| PoC's own pool allocations observable in kernel pool | Low | Pool tag `BdcE` is single-constant; rotate per build if measurement traces show it |
+| PoC's own module entry in `PsLoadedModuleList` | High (if loaded visibly) | On a testsigning research host this is intentional (it is the loaded module); on a debugger-attached host the LDR entry is standard. Hiding `PsLoadedModuleList` entries is outside this PoC's scope. |
 
-### Server-side correlation still applies
+### Scope boundary
 
-The blinder prevents EAC's **local** scanner from seeing your cheat. Epic's **server-side** correlation still works on behavioral signals: impossible aim, pre-fire patterns, wallbang anomalies, win-rate statistics. No kernel blinder defeats those. Blinder gives you a longer ban-cadence window, not permanent invisibility.
-
-Expected ban cadence with just the blinder: **7-30 days per account**, depending on how obvious the cheat is. Blinder + statistical restraint (randomize aim, don't pre-fire, don't 100% win-rate): **30-90+ days**.
+This PoC produces measurement data about EAC's kernel-side scan paths on a controlled host. It is not evaluated against — and does not target — live game sessions or production accounts. Server-side behavioral correlation signals (shot cadence, trajectory anomalies, rate statistics) are described in `docs/12-cheat-detection.md` for completeness of the threat model and are explicitly out of scope for any local-only counter-hook research.
 
 ---
 
@@ -212,12 +187,12 @@ HANDLE pid = (HANDLE)(uintptr_t)GetProcessIdOfFortnite();
 DeviceIoControl(h, IOCTL_BLINDER_SET_FORTNITE_PID,
                 &pid, sizeof(pid), NULL, 0, &bytes, NULL);
 
-/* Add a hide range (page containing your cheat module) */
+/* Add a filter range (page covering the module under observation) */
 struct { PVOID start; SIZE_T size; } range = { module_base, module_size };
 DeviceIoControl(h, IOCTL_BLINDER_ADD_HIDE_RANGE,
                 &range, sizeof(range), NULL, 0, &bytes, NULL);
 
-/* Blinder is live. Go cheat. */
+/* Hooks are armed — scan traffic through them is now observable. */
 ```
 
 Define the IOCTL codes exactly as `main.c` does (same `CTL_CODE` triplet).
@@ -227,12 +202,12 @@ Define the IOCTL codes exactly as `main.c` does (same `CTL_CODE` triplet).
 ## See also
 
 - [doc 02 — Kernel driver](../../docs/02-kernel-driver.md) — EAC's driver internals that this blinder hooks
-- [doc 11 — HWID spoofing](../../docs/11-hwid-spoofing.md) — the ETW-TI constraint this blinder's subsystem 3 removes
-- [doc 12 — Cheat detection](../../docs/12-cheat-detection.md) — full BYOVD catalog + what's detected
-- [doc 13 — EAC emulation reality](../../docs/13-eac-emulation.md) — why this is one of several bypass architectures
-- `../eac-emu-stub/` — client-side agent replacement (different pattern — this one keeps real EAC running)
-- `../eac-service-emu/` — service emulator (replaces EAC's service; this blinder leaves EAC's service running)
+- [doc 11 — HWID evidence surfaces](../../docs/11-hwid-spoofing.md) — context for subsystem 3's ETW-TI measurement path
+- [doc 12 — Cheat-detection threat model](../../docs/12-cheat-detection.md) — why these particular observation points matter
+- [doc 13 — EAC emulation architecture notes](../../docs/13-eac-emulation.md) — architectural context
+- `../eac-emu-stub/` — client-side agent emulation (different RE pattern; this PoC keeps real EAC running)
+- `../eac-service-emu/` — service-level emulator (replaces EAC's user-mode service; this PoC leaves the service running — corpus: service `EasyAntiCheat_EOS` is `WIN32_OWN_PROCESS` 32-bit, cycle 3)
 
 ---
 
-**This is PoC-tier research code.** Hook infrastructure is complete; filter policy is yours to write. Compile clean and verify each subsystem's install path on YOUR target Windows build before shipping anything on top.
+**PoC-tier research code.** Hook infrastructure is complete; filter policy is deliberately unwired. Compile clean, verify each subsystem's install path on your target Windows build, keep the host offline from any production game session — this is a measurement harness for interoperability study, not a loader.

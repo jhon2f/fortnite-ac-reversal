@@ -1,15 +1,19 @@
 # 05 — Pipe protocol
 
-Named pipe between `EasyAntiCheat.exe` (server) and the injected `EasyAntiCheat_x64.dll` (client).
+**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Driver TimeDateStamp 0x6AFBE7DD = 2026-11-20 20:06:21 UTC; FortniteClient-Win64-Shipping_EAC_EOS.exe current signed build 2026-11-26.
 
-- Path: `\\.\pipe\EasyAntiCheat_<session-guid>`
-- Mode: `PIPE_TYPE_MESSAGE | PIPE_READMODE_MESSAGE`
-- Flags: `PIPE_REJECT_REMOTE_CLIENTS`
-- Overlapped I/O both sides.
+> **Scope note (important).** This document describes the historical user-mode **named-pipe** IPC between an `EasyAntiCheat.*.exe` service process and the injected agent DLL as it was understood in prior community notes. **The primary IPC channel in the current EasyAntiCheat_EOS build is not this pipe — it is a DeviceIoControl surface against the kernel driver's control device `\\.\EasyAntiCheat_EOS` with IOCTLs in the range `0x22E007..0x22E06B` (15 codes, METHOD_NEITHER, FILE_DEVICE_UNKNOWN).** The usermode stub `eac_usermode_<13-digits>.dll` opens that device per call via `CreateFileW` from its IPC dispatcher at VA `0x180002902` and submits a 40-byte record on IOCTL `0x22E043` (the NtVirtualMemory arbitrate channel, byte-proven cycle 1 G010). See docs 02 and the IOCTL dossier for the byte-anchored evidence.
+>
+> Whether a *separate* named-pipe channel between the user-mode service `EasyAntiCheat_EOS.exe` (WIN32_OWN_PROCESS, 32-bit WOW64=0x14C, DEMAND_START, LocalSystem) and the in-process agent (`a.dll`, loaded at runtime from service ciphertext) still exists in current builds has **not** been re-verified against the installed-host corpus. The frame layout, opcode names, and handshake grammar below are **carried over from prior community notes and are not byte-anchored to any current binary** — treat them as a structural model to validate, not as ground truth.
+
+- Path (historical): `\\.\pipe\EasyAntiCheat_<session-guid>` — *[unverified against current corpus]*
+- Mode (historical): `PIPE_TYPE_MESSAGE | PIPE_READMODE_MESSAGE` — *[unverified against current corpus]*
+- Flags (historical): `PIPE_REJECT_REMOTE_CLIENTS` — *[unverified against current corpus]*
+- Overlapped I/O both sides — *[unverified against current corpus]*
 
 ---
 
-## Frame format
+## Frame format *[unverified against current corpus — carried over from prior community notes]*
 
 ```
 'EACP'       u32  magic
@@ -30,17 +34,19 @@ payload      u8[payloadLen]
 
 ### Encryption (when `ENCRYPTED` is set)
 
-- Cipher: **AES-GCM** (AES-128-GCM or AES-256-GCM — both mode strings are present in the agent DLL).
-- Nonce: 12 bytes = `[session_nonce_prefix (8)] + [counter (4)]`. Counter increments per frame.
-- Tag: 16-byte GCM tag appended after the ciphertext.
-- Key: session ephemeral key (16 or 32 bytes), delivered by the launcher in `WELCOME`.
+- Cipher: **AES** — AES primitives are byte-confirmed in `a.dll` (SHA-256 K @ `0x1800f69c0`, SHA-512 K @ `0x1800f9110`, SHA-1 NI @ `0x1800a2400`, CRC32C @ `0x1800f6d00`, TLS 1.2 PRF labels, RFC 3526 DH-2048 prime; see cycle 2 G014). The **specific AEAD mode (GCM vs other)** is *not* statically attributable from current binaries — the decryptor sits behind VMP at `0x18221a000` in `a.dll` and the 22,272,811-byte `.data` blob at `0x180103000` (H=8.0000, chi² ≈ 210.9) is ciphertext-class but the primitive cannot be pinned without live unpack. Treat "AES-GCM" as a historical guess until live dynamic trace confirms.
+- The historical nonce / tag layout and the "AES-128 vs AES-256" ambiguity below are *[unverified against current corpus]*.
+- Nonce (historical): 12 bytes = `[session_nonce_prefix (8)] + [counter (4)]`. Counter increments per frame.
+- Tag (historical): 16-byte GCM tag appended after the ciphertext.
+- Key (historical): session ephemeral key (16 or 32 bytes), delivered by the launcher in `WELCOME`.
 
-> **Correction (2026-11-20 audit):** earlier drafts of this doc claimed ChaCha20-Poly1305. A byte-scan of all four current binaries found zero occurrences of ChaCha/Poly1305/XChaCha; the agent contains only AES mode strings. AEAD is AES-GCM. See doc 04 Part 4 and doc 06 for the crypto correction.
-- CRC coverage: the `crc32` field is computed over the bytes that appear in `payload` on the wire. When `ENCRYPTED` is set that means the CRC covers the ciphertext **including the trailing 16-byte GCM tag** — not the plaintext. Verify CRC first, then decrypt.
+> **Correction (2026-12-05 audit):** earlier drafts of this doc claimed ChaCha20-Poly1305. A cycle-2 byte-scan of the current binaries (driver `EasyAntiCheat_EOS.sys`, SDK `EOSSDK-Win64-Shipping.dll`, launcher `FortniteClient-Win64-Shipping_EAC_EOS.exe`, agent `a.dll`, usermode stub, bdll, adll) found **zero** occurrences of ChaCha / Poly1305 / XChaCha strings or constants. AES mode strings are present in the agent DLL. AEAD family is AES; exact mode is open pending live trace. See doc 04 Part 4 and doc 06 for the crypto correction.
+
+- CRC coverage (historical): the `crc32` field is computed over the bytes that appear in `payload` on the wire. When `ENCRYPTED` is set that means the CRC covers the ciphertext **including the trailing 16-byte GCM tag** — not the plaintext. Verify CRC first, then decrypt. *[unverified against current corpus]*
 
 ---
 
-## Handshake
+## Handshake *[unverified against current corpus — carried over from prior community notes]*
 
 First few frames are unencrypted so both sides can agree on the session key.
 
@@ -57,7 +63,7 @@ bootCookie    u64
 
 ```
 sessionId        u8[16]       // GUID
-ephemeralKey     u8[32]       // AES-GCM session key (128/256-bit)
+ephemeralKey     u8[32]       // AES session key (128/256-bit)
 serverTime       u64
 ```
 
@@ -90,23 +96,23 @@ frame_capture_period_s   u16
 env_check_period_s       u16
 ```
 
-The `enabled_modules` bit-to-scanner mapping is **not fixed** — the backend rotates per-handler feature flags per session, and the bit order shifts with each driver build (see doc 04 Part 16). To recover the current mapping, cross-reference the dispatch table that the agent indexes with this bitmap against the handler offsets listed in docs 02 and 04. Do not hard-code bit numbers.
+The `enabled_modules` bit-to-scanner mapping is **not fixed** — the backend rotates per-handler feature flags per session, and the bit order shifts with each driver build. To recover the current mapping, cross-reference the dispatch table the agent indexes with this bitmap against the handler offsets listed in docs 02 and 04. Do not hard-code bit numbers.
 
-Handshake ends here — once `CONFIG` is applied the agent transitions to the steady-state loop. `REMOTE_MODULE_LOAD` is a server-push opcode that may arrive at any point during the session, not a handshake frame; see the deep-dive below the opcode table.
+Handshake ends here — once `CONFIG` is applied the agent transitions to the steady-state loop. `REMOTE_MODULE_LOAD` is modelled as a server-push opcode that may arrive at any point during the session, not a handshake frame; see the deep-dive below the opcode table.
 
 ---
 
-## Opcode table
+## Opcode table *[unverified against current corpus — carried over from prior community notes]*
 
-Numbers rotate per build — descriptions by behavior.
+Numbers rotate per build — descriptions by behavior. The procedure below is how to **anchor** these names to current-build integers from live trace; it is not a claim that the names themselves are byte-confirmed in the current build.
 
 ### Recovering current-build numbers
 
-The opcode space is a dense `switch` inside the agent's pipe-frame dispatcher. To anchor it for a given build:
+The opcode space is modelled as a dense `switch` inside the agent's pipe-frame dispatcher. To anchor it for a given build:
 
 1. Find the dispatch switch in the agent DLL (the function called immediately after frame CRC/decrypt, taking `opcode` as its selector).
 2. Anchor opcode `1` by setting a breakpoint on the `HELLO` handler — it is always the first frame the agent sends, so it is trivial to catch at session start and walk back to the switch arm.
-3. Once `HELLO` is anchored you can label the remaining arms by behavior (every other opcode in the agent → launcher column has a distinct handler: scan triggers, report serializers, keepalive, etc.).
+3. Once `HELLO` is anchored, label the remaining arms by behavior (every other opcode in the agent → launcher column has a distinct handler: scan triggers, report serializers, keepalive, etc.).
 4. For launcher → agent opcodes, hook `WELCOME` first (second frame on the wire) and work outward.
 
 Alternatively, dump a few sessions of plaintext pre-encryption frames and correlate payload shapes with the handler bodies.
@@ -125,7 +131,7 @@ Alternatively, dump a few sessions of plaintext pre-encryption frames and correl
 | `REPORT_CALLBACKS` | Competing kernel callbacks. |
 | `REPORT_SCREENSHOT` | Compressed captured frame (JPEG or AVIF). |
 | `REPORT_INPUT_STATS` | Binned mouse distributions. |
-| `REPORT_ENV_DRIFT` | Environment-fingerprint change observed. **(New in current.)** |
+| `REPORT_ENV_DRIFT` | Environment-fingerprint change observed. |
 | `PIPE_LOG` | Debug log. Usually debug builds only. |
 | `BAIL` | Fatal, closing connection. |
 
@@ -141,13 +147,13 @@ Alternatively, dump a few sessions of plaintext pre-encryption frames and correl
 | `REQUEST_SCREENSHOT` | Capture a frame now. |
 | `KICK` | Please close gracefully. |
 | `HARD_KILL` | Die now. |
-| `REMOTE_MODULE_LOAD` | Load a signed auxiliary scanner DLL from the module CDN. **(New in current.)** |
+| `REMOTE_MODULE_LOAD` | Load a signed auxiliary scanner DLL from the module CDN. |
 
 ---
 
-## `REMOTE_MODULE_LOAD` deep dive
+## `REMOTE_MODULE_LOAD` deep dive *[unverified against current corpus — carried over from prior community notes]*
 
-The interesting current-build opcode.
+Modelled as the interesting modern opcode. The signing/verification half of the model is anchored to what the corpus does prove about current crypto; the pipe-frame half is not.
 
 ### Why
 
@@ -155,21 +161,21 @@ Lets Epic deploy new detections without shipping a new EAC version. A new cheat 
 
 ### How
 
-1. Launcher receives (or has cached) a signed module blob from `modules-cdn.eac-prod.on.epicgames.com`.
-2. Launcher pushes it to the agent over the pipe via `REMOTE_MODULE_LOAD`.
-3. Agent verifies the **RSA** signature with a baked-in Epic pubkey (see the crypto correction in doc 06 — zero Ed25519 OIDs exist in any Nov 20 2026 binary; the driver carries 12 RSA pubkey OIDs).
+1. Launcher receives (or has cached) a signed module blob from a module CDN (host string *[unverified against current corpus]*).
+2. Launcher pushes it to the agent over the IPC channel via `REMOTE_MODULE_LOAD`.
+3. Agent verifies the **RSA** signature with a baked-in Epic pubkey. (**Byte-anchored:** cycle-2 crypto scan found 12 RSA pubkey OIDs in the driver and **zero** Ed25519 OIDs in any current binary — see doc 06 crypto correction.)
 4. Agent **manually maps** the module (not `LoadLibrary` — adding an unsigned-path-looking module to LDR would be hygiene-breakage and self-flag).
 5. Agent builds a minimal IAT via `GetProcAddress` internally.
 6. Agent calls the module's exported entrypoint with a pointer to an EAC-provided `scan context`.
 7. The scan module reports findings back via a callback in the context.
 8. Module stays resident for the session, unmapped at teardown.
 
-### How to capture
+### How to capture (for defensive / interop RE)
 
-Two routes:
+Two historical routes:
 
-- **Pipe tap.** Dump pipe frames from inside the game process. When you see a `REMOTE_MODULE_LOAD` frame, the payload is the raw signed DLL bytes.
-- **CDN tap.** mitmproxy on `modules-cdn.eac-prod.on.epicgames.com` after patching EAC's pin check per [08 — protection stack](08-protection-stack.md).
+- **IPC tap.** Observe frames in the agent's IPC dispatcher. In the current build, the byte-proven surface is IOCTL `0x22E043` against `\\.\EasyAntiCheat_EOS` (40-byte in/out record, METHOD_NEITHER) — a usermode→kernel channel, not a pipe. Whether `REMOTE_MODULE_LOAD`-shaped delivery exists on a separate pipe is unverified.
+- **CDN tap.** Observing the launcher's outbound TLS against the module CDN after resolving the pin-check — see [08 — protection stack](08-protection-stack.md).
 
 Capture every remote module every session. They accumulate — new detections get added, old ones get retired. Build a corpus; each module is a mini-RE project on its own.
 

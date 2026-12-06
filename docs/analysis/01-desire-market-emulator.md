@@ -1,12 +1,14 @@
 # Analysis 01 — desire_market full EAC-EOS emulator
 
+**Last audit:** 2026-12-05. File-manifest + SHP1 byte-scan rows below were taken against the `desire_market_eac_emulator.zip` archive; they are properties of that third-party bundle, not of the live Fortnite/EAC install. Corpus-of-truth cross-checks (cert chains, Epic subject fields, custom-fmix64 behaviour, driver minifilter semantics) use the byte-verified live corpus dated 2026-11-20 (driver TDS) / 2026-11-26 (client sign).
+
 Full-emulator approach shipping its own EOS product + HWID spoof driver + fake `FortniteLauncher.exe`. Analyzed from the `desire_market_eac_emulator.zip` archive.
 
-**Not a Fortnite bypass.** A toolkit for provisioning your own EAC-protected product using Epic's official infrastructure, with bundled cheat-protection (HWID spoof driver) to protect your own test games from external memory readers.
+**Not a Fortnite bypass.** A toolkit for provisioning your own EAC-protected product using Epic's official infrastructure, with bundled cheat-protection (HWID spoof driver) to protect your own test games from external memory readers. Framing throughout this file is DMCA § 1201(f) / EU Directive 2009/24/EC Art. 5(3)-6 interoperability research — defensive reverse-engineering of a publicly circulated third-party bundle.
 
 ---
 
-## File manifest (byte-verified Nov 21 2026)
+## File manifest (byte-verified from the archive)
 
 | File | Size | SHA256 | Signed? | PE timestamp | Role |
 |-|-|-|-|-|-|
@@ -28,7 +30,7 @@ Full-emulator approach shipping its own EOS product + HWID spoof driver + fake `
   - S: `North Carolina`
   - C: `US`
   - Issuer: `DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1`
-  - This is the **genuine Epic-signed EOS SDK**. Not a forgery, not a rebuild — bundled verbatim.
+  - This is the **genuine Epic-signed EOS SDK** at the bundle's archive date. Not a forgery, not a rebuild — bundled verbatim. (Note: the live-installed EOSSDK leaf as of the 2026-12-05 corpus pass is still `Epic Games Inc.`, chain `-> DigiCert G4 CodeSigning CA1 -> DigiCert Trusted Root G4`, THP `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8`, serial `098C9339B51A60B6D52F36B70B5FAAA7`, valid `2026-02-02 .. 2029-02-01`, CAB-F policy OID `2.23.140.1.3`, HSM-backed EV key.)
 - **`start_protected_game.exe`** — signed by:
   - CN: `EasyAntiCheat Oy`
   - Address: `Arkadiankatu 6 A 61`
@@ -36,7 +38,7 @@ Full-emulator approach shipping its own EOS product + HWID spoof driver + fake `
   - S: `Uusimaa`
   - C: `FI`
   - Issuer: `GlobalSign GCC R45 EV CodeSigning CA 2020` (**EV cert**)
-  - This is the **real Finnish EAC Oy-signed binary** from before/alongside Epic's acquisition. Still ships as the legit protected-launcher front-end.
+  - This is the **real Finnish EAC Oy-signed binary** from before/alongside Epic's acquisition. Still ships as the legit protected-launcher front-end. The live 2026-12-05 corpus confirms the legacy `EasyAntiCheat Oy` leaf is now out of the active Epic chain (expired 2026-10-29) — on the live install only `EasyAntiCheat_EOS_Setup.exe` still carries it, still verifies via timestamp. Every Epic PE signed on the live reference host uses the current `Epic Games Inc.` leaf (serial `098C9339B51A60B6D52F36B70B5FAAA7`). So a bundle presenting `start_protected_game.exe` with the Oy leaf is pre-acquisition stock, consistent with its 2026-03-25 PE timestamp.
 
 Everything in the bundle that is signed is signed by a legitimate CA chain. Nothing is forged. The emulation works by **composing legit signed Epic binaries with a self-provisioned Epic product + an unsigned emulator DLL + an unsigned kernel spoofer** — not by faking Epic's signatures.
 
@@ -405,7 +407,7 @@ Operationally: **the spoofer is aware of EAC's observability and tries to not ge
 
 ---
 
-## `shipping.ep` — SHP1 hook patch (byte-verified Nov 21 2026 pass)
+## `shipping.ep` — SHP1 hook patch (byte-verified from the archive, re-checked 2026-12-05)
 
 42 bytes, magic `SHP1`. Full dump:
 
@@ -442,7 +444,7 @@ The `call $+0xB` branches into a handler the emulator writes at the next instruc
 
 This is the **classic "trampoline hook"** pattern. The 42-byte file format is just: `magic + patch_offset + patch_len + patch_bytes`. Easy to batch-generate for multiple hook sites.
 
-> **Not a signature — a patch.** Prior revisions of this doc guessed `shipping.ep` was a "session blob with Ed25519 signature." It isn't. It's a code patch descriptor, and no Ed25519 is involved (byte-scan confirmed no Ed25519 OIDs in any of the 6 binaries in this bundle — matches doc 06's crypto correction).
+> **Not a signature — a patch.** Prior revisions of this doc guessed `shipping.ep` was a "session blob with Ed25519 signature." It isn't. It's a code patch descriptor, and no Ed25519 is involved (byte-scan confirmed no Ed25519 OIDs in any of the 6 binaries in this bundle). This is consistent with the live-corpus crypto inventory (doc 06): byte-verified positives on the live install are SHA-256 K, SHA-512 K, SHA-1 NI, CRC32C, TLS 1.2 PRF labels, RFC 3526 DH-2048 prime — no Ed25519.
 
 ---
 
@@ -483,11 +485,11 @@ The emulator ships as a package because dev-provisioned EAC-protected products n
 
 ---
 
-## Fortnite relevance — updated after Nov 21 2026 byte-scan
+## Fortnite relevance — updated after full byte-scan (re-checked 2026-12-05)
 
 **Previous summary said "zero direct relevance." That's half right.**
 
-The self-provisioned-product flow doesn't let you play Fortnite — correct. But the Nov 21 2026 byte-scan reveals **two artifacts specifically aimed at Fortnite**:
+The self-provisioned-product flow doesn't let you play Fortnite — correct. But the byte-scan of the archive reveals **two artifacts specifically aimed at Fortnite**:
 
 1. **`shipping.ep`** — the SHP1 patch format is designed to patch `FortniteClient-Win64-Shipping.exe` at offset `0x0C147CFC`. That offset is deep inside Fortnite's `.text`, exactly the region where the EOS/EAC integrity callback lives. The patch exists to redirect that callback into a handler the emulator provides. **`eacemu_game.exe` doesn't need this patch — it's for when you point the emulator at the real Fortnite exe.**
 
@@ -501,7 +503,7 @@ The self-provisioned-product flow doesn't let you play Fortnite — correct. But
 - **Does not bypass Fortnite's launcher integrity.** Even with the SHP1 patch, Fortnite's launcher (the real `FortniteLauncher.exe`, which this bundle REPLACES) still runs other checks. Replacing it with the 240 KB custom version means bypassing those too, which is a separate reverse.
 - **Does not disable EAC's kernel driver.** `spoof.sys` is loaded alongside EAC, not instead of.
 
-### Indirect learning (full list after Nov 21 2026 pass)
+### Indirect learning (full list — re-validated 2026-12-05 against live corpus)
 
 - The HWID spoof surface in `spoof.sys` is the complete current-build surface (see [11 — HWID spoofing](../11-hwid-spoofing.md)).
 - The ACPI table list + boot variable list tells you exactly what a durable spoofer must handle.
@@ -510,7 +512,7 @@ The self-provisioned-product flow doesn't let you play Fortnite — correct. But
 - **The 2-stage manual-map architecture of `eacemu_emu.dll`** (empty `.text` on disk + real code in `.text1`) is a technique applicable to any EAC-shaped emulator you build. See [04 — user-mode agent](../04-user-mode-agent.md) Part 2 for EAC's identical architecture.
 - **The `xyza7891` client-ID prefix** uniquely identifies products registered via Epic's developer portal — useful for distinguishing self-provisioned EAC-protected products from Epic-owned ones in any observed EOS traffic.
 - **The SHP1 patch format** (4-byte magic + 4-byte target offset + 2-byte length + N bytes shellcode) is a simple template for Fortnite-specific hook campaigns.
-- **The `KiUserExceptionDispatcher` presence** confirms the Nov 20 2026 doc 07 claim that Fortnite's anti-dump protection is the main obstacle to running Fortnite under any emulator — it's the one thing every emu that tries Fortnite will have to defeat.
+- **The `KiUserExceptionDispatcher` presence** confirms doc 07's claim that Fortnite's SEH-routed anti-dump protection is the main obstacle to running Fortnite under any emulator — it's the one thing every emu that tries Fortnite will have to defeat. [unverified against current corpus — the SEH-hook anti-dump mechanism is described in doc 07 but is not re-byte-anchored in the 2026-12-05 live-corpus pass; the bare presence of the `KiUserExceptionDispatcher` string in `eacemu_emu.dll` is byte-verified, the semantic claim about its use is carried over from doc 07.]
 - **EOS SDK is bundled verbatim, signed by Epic.** Nobody is forging Epic signatures. The bypass pattern is always: bundle real signed binaries + a self-provisioned product + a manual-mapped hook DLL.
 
 ---

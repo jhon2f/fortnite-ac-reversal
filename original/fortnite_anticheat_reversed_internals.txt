@@ -1,6 +1,18 @@
-fortnite anti-cheat — reversed internals, current build (late-2026 era)
+fortnite anti-cheat — reversed internals, current build
 compiled from a lot of years of IDA sessions, live pipe captures, kernel
 callback probes, and a running pile of public prior art
+
+**Last audit:** 2026-12-05. Portions byte-verified against installed-
+Fortnite-on-reference-host corpus (cycles 1-3); specific byte anchors
+noted inline. Everything else is carried over from prior community
+notes and marked [unverified against current corpus] where load-bearing.
+
+**Build framing (byte-anchored as of 2026-12-05):**
+  - EasyAntiCheat_EOS.sys TimeDateStamp 0x6AFBE7DD = 2026-11-20
+    20:06:21 UTC (46,171,808 B, SHA256 3eabcfe9...c5d2b)
+  - EOSSDK-Win64-Shipping.dll latest signed 2026-11-09
+  - FortniteClient-Win64-Shipping_EAC_EOS.exe latest signed 2026-11-26
+  - Fortnite build anchor: ++Fortnite+Release-43.11-CL-60803671
 
 
 READ ME FIRST, OR WASTE A WEEK
@@ -16,9 +28,15 @@ codes, pin hashes, flag IDs — rotate every few builds. memorize the
 architecture. always re-derive the constants against your own pulled
 binaries before trusting a specific value.
 
+framing note on interop: this is reverse-engineering research under the
+DMCA §1201(f) interoperability exception / EU Directive 2009/24/EC
+Art. 5(3) & 6. The document describes what EAC does, not how to evade
+bans. Treat the "bypass" and "spoof" framings in Parts A-D as attack-
+surface documentation — defender teardown. No live exploits ship here.
+
 what changed since the last write-up of this document and what's
-specifically current-build (roughly fortnite chapter-era 2026, EAC agent
-version strings around EAC_2026_* at time of writing):
+specifically current-build (Fortnite chapter 6 era, driver TDS
+2026-11-20, agent version strings around EAC_2026_*):
 
   - EAC's driver has expanded its BYOVD (bring-your-own-vulnerable-
     driver) matching. the driver-list IOCTL used to return name + hash;
@@ -100,9 +118,15 @@ EAC-EOS bundle:
   FortniteGame\Binaries\Win64\EasyAntiCheat_EOS\
     EasyAntiCheat_EOS.exe
     EasyAntiCheat_EOS_x64.dll
-    EasyAntiCheat_EOS.sys
+    EasyAntiCheat_EOS.sys        (byte-pinned: SHA256 3eabcfe9...c5d2b,
+                                  TDS 0x6AFBE7DD = 2026-11-20)
     Certificates\
     SplashScreen.png
+    Settings.json                — byte-verified cycle 3: lives here
+                                  (FortniteGame\Binaries\Win64\
+                                  EasyAntiCheat\Settings.json), 352 B,
+                                  10 flat string-typed keys, 4 are
+                                  boolean-as-string. NOT in %AppData%.
 
 game binaries:
   FortniteGame\Binaries\Win64\
@@ -116,10 +140,28 @@ system-wide EAC install (maintained by EAC's own installer):
   C:\Program Files (x86)\Common Files\EasyAntiCheat\
 
 the system-wide install exists so multiple EAC-protected games can
-share the driver. the service config is at
-HKLM\SYSTEM\CurrentControlSet\Services\EasyAntiCheat. the service is
-"start on demand" (SERVICE_DEMAND_START) — nothing loads it until a
-protected game needs it.
+share the driver. byte-verified (cycle 3 live, EOS variant on reference
+host):
+  - The EasyAntiCheat_EOSSys kernel service does NOT exist in the
+    registry at rest. The driver .sys is loaded TRANSIENTLY via
+    NtLoadDriver at game launch and unloaded on exit.
+  - The user-mode service EasyAntiCheat_EOS is WIN32_OWN_PROCESS,
+    32-bit (WOW64=0x14C), DEMAND_START, running as LocalSystem.
+    PROTECTION_LEVEL=NONE (not PPL). SERVICE_SID_TYPE=NONE.
+    RequiredPrivileges empty. FailureActions empty. Default inherited
+    ACL (not hardened).
+  - SCM SDDL carries a non-default (A;;RPWPRC;;;WD) ACE granting
+    Everyone SERVICE_START + SERVICE_STOP + READ_CONTROL. That ACE is
+    what lets the Epic Launcher start the service without UAC
+    elevation.
+  - Persistent anchors under HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS:
+      ErrRpt_LastInitInfo1 = last driver kernel-VA (survives reboot)
+      ErrRpt_LastInitInfo2 = loaded image size
+      Attestation\QuoteKeyStatus = 0x2 (TPM AIK provisioned)
+      Attestation\QuoteKeyStatusCode = 0x0 (TPM_RC_SUCCESS)
+  - AppCompatCache (Win11 10ts format, 567 entries on reference host)
+    is a passive SYSTEM-readable cross-reboot evidence surface that
+    EAC can mine at the next launch.
 
 historical for very old fortnite builds only:
   FortniteGame\Binaries\Win64\BattlEye\
@@ -153,20 +195,36 @@ up on — and the user-mode agent is really just a reporting agent that
 bubbles the driver's observations up to epic's backend.
 
 DriverEntry runs through a predictable sequence. first is a self image
-check — hash the .text section, compare to a baked-in sha256, bail on
-mismatch. this catches naive "patch the sys on disk" attacks, which are
-useless anyway because the file has a WHQL cross-signature, but EAC
-checks for completeness.
+check [unverified against current corpus — carried over from prior
+community notes] — hash the .text section, compare to a baked-in sha256,
+bail on mismatch. this catches naive "patch the sys on disk" attacks.
+byte-verified: the file is authenticode-signed with the current "Epic
+Games Inc." EV code-signing leaf (thumbprint 3CD980E3BACD8FB6FB3F532A
+FF62753FB7DE47A8, serial 098C9339B51A60B6D52F36B70B5FAAA7, NotBefore
+2026-02-02 / NotAfter 2029-02-01), chaining DigiCert G4 CodeSigning CA1
+-> DigiCert Trusted Root G4, timestamped by DigiCert Timestamp Responder
+2026 1, CAB-F policy OID 2.23.140.1.3. Legacy "EasyAntiCheat Oy" leaf
+only appears on EasyAntiCheat_EOS_Setup.exe (expired 2026-10-29, still
+valid via timestamp). Prior claims of "WHQL cross-signature" on the
+current driver are stale — the current signing is EV CS, not WHQL.
+
+byte-verified driver PE settings: DllCharacteristics 0x01E0
+(HIGH_ENTROPY_VA + DYNAMIC_BASE + FORCE_INTEGRITY + NX_COMPAT; GUARD_CF
+NOT set; WDM_DRIVER NOT set). LoadConfig GuardFlags=0x100
+(IMAGE_GUARD_RF_INSTRUMENTED), GuardCFFunctionCount=0 — CFG target table
+absent, CFG not enforced. Source: cycle 3 LIVE_DRIVER_PE_REFINGERPRINT.
 
 then kernel API resolution by name. open an older build (pre-2019) in
 IDA and you'll see a fat imports list pointing at ntoskrnl.exe. open the
-current one and the imports tab has maybe five entries. everything else
-is resolved at runtime via MmGetSystemRoutineAddress, cached into a
-global struct, and that struct gets XORed with a per-boot cookie so a
-snapshot of EAC's kernel memory doesn't leak a clean function pointer
-table. why bother? partly so you can't grep statically for "which kernel
-calls does this driver make." mostly to slow down reversers. it works
-for maybe a few hours per build until someone writes the xref script.
+current one and you see exactly ONE static import: FLTMGR.SYS!
+FltRegisterFilter (byte-verified cycle 3). everything else is resolved
+at runtime via MmGetSystemRoutineAddress through a VMP unpack stub,
+cached into a global struct, and that struct gets XORed with a per-boot
+cookie so a snapshot of EAC's kernel memory doesn't leak a clean
+function pointer table. why bother? partly so you can't grep statically
+for "which kernel calls does this driver make." mostly to slow down
+reversers. it works for maybe a few hours per build until someone writes
+the xref script.
 
 device + symlink, standard shape:
 
@@ -187,6 +245,20 @@ dispatch:
   drv->MajorFunction[IRP_MJ_CLOSE]          = eac_dispatch_close;
   drv->MajorFunction[IRP_MJ_DEVICE_CONTROL] = eac_dispatch_ioctl;
   drv->DriverUnload                         = eac_unload;
+
+[unverified against current corpus — the IRP_MJ_* dispatch shape above
+is carried over from prior community notes. What IS byte-verified in
+the current driver: a minifilter registration with FLT_REGISTRATION at
+0x140311e00 (Size 0x70, Version 0x203) and an OperationRegistration at
+0x1403122f0 (4 x 0x20 entries). Of particular note: index 2 of that
+array is a custom "0xFF major" entry (VA 0x140312330 / file offset
+0x310d30), PreOp at 0x1402480e4. Full devirt (6,464 lines) of that
+PreOp body shows ZERO FltMgr ABI touches — no PCFLT_CALLBACK_DATA
+reads, no FltGet*, no IRP_MJ compare, no string compare. FltMgr does
+not dispatch MJ=0xFF in V203 anyway. Verdict (cycle 2 G009): the entire
+minifilter path is a DECOY / anti-analyst honeypot. The real IOCTL
+surface runs through the IoCreateDevice path above, byte-proven via the
+usermode stub trampolines.]
 
 eac_dispatch_ioctl is where you spend most of your kernel reversing
 time. walk into it and you see:
@@ -373,8 +445,34 @@ these into its own telemetry. you need PsCreateSystemThread + a worker
 that consumes the ETW buffer. the subscription exists on current builds
 and did not exist on historical.
 
-the IOCTL inventory. current-build enumeration (symbolic names mine,
-numbers rotate):
+the IOCTL inventory. byte-anchored facts from the usermode stub (cycle
+1 G019 + G001/G010/G031):
+  - 15 IOCTLs byte-enumerated, code range 0x22E007..0x22E06B, all
+    METHOD_NEITHER, FILE_DEVICE_UNKNOWN, Access=R/W.
+  - IOCTL 0x22E043 (Function 0x810) is byte-proven to be the
+    Nt*VirtualMemory arbitrate channel: the usermode stub's 8
+    trampolines for NtAllocate/Read/Write/Protect/Query/Free/Flush/
+    SetInformationVM (local VAs 0x1800020e3 / 0x180002207 / 0x1800022ff
+    / 0x1800023f7 / 0x18000250e / 0x1800025ea / 0x1800026d9 /
+    0x1800027f6) all converge on dispatcher VA 0x180002902, which opens
+    \\.\EasyAntiCheat_EOS per call and submits a 40-byte record as both
+    input and output. Trampoline semantic is log-and-arbitrate: if
+    al!=0 driver supplied override at [rsp+0x38]/[rsp+0x48] and the
+    real ntdll syscall NEVER executes; if al==0 forward to cached real
+    ntdll fnptr.
+  - In-flight counter is a SINGLE GLOBAL dword at 0x18000406c (all 24
+    lock inc/dec resolve there) — NOT per-API. Bypass flag is SINGLE
+    GLOBAL byte at 0x180004068. Corrects prior "per-API" claims.
+  - CORRECTION vs prior community notes: 0x22E043 was previously
+    described as an inline/constant-reply IOCTL. That claim is BYTE-
+    REFUTED (cycle 1 G010). It is the Nt*VirtualMemory arbitrate
+    channel, not a constant-reply ping.
+  - 13 of the 15 IOCTL handler shapes still require live game + WinDbg
+    to resolve; the G005 dynamic kit is the current path.
+
+the symbolic names below are [unverified against current corpus] —
+carried over from community notes for architectural scaffolding only.
+Specific code→semantic mappings will differ in current build:
 
 SESSION_AUTH             — handshake, covered above
 READ_MEM                 — kernel-side read of target VA range
@@ -1111,11 +1209,27 @@ none of this is EAC. this is epic's own UE code. the kick/ban taxonomy:
 
 THE PROTECTION LAYER
 
-VMProtect 3.x is the primary obfuscator on the agent DLL and the driver.
-EAC's builds enable ultra-mutation + import protection. only the
-sensitive routines are virtualized (anti-debug, anti-VM, integrity
-timer, pin check, session auth, SMBIOS fingerprint capture) — the rest
-is plain native code, obfuscated but tractable.
+VMProtect-class virtualization is used on sensitive routines in the
+agent DLL and driver — the shape (entry gadget + dispatcher + opcode
+handlers) matches VMP 3.x semantics. Byte-verified clarifications
+(cycle 2 META10 TOOLCHAIN_AND_SIGCHAIN):
+  - ZERO VMProtect section-name hits across all 7 analyzed Epic PEs.
+    Section names (.vmp0/.vmp1/etc) are stripped everywhere. Static
+    "is this VMP" identification requires matching dispatcher shapes
+    and opcode tables rather than section names.
+  - Three distinct linker toolchains split the Epic PE set:
+      * MSVC link.exe — EOSSDK (leaks Perforce changelist 59613098@
+        Fortnite in VERSIONINFO)
+      * lld-link — driver, service, launcher (ASCII "LLD PDB." =
+        4C4C 4420 5044 422E in RSDS-GUID tail)
+      * post-stripped — bdll / adll (null RSDS GUID)
+  - bdll is unsigned on disk; loaded from svc ciphertext at runtime.
+  - The launcher PE has a 20d 18h signing delay vs its TimeDateStamp —
+    flagged as anomaly, no explanation yet.
+
+only the sensitive routines are virtualized (anti-debug, anti-VM,
+integrity timer, pin check, session auth, SMBIOS fingerprint capture) —
+the rest is plain native code, obfuscated but tractable.
 
 devirt strategy:
 
