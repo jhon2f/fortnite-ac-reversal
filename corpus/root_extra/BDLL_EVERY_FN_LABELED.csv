@@ -1,0 +1,2895 @@
+va,size,insns,callers,primary_auto_label,confirmed_inherited_from,confirmed_semantic_name
+0x180001000,242,58,0,unlabeled,,
+0x1800010f2,243,60,0,unlabeled,,
+0x1800011e6,126,29,0,unlabeled,,
+0x180001264,114,26,0,unlabeled,,
+0x180001342,371,91,0,unlabeled,,
+0x1800014b6,294,63,0,unlabeled,,
+0x1800015dc,570,130,0,dispatch-table,,
+0x180001816,273,64,0,unlabeled,,
+0x180001928,3672,769,0,dispatch-table,,
+0x180002780,532,129,0,unlabeled,,
+0x180002994,366,85,0,unlabeled,,
+0x180002b02,871,188,0,dispatch-table,,
+0x180002e6a,9750,1871,0,orchestrator,0x1800a25a2,Mega-orchestrator / module-manager (13 KB; 29 direct + 56 indirect calls)
+0x180005480,651,165,0,unlabeled,,
+0x18000570b,271,64,4,unlabeled,,
+0x18000581a,534,134,0,unlabeled,,
+0x180005a30,234,70,0,unlabeled,,
+0x180005b1a,157,48,0,unlabeled,,
+0x180005bb8,291,80,0,unlabeled,,
+0x180005cdc,186,48,0,unlabeled,,
+0x180005d96,328,87,0,unlabeled,,
+0x180005ede,828,188,0,dispatch-table,,
+0x18000621a,749,170,0,dispatch-table,,
+0x180006508,380,97,0,unlabeled,,
+0x180006684,161,46,0,unlabeled,,
+0x180006726,632,163,0,dispatch-table,,
+0x180006a24,362,83,0,unlabeled,,
+0x180006b8e,159,41,0,unlabeled,,
+0x180006c2d,449,108,0,unlabeled,,
+0x180006dee,646,160,0,unlabeled,,
+0x180007074,2029,424,0,dispatch-table,,
+0x180007862,955,223,0,unlabeled,,
+0x180007c1e,824,206,0,unlabeled,,
+0x180007f60,797,171,0,unlabeled,,
+0x1800082a1,416,97,0,unlabeled,,
+0x1800084c1,322,71,0,unlabeled,,
+0x180008604,1770,374,0,dispatch-table,,
+0x180008cee,711,163,0,unlabeled,,
+0x180008fb6,677,159,0,unlabeled,,
+0x18000925c,522,126,0,unlabeled,,
+0x180009466,1193,289,0,dispatch-table,,
+0x180009b8a,778,203,0,unlabeled,,
+0x18000a230,555,129,0,unlabeled,,
+0x18000a45b,208,56,0,unlabeled,,
+0x18000a52b,273,74,0,unlabeled,,
+0x18000a63c,666,151,0,dispatch-table,,
+0x18000a8d6,279,72,0,unlabeled,,
+0x18000a9f2,1214,270,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x18000aeb0,252,67,0,unlabeled,,
+0x18000afac,532,129,0,unlabeled,,
+0x18000b1c0,472,121,0,unlabeled,,
+0x18000b398,205,61,0,unlabeled,,
+0x18000b466,245,69,0,unlabeled,,
+0x18000b55c,414,92,1,unlabeled,,
+0x18000b6fa,1005,201,0,unlabeled,,
+0x18000bae8,529,129,0,unlabeled,,
+0x18000bcfa,5672,1771,0,large-unlabeled,0x18000bcfa,SHA-1 block compression with CPUID feature probe (inline-obf header)
+0x18000d322,703,162,0,sha-primitive,0x18000d322,SHA-1 hardware-accelerated compression (SHA-NI)
+0x18000d5e2,593,143,0,unlabeled,,
+0x18000d833,398,100,0,unlabeled,,
+0x18000d9c2,364,98,0,unlabeled,,
+0x18000db2e,485,126,0,unlabeled,,
+0x18000dd14,311,68,0,unlabeled,,
+0x18000de4b,1902,434,2,dispatch-table,0x18006ece6,Multi-callback inline-obf state machine (8 hashed callbacks)
+0x18000e5ba,441,114,0,unlabeled,,
+0x18000e774,459,118,0,unlabeled,,
+0x18000e940,272,68,0,unlabeled,,
+0x18000ea50,586,144,0,unlabeled,,
+0x18000ec9a,957,222,0,dispatch-table,,
+0x18000f058,512,126,0,unlabeled,,
+0x18000f258,460,109,0,unlabeled,,
+0x18000f424,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x18000f4da,114,26,0,unlabeled,,
+0x18000f54c,1200,267,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x18000fb76,203,55,0,unlabeled,0x180084320,inline-obf leaf (pure compute; no calls)
+0x18000fc42,227,58,0,unlabeled,0x180084320,inline-obf leaf (pure compute; no calls)
+0x18000fd26,1428,298,0,dispatch-table,,
+0x1800102ba,387,99,2,unlabeled,,
+0x18001043e,380,90,0,unlabeled,,
+0x1800105ba,1635,371,0,dispatch-table,,
+0x180010c1e,622,157,0,unlabeled,,
+0x180010e8c,230,62,0,unlabeled,,
+0x180010f72,273,64,0,unlabeled,,
+0x180011084,408,103,0,unlabeled,,
+0x18001121c,583,139,0,unlabeled,,
+0x180011463,572,115,0,unlabeled,,
+0x180011712,205,51,0,unlabeled,,
+0x1800117e0,416,98,5,unlabeled,,
+0x180011980,241,59,0,unlabeled,,
+0x180011a72,765,184,2,unlabeled,,
+0x180011d70,467,108,0,unlabeled,,
+0x180011f44,203,53,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x180012010,928,227,0,unlabeled,,
+0x1800123b0,380,97,0,unlabeled,,
+0x18001252c,786,186,0,unlabeled,,
+0x18001283e,4177,803,0,dispatch-table,0x1800a25a2,Mega-orchestrator / module-manager (13 KB; 29 direct + 56 indirect calls)
+0x180013eca,266,62,2,unlabeled,,
+0x1800140f6,656,161,0,unlabeled,,
+0x180014386,217,58,0,unlabeled,,
+0x18001445f,511,128,0,unlabeled,,
+0x18001465e,211,59,0,unlabeled,,
+0x180014731,471,112,0,unlabeled,,
+0x180014908,387,88,0,unlabeled,,
+0x180014a8b,409,89,0,unlabeled,,
+0x180014c24,440,103,0,unlabeled,,
+0x180014ddc,981,234,0,dispatch-table,,
+0x1800151b1,65,27,0,unlabeled,0x18013d760,XMM-save thunk around single indirect call (context table dispatch)
+0x1800151f6,433,101,0,unlabeled,,
+0x1800153a8,410,110,0,unlabeled,,
+0x180015542,734,177,0,unlabeled,,
+0x180015820,884,204,0,unlabeled,,
+0x180015b94,647,155,0,unlabeled,,
+0x180015e1c,145,41,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x180015eae,316,72,0,unlabeled,,
+0x180015fea,5028,1011,0,orchestrator,,
+0x18001738e,300,69,0,unlabeled,,
+0x1800174ba,682,152,0,dispatch-table,,
+0x1800177ae,203,49,0,unlabeled,,
+0x18001787a,316,73,0,unlabeled,,
+0x1800179b6,313,72,0,unlabeled,,
+0x180017af8,232,54,0,unlabeled,,
+0x180017be0,1387,285,0,dispatch-table,,
+0x18001814c,373,90,0,unlabeled,,
+0x1800182c2,564,131,0,dispatch-table,,
+0x1800184f6,483,118,0,unlabeled,,
+0x1800186da,289,62,0,unlabeled,,
+0x1800187fc,344,80,0,unlabeled,,
+0x180018954,320,74,0,unlabeled,,
+0x180018a94,383,97,0,unlabeled,,
+0x180018c14,266,62,0,unlabeled,,
+0x180018d1e,470,109,0,unlabeled,,
+0x180018ef4,273,64,0,unlabeled,,
+0x180019006,266,62,0,unlabeled,,
+0x180019110,934,208,0,dispatch-table,,
+0x1800194b6,230,62,0,unlabeled,,
+0x18001959c,230,62,0,unlabeled,,
+0x180019682,992,235,0,dispatch-table,,
+0x180019a62,478,121,0,unlabeled,,
+0x180019c40,657,173,0,unlabeled,,
+0x180019ed2,142,34,0,unlabeled,,
+0x180019fd4,1559,430,0,dispatch-table,,
+0x18001a5eb,277,79,0,unlabeled,,
+0x18001a700,315,85,0,unlabeled,,
+0x18001a83b,297,65,0,unlabeled,,
+0x18001a9f0,1035,215,0,unlabeled,,
+0x18001adfb,520,120,0,unlabeled,,
+0x18001b003,640,149,0,unlabeled,,
+0x18001b283,558,130,0,unlabeled,,
+0x18001b532,1231,277,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x18001ba02,543,137,0,unlabeled,,
+0x18001bc22,387,97,1,unlabeled,,
+0x18001bda6,266,62,0,unlabeled,,
+0x18001beb0,276,65,1,unlabeled,,
+0x18001bfc4,256,68,1,unlabeled,,
+0x18001c0c4,399,91,0,unlabeled,,
+0x18001c254,415,101,0,unlabeled,,
+0x18001c3f4,690,165,0,unlabeled,,
+0x18001c6a6,798,192,0,unlabeled,,
+0x18001c9c4,335,81,0,unlabeled,,
+0x18001cb14,166,46,0,unlabeled,,
+0x18001cc24,470,114,0,unlabeled,,
+0x18001cdfa,265,66,0,unlabeled,,
+0x18001cf04,2173,475,0,dispatch-table,,
+0x18001d782,266,62,0,unlabeled,,
+0x18001d88c,202,60,0,unlabeled,,
+0x18001dc1c,52,20,0,unlabeled,,
+0x18001dc50,1852,355,2,unlabeled,,
+0x18001e3c0,266,68,0,unlabeled,,
+0x18001e4ca,1514,372,0,unlabeled,0x18001e4ca,Inline-obf hash-resolved API wrapper (M; 2 resolved calls + memcpy)
+0x18001eab4,403,99,0,unlabeled,,
+0x18001ec48,1426,289,0,dispatch-table,,
+0x18001f1da,272,69,0,unlabeled,,
+0x18001f2ea,375,85,0,unlabeled,,
+0x18001f468,432,97,0,unlabeled,,
+0x18001fd7c,56,22,0,unlabeled,,
+0x18001fdb4,415,101,0,unlabeled,,
+0x1800215d4,479,121,0,unlabeled,,
+0x1800221b2,795,191,0,unlabeled,,
+0x1800224ce,324,84,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x180022612,244,56,0,unlabeled,,
+0x180022706,440,100,0,unlabeled,,
+0x180024c40,397,87,0,unlabeled,,
+0x180024dce,550,140,0,unlabeled,,
+0x180024ff4,1769,433,0,dispatch-table,,
+0x1800256de,299,75,0,unlabeled,,
+0x18002580a,666,163,0,unlabeled,,
+0x180025aa4,415,101,0,unlabeled,,
+0x180025c43,293,83,0,unlabeled,,
+0x180025da8,254,64,0,unlabeled,0x180084320,inline-obf leaf (pure compute; no calls)
+0x180025ea6,1057,238,0,unlabeled,,
+0x1800262c8,282,70,0,unlabeled,,
+0x1800263e2,431,104,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x180026592,327,72,0,unlabeled,,
+0x18002701c,1388,291,0,dispatch-table,,
+0x18002b0b3,418,99,0,unlabeled,,
+0x18002d43e,553,124,0,dispatch-table,,
+0x18002d668,243,58,0,unlabeled,,
+0x18002d75c,75,19,0,small-unknown,,
+0x18002d7a8,160,41,0,unlabeled,,
+0x18002d848,2379,458,0,dispatch-table,,
+0x18002e194,1480,331,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18002e7e4,1325,333,0,dispatch-table,,
+0x18002ed54,583,125,0,dispatch-table,,
+0x18002ef9c,389,99,1,unlabeled,,
+0x18002f122,600,143,0,dispatch-table,,
+0x18002f422,633,154,0,dispatch-table,,
+0x18002f69b,233,59,0,unlabeled,,
+0x18002f784,346,87,0,unlabeled,,
+0x1800311bc,1049,276,0,unlabeled,,
+0x1800315d5,244,65,0,unlabeled,,
+0x1800316ca,366,85,0,unlabeled,,
+0x180031870,247,71,0,unlabeled,,
+0x180031968,1172,270,0,dispatch-table,,
+0x180031dfc,1131,275,0,dispatch-table,,
+0x180032268,414,95,0,unlabeled,,
+0x180032406,313,72,0,unlabeled,,
+0x180032540,570,138,0,dispatch-table,,
+0x180032812,605,145,0,unlabeled,,
+0x180032a70,310,79,0,unlabeled,,
+0x180032ba6,261,68,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x180032cab,5934,1391,0,large-unlabeled,,
+0x1800343d9,463,122,0,unlabeled,,
+0x1800345a8,783,238,0,unlabeled,,
+0x1800348b7,419,93,1,unlabeled,,
+0x180034a7a,243,58,0,unlabeled,,
+0x180034f62,535,106,0,dispatch-table,,
+0x180035c00,288,76,0,unlabeled,,
+0x1800362be,1220,273,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x180036782,485,125,0,unlabeled,,
+0x180036fa0,682,141,0,unlabeled,,
+0x180037250,1536,325,0,dispatch-table,,
+0x180037860,1690,356,0,dispatch-table,,
+0x180037f00,1823,375,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180038620,301,63,0,unlabeled,,
+0x180039796,133,30,0,unlabeled,,
+0x180039820,2143,453,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18003a712,127,30,0,unlabeled,,
+0x18003a79a,269,79,0,unlabeled,,
+0x18003a8a8,422,101,0,unlabeled,,
+0x18003b488,394,86,0,unlabeled,,
+0x18003b612,363,80,0,unlabeled,,
+0x18003b77e,359,80,1,unlabeled,,
+0x18003b8e6,131,32,0,unlabeled,,
+0x18003b9d6,565,129,0,dispatch-table,,
+0x18003bc0c,460,109,0,unlabeled,,
+0x18003bdd8,452,96,0,unlabeled,,
+0x18003bf9c,725,175,0,dispatch-table,,
+0x18003c272,351,91,0,unlabeled,,
+0x18003c3d2,266,62,0,unlabeled,,
+0x18003c4dc,351,91,0,unlabeled,,
+0x18003c63c,360,91,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x18003c7a4,224,58,0,unlabeled,,
+0x18003c884,264,65,0,unlabeled,,
+0x18003c98c,358,86,0,unlabeled,,
+0x18003caf2,367,95,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x18003cc62,322,79,0,unlabeled,,
+0x18003cda4,224,58,0,unlabeled,,
+0x18003ce84,242,58,0,unlabeled,,
+0x18003cf76,400,99,0,unlabeled,,
+0x18003d106,11972,2358,0,orchestrator,0x1800a25a2,Mega-orchestrator / module-manager (13 KB; 29 direct + 56 indirect calls)
+0x18004055a,1083,239,0,dispatch-table,,
+0x180040995,358,86,0,unlabeled,,
+0x180040b00,140,41,0,unlabeled,,
+0x180040be2,1052,240,0,unlabeled,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x18004101e,383,88,0,unlabeled,,
+0x18004119e,256,68,0,unlabeled,,
+0x18004129e,1446,362,0,unlabeled,0x18001e4ca,Inline-obf hash-resolved API wrapper (M; 2 resolved calls + memcpy)
+0x180041844,403,99,0,unlabeled,,
+0x1800419d8,1223,294,0,unlabeled,,
+0x180041e9f,3038,679,0,orchestrator,,
+0x180042a7e,400,104,0,unlabeled,,
+0x180042c0e,613,149,0,unlabeled,,
+0x180042e73,473,127,0,unlabeled,,
+0x18004304c,381,97,0,unlabeled,,
+0x1800431ca,266,62,1,unlabeled,,
+0x1800433a2,237,64,0,unlabeled,,
+0x18004356e,200,51,0,unlabeled,,
+0x180043636,35,10,0,small-unknown,,
+0x18004365a,50,12,0,small-unknown,,
+0x180043702,721,160,0,dispatch-table,,
+0x1800439d4,345,73,0,unlabeled,,
+0x180043b2e,365,79,0,unlabeled,,
+0x180043c9c,790,171,0,dispatch-table,,
+0x180043fb2,757,160,0,dispatch-table,,
+0x1800442a8,320,73,0,unlabeled,,
+0x1800443e8,404,99,0,unlabeled,,
+0x18004457c,415,101,0,unlabeled,,
+0x18004471c,1653,354,0,dispatch-table,,
+0x180044d92,836,191,0,dispatch-table,,
+0x1800450d6,299,75,0,unlabeled,,
+0x1800463f6,74,26,0,unlabeled,0x1801bfc50,XOR-cookie-authenticated callback thunk (2 direct calls)
+0x1800464c4,165,45,1,unlabeled,,
+0x180046790,1924,453,1,dispatch-table,,
+0x180046f8c,1639,403,1,unlabeled,,
+0x180048740,1150,264,0,dispatch-table,,
+0x180048bbe,843,206,0,unlabeled,,
+0x180048f09,401,103,0,unlabeled,,
+0x18004909a,511,120,0,unlabeled,,
+0x180049299,304,74,0,unlabeled,,
+0x1800493c9,767,187,0,unlabeled,,
+0x1800496d0,309,67,0,unlabeled,,
+0x180049805,718,174,0,unlabeled,,
+0x180049ad4,160,42,0,unlabeled,,
+0x180049b74,1516,329,0,dispatch-table,,
+0x18004a160,296,72,0,unlabeled,,
+0x18004a288,403,105,0,unlabeled,,
+0x18004b6f4,1435,320,0,dispatch-table,,
+0x18004bc90,202,58,0,unlabeled,,
+0x18004bd5a,425,115,0,unlabeled,,
+0x18004bf04,361,89,0,unlabeled,,
+0x18004c06d,397,104,0,unlabeled,,
+0x18004c1fa,432,106,0,unlabeled,,
+0x18004c3aa,506,117,0,unlabeled,,
+0x18004c5a4,456,108,0,unlabeled,,
+0x18004c76c,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x18004c88a,1191,265,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x18004d474,425,115,0,unlabeled,,
+0x18004d61e,200,51,0,unlabeled,,
+0x18004d73d,437,112,0,unlabeled,,
+0x18004d8f2,5097,1151,0,large-unlabeled,0x18000bcfa,SHA-1 block compression with CPUID feature probe (inline-obf header)
+0x18004ecdb,682,202,0,unlabeled,,
+0x18004ef86,278,81,4,unlabeled,,
+0x18004f09c,196,50,0,unlabeled,,
+0x18004f160,356,75,0,unlabeled,,
+0x18004f2c4,2096,432,0,dispatch-table,,
+0x18004fb58,184,44,0,unlabeled,,
+0x18005024d,585,135,0,dispatch-table,,
+0x180050496,1065,230,0,dispatch-table,0x1801abb68,inline-obf orchestrator (5 direct + 6 indirect calls)
+0x1800508bf,13808,2741,0,orchestrator,,
+0x1800541bc,434,105,0,unlabeled,,
+0x18005436e,357,83,0,unlabeled,,
+0x1800544d4,266,62,0,unlabeled,,
+0x180055e52,2305,542,0,orchestrator,,
+0x180056a5a,718,188,0,unlabeled,,
+0x180059a06,507,117,0,unlabeled,,
+0x180059c02,471,112,0,unlabeled,,
+0x180059dda,261,68,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x180059ee0,421,99,0,unlabeled,,
+0x18005a086,266,62,0,unlabeled,,
+0x18005a190,380,87,0,unlabeled,,
+0x18005a30c,844,199,0,unlabeled,,
+0x18005a658,404,96,0,unlabeled,,
+0x18005a7ec,256,68,0,unlabeled,,
+0x18005a8ec,1766,342,0,unlabeled,,
+0x18005afd6,692,172,0,unlabeled,,
+0x18005b28a,5616,1777,0,large-unlabeled,0x18000bcfa,SHA-1 block compression with CPUID feature probe (inline-obf header)
+0x18005c87a,798,198,0,unlabeled,,
+0x18005cb98,185,49,0,unlabeled,,
+0x18005cc52,403,99,0,unlabeled,,
+0x18005cde6,662,174,0,unlabeled,,
+0x18005d0be,1351,314,0,dispatch-table,,
+0x18005d606,1253,292,0,dispatch-table,,
+0x18005dbc6,155,45,0,unlabeled,,
+0x18005dc62,1318,306,0,dispatch-table,,
+0x18005e258,582,145,0,unlabeled,,
+0x18005e49e,307,91,0,unlabeled,,
+0x18005ec12,615,153,0,unlabeled,,
+0x18005ee7a,753,200,0,unlabeled,,
+0x18005f2bc,262,65,0,unlabeled,,
+0x18005f3c2,828,209,0,dispatch-table,,
+0x18005f6fe,261,68,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x18005f846,1186,264,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x18005ffbc,236,60,0,unlabeled,,
+0x1800600a8,1039,216,0,dispatch-table,,
+0x1800604b8,546,134,0,unlabeled,,
+0x1800606da,612,141,0,unlabeled,,
+0x18006093e,17264,2953,0,orchestrator,,
+0x180064cae,459,114,0,unlabeled,,
+0x180064e7a,402,105,2,unlabeled,,
+0x18006500c,5341,1073,0,orchestrator,,
+0x1800664ea,336,81,0,unlabeled,,
+0x18006663a,2106,437,0,dispatch-table,,
+0x180066f98,184,44,0,unlabeled,,
+0x180067050,7184,1497,0,orchestrator,,
+0x180068c60,438,105,0,unlabeled,,
+0x180068e16,341,80,0,unlabeled,,
+0x180068f6c,361,89,0,unlabeled,,
+0x1800690d6,118,27,0,unlabeled,,
+0x180069fee,429,115,0,unlabeled,,
+0x18006a19c,321,82,0,unlabeled,,
+0x18006a2dd,407,106,0,unlabeled,,
+0x18006a4b8,271,78,0,unlabeled,,
+0x18006a5c7,816,166,0,unlabeled,,
+0x18006a8f7,328,90,0,unlabeled,,
+0x18006aa3f,151,35,0,unlabeled,,
+0x18006aad6,227,75,0,unlabeled,,
+0x18006abba,444,120,0,unlabeled,,
+0x18006ad76,258,63,0,unlabeled,,
+0x18006ae78,403,99,0,unlabeled,,
+0x18006cc68,388,88,0,unlabeled,,
+0x18006cdf2,266,62,0,unlabeled,,
+0x18006cefc,424,101,0,unlabeled,,
+0x18006d0a4,276,65,0,unlabeled,,
+0x18006d1b8,263,70,0,unlabeled,,
+0x18006d2c0,531,135,0,unlabeled,,
+0x18006d4d4,667,175,0,unlabeled,,
+0x18006d770,256,68,0,unlabeled,,
+0x18006d870,371,79,0,unlabeled,,
+0x18006d9e4,415,101,0,unlabeled,,
+0x18006db84,814,202,0,unlabeled,,
+0x18006deb2,164,44,0,unlabeled,,
+0x18006df56,430,104,0,unlabeled,,
+0x18006e104,422,113,2,unlabeled,,
+0x18006e2b9,1561,337,0,dispatch-table,,
+0x18006e8e6,322,71,0,unlabeled,,
+0x18006ebc3,290,70,0,unlabeled,,
+0x18006ece6,1955,415,0,dispatch-table,0x18006ece6,Multi-callback inline-obf state machine (8 hashed callbacks)
+0x18006fa7e,302,67,0,unlabeled,,
+0x18006fbac,460,109,0,unlabeled,,
+0x180070ad4,270,62,0,unlabeled,,
+0x180070be2,690,160,0,unlabeled,,
+0x180070e94,704,150,0,dispatch-table,,
+0x180071154,428,93,0,unlabeled,,
+0x18007145a,1313,277,0,dispatch-table,,
+0x18007197c,865,223,0,unlabeled,,
+0x180071cde,867,217,0,unlabeled,,
+0x180073704,482,125,0,unlabeled,,
+0x1800738e6,500,128,0,unlabeled,,
+0x180073ada,262,65,0,unlabeled,,
+0x180073be0,1768,375,0,dispatch-table,0x180073be0,Inline-obf hash-resolved API wrapper (M; 9 indirect; neg-heavy arith)
+0x180074be2,289,70,0,unlabeled,,
+0x180074d04,300,69,0,unlabeled,,
+0x180074e30,1587,328,0,dispatch-table,,
+0x18007580e,115,26,0,unlabeled,,
+0x180076238,460,109,0,unlabeled,,
+0x180076404,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x180076e7a,270,71,2,unlabeled,0x180110e48,inline-obf single-callee wrapper with mixed branch
+0x180076f88,425,115,0,unlabeled,,
+0x180077131,5669,1803,0,large-unlabeled,0x18000bcfa,SHA-1 block compression with CPUID feature probe (inline-obf header)
+0x180078756,493,130,0,unlabeled,,
+0x180078943,587,180,0,unlabeled,,
+0x180078b8e,349,82,0,unlabeled,,
+0x180078ceb,297,65,0,unlabeled,,
+0x180078e14,696,143,0,unlabeled,,
+0x180079112,297,65,0,unlabeled,,
+0x18007923b,297,65,0,unlabeled,,
+0x180079364,297,65,0,unlabeled,,
+0x18007948d,297,65,0,unlabeled,,
+0x1800795b6,297,65,0,unlabeled,,
+0x1800796df,703,145,0,unlabeled,,
+0x1800799ee,520,120,0,unlabeled,,
+0x180079bf6,509,118,0,unlabeled,,
+0x180079df4,437,95,0,unlabeled,,
+0x180079fa9,328,69,0,unlabeled,,
+0x18007a0f2,266,62,0,unlabeled,,
+0x18007a1fc,412,102,0,unlabeled,,
+0x18007a398,427,103,0,unlabeled,,
+0x18007a543,328,69,0,unlabeled,,
+0x18007a6fa,460,114,1,unlabeled,,
+0x18007a8c6,632,144,0,unlabeled,,
+0x18007ab3e,506,117,0,unlabeled,,
+0x18007cac6,485,125,0,unlabeled,,
+0x18007cd72,184,44,0,unlabeled,,
+0x18007cef0,184,44,0,unlabeled,,
+0x18007d06e,184,44,0,unlabeled,,
+0x18007d1ec,184,44,0,unlabeled,,
+0x18007d308,184,44,0,unlabeled,,
+0x18007d486,184,44,0,unlabeled,,
+0x18007d604,184,44,0,unlabeled,,
+0x18007d782,184,44,0,unlabeled,,
+0x18007d900,184,44,0,unlabeled,,
+0x18007da7e,184,44,0,unlabeled,,
+0x18007dbfc,184,44,0,unlabeled,,
+0x18007dd7a,184,44,0,unlabeled,,
+0x18007def8,184,44,0,unlabeled,,
+0x18007e06e,184,44,0,unlabeled,,
+0x18007e1ec,184,44,0,unlabeled,,
+0x18007e362,184,44,0,unlabeled,,
+0x18007e4e0,184,44,0,unlabeled,,
+0x18007e65e,184,44,0,unlabeled,,
+0x18007e716,271,63,0,unlabeled,,
+0x18007e88a,184,44,0,unlabeled,,
+0x18007ea08,184,44,0,unlabeled,,
+0x18007eb86,184,44,0,unlabeled,,
+0x18007ed04,184,44,0,unlabeled,,
+0x18007ee20,184,44,0,unlabeled,,
+0x18007ef9e,184,44,0,unlabeled,,
+0x18007f11c,184,44,0,unlabeled,,
+0x18007f29a,184,44,0,unlabeled,,
+0x18007f418,184,44,0,unlabeled,,
+0x18007f596,184,44,0,unlabeled,,
+0x18007f730,184,44,0,unlabeled,,
+0x18007f7e8,738,166,0,dispatch-table,,
+0x18007faca,334,83,0,unlabeled,,
+0x18007fc18,432,102,0,unlabeled,,
+0x18007fe8e,184,44,0,unlabeled,,
+0x180080004,184,44,0,unlabeled,,
+0x180080182,184,44,0,unlabeled,,
+0x180080300,184,44,0,unlabeled,,
+0x18008047e,184,44,0,unlabeled,,
+0x1800805fc,184,44,0,unlabeled,,
+0x1800806b4,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x180080830,184,44,0,unlabeled,,
+0x1800809ae,184,44,0,unlabeled,,
+0x180080b2c,184,44,0,unlabeled,,
+0x180080caa,184,44,0,unlabeled,,
+0x180080e28,184,44,0,unlabeled,,
+0x180080fa6,184,44,0,unlabeled,,
+0x180081124,184,44,0,unlabeled,,
+0x1800812a2,184,44,0,unlabeled,,
+0x180081420,184,44,0,unlabeled,,
+0x1800814d8,310,67,0,unlabeled,,
+0x180081672,184,44,0,unlabeled,,
+0x1800817f0,184,44,0,unlabeled,,
+0x18008196e,184,44,0,unlabeled,,
+0x180081aec,184,44,0,unlabeled,,
+0x180081ba4,398,91,0,unlabeled,,
+0x180081d32,412,100,0,unlabeled,,
+0x180082520,304,69,0,unlabeled,,
+0x180082650,266,62,0,unlabeled,,
+0x18008275a,256,68,0,unlabeled,,
+0x18008285a,842,205,0,unlabeled,,
+0x180082ba4,163,45,0,unlabeled,,
+0x180082c48,242,58,0,unlabeled,,
+0x180082d3a,507,132,0,unlabeled,,
+0x180082f36,190,50,0,unlabeled,,
+0x180082ff4,1039,229,0,dispatch-table,0x1801abb68,inline-obf orchestrator (5 direct + 6 indirect calls)
+0x180083404,759,172,0,unlabeled,,
+0x180083750,3023,584,0,dispatch-table,,
+0x180084320,255,65,0,unlabeled,0x180084320,inline-obf leaf (pure compute; no calls)
+0x180084420,722,162,0,dispatch-table,,
+0x1800846f2,266,71,0,unlabeled,,
+0x1800847fc,260,59,0,unlabeled,,
+0x180084900,146,45,0,unlabeled,,
+0x180084992,385,96,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x180084b14,360,93,0,unlabeled,,
+0x180084c7c,221,61,0,unlabeled,,
+0x180084d5a,498,101,0,unlabeled,,
+0x180084f4c,288,71,0,unlabeled,,
+0x18008506c,297,65,0,unlabeled,,
+0x180085216,288,72,0,unlabeled,,
+0x180085336,1172,281,0,unlabeled,,
+0x1800857ca,1202,265,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x180085c7c,3293,691,0,dispatch-table,,
+0x180086959,677,178,2,dispatch-table,,
+0x180086bfe,397,100,0,unlabeled,,
+0x180086d8b,277,71,0,unlabeled,,
+0x180086ea0,3333,713,0,dispatch-table,,
+0x180087ba5,1992,413,0,dispatch-table,,
+0x18008836d,411,116,0,unlabeled,,
+0x180088508,184,56,0,unlabeled,,
+0x1800885c0,417,124,0,unlabeled,,
+0x180088761,2058,399,0,dispatch-table,,
+0x180088f6b,2081,415,0,dispatch-table,0x180197ab6,Inline-obf hashed-vtable dispatcher (24-slot)
+0x18008978c,1516,304,0,dispatch-table,,
+0x180089d78,417,90,0,unlabeled,,
+0x180089f19,8354,1593,0,dispatch-table,,
+0x18008bfbb,3350,658,0,dispatch-table,,
+0x18008ccd2,11632,2253,0,dispatch-table,,
+0x18008fa42,284,73,0,unlabeled,,
+0x18008fb5e,1563,384,0,unlabeled,,
+0x18009017a,246,61,0,unlabeled,,
+0x180090270,812,196,0,unlabeled,,
+0x18009059c,415,101,0,unlabeled,,
+0x18009073c,331,78,0,unlabeled,,
+0x1800908ec,184,44,0,unlabeled,,
+0x1800909a4,3696,719,0,dispatch-table,,
+0x180091814,453,99,0,unlabeled,,
+0x1800919d9,3542,736,0,dispatch-table,,
+0x1800927ba,3590,779,0,orchestrator,,
+0x1800935c0,597,149,2,unlabeled,,
+0x180093816,494,123,2,unlabeled,,
+0x180093a04,454,120,2,unlabeled,,
+0x180093bca,217,48,0,unlabeled,,
+0x180093d08,184,44,0,unlabeled,,
+0x180093dc0,266,62,0,unlabeled,,
+0x180093eca,1128,234,1,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x180094332,928,205,0,dispatch-table,,
+0x1800946d2,434,104,0,unlabeled,,
+0x180094884,267,62,0,unlabeled,,
+0x180094990,266,62,0,unlabeled,,
+0x180095920,661,175,0,unlabeled,,
+0x180095bb6,256,63,0,unlabeled,,
+0x180095cb6,439,115,0,unlabeled,,
+0x180096104,431,103,0,unlabeled,,
+0x1800962b4,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x18009636a,111,25,0,unlabeled,,
+0x180096f8c,151,42,0,unlabeled,0x1801bfc50,XOR-cookie-authenticated callback thunk (2 direct calls)
+0x180097024,99,31,0,unlabeled,,
+0x1800971ec,489,125,0,unlabeled,,
+0x1800975f2,273,67,0,unlabeled,,
+0x180097704,780,189,0,unlabeled,,
+0x180097a10,824,200,0,unlabeled,,
+0x180097d48,163,45,0,unlabeled,,
+0x180097dec,403,99,0,unlabeled,,
+0x180097f80,759,182,0,unlabeled,,
+0x180098277,2937,686,0,unlabeled,,
+0x180098df0,499,129,0,unlabeled,,
+0x180098fe3,1501,416,0,unlabeled,,
+0x1800995c0,404,93,0,unlabeled,,
+0x180099754,316,69,0,unlabeled,,
+0x180099a1a,460,109,0,unlabeled,,
+0x180099be6,576,128,0,dispatch-table,,
+0x18009abc2,395,87,0,unlabeled,,
+0x18009ad4e,1460,358,0,unlabeled,,
+0x18009b302,462,109,0,unlabeled,,
+0x18009c506,256,68,0,unlabeled,,
+0x18009c606,429,115,0,unlabeled,,
+0x18009c7b4,403,99,0,unlabeled,,
+0x18009d6c8,322,78,0,unlabeled,,
+0x18009d80a,467,121,0,unlabeled,,
+0x18009d9de,264,65,0,unlabeled,,
+0x18009dd2e,840,211,0,dispatch-table,,
+0x18009e076,138,37,0,unlabeled,,
+0x18009e100,829,209,0,dispatch-table,,
+0x18009e50e,804,232,0,unlabeled,,
+0x18009e832,14441,3188,0,dispatch-table,,
+0x1800a209b,825,191,0,unlabeled,,
+0x1800a23d4,461,122,0,unlabeled,,
+0x1800a25a2,13322,2457,0,orchestrator,0x1800a25a2,Mega-orchestrator / module-manager (13 KB; 29 direct + 56 indirect calls)
+0x1800a59ac,583,139,0,dispatch-table,,
+0x1800a5ce8,284,74,0,unlabeled,,
+0x1800a5e04,400,98,0,unlabeled,,
+0x1800a5f94,438,105,0,unlabeled,,
+0x1800a614a,584,124,0,dispatch-table,,
+0x1800a6392,697,168,0,dispatch-table,,
+0x1800a664c,334,83,0,unlabeled,,
+0x1800a679a,351,91,0,unlabeled,,
+0x1800a68fa,266,62,0,unlabeled,,
+0x1800a6a04,351,91,0,unlabeled,,
+0x1800a6b64,266,62,0,unlabeled,,
+0x1800a6c6e,360,91,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x1800a6dd6,227,59,0,unlabeled,,
+0x1800a6eba,258,63,0,unlabeled,,
+0x1800a6fbc,301,71,0,unlabeled,,
+0x1800a70ea,355,91,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x1800a724e,230,62,0,unlabeled,,
+0x1800a7334,230,62,0,unlabeled,,
+0x1800a741a,239,57,0,unlabeled,,
+0x1800a750a,648,156,0,unlabeled,,
+0x1800a7792,13100,2553,0,orchestrator,0x1800a25a2,Mega-orchestrator / module-manager (13 KB; 29 direct + 56 indirect calls)
+0x1800abc7c,1089,242,0,dispatch-table,,
+0x1800ac0be,289,75,0,unlabeled,,
+0x1800ac1e0,576,144,0,unlabeled,,
+0x1800ac420,342,87,0,unlabeled,,
+0x1800ac576,105038,2353,0,large-unlabeled,,
+0x1800c5fc4,311,74,0,unlabeled,,
+0x1800c610a,73,22,0,unlabeled,,
+0x1800c6154,216,60,0,unlabeled,,
+0x1800c6252,463,122,0,unlabeled,,
+0x1800c64b6,594,147,0,unlabeled,,
+0x1800c6708,264,65,0,unlabeled,,
+0x1800c6810,138,36,0,unlabeled,,
+0x1800c689a,140,41,0,unlabeled,,
+0x1800c6926,259,69,0,unlabeled,,
+0x1800c6a2a,466,121,0,unlabeled,,
+0x1800c6c46,2795,638,0,orchestrator,,
+0x1800c7731,589,145,0,unlabeled,,
+0x1800c797e,473,127,0,unlabeled,,
+0x1800c7b58,417,102,0,unlabeled,,
+0x1800c7cfa,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x1800c7db0,135,30,0,unlabeled,,
+0x1800c85cd,208,54,0,unlabeled,,
+0x1800c869e,431,103,0,unlabeled,,
+0x1800c884e,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x1800c8904,118,27,0,unlabeled,,
+0x1800c9cec,2609,535,0,dispatch-table,,
+0x1800ca71d,245,58,0,unlabeled,,
+0x1800ca812,255,61,0,unlabeled,,
+0x1800ca912,337,78,0,unlabeled,,
+0x1800caa64,536,112,0,unlabeled,,
+0x1800cace0,184,44,0,unlabeled,,
+0x1800cad98,332,77,0,unlabeled,,
+0x1800caee4,291,68,0,unlabeled,,
+0x1800cb008,569,161,0,dispatch-table,,
+0x1800cb2a6,184,44,0,unlabeled,,
+0x1800cb35e,369,86,0,unlabeled,,
+0x1800cb4cf,363,85,0,unlabeled,,
+0x1800cb63a,406,104,0,unlabeled,,
+0x1800cb7d0,206,61,0,unlabeled,,
+0x1800cb902,184,44,0,unlabeled,,
+0x1800cb9ba,222,59,0,unlabeled,,
+0x1800cbafc,184,44,0,unlabeled,,
+0x1800cbc20,154,40,0,unlabeled,,
+0x1800cc5a1,2251,445,0,dispatch-table,,
+0x1800cce6c,1224,272,0,dispatch-table,,
+0x1800cd334,687,146,0,unlabeled,,
+0x1800cd5e3,1130,238,0,dispatch-table,,
+0x1800cda4d,274,67,0,unlabeled,,
+0x1800cdb60,229,61,2,unlabeled,,
+0x1800cdc46,332,73,0,unlabeled,,
+0x1800cdd92,506,111,0,unlabeled,,
+0x1800cdf8c,823,173,0,dispatch-table,,
+0x1800ce2c4,433,96,0,unlabeled,,
+0x1800ce476,498,119,0,unlabeled,,
+0x1800ce668,629,142,0,unlabeled,,
+0x1800ce8de,2261,428,0,dispatch-table,,
+0x1800cf1b4,177,52,0,unlabeled,,
+0x1800cf265,968,208,0,unlabeled,,
+0x1800cf62d,181,42,0,unlabeled,,
+0x1800cf762,99,26,0,unlabeled,,
+0x1800cf7c5,27,8,0,trivial-getter,,
+0x1800cf7fd,984,212,0,unlabeled,,
+0x1800cfbd5,577,131,0,unlabeled,,
+0x1800cfe16,818,178,0,unlabeled,,
+0x1800d0148,826,187,0,unlabeled,,
+0x1800d0482,799,177,0,unlabeled,,
+0x1800d07a1,885,194,0,unlabeled,,
+0x1800d0b16,834,183,0,unlabeled,,
+0x1800d0e58,1066,227,0,unlabeled,,
+0x1800d1282,1063,229,0,unlabeled,,
+0x1800d16a9,924,201,0,unlabeled,,
+0x1800d1a45,946,207,0,unlabeled,,
+0x1800d1df7,1090,232,0,unlabeled,0x18001e4ca,Inline-obf hash-resolved API wrapper (M; 2 resolved calls + memcpy)
+0x1800d2239,979,214,0,unlabeled,,
+0x1800d260c,954,210,0,unlabeled,,
+0x1800d29c6,1028,222,0,unlabeled,0x18001e4ca,Inline-obf hash-resolved API wrapper (M; 2 resolved calls + memcpy)
+0x1800d2dca,1058,224,0,unlabeled,0x18001e4ca,Inline-obf hash-resolved API wrapper (M; 2 resolved calls + memcpy)
+0x1800d31ec,1555,323,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x1800d37ff,665,152,0,unlabeled,,
+0x1800d3b18,632,144,0,unlabeled,,
+0x1800d3e10,516,120,0,unlabeled,,
+0x1800d4014,509,118,0,unlabeled,,
+0x1800d4211,598,142,0,dispatch-table,,
+0x1800d4468,380,90,1,unlabeled,,
+0x1800d45e4,517,127,0,unlabeled,,
+0x1800d47ea,954,191,0,unlabeled,,
+0x1800d4ba4,2566,550,0,sha-primitive,0x1800d4ba4,SHA-256 hardware-accelerated round function (SHA-NI)
+0x1800d55aa,1637,343,0,dispatch-table,,
+0x1800d5c10,271,61,0,unlabeled,,
+0x1800d752c,49,20,0,unlabeled,,
+0x1800d755e,1773,404,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x1800d7c4c,287,76,0,unlabeled,,
+0x1800d7d6c,193,50,0,unlabeled,,
+0x1800d7e2e,434,104,0,unlabeled,,
+0x1800d7fe0,267,62,0,unlabeled,,
+0x1800d80ec,266,62,0,unlabeled,,
+0x1800d81f6,118,27,0,unlabeled,,
+0x1800d8852,467,119,0,unlabeled,,
+0x1800d8a26,270,67,0,unlabeled,,
+0x1800d8b34,812,180,0,unlabeled,,
+0x1800d8e60,803,180,0,unlabeled,,
+0x1800d9183,809,179,0,unlabeled,,
+0x1800d94ac,806,181,0,unlabeled,,
+0x1800d983a,131,38,0,unlabeled,,
+0x1800d98ce,438,105,0,unlabeled,,
+0x1800d9a84,2641,543,0,dispatch-table,,
+0x1800da4d6,256,60,0,unlabeled,,
+0x1800da5d6,1463,323,0,dispatch-table,,
+0x1800dabd8,314,77,0,unlabeled,,
+0x1800dad12,132,30,0,unlabeled,,
+0x1800dc87c,138,36,0,unlabeled,,
+0x1800dc906,955,232,0,dispatch-table,,
+0x1800dcd0c,935,210,0,dispatch-table,,
+0x1800dd0b3,2373,520,0,dispatch-table,,
+0x1800dd9f8,579,141,0,unlabeled,,
+0x1800ddc3c,302,63,0,unlabeled,,
+0x1800dddce,184,44,0,unlabeled,,
+0x1800dde86,186,43,0,unlabeled,,
+0x1800ddfa4,184,44,0,unlabeled,,
+0x1800de05c,285,60,0,unlabeled,,
+0x1800de1de,184,44,0,unlabeled,,
+0x1800de296,266,62,0,unlabeled,,
+0x1800de3a0,371,90,0,unlabeled,,
+0x1800de514,434,104,0,unlabeled,,
+0x1800de6c6,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x1800e0ad4,400,98,0,unlabeled,,
+0x1800e0c64,572,140,0,unlabeled,,
+0x1800e168e,265,68,0,unlabeled,,
+0x1800e276e,2343,438,0,dispatch-table,,
+0x1800e3095,3206,634,0,dispatch-table,,
+0x1800e3d1b,603,157,0,dispatch-table,,
+0x1800e3f76,1160,250,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x1800e43fe,230,62,0,unlabeled,,
+0x1800e44e4,430,101,0,unlabeled,,
+0x1800e4692,328,90,0,unlabeled,,
+0x1800e47da,637,155,0,unlabeled,,
+0x1800e4a57,1086,227,0,dispatch-table,,
+0x1800e53d7,918,218,0,dispatch-table,,
+0x1800e576d,321,87,0,unlabeled,,
+0x1800e58ae,152,42,0,unlabeled,,
+0x1800e594b,347,91,0,unlabeled,,
+0x1800e5ece,256,68,0,unlabeled,,
+0x1800e5fce,371,83,0,unlabeled,,
+0x1800e6142,363,80,0,unlabeled,,
+0x1800e62ae,363,79,0,unlabeled,,
+0x1800e641a,356,78,0,unlabeled,,
+0x1800e657e,353,77,0,unlabeled,,
+0x1800e66e0,300,73,0,unlabeled,,
+0x1800e6886,578,117,0,unlabeled,,
+0x1800e6ac8,261,57,0,unlabeled,,
+0x1800e6bce,403,99,0,unlabeled,,
+0x1800e6d62,460,109,0,unlabeled,,
+0x1800e6f2e,2262,474,0,dispatch-table,,
+0x1800e8374,445,107,0,unlabeled,,
+0x1800e8fe0,438,105,0,unlabeled,,
+0x1800e9196,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x1800e9c76,456,108,0,unlabeled,,
+0x1800e9e3e,341,80,0,unlabeled,,
+0x1800e9f94,261,68,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x1800efc94,832,210,0,dispatch-table,,
+0x1800effd4,383,88,0,unlabeled,,
+0x1800f0154,402,105,0,unlabeled,,
+0x1800f02e6,318,83,0,unlabeled,,
+0x1800f0424,403,99,0,unlabeled,,
+0x1800f0654,460,109,0,unlabeled,,
+0x1800f0820,1180,254,0,dispatch-table,,
+0x1800f1106,977,241,0,unlabeled,,
+0x1800f154a,1384,316,0,dispatch-table,,
+0x1800f1afc,225,62,0,unlabeled,,
+0x1800f1bdd,1621,333,0,unlabeled,0x18006ece6,Multi-callback inline-obf state machine (8 hashed callbacks)
+0x1800f2232,181,42,0,unlabeled,,
+0x1800f22e7,124,28,0,unlabeled,,
+0x1800f23ee,456,108,0,unlabeled,,
+0x1800f25b6,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x1800f371e,115,27,0,unlabeled,,
+0x1800f446a,1523,328,0,dispatch-table,0x180219721,Large inline-obf fan-out dispatcher (~30 hashed callbacks; tail-jmp)
+0x1800f4b36,194,46,0,unlabeled,,
+0x1800f4c5c,184,44,0,unlabeled,,
+0x1800f4d14,21850,3088,0,orchestrator,0x1800f4d14,Localization .cfg file loader / parser (EasyAntiCheat\Localization\*.cfg)
+0x1800fa276,3101,660,0,dispatch-table,,
+0x1800faeca,261,68,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x1800fafd0,261,68,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x1800fb0d6,507,117,0,unlabeled,,
+0x1800fb2d2,3494,698,0,orchestrator,,
+0x1800fc078,1208,280,0,dispatch-table,,
+0x1800fc530,1658,354,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x1800fcbaa,840,192,0,dispatch-table,,
+0x1800fcef2,452,105,0,unlabeled,,
+0x1800fd0b6,341,83,0,unlabeled,,
+0x1800fd20c,525,128,0,unlabeled,,
+0x1800fd419,233,59,0,unlabeled,,
+0x1800fd502,826,209,0,dispatch-table,,
+0x1800fd83c,449,104,0,unlabeled,,
+0x1800fd9fe,1034,218,0,dispatch-table,0x180219721,Large inline-obf fan-out dispatcher (~30 hashed callbacks; tail-jmp)
+0x1800fde08,865,216,0,dispatch-table,,
+0x1800fe1b5,252,61,0,unlabeled,,
+0x1800fe2b1,381,94,0,unlabeled,,
+0x1800fe42e,464,121,0,unlabeled,,
+0x1800fe5fe,357,95,0,unlabeled,,
+0x1800fe763,301,83,0,unlabeled,,
+0x1800fe890,291,87,0,unlabeled,,
+0x1800fe9b3,220,57,0,unlabeled,,
+0x1800fea8f,314,82,0,unlabeled,,
+0x1800febc9,843,194,0,unlabeled,,
+0x1800fef14,1178,265,0,dispatch-table,,
+0x1800ff3ae,373,98,0,unlabeled,,
+0x1800ff523,390,101,0,unlabeled,,
+0x1800ff6a9,252,76,0,unlabeled,,
+0x1800ff7a5,701,160,0,dispatch-table,,
+0x1800ffa62,525,140,0,unlabeled,,
+0x1800ffc6f,162,45,0,unlabeled,,
+0x1800ffd11,2879,845,0,unlabeled,,
+0x180100850,540,138,0,unlabeled,,
+0x180100a6c,439,107,0,unlabeled,,
+0x180100c23,567,142,0,unlabeled,,
+0x180100e5a,560,146,0,unlabeled,,
+0x18010108a,287,91,0,unlabeled,,
+0x1801011a9,4691,896,0,dispatch-table,0x1800a25a2,Mega-orchestrator / module-manager (13 KB; 29 direct + 56 indirect calls)
+0x1801023fc,451,126,0,unlabeled,,
+0x1801025bf,624,146,0,dispatch-table,,
+0x18010282f,4688,934,0,dispatch-table,,
+0x180103a7f,862,193,0,dispatch-table,,
+0x180103ddd,2052,470,0,dispatch-table,,
+0x1801045e1,4023,829,0,dispatch-table,,
+0x180105598,3273,601,0,dispatch-table,,
+0x180106261,481,106,0,unlabeled,,
+0x180106442,193,40,0,unlabeled,,
+0x180106503,269,54,0,unlabeled,,
+0x180106610,197,41,0,unlabeled,,
+0x1801066d5,769,167,0,unlabeled,,
+0x1801069d6,1113,243,0,dispatch-table,,
+0x180106e30,460,109,0,unlabeled,,
+0x180107038,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x1801072e0,588,133,0,unlabeled,,
+0x180107c74,181,54,0,unlabeled,,
+0x180107d29,1022,221,0,dispatch-table,,
+0x1801083ae,368,80,0,unlabeled,,
+0x18010851e,3004,578,0,dispatch-table,,
+0x1801090e0,10660,1960,0,orchestrator,0x1801090e0,EOS-protocol message framer / size-and-integrity validator
+0x18010bab5,1661,341,0,dispatch-table,,
+0x18010c132,1934,395,0,dispatch-table,0x180197ab6,Inline-obf hashed-vtable dispatcher (24-slot)
+0x18010c9b2,4682,972,0,orchestrator,0x1800a25a2,Mega-orchestrator / module-manager (13 KB; 29 direct + 56 indirect calls)
+0x18010dbfc,228,58,0,unlabeled,,
+0x18010dce0,1006,202,0,dispatch-table,,
+0x18010e0ce,2308,445,0,dispatch-table,,
+0x18010e9d2,270,63,0,unlabeled,,
+0x18010eae0,2096,426,0,dispatch-table,,
+0x18010f310,233,63,0,unlabeled,,
+0x18010f3fa,381,97,0,unlabeled,,
+0x18010fadc,404,104,0,unlabeled,0x180110e48,inline-obf single-callee wrapper with mixed branch
+0x18010fc70,284,76,0,unlabeled,,
+0x18010fd8c,316,83,0,unlabeled,0x180110e48,inline-obf single-callee wrapper with mixed branch
+0x18010fec8,270,63,0,unlabeled,,
+0x180110042,460,109,0,unlabeled,,
+0x180110e48,442,111,0,unlabeled,0x180110e48,inline-obf single-callee wrapper with mixed branch
+0x18011116c,381,97,0,unlabeled,,
+0x1801112ea,578,132,0,dispatch-table,,
+0x18011152c,486,123,0,unlabeled,,
+0x180111712,388,97,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x180111896,270,63,0,unlabeled,,
+0x1801119a4,14274,2881,0,dispatch-table,,
+0x180115166,1205,271,0,dispatch-table,,
+0x18011561c,1208,274,0,dispatch-table,,
+0x180115ad4,1198,272,0,dispatch-table,,
+0x180115f82,1212,272,0,dispatch-table,,
+0x18011643e,1199,271,0,dispatch-table,,
+0x1801168ee,1209,274,0,dispatch-table,,
+0x180116da8,1199,271,0,dispatch-table,,
+0x180117258,1246,279,0,dispatch-table,,
+0x180117736,357,93,0,unlabeled,,
+0x18011789c,1329,296,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x180117dce,1343,298,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x18011830e,1342,298,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x18011884c,1343,298,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x180118d8c,1343,298,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x1801192cc,1349,300,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x180119812,1345,298,0,dispatch-table,,
+0x180119d54,383,93,0,unlabeled,,
+0x180119ed4,134,33,1,unlabeled,,
+0x180119fc2,2372,466,0,dispatch-table,,
+0x18011a906,91,31,0,unlabeled,0x18013d760,XMM-save thunk around single indirect call (context table dispatch)
+0x18011a962,74,28,0,unlabeled,0x18013d760,XMM-save thunk around single indirect call (context table dispatch)
+0x18011a9ac,160,44,0,unlabeled,,
+0x18011ab66,134,33,0,unlabeled,,
+0x18011abf4,1430,314,0,dispatch-table,,
+0x18011b1fc,157,42,0,unlabeled,,
+0x18011b29a,1416,313,0,dispatch-table,,
+0x18011b830,388,96,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x18011b9b4,372,93,0,unlabeled,,
+0x18011bb28,1957,444,0,dispatch-table,,
+0x18011c2cd,3910,829,0,dispatch-table,,
+0x18011d213,400,101,0,unlabeled,,
+0x18011d3a3,442,118,0,unlabeled,,
+0x18011d55d,1563,322,0,dispatch-table,,
+0x18011db78,3122,829,0,unlabeled,,
+0x18011eb76,267,71,0,unlabeled,,
+0x18011f4ec,1107,263,0,dispatch-table,,
+0x18011fc28,334,83,0,unlabeled,,
+0x1801211f2,206,53,0,unlabeled,,
+0x180121422,1115,252,0,dispatch-table,0x180073be0,Inline-obf hash-resolved API wrapper (M; 9 indirect; neg-heavy arith)
+0x18012187d,809,163,0,unlabeled,,
+0x180121ba6,48,18,0,small-unknown,,
+0x180121bd6,137,40,0,unlabeled,,
+0x180121c5f,189,54,0,unlabeled,,
+0x180121d1c,181,58,0,unlabeled,,
+0x180121dd1,4739,1220,0,orchestrator,,
+0x180123054,168,49,0,unlabeled,,
+0x1801231ef,5019,1222,0,orchestrator,,
+0x18012458a,244,79,0,unlabeled,,
+0x18012467e,309,94,0,unlabeled,,
+0x1801247b3,305,86,0,unlabeled,,
+0x1801248e4,180,48,0,unlabeled,,
+0x180124998,185,47,0,unlabeled,,
+0x180124a51,1399,303,0,dispatch-table,,
+0x180124fc8,206,61,0,unlabeled,,
+0x180125096,872,196,0,dispatch-table,,
+0x1801253fe,402,99,0,unlabeled,,
+0x180125590,1136,242,0,dispatch-table,,
+0x180125a00,298,76,2,unlabeled,,
+0x180125b2a,639,153,0,unlabeled,,
+0x180125da9,556,132,0,unlabeled,,
+0x180125fd5,1294,328,0,unlabeled,,
+0x1801264e3,342,90,0,unlabeled,,
+0x180126639,312,77,2,unlabeled,,
+0x180126771,1822,371,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x180126e8f,198,58,0,unlabeled,,
+0x180126f55,8008,1554,0,dispatch-table,0x180126f55,bdll_obf_vtable_or_service_struct_builder
+0x180129198,270,63,0,unlabeled,,
+0x180129312,456,108,0,unlabeled,,
+0x18012bbd8,425,115,0,unlabeled,,
+0x18012bd82,543,137,0,unlabeled,,
+0x18012bfac,168,46,3,unlabeled,,
+0x18012ccd2,341,84,2,unlabeled,,
+0x18012ce27,276,77,1,unlabeled,,
+0x18012cf3b,190,53,0,unlabeled,,
+0x18012cff9,566,144,0,unlabeled,,
+0x18012d22f,1099,263,0,dispatch-table,,
+0x18012d67a,2455,506,1,dispatch-table,,
+0x18012e182,543,126,0,unlabeled,,
+0x18012e3a2,2167,418,1,dispatch-table,,
+0x18012ec1a,142,34,0,unlabeled,,
+0x18012ecfa,100,24,0,unlabeled,,
+0x18012ed64,94,23,0,unlabeled,,
+0x18012edc8,128,30,0,unlabeled,,
+0x18012ee48,142,38,0,unlabeled,,
+0x18012ef2a,148,36,0,unlabeled,,
+0x18012efbe,217,65,1,unlabeled,,
+0x18012f098,171,47,1,unlabeled,,
+0x18012f144,1437,309,1,dispatch-table,,
+0x18012f6e1,551,124,0,unlabeled,,
+0x18012f908,394,97,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x18012fa92,372,93,0,unlabeled,,
+0x18012fc06,378,97,0,unlabeled,,
+0x1801308f6,75,27,0,unlabeled,0x1801bfc50,XOR-cookie-authenticated callback thunk (2 direct calls)
+0x180130942,522,134,0,unlabeled,,
+0x180130b4c,261,68,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x180130c52,628,163,0,dispatch-table,,
+0x180131480,233,67,0,unlabeled,,
+0x180131862,202,57,0,unlabeled,,
+0x18013192c,599,136,0,dispatch-table,,
+0x180131b83,207,61,0,unlabeled,,
+0x180131c52,388,105,0,unlabeled,,
+0x180131dd6,662,165,0,unlabeled,,
+0x18013206c,9645,1811,0,dispatch-table,0x18013206c,bdll_obf_validated_indirect_dispatch_runner
+0x180134619,2209,454,0,dispatch-table,0x180219721,Large inline-obf fan-out dispatcher (~30 hashed callbacks; tail-jmp)
+0x180134eba,1192,253,0,dispatch-table,0x180219721,Large inline-obf fan-out dispatcher (~30 hashed callbacks; tail-jmp)
+0x180135362,848,195,0,dispatch-table,,
+0x1801356b2,479,114,0,unlabeled,,
+0x180135891,6085,1194,0,dispatch-table,0x180135891,bdll_obf_multi_buffer_zero_and_fill_pipeline
+0x180137056,3049,612,0,dispatch-table,,
+0x180137c3f,5542,1128,0,dispatch-table,0x180137c3f,bdll_obf_pipeline_with_validator_front
+0x1801391e5,416,121,0,unlabeled,,
+0x180139385,2893,605,0,dispatch-table,,
+0x180139ed2,607,137,0,dispatch-table,,
+0x18013a131,1233,272,0,dispatch-table,,
+0x18013a602,541,133,0,unlabeled,0x18013a602,inline-obf leaf with 2 indirect calls
+0x18013aa1c,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x18013be32,460,109,0,unlabeled,,
+0x18013bffe,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x18013c706,4186,839,0,dispatch-table,,
+0x18013d760,97,32,0,unlabeled,0x18013d760,XMM-save thunk around single indirect call (context table dispatch)
+0x18013d7c2,80,29,0,unlabeled,0x18013d760,XMM-save thunk around single indirect call (context table dispatch)
+0x18013d812,80,29,0,unlabeled,0x18013d760,XMM-save thunk around single indirect call (context table dispatch)
+0x18013d862,273,64,0,unlabeled,,
+0x18013d9cc,512,119,0,unlabeled,,
+0x18013dc24,149,36,0,unlabeled,,
+0x18013dcf6,194,46,0,unlabeled,,
+0x18013e3e2,314,71,0,unlabeled,,
+0x18013e51c,196,50,0,unlabeled,,
+0x18013e77a,431,103,0,unlabeled,,
+0x18013ee68,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x18013ef1e,1261,280,0,dispatch-table,,
+0x18013f40b,322,85,0,unlabeled,,
+0x180140808,186,45,0,unlabeled,,
+0x1801408c2,184,45,0,unlabeled,,
+0x18014097a,5325,1098,0,dispatch-table,,
+0x1801420f6,256,68,1,unlabeled,,
+0x1801421f6,256,68,1,unlabeled,,
+0x1801422f6,266,62,1,unlabeled,,
+0x180142400,274,65,1,unlabeled,,
+0x180142512,403,99,0,unlabeled,,
+0x1801426a6,415,101,0,unlabeled,,
+0x180142845,758,168,0,dispatch-table,,
+0x180142b3b,347,110,0,unlabeled,0x18013a602,inline-obf leaf with 2 indirect calls
+0x180142c96,2262,471,0,dispatch-table,,
+0x180149acc,1701,416,0,unlabeled,,
+0x18014a172,186,55,0,unlabeled,0x180084320,inline-obf leaf (pure compute; no calls)
+0x18014a22c,1397,351,0,unlabeled,,
+0x18014a7a2,188,53,0,unlabeled,,
+0x18014a85e,438,105,0,unlabeled,,
+0x18014adf6,481,117,0,unlabeled,,
+0x18014afd8,451,111,0,unlabeled,,
+0x18014b19c,225,58,0,unlabeled,,
+0x18014b27e,565,141,0,unlabeled,,
+0x18014b898,205,47,1,unlabeled,,
+0x18014b9d2,4538,905,0,dispatch-table,,
+0x18014cb8c,647,153,0,unlabeled,,
+0x18014ce13,304,83,0,unlabeled,,
+0x18014cf43,425,102,0,unlabeled,,
+0x18014d0ec,333,82,0,unlabeled,,
+0x18014d239,365,98,0,unlabeled,,
+0x18014d3a6,328,81,0,unlabeled,,
+0x18014d4ee,530,146,0,unlabeled,,
+0x18014d700,20,6,0,small-unknown,,
+0x18014d714,2795,586,0,dispatch-table,,
+0x18014e1ff,496,130,0,unlabeled,,
+0x18014e3ef,1134,270,0,dispatch-table,,
+0x18014e85d,439,112,0,unlabeled,,
+0x18014ea14,911,193,0,unlabeled,,
+0x18014ee36,209,59,0,unlabeled,,
+0x18014ef08,332,73,0,unlabeled,,
+0x18014f054,506,111,0,unlabeled,,
+0x18014f24e,134,34,0,unlabeled,,
+0x18014f2d4,433,96,0,unlabeled,,
+0x18014f486,2519,479,0,dispatch-table,,
+0x18014fe5e,394,96,0,unlabeled,,
+0x18014ffe8,434,104,0,unlabeled,,
+0x1801503ee,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x1801504a4,114,26,0,unlabeled,,
+0x1801516ae,1263,275,0,dispatch-table,,
+0x180151b9e,230,62,0,unlabeled,,
+0x180151f26,868,214,0,unlabeled,,
+0x18015228a,168,45,0,unlabeled,,
+0x180152332,314,71,0,unlabeled,,
+0x18015246c,1537,336,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180152e3a,1762,396,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x18015351c,2346,478,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180153e46,2357,476,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18015477c,2338,472,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18015509e,2338,472,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x1801559c0,2341,473,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x1801562e6,2338,472,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180156c08,2348,475,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180157534,2358,474,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180157e6a,2359,476,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x1801587a2,2348,475,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x1801590ce,2344,473,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x1801599f6,2338,472,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18015a318,2341,472,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18015ac3e,2341,473,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18015b564,2338,472,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18015be86,2344,473,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18015c7ae,2337,475,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18015d0d0,2352,472,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18015da00,2338,472,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18015e322,2330,473,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18015ec3c,2341,473,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18015f562,2353,476,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18015fe94,2340,476,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x1801607b8,2341,473,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x1801610de,2353,474,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180161a10,2364,475,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18016234c,2330,473,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180162c66,2338,472,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180163588,2356,477,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180163ebc,2351,475,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x1801647ec,2356,476,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180165120,2349,474,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180165a4e,2341,473,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180166374,2341,473,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180166c9a,2352,472,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x1801675ca,2348,475,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180167ef6,2355,473,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18016882a,2341,473,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180169150,2362,475,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x180169a8a,2355,473,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18016a3be,2363,479,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18016acfa,2362,475,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18016b634,2338,472,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x18016bf56,196,50,0,unlabeled,,
+0x18016c8b0,829,197,0,unlabeled,,
+0x18016cbee,569,142,0,unlabeled,,
+0x18016d202,827,198,0,unlabeled,,
+0x18016d53e,347,85,0,unlabeled,,
+0x18016d69a,172,47,0,unlabeled,,
+0x18016d746,651,156,0,unlabeled,,
+0x18016e5ee,253,64,0,unlabeled,0x180084320,inline-obf leaf (pure compute; no calls)
+0x18016e6eb,413,79,0,unlabeled,,
+0x18016e888,1413,294,0,dispatch-table,,
+0x18016ef78,460,109,0,unlabeled,,
+0x18016f144,677,144,0,dispatch-table,,
+0x18016f3ea,261,68,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x18016f4f0,431,106,0,unlabeled,,
+0x180170f3a,462,117,0,unlabeled,,
+0x180171108,624,164,0,dispatch-table,,
+0x180171378,610,157,0,dispatch-table,,
+0x1801715da,578,154,0,unlabeled,,
+0x180171880,184,44,0,unlabeled,,
+0x180171938,438,105,0,unlabeled,,
+0x180171aee,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x180172172,188,45,0,unlabeled,,
+0x180172344,219,57,0,unlabeled,,
+0x1801726f6,764,202,0,dispatch-table,,
+0x180172c9c,428,100,0,unlabeled,,
+0x180172e48,810,180,0,dispatch-table,,
+0x180173172,3049,607,0,dispatch-table,,
+0x180173d5b,366,101,0,unlabeled,,
+0x180173ec9,1467,322,0,dispatch-table,,
+0x180174484,1685,382,0,dispatch-table,,
+0x180174b19,380,93,0,unlabeled,,
+0x180174c95,257,63,0,unlabeled,,
+0x180174d96,364,92,0,unlabeled,,
+0x180174f02,420,99,0,unlabeled,,
+0x1801750a6,322,71,0,unlabeled,,
+0x180175268,1213,263,0,dispatch-table,0x1801abb68,inline-obf orchestrator (5 direct + 6 indirect calls)
+0x180175725,884,182,0,dispatch-table,,
+0x180175a99,928,214,0,unlabeled,,
+0x180175e39,3711,1078,0,unlabeled,,
+0x180176cb8,480,127,0,unlabeled,,
+0x180176e98,606,174,0,unlabeled,,
+0x1801770f6,335,79,0,unlabeled,,
+0x180177245,251,71,0,unlabeled,,
+0x18017749e,242,58,0,unlabeled,,
+0x180177590,742,162,0,dispatch-table,,
+0x1801778ac,1186,246,0,dispatch-table,,
+0x180177d4e,181,38,0,unlabeled,,
+0x180177e04,190,50,0,unlabeled,,
+0x180177ec2,336,89,0,unlabeled,,
+0x18017acaa,402,98,0,unlabeled,,
+0x18017ae3c,1153,251,0,dispatch-table,,
+0x18017b52a,403,99,0,unlabeled,,
+0x18017ba8d,284,61,0,unlabeled,,
+0x18017bbaa,519,105,0,unlabeled,,
+0x18017bdb2,608,165,0,dispatch-table,,
+0x18017c012,1867,382,0,unlabeled,,
+0x18017c75e,422,96,0,unlabeled,,
+0x18017c904,425,97,0,unlabeled,,
+0x18017cb02,16819,3307,0,dispatch-table,0x18017cb02,bdll_obf_toplevel_request_orchestrator_large
+0x180180cb5,1707,371,0,dispatch-table,,
+0x180181360,874,215,0,dispatch-table,,
+0x1801816ca,372,109,0,unlabeled,,
+0x18018183e,537,158,0,unlabeled,,
+0x180181a57,123,47,0,unlabeled,,
+0x180181ad2,657,159,0,dispatch-table,,
+0x180181d63,975,221,0,dispatch-table,,
+0x180182132,697,186,2,unlabeled,,
+0x1801823eb,205,70,0,unlabeled,,
+0x1801824b8,818,189,0,unlabeled,,
+0x1801827ea,769,190,0,unlabeled,,
+0x180182aeb,198,65,0,unlabeled,,
+0x180182bb1,738,189,0,unlabeled,,
+0x180182e93,5769,1202,0,dispatch-table,,
+0x18018452b,2483,592,0,orchestrator,,
+0x180184f0a,467,119,0,unlabeled,,
+0x1801850de,266,65,0,unlabeled,,
+0x1801851e8,331,100,0,unlabeled,,
+0x180185333,667,154,0,unlabeled,,
+0x1801855ce,283,64,0,unlabeled,,
+0x1801856ea,900,214,0,dispatch-table,,
+0x180185a90,393,87,4,unlabeled,,
+0x180185c19,799,176,8,dispatch-table,,
+0x180185f38,445,105,20,unlabeled,,
+0x1801861c8,416,92,0,unlabeled,,
+0x1801863d3,1533,321,0,dispatch-table,,
+0x1801869d0,146,31,0,unlabeled,,
+0x180186a62,1855,384,0,dispatch-table,,
+0x1801871a2,261,68,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x1801872a8,414,92,0,unlabeled,,
+0x180187510,243,58,0,unlabeled,,
+0x180187604,2441,504,0,dispatch-table,,
+0x180187f8e,334,83,0,unlabeled,,
+0x1801880dc,299,75,0,unlabeled,,
+0x180188208,333,77,0,unlabeled,,
+0x180188356,5359,1116,0,dispatch-table,0x1800a25a2,Mega-orchestrator / module-manager (13 KB; 29 direct + 56 indirect calls)
+0x180189846,118,27,0,unlabeled,,
+0x18018a066,2476,519,0,dispatch-table,,
+0x18018b502,668,138,0,dispatch-table,,
+0x18018bbbc,438,117,0,unlabeled,,
+0x18018bf5e,928,233,0,dispatch-table,,
+0x18018c49a,301,67,0,unlabeled,,
+0x18018c5c8,557,121,0,unlabeled,,
+0x18018c7f6,328,83,0,unlabeled,,
+0x18018c93e,276,69,0,unlabeled,,
+0x18018ca52,248,67,0,unlabeled,,
+0x18018cb4a,322,94,0,unlabeled,,
+0x18018cc8c,165,40,0,unlabeled,,
+0x18018cd87,283,77,0,unlabeled,,
+0x18018cea2,234,66,0,unlabeled,,
+0x18018cf8c,382,106,0,unlabeled,,
+0x18018d10a,127,45,0,unlabeled,,
+0x18018d189,73,28,0,unlabeled,,
+0x18018d1d2,266,62,1,unlabeled,,
+0x18018d2dc,434,104,0,unlabeled,,
+0x18018d48e,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x18018d544,115,26,0,unlabeled,,
+0x180190135,115,27,0,unlabeled,,
+0x1801901a8,50,14,0,small-unknown,,
+0x1801901da,184,43,0,unlabeled,,
+0x180190292,185,46,0,unlabeled,,
+0x18019034b,198,50,0,unlabeled,,
+0x180190411,504,119,0,unlabeled,,
+0x180190609,154,37,0,unlabeled,,
+0x1801906a3,130,31,0,unlabeled,,
+0x180190725,50,14,0,small-unknown,,
+0x18019080c,285,74,0,unlabeled,,
+0x180190929,920,227,0,dispatch-table,,
+0x180190cc1,1801,460,0,unlabeled,,
+0x180191500,241,65,0,unlabeled,,
+0x1801915f1,262,75,0,unlabeled,,
+0x1801916f7,463,118,0,unlabeled,,
+0x180191968,1507,327,0,dispatch-table,,
+0x180191f4c,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x180192002,114,26,0,unlabeled,,
+0x180192dc0,29,14,0,thunk,,
+0x180192dde,294,72,0,unlabeled,,
+0x180192fc1,681,159,0,unlabeled,,
+0x18019326a,241,73,0,unlabeled,,
+0x18019335c,182,57,0,unlabeled,,
+0x180193412,3461,771,0,orchestrator,,
+0x180194197,3873,837,0,orchestrator,,
+0x1801950b8,510,140,0,unlabeled,,
+0x1801952b6,1428,299,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x18019584a,547,144,0,unlabeled,,
+0x180195a6d,5310,1009,0,orchestrator,,
+0x180196f2b,356,99,0,unlabeled,,
+0x18019708f,635,143,0,dispatch-table,,
+0x18019730a,240,60,1,unlabeled,,
+0x1801973fa,452,108,0,unlabeled,,
+0x1801975be,590,135,0,dispatch-table,,
+0x18019780c,682,154,0,dispatch-table,,
+0x180197ab6,2249,466,0,dispatch-table,0x180197ab6,Inline-obf hashed-vtable dispatcher (24-slot)
+0x180198451,922,193,0,dispatch-table,,
+0x1801987eb,365,80,0,unlabeled,,
+0x180198958,350,76,0,unlabeled,,
+0x180198ab6,381,88,0,unlabeled,,
+0x180198c33,565,129,2,dispatch-table,,
+0x180198e68,438,99,2,unlabeled,,
+0x18019901e,385,89,2,unlabeled,,
+0x18019919f,953,212,0,dispatch-table,,
+0x180199558,627,138,0,dispatch-table,,
+0x180199822,633,143,0,dispatch-table,,
+0x180199a9b,786,171,0,dispatch-table,,
+0x180199dad,2702,548,0,dispatch-table,,
+0x18019a83b,1012,229,0,dispatch-table,,
+0x18019ac2f,685,155,0,dispatch-table,,
+0x18019aedc,769,177,0,dispatch-table,,
+0x18019b1dd,362,80,0,unlabeled,,
+0x18019b347,355,77,0,unlabeled,,
+0x18019b4aa,816,180,0,dispatch-table,,
+0x18019b7da,819,182,0,dispatch-table,,
+0x18019bb0d,1082,227,0,dispatch-table,0x18006ece6,Multi-callback inline-obf state machine (8 hashed callbacks)
+0x18019bf47,956,219,0,dispatch-table,,
+0x18019c303,1330,276,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x18019c835,1506,331,0,dispatch-table,,
+0x18019ce17,569,135,0,unlabeled,,
+0x18019d050,669,143,0,unlabeled,,
+0x18019d2ed,1030,223,0,dispatch-table,0x180073be0,Inline-obf hash-resolved API wrapper (M; 9 indirect; neg-heavy arith)
+0x18019d6f3,311,71,0,unlabeled,,
+0x18019d82a,399,91,0,unlabeled,,
+0x18019d9b9,595,135,1,dispatch-table,,
+0x18019dc0c,5613,1136,0,dispatch-table,,
+0x18019f1f9,331,77,0,unlabeled,,
+0x18019f344,708,154,0,dispatch-table,,
+0x18019f608,953,206,0,dispatch-table,,
+0x18019f9c1,3273,676,0,dispatch-table,,
+0x1801a068a,505,109,0,unlabeled,,
+0x1801a0883,452,100,0,unlabeled,,
+0x1801a0a47,363,79,0,unlabeled,,
+0x1801a0bb2,360,78,0,unlabeled,,
+0x1801a0d1a,605,139,0,unlabeled,,
+0x1801a0f77,563,132,0,unlabeled,,
+0x1801a11aa,317,74,0,unlabeled,,
+0x1801a12e7,643,163,2,unlabeled,,
+0x1801a156a,1503,322,0,dispatch-table,,
+0x1801a1b49,739,167,0,dispatch-table,,
+0x1801a1e2c,398,88,0,unlabeled,,
+0x1801a1fba,884,193,0,dispatch-table,,
+0x1801a232e,838,188,0,dispatch-table,,
+0x1801a2674,1080,242,0,dispatch-table,,
+0x1801a2aac,1390,293,0,dispatch-table,0x180073be0,Inline-obf hash-resolved API wrapper (M; 9 indirect; neg-heavy arith)
+0x1801a301a,847,190,0,dispatch-table,,
+0x1801a3369,385,88,0,unlabeled,,
+0x1801a34ea,753,175,0,dispatch-table,,
+0x1801a37db,785,170,0,dispatch-table,,
+0x1801a3aec,421,91,0,unlabeled,,
+0x1801a3ca6,400,98,0,unlabeled,,
+0x1801a3e36,239,57,0,unlabeled,,
+0x1801a3f26,722,165,0,dispatch-table,,
+0x1801a41f8,272,63,0,unlabeled,,
+0x1801a4308,313,73,0,unlabeled,,
+0x1801a4568,291,66,0,unlabeled,,
+0x1801a608a,3225,668,0,dispatch-table,,
+0x1801a6d24,4844,973,0,dispatch-table,,
+0x1801a8010,780,171,0,dispatch-table,,
+0x1801a831c,792,176,0,unlabeled,,
+0x1801a864c,1144,248,0,dispatch-table,,
+0x1801a8ac4,460,109,0,unlabeled,,
+0x1801aa054,266,62,0,unlabeled,,
+0x1801aa15e,230,62,1,unlabeled,,
+0x1801aa244,270,66,0,unlabeled,,
+0x1801aa352,457,108,0,unlabeled,,
+0x1801aa51c,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x1801aaca7,254,70,0,unlabeled,,
+0x1801aada5,258,49,1,unlabeled,,
+0x1801ab1c0,599,134,0,dispatch-table,,
+0x1801ab418,565,141,0,unlabeled,,
+0x1801ab64e,1000,218,0,dispatch-table,,
+0x1801aba36,306,69,0,unlabeled,,
+0x1801abb68,1309,281,0,dispatch-table,0x1801abb68,inline-obf orchestrator (5 direct + 6 indirect calls)
+0x1801ac086,458,108,0,unlabeled,,
+0x1801ac250,399,98,0,unlabeled,,
+0x1801ac678,724,157,0,unlabeled,,
+0x1801ac94c,176,44,0,unlabeled,,
+0x1801aca7c,214,58,0,unlabeled,,
+0x1801ad714,366,99,0,unlabeled,,
+0x1801ad882,481,119,0,unlabeled,,
+0x1801ada63,368,101,0,unlabeled,,
+0x1801adbd3,476,119,0,unlabeled,,
+0x1801addca,235,58,0,unlabeled,,
+0x1801adeb5,2517,549,0,dispatch-table,,
+0x1801ae88a,1766,372,0,dispatch-table,0x180219721,Large inline-obf fan-out dispatcher (~30 hashed callbacks; tail-jmp)
+0x1801aef70,1549,347,0,dispatch-table,,
+0x1801af57d,4282,899,0,orchestrator,0x1800a25a2,Mega-orchestrator / module-manager (13 KB; 29 direct + 56 indirect calls)
+0x1801b0637,53,16,0,small-unknown,,
+0x1801b066c,184,43,0,unlabeled,,
+0x1801b0774,902,203,0,dispatch-table,,
+0x1801b0afa,113,26,0,unlabeled,,
+0x1801b0b6b,343,79,0,unlabeled,,
+0x1801b0ceb,1221,271,0,dispatch-table,0x1801abb68,inline-obf orchestrator (5 direct + 6 indirect calls)
+0x1801b11b0,547,120,0,unlabeled,,
+0x1801b1d24,1779,431,0,unlabeled,,
+0x1801b25f9,299,88,0,unlabeled,,
+0x1801b2724,611,153,1,unlabeled,,
+0x1801b2987,1886,422,0,unlabeled,,
+0x1801b30e5,312,76,0,unlabeled,,
+0x1801b321d,128,33,0,unlabeled,,
+0x1801b329d,137,34,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x1801b3354,2761,568,0,dispatch-table,,
+0x1801b3e1d,280,87,0,unlabeled,,
+0x1801b3f35,629,155,0,dispatch-table,,
+0x1801b41aa,1175,253,0,dispatch-table,,
+0x1801b4641,963,245,0,dispatch-table,,
+0x1801b4a04,356,110,0,unlabeled,,
+0x1801b4b68,1006,215,0,unlabeled,,
+0x1801b4f56,985,246,0,unlabeled,,
+0x1801b532f,369,102,0,unlabeled,,
+0x1801b54a0,145,52,0,unlabeled,,
+0x1801b5531,800,182,0,dispatch-table,,
+0x1801b5851,975,219,0,dispatch-table,,
+0x1801b5c20,777,203,0,unlabeled,,
+0x1801b5f29,229,76,0,unlabeled,,
+0x1801b600e,706,164,0,unlabeled,,
+0x1801b62d0,907,212,0,unlabeled,,
+0x1801b665b,199,66,0,unlabeled,,
+0x1801b6722,2045,420,0,dispatch-table,,
+0x1801b6f20,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x1801b6fd5,302,71,0,unlabeled,,
+0x1801b7103,2417,495,0,dispatch-table,,
+0x1801b7a74,227,57,0,unlabeled,,
+0x1801b7b58,535,123,0,unlabeled,,
+0x1801b7d70,403,99,0,unlabeled,,
+0x1801b7f04,285,73,0,unlabeled,,
+0x1801b8022,200,51,0,unlabeled,,
+0x1801b80ea,1834,409,0,dispatch-table,,
+0x1801b8814,659,142,0,dispatch-table,,
+0x1801b8aa8,1091,242,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x1801b8eeb,235,61,0,unlabeled,,
+0x1801b8fd6,351,99,0,unlabeled,,
+0x1801b91a9,331,83,0,unlabeled,,
+0x1801b92f4,615,148,0,unlabeled,,
+0x1801b955b,337,88,0,unlabeled,,
+0x1801b96ac,207,55,0,unlabeled,,
+0x1801b977b,290,77,0,unlabeled,,
+0x1801b989d,367,115,0,unlabeled,,
+0x1801b9a56,234,56,0,unlabeled,,
+0x1801b9b40,246,61,0,unlabeled,,
+0x1801b9c36,988,237,0,unlabeled,,
+0x1801ba012,1467,302,0,dispatch-table,,
+0x1801ba5cd,584,136,0,unlabeled,,
+0x1801ba815,434,98,0,unlabeled,,
+0x1801ba9c7,644,146,0,unlabeled,,
+0x1801bac4b,1477,311,0,dispatch-table,0x180073be0,Inline-obf hash-resolved API wrapper (M; 9 indirect; neg-heavy arith)
+0x1801bb210,543,113,0,unlabeled,,
+0x1801bc758,425,115,0,unlabeled,,
+0x1801bcbb0,615,136,0,dispatch-table,,
+0x1801bfb92,190,47,0,unlabeled,0x1801bfc50,XOR-cookie-authenticated callback thunk (2 direct calls)
+0x1801bfc50,192,49,0,unlabeled,0x1801bfc50,XOR-cookie-authenticated callback thunk (2 direct calls)
+0x1801bfd10,126,34,0,unlabeled,,
+0x1801bfd8e,122,35,0,unlabeled,,
+0x1801bfe08,123,36,0,unlabeled,,
+0x1801bfe84,1181,240,0,dispatch-table,,
+0x1801c0322,392,86,0,unlabeled,,
+0x1801c04aa,928,200,0,dispatch-table,,
+0x1801c08ac,490,105,0,unlabeled,,
+0x1801c0fcb,809,186,0,dispatch-table,,
+0x1801c12f4,232,55,1,unlabeled,,
+0x1801c13dc,146,35,1,unlabeled,,
+0x1801c146e,155,35,1,unlabeled,,
+0x1801c150a,1386,312,0,dispatch-table,,
+0x1801c1a74,507,111,0,unlabeled,,
+0x1801c1c70,417,103,0,unlabeled,,
+0x1801c1e12,400,103,0,unlabeled,,
+0x1801c201c,890,190,0,dispatch-table,,
+0x1801c2396,183,40,1,unlabeled,,
+0x1801c2a24,602,137,0,dispatch-table,,
+0x1801c31fa,118,27,0,unlabeled,,
+0x1801c3c5a,334,83,0,unlabeled,,
+0x1801c42a2,1550,359,0,unlabeled,,
+0x1801c5daa,537,126,0,dispatch-table,,
+0x1801c5fc4,446,104,0,unlabeled,,
+0x1801c6182,515,112,0,unlabeled,,
+0x1801c6386,726,179,0,unlabeled,,
+0x1801c665c,340,86,0,unlabeled,,
+0x1801c67b0,837,210,0,dispatch-table,,
+0x1801c6bd8,1808,378,0,unlabeled,0x180219721,Large inline-obf fan-out dispatcher (~30 hashed callbacks; tail-jmp)
+0x1801c7376,1152,250,0,unlabeled,0x180219721,Large inline-obf fan-out dispatcher (~30 hashed callbacks; tail-jmp)
+0x1801c7928,276,63,0,unlabeled,,
+0x1801c7a3c,277,68,0,unlabeled,,
+0x1801c8eea,3847,777,0,dispatch-table,,
+0x1801ca61e,132,31,0,unlabeled,,
+0x1801ca6a2,1532,336,0,dispatch-table,,
+0x1801cac9e,403,99,0,unlabeled,,
+0x1801cae32,252,60,0,unlabeled,,
+0x1801cafa4,304,75,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x1801cb0d4,283,70,0,unlabeled,,
+0x1801cb686,2738,557,0,dispatch-table,,
+0x1801cc138,7040,1363,0,dispatch-table,0x1800a25a2,Mega-orchestrator / module-manager (13 KB; 29 direct + 56 indirect calls)
+0x1801cdcb8,1406,323,0,dispatch-table,,
+0x1801ce236,4528,938,0,dispatch-table,,
+0x1801cf75a,614,160,0,dispatch-table,,
+0x1801cf9c0,6463,1212,0,dispatch-table,0x1800a25a2,Mega-orchestrator / module-manager (13 KB; 29 direct + 56 indirect calls)
+0x1801d1300,64,26,0,unlabeled,0x1801bfc50,XOR-cookie-authenticated callback thunk (2 direct calls)
+0x1801d1340,856,185,0,dispatch-table,,
+0x1801d3e8a,1940,396,0,dispatch-table,,
+0x1801d461e,6292,1278,0,dispatch-table,,
+0x1801d5eb2,261,68,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x1801d5fb8,289,76,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x1801d60da,261,68,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x1801d7a10,913,199,0,dispatch-table,,
+0x1801d7da2,347,80,0,unlabeled,,
+0x1801da3aa,118,27,0,unlabeled,,
+0x1801da420,132,30,0,unlabeled,,
+0x1801dadf0,895,181,0,dispatch-table,,
+0x1801db170,610,139,0,dispatch-table,,
+0x1801db744,908,203,0,unlabeled,,
+0x1801dbad0,1451,306,0,dispatch-table,0x180219721,Large inline-obf fan-out dispatcher (~30 hashed callbacks; tail-jmp)
+0x1801dc07c,992,212,0,dispatch-table,,
+0x1801dc45c,299,71,0,unlabeled,,
+0x1801dc588,223,65,0,unlabeled,,
+0x1801dc668,861,211,0,unlabeled,,
+0x1801dc9c6,163,45,0,unlabeled,,
+0x1801dcd18,1114,277,0,dispatch-table,,
+0x1801dd172,265,71,0,unlabeled,,
+0x1801dd27c,175,42,0,unlabeled,,
+0x1801dd390,184,44,0,unlabeled,,
+0x1801dd57b,980,201,0,dispatch-table,,
+0x1801dd950,380,85,0,unlabeled,,
+0x1801ddacc,2582,570,0,dispatch-table,,
+0x1801df2d0,1252,285,0,dispatch-table,,
+0x1801df7b4,682,163,0,dispatch-table,,
+0x1801dfa5e,284,83,0,unlabeled,,
+0x1801dfb7a,271,69,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x1801dfc8a,836,170,0,dispatch-table,,
+0x1801dffce,460,109,0,unlabeled,,
+0x1801e019a,1485,324,0,dispatch-table,,
+0x1801e0768,524,120,0,dispatch-table,,
+0x1801e0974,431,106,0,unlabeled,,
+0x1801e0b24,421,101,0,unlabeled,,
+0x1801e0cca,334,83,0,unlabeled,,
+0x1801e1366,228,50,0,unlabeled,,
+0x1801e14ae,184,44,0,unlabeled,,
+0x1801e2ade,948,234,0,dispatch-table,,
+0x1801e2e92,380,99,0,unlabeled,,
+0x1801e300e,457,108,0,unlabeled,,
+0x1801e31d8,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x1801e37e2,330,79,0,unlabeled,,
+0x1801e392c,892,202,0,dispatch-table,,
+0x1801e3ca8,1588,332,0,dispatch-table,,
+0x1801e42dc,1936,400,0,dispatch-table,0x180219721,Large inline-obf fan-out dispatcher (~30 hashed callbacks; tail-jmp)
+0x1801e4a6c,3063,608,0,dispatch-table,,
+0x1801e5664,333,81,0,unlabeled,,
+0x1801e57b2,436,105,0,unlabeled,,
+0x1801e5966,805,173,0,dispatch-table,,
+0x1801e8816,348,88,0,unlabeled,,
+0x1801e957e,456,108,0,unlabeled,,
+0x1801e9746,337,77,0,unlabeled,,
+0x1801e99f1,2846,582,0,dispatch-table,,
+0x1801ea50f,205,50,0,unlabeled,,
+0x1801ea5dc,206,50,0,unlabeled,,
+0x1801ea6aa,230,55,0,unlabeled,,
+0x1801ea790,251,59,0,unlabeled,,
+0x1801ea88b,434,101,0,unlabeled,,
+0x1801eaa3d,474,107,0,unlabeled,,
+0x1801eac17,1232,276,0,dispatch-table,,
+0x1801eb0e7,369,96,0,unlabeled,,
+0x1801eb258,232,65,0,unlabeled,,
+0x1801eb340,2519,530,0,dispatch-table,,
+0x1801ebd17,4936,948,0,dispatch-table,,
+0x1801ed14f,124,29,0,unlabeled,,
+0x1801ed1cb,151,35,0,unlabeled,,
+0x1801ed262,266,60,0,unlabeled,,
+0x1801ed36c,849,189,0,dispatch-table,,
+0x1801ed6bd,349,86,0,unlabeled,,
+0x1801ed81a,1373,283,0,dispatch-table,,
+0x1801edd77,241,58,0,unlabeled,,
+0x1801ede68,19151,2993,0,dispatch-table,,
+0x1801f2937,229,57,0,unlabeled,,
+0x1801f2a1c,414,100,0,unlabeled,,
+0x1801f2bd3,159,38,0,unlabeled,,
+0x1801f2c72,119,28,0,unlabeled,,
+0x1801f2ce9,59,15,0,small-unknown,0x1801f2ce9,0x58-byte object constructor (zero-init + allocator call)
+0x1801f2dd9,18,9,0,trivial-getter,,
+0x1801f2deb,135,32,0,unlabeled,,
+0x1801f2e92,118,28,0,unlabeled,,
+0x1801f2f77,55,15,0,small-unknown,0x1801f2ce9,0x58-byte object constructor (zero-init + allocator call)
+0x1801f3063,18,9,0,trivial-getter,,
+0x1801f3116,153,36,0,unlabeled,,
+0x1801f3231,144,34,0,unlabeled,,
+0x1801f32c1,59,16,0,small-unknown,0x1801f2ce9,0x58-byte object constructor (zero-init + allocator call)
+0x1801f33b4,18,9,0,trivial-getter,,
+0x1801f33c6,116,27,0,unlabeled,,
+0x1801f345f,139,34,0,unlabeled,,
+0x1801f3527,130,31,0,unlabeled,,
+0x1801f35a9,119,28,0,unlabeled,,
+0x1801f3620,141,33,0,unlabeled,,
+0x1801f36ad,50,14,0,small-unknown,,
+0x1801f384a,133,33,0,unlabeled,,
+0x1801f4122,113,33,0,unlabeled,,
+0x1801f4194,1251,287,0,dispatch-table,,
+0x1801f4678,167,48,1,unlabeled,,
+0x1801f4720,230,62,0,unlabeled,,
+0x1801f4930,137,36,0,unlabeled,,
+0x1801f49ba,389,101,0,unlabeled,,
+0x1801f4b40,1046,254,0,dispatch-table,,
+0x1801f4fa0,241,57,0,unlabeled,,
+0x1801f5091,1173,264,0,dispatch-table,0x1801abb68,inline-obf orchestrator (5 direct + 6 indirect calls)
+0x1801f5526,595,133,4,dispatch-table,,
+0x1801f5779,569,137,0,dispatch-table,,
+0x1801f59b2,3512,685,0,dispatch-table,,
+0x1801f676a,1834,377,0,dispatch-table,,
+0x1801f6e94,1202,250,0,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x1801f7346,65,22,0,unlabeled,,
+0x1801f7388,243,58,0,unlabeled,,
+0x1801f747c,182,56,0,unlabeled,,
+0x1801f7532,282,66,0,unlabeled,,
+0x1801f7714,437,98,0,unlabeled,,
+0x1801f78ca,267,62,0,unlabeled,,
+0x1801f79d6,835,183,0,dispatch-table,,
+0x1801f7d1a,523,114,0,dispatch-table,,
+0x1801f7f26,369,88,0,unlabeled,,
+0x1801f8097,2916,689,0,unlabeled,,
+0x1801f8bfb,912,210,0,unlabeled,,
+0x1801f8f8b,2824,685,0,unlabeled,,
+0x1801f9a93,2954,702,0,unlabeled,,
+0x1801fa61d,821,183,0,unlabeled,,
+0x1801fab9e,415,101,0,unlabeled,,
+0x1801fb4b6,371,85,0,unlabeled,,
+0x1801fbb70,344,75,0,unlabeled,,
+0x1801fbcc8,361,89,0,unlabeled,,
+0x1801fbe32,11171,2207,0,orchestrator,,
+0x1801fe9d6,485,125,0,unlabeled,,
+0x1801febbc,266,66,0,unlabeled,,
+0x1801fecc6,618,159,0,dispatch-table,,
+0x1801fef30,379,92,0,unlabeled,,
+0x1801ff0ac,457,112,0,unlabeled,,
+0x1801ff276,199,61,0,unlabeled,,
+0x1801ff33e,349,86,0,unlabeled,0x180110e48,inline-obf single-callee wrapper with mixed branch
+0x1801ff49c,510,121,0,unlabeled,,
+0x1801ff69a,4508,910,0,dispatch-table,0x1800a25a2,Mega-orchestrator / module-manager (13 KB; 29 direct + 56 indirect calls)
+0x180200836,288,77,0,unlabeled,,
+0x180200956,513,126,0,dispatch-table,,
+0x180200b58,172,46,0,unlabeled,,
+0x180200c04,1841,407,0,dispatch-table,,
+0x180201596,403,99,0,unlabeled,,
+0x18020172a,434,104,0,unlabeled,,
+0x1802018dc,1204,277,0,dispatch-table,,
+0x180201d90,663,157,0,dispatch-table,,
+0x180202028,118,27,0,unlabeled,,
+0x18020586c,91,30,0,unlabeled,,
+0x1802058c8,91,30,0,unlabeled,,
+0x180205924,112,33,0,unlabeled,,
+0x180205994,459,114,0,unlabeled,,
+0x180205b60,380,97,0,unlabeled,,
+0x180205cdc,266,70,0,unlabeled,,
+0x180205de6,266,62,0,unlabeled,,
+0x180205ef0,867,201,0,dispatch-table,,
+0x180206253,244,67,0,unlabeled,,
+0x180206348,487,115,0,unlabeled,,
+0x180206530,240,65,0,unlabeled,,
+0x180206620,623,151,0,unlabeled,,
+0x180206890,1570,347,0,unlabeled,,
+0x180206eb2,245,68,0,unlabeled,,
+0x180206fa8,493,115,0,unlabeled,,
+0x180207196,439,110,0,unlabeled,,
+0x18020734d,352,84,0,unlabeled,,
+0x1802074ae,572,140,1,unlabeled,,
+0x1802076ea,128,30,1,unlabeled,,
+0x180207818,129,30,1,unlabeled,,
+0x18020789a,135,32,1,unlabeled,,
+0x1802079ca,128,30,1,unlabeled,,
+0x180207a4a,136,32,1,unlabeled,,
+0x180207b7a,1301,287,0,dispatch-table,0x180219721,Large inline-obf fan-out dispatcher (~30 hashed callbacks; tail-jmp)
+0x180208090,434,104,0,unlabeled,,
+0x180209344,302,83,0,unlabeled,,
+0x18020b6b4,190,55,0,unlabeled,,
+0x18020b772,5527,1115,0,dispatch-table,,
+0x18020cd7d,372,95,0,unlabeled,,
+0x18020cf5e,553,131,0,unlabeled,,
+0x18020d194,567,145,0,unlabeled,,
+0x18020d42c,258,69,0,unlabeled,,
+0x18020d52e,650,149,0,dispatch-table,,
+0x18020d7b8,462,111,0,unlabeled,,
+0x18020da5a,184,44,0,unlabeled,,
+0x18020db12,269,63,0,unlabeled,,
+0x18020dc20,384,91,0,unlabeled,,
+0x18020dda0,75,22,0,unlabeled,,
+0x18020de50,184,44,0,unlabeled,,
+0x18020df08,1054,236,0,dispatch-table,,
+0x18020e326,389,91,0,unlabeled,,
+0x18020e682,184,44,0,unlabeled,,
+0x18020e73a,1050,238,0,dispatch-table,,
+0x18020ec48,591,140,0,unlabeled,,
+0x18020ee98,74,21,0,unlabeled,,
+0x18020ef54,1068,243,0,dispatch-table,,
+0x18020f380,849,195,0,dispatch-table,,
+0x18020f6d1,854,194,0,dispatch-table,,
+0x18020fa27,1736,380,0,unlabeled,,
+0x1802100ef,277,59,0,unlabeled,,
+0x180210381,290,70,0,unlabeled,,
+0x1802104a3,290,70,0,unlabeled,,
+0x1802105c5,290,70,0,unlabeled,,
+0x1802106e7,290,70,0,unlabeled,,
+0x18021080a,289,76,0,unlabeled,0x1800263e2,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+0x18021092b,1756,377,0,dispatch-table,,
+0x180211396,7715,1539,0,orchestrator,,
+0x1802131b9,1382,281,0,dispatch-table,,
+0x18021371f,229,53,0,unlabeled,,
+0x180214de1,795,168,0,dispatch-table,,
+0x1802150fc,309,79,0,unlabeled,,
+0x180215231,1133,266,0,dispatch-table,0x180073be0,Inline-obf hash-resolved API wrapper (M; 9 indirect; neg-heavy arith)
+0x18021569e,2130,478,0,dispatch-table,0x18021569e,inline-obf 8-reg-save dispatcher (no direct calls; 14 indirect)
+0x180215fc1,1350,265,0,dispatch-table,,
+0x180216507,951,208,0,dispatch-table,,
+0x1802168be,4637,950,0,dispatch-table,,
+0x1802181e3,940,187,0,dispatch-table,,
+0x18021858f,972,192,0,dispatch-table,,
+0x18021895c,410,88,0,unlabeled,,
+0x180218b4e,266,62,0,unlabeled,,
+0x180218c58,410,88,0,unlabeled,,
+0x180218e49,253,67,0,unlabeled,,
+0x180218f46,889,200,0,dispatch-table,,
+0x1802192bf,1122,230,0,dispatch-table,0x180197ab6,Inline-obf hashed-vtable dispatcher (24-slot)
+0x180219721,2983,590,0,dispatch-table,0x180219721,Large inline-obf fan-out dispatcher (~30 hashed callbacks; tail-jmp)
+0x18021a2c8,383,93,0,unlabeled,,
+0x18021a448,1661,386,0,dispatch-table,,
+0x18021aac6,497,99,0,unlabeled,,
+0x18021acb8,321,69,0,unlabeled,,
+0x18021adfa,524,110,0,unlabeled,,
+0x18021b028,38,9,0,small-unknown,,
+0x18021b04e,477,115,0,unlabeled,,
+0x18021bd3e,383,96,0,unlabeled,,
+0x18021c15a,434,104,0,unlabeled,,
+0x18021c30c,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x18021c3c2,114,26,0,unlabeled,,
+0x18021da22,1943,416,0,dispatch-table,,
+0x18021e1b9,494,119,0,unlabeled,,
+0x18021e3a8,243,58,0,unlabeled,,
+0x18021e49c,5138,1022,0,dispatch-table,0x18021e49c,Inline-obf hash-resolved API orchestrator (XL; ~40 indirect calls)
+0x18021f8ae,206,52,0,unlabeled,,
+0x18021f97c,342,72,1,unlabeled,,
+0x180220474,243,58,0,unlabeled,,
+0x180220568,1459,299,0,dispatch-table,,
+0x180220b1c,1056,222,0,dispatch-table,0x180219721,Large inline-obf fan-out dispatcher (~30 hashed callbacks; tail-jmp)
+0x180220f3c,498,112,0,unlabeled,,
+0x1802211ba,290,70,0,unlabeled,,
+0x1802212dc,290,70,0,unlabeled,,
+0x180221f80,603,148,0,unlabeled,,
+0x1802223ea,1644,326,0,dispatch-table,,
+0x180222a56,191,54,0,unlabeled,,
+0x180222c50,435,104,0,unlabeled,,
+0x180222e04,114,26,0,unlabeled,,
+0x180222f7e,1150,254,0,dispatch-table,0x180161a10,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+0x1802233fc,610,132,0,dispatch-table,,
+0x18022365e,721,184,3,unlabeled,,
+0x18022392f,706,178,3,unlabeled,,
+0x180223bf1,758,184,4,unlabeled,,
+0x180223ee7,711,176,3,unlabeled,,
+0x1802241ae,681,174,3,unlabeled,,
+0x180224457,721,182,1,unlabeled,,
+0x180224728,648,167,1,unlabeled,,
+0x1802249b0,729,178,2,unlabeled,,
+0x180224c89,617,157,3,unlabeled,,
+0x180224ef2,667,162,3,unlabeled,,
+0x18022518d,650,159,4,unlabeled,,
+0x180225417,625,157,3,unlabeled,,
+0x180225688,729,175,3,unlabeled,,
+0x180225961,653,170,1,unlabeled,,
+0x180225bee,667,167,1,unlabeled,,
+0x180225e89,641,159,2,unlabeled,,
+0x180226116,460,109,0,unlabeled,,
+0x1802262e2,181,43,0,unlabeled,0x180011f44,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+0x1802269b6,437,118,0,unlabeled,,
+0x180226b76,300,73,0,unlabeled,,
+0x180226ca2,3640,790,0,orchestrator,,
+0x180227ada,1122,232,1,dispatch-table,0x180126771,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+0x180227f3c,927,206,0,dispatch-table,,
+0x1802282dc,217,48,0,unlabeled,,
+0x18022841a,184,44,0,unlabeled,,
+0x18022b500,78,19,8,small-unknown,,
+0x18022b550,99,31,1,unlabeled,,
+0x18022b5b4,29,8,0,small-unknown,,
+0x18022b5f0,663,164,0,unlabeled,,
+0x18022b8a0,221,57,0,unlabeled,,
+0x18022b980,661,155,1,cpuid-fingerprint,,
+0x18022bc30,663,164,0,unlabeled,,
+0x18022bee0,1041,217,0,unlabeled,,
+0x18022c310,221,57,0,unlabeled,,
+0x18022c400,16,9,0,trivial-getter,,
+0x18022c420,16,9,0,trivial-getter,,
+0x18022c440,1041,217,0,unlabeled,,
+0x18022c860,2,2,0,tiny-stub,,
+0x18022c862,6,4,0,tiny-stub,,
+0x18022c8b0,25,12,5,small-unknown,,
+0x18022c8d0,93,27,0,unlabeled,,
+0x18022c930,794,118,1,unlabeled,,
+0x18022d1c0,18,10,0,trivial-getter,,
+0x18022d1e0,19,10,0,trivial-getter,,
+0x18022d200,18,10,0,trivial-getter,,
+0x18022d220,19,10,0,trivial-getter,,
+0x18022d2d0,37,12,0,trivial-getter,0x18022d2d0,x86 single-instruction emulator stubs for cmpxchg16b / string-op / port-IO family
+0x18022d300,38,12,0,trivial-getter,,
+0x18022d580,16,8,0,trivial-getter,,
+0x18022d590,17,8,0,trivial-getter,,
+0x18022d5b0,16,8,0,trivial-getter,,
+0x18022d5e0,18,10,0,trivial-getter,,
+0x18022d600,19,10,0,trivial-getter,,
+0x18022d620,18,10,0,trivial-getter,,
+0x18022d640,19,10,0,trivial-getter,,
+0x18022d830,16,8,0,trivial-getter,,
+0x18022d840,17,8,0,trivial-getter,,
+0x18022d860,16,8,0,trivial-getter,,
+0x18022da40,16,8,0,trivial-getter,,
+0x18022da50,17,8,0,trivial-getter,,
+0x18022da70,16,8,0,trivial-getter,,
+0x18022da80,17,8,0,trivial-getter,,
+0x18022db20,16,8,0,trivial-getter,,
+0x18022db30,17,8,0,trivial-getter,,
+0x18022db50,16,8,0,trivial-getter,,
+0x18022db60,17,8,0,trivial-getter,,
+0x18022dda0,15,4,0,tiny-stub,,
+0x18022ddb0,15,4,0,tiny-stub,,
+0x18022ddc0,8,3,0,tiny-stub,0x18022ddc0,cld + indirect-call + jmp rax ABI-safety trampoline
+0x18022ddd0,45,10,0,thunk,,
+0x18022de00,45,10,0,thunk,,
+0x18022de30,250,49,0,unlabeled,0x18022de30,full-GPR + XMM CPU-context snapshot builder
+0x18022dfc8,215,56,0,unlabeled,,
+0x18022e0a0,241,65,5,unlabeled,,
+0x18022e23c,109,32,8,unlabeled,,
+0x18022e39c,358,103,1,unlabeled,,
+0x18022e504,501,129,1,unlabeled,,
+0x18022e840,160,44,2,unlabeled,,
+0x18022e8e0,273,68,2,unlabeled,,
+0x18022eab4,705,200,1,unlabeled,,
+0x18022ed78,89,27,1,unlabeled,,
+0x18022edd4,596,166,4,unlabeled,,
+0x18022f028,2015,531,0,unlabeled,,
+0x18022f808,1120,292,1,unlabeled,,
+0x18022fc68,1661,414,1,unlabeled,,
+0x1802302e8,554,144,1,unlabeled,,
+0x180230514,570,165,1,unlabeled,,
+0x180230750,773,205,1,unlabeled,,
+0x180230a58,102,26,2,unlabeled,,
+0x180230ac0,561,163,1,unlabeled,,
+0x180230cf4,712,210,1,unlabeled,,
+0x180230fbc,1990,554,1,unlabeled,,
+0x180231a30,48,12,3,small-unknown,,
+0x180231a60,5041,1314,0,orchestrator,,
+0x180232e11,1,1,0,tiny-stub,,
+0x180232e30,57,14,0,small-unknown,,
+0x180232e69,367,91,0,unlabeled,,
+0x180232fd8,221,53,0,unlabeled,,
+0x1802330b5,545,130,0,unlabeled,,
+0x1802332d6,21,5,0,small-unknown,,
+0x1802332eb,239,64,0,unlabeled,,
+0x1802333da,1,1,0,tiny-stub,,
+0x180233420,1330,343,3,unlabeled,,
+0x180233960,774,183,0,unlabeled,,
+0x180233cc0,25,6,2,small-unknown,,
+0x180233cd9,139,36,0,unlabeled,,
+0x180233d64,49,17,0,small-unknown,,
+0x180233ea0,468,110,1,unlabeled,,
+0x1802340d0,76,23,2,unlabeled,,
+0x1802341b0,32,9,4,small-unknown,,
+0x1802341d0,128,39,0,unlabeled,,
+0x180234250,5,3,0,tiny-stub,,
+0x180234260,830,202,1,unlabeled,,
+0x1802345c0,262,58,1,unlabeled,,
+0x1802346d0,74,19,1,small-unknown,,
+0x18023471a,291,78,0,unlabeled,,
+0x18023483d,19,7,0,trivial-getter,,
+0x180234850,293,82,1,unlabeled,,
+0x180234980,382,112,1,unlabeled,,
+0x180234b00,334,90,1,unlabeled,,
+0x180234c50,538,145,1,unlabeled,,
+0x180234e70,24,9,1,small-unknown,,
+0x180234e88,655,182,0,unlabeled,,
+0x180235117,620,166,0,unlabeled,,
+0x180235390,2029,425,1,unlabeled,,
+0x180235eb0,1293,257,3,unlabeled,,
+0x1802363c0,839,195,1,unlabeled,,
+0x180236710,201,53,2,unlabeled,,
+0x1802367e0,1145,286,1,unlabeled,,
+0x180236c60,94,22,3,unlabeled,,
+0x180236cbe,1210,264,0,unlabeled,,
+0x180237178,20,6,0,trivial-getter,,
+0x180237190,172,52,2,unlabeled,,
+0x18023723c,244,76,0,unlabeled,,
+0x180237330,59,17,0,small-unknown,,
+0x180237370,52,12,3,small-unknown,,
+0x1802373a4,176,55,0,unlabeled,,
+0x180237454,50,16,0,small-unknown,,
+0x180237486,16,5,0,thunk,,
+0x180237496,4,3,0,tiny-stub,,
+0x1802374a0,682,152,2,unlabeled,,
+0x180237750,810,200,1,unlabeled,,
+0x180237a80,849,188,3,unlabeled,,
+0x180237de0,5,2,5,tiny-stub,,
+0x180237de5,81,23,0,unlabeled,,
+0x180237e36,99,26,0,unlabeled,,
+0x180237e99,79,24,0,unlabeled,,
+0x180237ee8,90,27,0,unlabeled,,
+0x180237f50,49,15,1,small-unknown,,
+0x180237f81,343,110,0,unlabeled,,
+0x1802380d8,15,5,0,tiny-stub,,
+0x1802380f0,638,134,2,unlabeled,,
+0x180238370,73,20,2,unlabeled,,
+0x1802383b9,247,60,0,unlabeled,,
+0x1802384b0,23,9,0,trivial-getter,,
+0x1802384d0,779,184,1,unlabeled,,
+0x1802387e0,66,17,2,small-unknown,,
+0x180238822,306,72,0,unlabeled,,
+0x180238954,23,7,0,trivial-getter,,
+0x180238970,58,16,1,small-unknown,,
+0x1802389aa,364,88,0,unlabeled,,
+0x180238b16,21,7,0,trivial-getter,,
+0x180238b30,82,20,3,unlabeled,,
+0x180238b82,281,84,0,unlabeled,,
+0x180238c9b,22,6,0,trivial-getter,0x180239437,MSVC shared epilogue tail (restore RBX/RBP/RDI; pop NV; ret)
+0x180238cc0,1074,262,1,unlabeled,,
+0x180239100,416,128,1,unlabeled,,
+0x1802392a0,138,36,1,unlabeled,,
+0x18023932a,269,65,0,unlabeled,,
+0x180239437,26,8,0,trivial-getter,0x180239437,MSVC shared epilogue tail (restore RBX/RBP/RDI; pop NV; ret)
+0x180239460,648,175,1,unlabeled,,
+0x1802396f0,244,53,1,unlabeled,,
+0x1802397e4,140,36,0,unlabeled,,
+0x180239870,35,11,0,trivial-getter,,
+0x180239c90,167,47,15,unlabeled,,
+0x180239d40,177,49,3,unlabeled,,
+0x180239e00,56,16,2,small-unknown,,
+0x180239e38,113,31,0,unlabeled,,
+0x180239ea9,21,7,0,trivial-getter,,
+0x180239ec0,425,86,3,unlabeled,,
+0x18023a070,77,25,2,unlabeled,,
+0x18023a0c0,42,9,6,small-unknown,,
+0x18023a0ea,172,56,0,cpuid-fingerprint,,
+0x18023a196,5,2,0,tiny-stub,,
+0x18023a200,45,12,9,small-unknown,,
+0x18023a22d,59,16,0,small-unknown,,
+0x18023a268,201,59,0,unlabeled,,
+0x18023a331,75,20,0,unlabeled,,
+0x18023a380,308,89,4,unlabeled,,
+0x18023a4e0,787,203,1,unlabeled,,
+0x18023a810,112,19,1,unlabeled,,
+0x18023a880,732,227,1,unlabeled,,
+0x18023ab60,468,131,1,unlabeled,,
+0x18023ada0,92,25,3,unlabeled,,
+0x18023adfc,163,41,0,unlabeled,,
+0x18023ae9f,36,11,0,trivial-getter,,
+0x18023aec3,236,65,0,unlabeled,,
+0x18023afaf,16,6,0,thunk,,
+0x18023afbf,18,7,0,trivial-getter,,
+0x18023afe0,130,34,3,unlabeled,,
+0x18023b070,74,18,1,small-unknown,,
+0x18023b140,810,237,6,unlabeled,,
+0x18023b470,131,38,4,unlabeled,,
+0x18023b500,574,180,2,unlabeled,,
+0x18023b740,536,172,1,unlabeled,,
+0x18023b960,86,25,2,unlabeled,,
+0x18023b9b6,1174,294,0,unlabeled,,
+0x18023be4c,49,17,0,small-unknown,,
+0x18023be80,318,80,2,unlabeled,,
+0x18023bfbe,196,48,0,unlabeled,,
+0x18023c082,36,9,0,trivial-getter,0x18023c082,MSVC shared epilogue tail (4-mov + 3-pop + ret)
+0x18023c0b0,837,211,3,unlabeled,,
+0x18023c410,354,98,7,unlabeled,,
+0x18023c580,100,33,1,unlabeled,,
+0x18023c5f0,107,19,0,unlabeled,,
+0x18023c660,509,141,3,unlabeled,,
+0x18023c860,618,157,1,unlabeled,,
+0x18023cb00,107,19,0,unlabeled,,
+0x18023cb70,53,15,1,small-unknown,,
+0x18023cba5,139,41,0,unlabeled,,
+0x18023cc30,64,17,0,small-unknown,,
+0x18023cc70,354,103,0,unlabeled,,
+0x18023cdd2,20,7,0,small-unknown,,
+0x18023cdf0,135,43,2,unlabeled,,
+0x18023ce77,196,56,0,unlabeled,,
+0x18023cf3b,8,5,0,tiny-stub,0x180241663,MSVC shared epilogue tail (add+6 pop+ret)
+0x18023cf50,335,93,1,unlabeled,,
+0x18023d0a0,8,3,1,tiny-stub,,
+0x18023d0a8,156,39,0,unlabeled,,
+0x18023d144,144,43,0,unlabeled,,
+0x18023d1d4,37,9,0,small-unknown,,
+0x18023d1f9,108,28,0,unlabeled,,
+0x18023d270,63,16,5,small-unknown,,
+0x18023d2af,46,10,0,small-unknown,,
+0x18023d2dd,5830,1615,0,large-unlabeled,,
+0x18023e9a3,28,8,0,small-unknown,,
+0x18023e9bf,10,2,0,tiny-stub,,
+0x18023e9c9,35,5,0,small-unknown,,
+0x18023e9f0,382,101,1,unlabeled,,
+0x18023eb70,146,43,2,unlabeled,,
+0x18023ec10,1160,271,2,unlabeled,,
+0x18023f0a0,19,5,2,small-unknown,,
+0x18023f0b3,330,79,0,xxHash64-primitive,0x18023f0b3,xxHash64 scalar single-shot digest (short-input path)
+0x18023f1fd,41,10,0,thunk,,
+0x18023f290,80,27,1,unlabeled,,
+0x18023f2e0,343,84,0,xxHash64-primitive,0x18023f2e0,xxHash64 four-lane 32-byte stripe round (bulk-block path)
+0x18023f437,34,13,0,small-unknown,,
+0x18023f460,59,14,1,small-unknown,,
+0x18023f49b,170,41,0,xxHash64-primitive,0x18023f49b,xxHash64 avalanche/finalization (mergeAccumulator + tail-merge)
+0x18023f545,42,10,0,thunk,,
+0x18023f570,248,60,0,xxHash64-primitive,,
+0x18023f670,329,82,1,unlabeled,,
+0x18023f7b9,431,97,0,unlabeled,,
+0x18023f970,112,29,0,unlabeled,,
+0x18023f9e0,130,32,0,unlabeled,,
+0x18023fa70,129,32,0,unlabeled,,
+0x18023fb00,120,30,0,unlabeled,,
+0x18023fb80,82,20,4,unlabeled,,
+0x18023fbd2,167,37,0,unlabeled,0x18023fbd2,AVX-VPMULLQ SIMD |a*c - b*d| accumulator (cross-product L1)
+0x18023fc79,25,6,0,small-unknown,,
+0x18023fc92,22,4,0,small-unknown,,
+0x18023fca8,122,36,0,unlabeled,,
+0x18023fd22,47,13,0,thunk,,
+0x18023fd51,24,8,0,trivial-getter,0x180239437,MSVC shared epilogue tail (restore RBX/RBP/RDI; pop NV; ret)
+0x18023fd70,114,28,3,unlabeled,,
+0x18023fde2,119,26,0,unlabeled,,
+0x18023fe59,490,131,0,unlabeled,,
+0x180240043,58,15,0,small-unknown,,
+0x18024007d,31,10,0,small-unknown,,
+0x1802400a0,105,32,3,unlabeled,,
+0x180240109,235,56,0,unlabeled,,
+0x1802401f4,160,45,0,unlabeled,,
+0x1802402b0,212,62,6,unlabeled,,
+0x180240390,94,26,6,unlabeled,,
+0x1802403f0,55,16,0,small-unknown,,
+0x180240427,1772,434,0,unlabeled,,
+0x180240b13,50,15,0,small-unknown,,
+0x180240b50,178,53,2,unlabeled,,
+0x180240c90,914,235,1,unlabeled,,
+0x1802410d0,100,24,3,unlabeled,,
+0x180241134,398,102,0,unlabeled,,
+0x1802412c2,26,7,0,trivial-getter,,
+0x180241380,179,38,0,unlabeled,,
+0x180241440,76,21,0,unlabeled,,
+0x18024148c,471,118,0,unlabeled,,
+0x180241663,15,8,0,tiny-stub,0x180241663,MSVC shared epilogue tail (add+6 pop+ret)
+0x1802416c0,2035,534,1,unlabeled,,
+0x180241ec0,2087,546,1,unlabeled,,
+0x1802426f0,2087,546,1,unlabeled,,
+0x180242f20,2087,546,1,unlabeled,,
+0x180243750,2035,534,1,unlabeled,,
+0x180243f50,2087,546,1,unlabeled,,
+0x180244780,2087,546,1,unlabeled,,
+0x180244fb0,2087,546,1,unlabeled,,
+0x1802457e0,2577,665,0,unlabeled,,
+0x180246200,2589,670,0,unlabeled,,
+0x180246c20,2589,670,0,unlabeled,,
+0x180247640,2589,670,0,unlabeled,,
+0x180248060,3518,853,4,unlabeled,,
+0x180248e20,863,216,3,unlabeled,,
+0x180249200,147,34,0,unlabeled,,
+0x1802492a0,2822,753,1,unlabeled,,
+0x180249db0,2853,762,1,unlabeled,,
+0x18024a8e0,2853,762,1,unlabeled,,
+0x18024b410,2853,762,1,unlabeled,,
+0x18024bf40,3667,960,0,unlabeled,,
+0x18024cda0,3725,967,0,unlabeled,,
+0x18024dc30,3725,967,0,unlabeled,,
+0x18024eac0,3725,967,0,unlabeled,,
+0x18024f950,3654,896,4,unlabeled,,
+0x1802507a0,483,127,1,unlabeled,,
+0x180250990,106,32,1,unlabeled,,
+0x1802509fa,281,73,0,unlabeled,,
+0x180250b13,18,8,0,trivial-getter,,
+0x180250b30,902,258,1,unlabeled,,
+0x180250ec0,1558,427,0,unlabeled,,
+0x1802514e0,2481,669,0,unlabeled,,
+0x180251ea0,1481,383,0,unlabeled,,
+0x180252470,2339,619,0,unlabeled,,
+0x180252da0,1481,383,0,unlabeled,,
+0x180253370,2339,619,0,unlabeled,,
+0x180253ca0,1540,402,0,unlabeled,,
+0x1802542b0,2456,650,0,unlabeled,,
+0x180254c50,2050,573,0,unlabeled,,
+0x180255460,3157,863,0,unlabeled,,
+0x1802560c0,1827,493,0,unlabeled,,
+0x1802567f0,2983,795,0,orchestrator,,
+0x1802573a0,1827,493,0,unlabeled,,
+0x180257ad0,3012,800,0,orchestrator,,
+0x1802586a0,2048,545,0,unlabeled,,
+0x180258ea0,3314,876,0,orchestrator,,
+0x180259ba0,2537,705,0,unlabeled,,
+0x18025a590,3713,1065,0,orchestrator,,
+0x18025b420,2260,609,0,unlabeled,,
+0x18025bd00,3435,979,0,orchestrator,,
+0x18025ca70,2260,609,0,unlabeled,,
+0x18025d350,3435,979,0,orchestrator,,
+0x18025e0c0,2453,657,0,unlabeled,,
+0x18025ea60,3715,1055,0,orchestrator,,
+0x18025f8f0,2537,705,0,unlabeled,,
+0x1802602e0,2260,609,0,unlabeled,,
+0x180260bc0,2453,657,0,unlabeled,,
+0x180261560,76,22,6,unlabeled,,
+0x1802615ac,241,59,0,unlabeled,,
+0x18026169d,12,7,0,tiny-stub,,
+0x1802616b0,880,234,1,unlabeled,,
+0x180261a20,367,89,1,unlabeled,,
+0x180261b8f,332,83,0,unlabeled,,
+0x180261cdb,96,22,0,unlabeled,,
+0x180261d3b,22,7,0,trivial-getter,,
+0x180261d60,1476,385,9,unlabeled,,
+0x180262330,1438,394,6,unlabeled,,
+0x1802628d0,1454,394,6,unlabeled,,
+0x180262e80,1534,408,6,unlabeled,,
+0x180263480,1502,407,6,unlabeled,,
+0x180263a60,1549,417,6,unlabeled,,
+0x180264070,1599,426,6,unlabeled,,
+0x1802646b0,1502,407,6,unlabeled,,
+0x180264c90,1549,417,6,unlabeled,,
+0x1802652a0,1599,426,6,unlabeled,,
+0x1802658e0,1608,433,6,unlabeled,,
+0x180265f30,1656,440,6,unlabeled,,
+0x1802665b0,1736,452,6,unlabeled,,
+0x180266c80,1653,444,6,unlabeled,,
+0x180267300,1685,450,6,unlabeled,,
+0x1802679a0,1794,470,6,unlabeled,,
+0x1802680b0,1653,444,6,unlabeled,,
+0x180268730,1685,450,6,unlabeled,,
+0x180268dd0,1794,470,6,unlabeled,,
+0x1802694e0,1980,521,6,unlabeled,,
+0x180269ca0,2012,527,6,unlabeled,,
+0x18026a480,2124,546,6,unlabeled,,
+0x18026acd0,2044,536,6,unlabeled,,
+0x18026b4d0,2062,541,6,unlabeled,,
+0x18026bce0,2188,560,6,unlabeled,,
+0x18026c570,2044,536,6,unlabeled,,
+0x18026cd70,2062,541,6,unlabeled,,
+0x18026d580,2188,560,6,unlabeled,,
+0x18026de10,2204,573,6,unlabeled,,
+0x18026e6b0,2236,578,6,unlabeled,,
+0x18026ef70,2285,586,6,unlabeled,,
+0x18026f860,2293,587,6,unlabeled,,
+0x180270160,2325,593,6,unlabeled,,
+0x180270a80,2365,604,6,unlabeled,,
+0x1802713c0,2293,587,6,unlabeled,,
+0x180271cc0,2325,593,6,unlabeled,,
+0x1802725e0,2365,604,6,unlabeled,,
+0x180272f20,113,30,3,unlabeled,,
+0x180272fa0,113,30,3,unlabeled,,
+0x180273020,103,34,3,unlabeled,,
+0x180273087,107,24,0,unlabeled,,
+0x1802730f2,57,16,0,small-unknown,,
+0x180273130,113,30,3,unlabeled,,
+0x1802731b0,113,30,3,unlabeled,,
+0x180273230,103,34,3,unlabeled,,
+0x180273297,107,24,0,unlabeled,,
+0x180273302,57,16,0,small-unknown,,
+0x180273340,113,30,3,unlabeled,,
+0x1802733c0,113,30,3,unlabeled,,
+0x180273440,103,34,3,unlabeled,,
+0x1802734a7,107,24,0,unlabeled,,
+0x180273512,57,16,0,small-unknown,,
+0x180273550,640,189,6,unlabeled,,
+0x1802737d0,691,199,6,unlabeled,,
+0x180273a90,691,199,6,unlabeled,,
+0x180273d50,792,227,6,unlabeled,,
+0x180274070,857,239,6,unlabeled,,
+0x1802743d0,857,239,6,unlabeled,,
+0x180274730,1067,291,6,unlabeled,,
+0x180274b60,1115,303,6,unlabeled,,
+0x180274fc0,1115,303,6,unlabeled,,
+0x180275420,1409,366,6,unlabeled,,
+0x1802759b0,1427,373,6,unlabeled,,
+0x180275f50,1427,373,6,unlabeled,,
+0x1802764f0,106,30,1,unlabeled,,
+0x180276560,53,16,1,small-unknown,,
+0x180276595,56,17,0,small-unknown,,
+0x1802765cd,28,9,0,trivial-getter,,
+0x1802765f0,32,7,0,small-unknown,,
+0x180276610,32,7,0,small-unknown,,
+0x180276630,32,7,0,small-unknown,,
+0x180276650,32,7,0,small-unknown,,
+0x180276670,32,7,0,small-unknown,,
+0x180276690,32,7,0,small-unknown,,
+0x1802766b0,210,61,0,unlabeled,,
+0x180276830,123,34,1,unlabeled,,
+0x1802768ab,48,12,0,small-unknown,,
+0x1802768db,24,8,0,trivial-getter,,
+0x180276900,335,100,4,unlabeled,,
+0x180276a50,82,22,2,unlabeled,,
+0x180276aa2,106,26,0,unlabeled,,
+0x180276b0c,2262,644,0,unlabeled,,
+0x1802773e2,846,183,0,unlabeled,,
+0x180277730,677,123,0,unlabeled,,
+0x1802779e0,177,55,9,unlabeled,,
+0x180277aa0,181,52,2,unlabeled,,
+0x180277b60,1143,291,13,unlabeled,,
+0x180277fe0,84,26,0,unlabeled,,
+0x180278034,1754,470,0,unlabeled,,
+0x18027870e,10,2,0,tiny-stub,,
+0x180278720,78,26,0,unlabeled,,
+0x18027876e,1339,355,0,unlabeled,,
+0x180278ca9,10,2,0,tiny-stub,,
+0x180278cc0,80,26,0,unlabeled,,
+0x180278d10,1322,356,0,unlabeled,,
+0x18027923a,10,2,0,tiny-stub,,
+0x180279250,80,26,0,unlabeled,,
+0x1802792a0,1322,356,0,unlabeled,,
+0x1802797ca,10,2,0,tiny-stub,,
+0x1802797e0,2429,628,0,unlabeled,,
+0x18027a160,1918,491,0,unlabeled,,
+0x18027a8e0,1934,494,0,unlabeled,,
+0x18027b070,1934,494,0,unlabeled,,
+0x18027b800,2831,722,0,unlabeled,,
+0x18027c310,2329,586,0,unlabeled,,
+0x18027cc30,2345,589,0,unlabeled,,
+0x18027d560,2345,589,0,unlabeled,,
+0x18027de90,188,41,2,unlabeled,,
+0x18027df50,128,36,5,unlabeled,,
+0x18027dfd0,44,12,6,small-unknown,,
+0x18027dffc,106,28,0,unlabeled,,
+0x18027e066,34,12,0,thunk,,
+0x18027e088,14,4,0,tiny-stub,,
+0x18027e0a0,311,78,3,unlabeled,,
+0x18027e1d7,3238,854,0,unlabeled,,
+0x18027ee7d,28,12,0,trivial-getter,,
+0x18027eea0,309,76,5,unlabeled,,
+0x18027efd5,4526,1214,0,large-unlabeled,,
+0x180280183,28,12,0,trivial-getter,,
+0x1802801a0,157,43,1,unlabeled,,
+0x18028023d,612,152,0,unlabeled,,
+0x1802804a1,15,7,0,tiny-stub,0x180241663,MSVC shared epilogue tail (add+6 pop+ret)
+0x1802804b0,536,152,1,unlabeled,,
+0x1802806d0,1186,317,2,unlabeled,,
+0x180280d20,374,91,1,unlabeled,,
+0x180280e96,1997,477,0,unlabeled,,
+0x180281670,260,58,1,unlabeled,,
+0x180281780,537,152,1,unlabeled,,
+0x1802819a0,136,30,2,unlabeled,,
+0x180281a28,504,113,0,unlabeled,,
+0x180281c20,20,8,0,trivial-getter,,
+0x180281c40,44,18,1,small-unknown,,
+0x180281c6c,784,177,0,unlabeled,,
+0x180281f7c,35,10,0,trivial-getter,,
+0x180281fa0,2056,533,1,unlabeled,,
+0x1802827b0,4810,1414,2,large-unlabeled,,
+0x180283a80,5341,1571,2,large-unlabeled,,
+0x180284f60,43,12,1,small-unknown,,
+0x180284f8b,532,142,0,unlabeled,,
+0x18028519f,12,4,0,tiny-stub,,
+0x180290e90,129,40,1,unlabeled,,
+0x180290f11,402,120,0,unlabeled,,
+0x1802910a3,95,31,0,unlabeled,,
+0x180291102,18,8,0,trivial-getter,,
+0x180291120,351,88,0,unlabeled,,
+0x18029127f,2613,768,0,unlabeled,,
+0x180291cb4,64,26,0,unlabeled,,
+0x180291d10,103,31,0,unlabeled,,
+0x180291d90,144,45,5,unlabeled,,
+0x180291e30,199,69,48,unlabeled,,
+0x180291f20,16,9,0,trivial-getter,,
+0x180291f30,1645,342,1345,hot-helper,,
+0x1802925c0,16,8,0,trivial-getter,,
+0x1802925d0,904,176,1674,hot-helper,,
+0x180292970,168,57,88,unlabeled,,
+0x1803902a1,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180390a33,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180390b43,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803910bc,57,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180391183,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180391562,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180391c2e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039221f,123,18,0,unlabeled,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803923bf,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039255a,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803926b2,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180392818,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180392853,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180392a5a,53,9,0,small-unknown,,
+0x180392de5,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039329b,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x180393449,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039380c,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803939cc,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x180393b14,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180393b55,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x180393c4e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180393cd6,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039431d,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x180394716,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039481a,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x180394890,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180394a93,61,10,0,small-unknown,,
+0x180394b3f,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180394ebc,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180394f7f,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039519a,61,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180395415,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180395a29,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180395a71,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180395b2c,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180395beb,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x180395ed3,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039603f,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803960db,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803963d4,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180396536,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180396b51,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180396ed5,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180396f30,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180396f90,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803974d6,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803977cb,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039784e,57,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180398222,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803986bc,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x180398774,61,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803987b1,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180398eed,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180399404,84,13,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x18039a058,53,9,0,small-unknown,,
+0x18039a092,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039a3d1,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039a769,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039a957,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039ab1f,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x18039acd2,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039adaa,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039b1eb,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039b31b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039b419,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x18039b4fb,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039bad1,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039bc44,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039c69e,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039cb01,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x18039ce8c,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039cf18,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039d18d,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039d6e4,123,18,0,unlabeled,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x18039d7fc,57,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039e1de,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x18039e4d4,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039e7be,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039e9a8,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039ec42,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039ed49,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039f4d4,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039f5cc,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039f7d3,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039f9c1,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x18039fe1f,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18039ffe7,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a00cd,123,18,0,unlabeled,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803a019e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a0389,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a050c,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803a081e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a08df,84,13,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803a0957,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803a09b9,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a0d09,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a0e44,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803a1205,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a12a6,51,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a15e1,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a1824,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a1adf,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a1c67,57,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a2178,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a2552,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a279e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a27df,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a2a0c,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a2c2b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a30e8,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a38a8,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a39a5,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a3e9f,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803a4175,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a49c0,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a4a61,61,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a4bf3,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a4c2e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a4e02,57,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a4eb3,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a52d1,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a5881,52,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a6369,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a686a,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a697c,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a6dd6,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a706f,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a753c,51,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a7c9c,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a7d6e,51,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a800b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a850b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a8547,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a871b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a89b7,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803a8d26,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a9270,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803a941f,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a97b1,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803a9c1f,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803aa152,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803aa3c5,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803aa6bb,61,10,0,small-unknown,,
+0x1803aab43,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ab01d,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803ab20a,61,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ab24c,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ab39a,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803ab466,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ab893,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ac036,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803ac402,123,18,0,unlabeled,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803ac593,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ac646,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ac7fe,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ac8f4,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803acda4,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803acf49,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ad0c7,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ad3c3,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ad866,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803adb3f,56,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803addcc,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ae051,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ae08d,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803ae290,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ae4cf,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ae5f8,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ae70d,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803aeac0,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803af76b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803af8ec,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803afca3,61,10,0,small-unknown,,
+0x1803afe03,53,9,0,small-unknown,,
+0x1803b028a,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b06c6,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b0ba9,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b14b1,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b1543,84,13,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803b1784,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b1cb7,53,9,0,small-unknown,,
+0x1803b1fa1,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803b27b9,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b2acd,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b2fba,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b3151,57,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b333f,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b337f,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b37e5,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b38e8,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803b3f10,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b410e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b46ec,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b4728,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b4d26,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b4d62,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b4e26,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b525c,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b52ce,57,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b5348,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b5674,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b5997,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b6062,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803b61a5,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803b68d6,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b6abc,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b6bc8,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b6ed6,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b70da,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803b73dd,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b78c6,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b7916,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b7f16,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b8198,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b8225,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b8390,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b8994,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b8eb9,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b8f8a,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b9109,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b9217,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b95a2,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b95f7,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803b973a,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ba34b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ba6c7,52,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ba9be,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803bb471,123,18,0,unlabeled,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803bba16,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803bbaef,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803bc4c9,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803bc505,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803bc545,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803bc8d0,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803bcc0a,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803bd946,123,18,0,unlabeled,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803bdb80,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803bdc38,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803bdde2,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803be024,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803be0ce,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803be5c3,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803be683,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803beca8,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803bef69,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803bf12f,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803bf3ae,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803bf59c,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803bfa0a,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803bfc90,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803bff95,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c053c,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c0a3e,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c0f14,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c0f50,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c0fd8,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c121e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c170b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c1871,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803c2232,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c239c,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803c273f,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803c2825,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c2bec,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c2e1d,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c2f9f,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c3161,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c32a1,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c3a55,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c3d4d,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c486e,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c48eb,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c4b8b,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c4eac,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c51bd,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c531f,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c539a,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c581f,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803c58e8,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c597e,51,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c6063,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c64e0,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c6b0b,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c7191,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c7495,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c7df2,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c7e74,52,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c8340,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803c8939,61,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c8ebf,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c8f39,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c93b9,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c94ca,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c954e,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c95c6,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c9624,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803c9a12,61,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ca566,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ca777,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803caa18,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803caf53,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cb12a,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803cb305,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cb865,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cb9b3,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cbb76,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cc033,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cc18c,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cc2f2,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cc39e,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803cc4ce,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803cc84e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cc962,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803ccde0,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cd036,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cd17b,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cd8c6,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803cdf26,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ce26f,84,13,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803ce3b2,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ce573,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ce5d2,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ce659,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ce82e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cea9d,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ceb91,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cee79,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803ceeea,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cf71b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cf7fb,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803cfc00,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d0568,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803d087f,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803d0a98,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803d0dff,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d0ff1,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803d170d,51,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d19c8,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d1ce0,123,18,0,unlabeled,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803d1feb,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d26d9,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d2799,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d29d2,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803d2ac8,123,18,0,unlabeled,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803d2d5b,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d2fdb,61,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d31c4,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d3224,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d331b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d342e,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803d3490,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d34d6,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d3cde,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d3d77,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d3dc6,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d3e40,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d3f54,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d3f9a,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d40ab,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d416a,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d4316,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d4357,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d448f,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d464d,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d4dae,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d4e3b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d5050,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d5091,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d51bc,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d55f8,53,9,0,small-unknown,,
+0x1803d5750,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d5955,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d59eb,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d5b8d,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d5f91,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803d61b5,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d649c,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d6817,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d7084,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803d751a,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d7a14,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d7f7a,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d83b9,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d875e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d87fe,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d8bff,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d919a,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803d9344,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d95d6,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d961c,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803d9965,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d9c77,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803d9f3e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803da281,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803da5ed,53,9,0,small-unknown,,
+0x1803da7d5,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803da9ed,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803dad31,57,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803dadc7,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803db158,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803db510,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803dc124,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803dc32d,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803dc7e4,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803dc957,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803dc998,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803dcb44,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803dd32d,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803dd3e8,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803dd8db,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ddde0,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803ddff4,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803de1db,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803de28c,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803de3c8,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803de96a,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803decd2,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803df2b9,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803df47c,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803df5c0,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803df638,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803df8c1,52,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803dfaf4,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803dfef8,84,13,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803e00aa,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803e0602,84,13,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803e06a2,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803e127f,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e12ce,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e138e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e1602,95,15,0,small-unknown,,
+0x1803e178a,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e1b7d,52,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e2383,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e2835,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e290f,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e2e36,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e34f7,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e3952,84,13,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803e3a91,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e3c5d,57,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e3d98,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803e3f7f,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e4445,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e453d,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803e459f,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e47d6,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e501e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e50d4,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e5119,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e5192,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e54d7,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e55a2,123,18,0,unlabeled,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803e5693,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803e5a40,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e5a7b,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e5bda,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803e5d9a,51,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e69d0,50,9,0,small-unknown,,
+0x1803e6c4e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e777a,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e7881,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803e79b8,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e7c77,51,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e7cb4,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e7f47,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e7f83,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e7ff1,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e80e1,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e811c,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e8553,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e8c53,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e8cdb,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e8e78,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e8f7d,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803e9109,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e9449,61,10,0,small-unknown,,
+0x1803e963b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e99bc,51,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803e99ef,57,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ea152,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ea499,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ea513,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ea54f,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ea903,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803eb07f,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803eb230,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803eb648,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803eb7be,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803eb8fe,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ebeab,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ec00a,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ec722,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ec952,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ecf22,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803ed405,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ee145,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803eea27,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803eed5c,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803eee2d,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803eefb7,61,10,0,small-unknown,,
+0x1803ef358,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ef51b,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ef556,52,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803efa84,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803efb9f,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803efc34,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803efd5c,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f007c,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f03f4,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f0439,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f0652,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803f085a,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f14b7,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f18d3,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f1914,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f1be4,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f1cc3,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803f1daa,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f1ebf,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f2128,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803f229b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f2346,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f23c4,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f2432,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f2769,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803f281a,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803f2d83,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f2df7,123,18,0,unlabeled,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803f32bd,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803f36d9,61,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f40e4,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f43c9,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f4538,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f508b,61,10,0,small-unknown,,
+0x1803f511e,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803f5289,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f5424,84,13,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803f5614,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f5d3b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f6052,57,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f608b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f646c,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f66ef,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f6ad9,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f6d12,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f71e0,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f72de,84,13,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803f7516,57,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f7679,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f7772,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f7925,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f819d,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f8642,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f870d,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f9103,52,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f9923,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f9969,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803f9c83,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803f9d0b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fa080,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fa83c,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803fac7f,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fada4,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803faec2,52,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803faf33,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fb069,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fb0e1,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803fb807,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fb99f,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fbc34,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fbfa8,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fc203,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fc52c,51,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fca57,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fcc7b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fcdaa,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fd26f,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fd398,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fdd31,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fdd72,123,18,0,unlabeled,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803fdf9a,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fe230,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fe3ae,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803fe410,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fe91c,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803fed71,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803fee0c,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ff41a,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ff66e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ff775,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1803ffb39,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ffb74,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1803ffe61,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1804005b7,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180400644,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180400765,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1804009fe,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180400ca4,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x180400d77,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180400ddb,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x180401147,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180401396,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1804017ac,61,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180401ae8,57,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180401bca,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180401d77,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180401f13,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x180401fb7,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x180402850,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180402c42,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040322d,51,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180403260,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x18040341b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1804034ef,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1804035d5,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1804038ed,72,12,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180403ea8,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1804040a1,52,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180404383,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040457b,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1804045e2,61,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040481d,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180404cf3,61,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180404e44,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1804051c9,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1804058e3,52,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180405ea2,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180406ab1,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x180406bc5,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x180406e1b,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180406f27,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1804072d3,52,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180407487,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1804076ef,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x180407950,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x180407f28,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180408589,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1804085c9,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180408604,52,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180408aa9,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180408c6e,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180408cfb,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1804094a6,98,15,0,small-unknown,0x18039221f,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+0x1804097e4,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x1804098df,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180409c41,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x180409dc7,50,9,0,small-unknown,,
+0x18040a30e,51,9,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040a411,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040aa68,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040aef7,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040afbf,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040b440,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040b6f9,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040b98b,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040bbe8,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040bd47,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040bedc,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040bfdc,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040c16e,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040c1eb,60,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040c558,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)
+0x18040c848,59,10,0,small-unknown,0x180390a33,VMP continuation-pop tail trampoline (3-case)

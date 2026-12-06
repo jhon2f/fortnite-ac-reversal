@@ -1,0 +1,83 @@
+[scale_devirt] binary=driver chains=8406 workers=8 step_limit=4000
+[progress] 100/8406  ok=0 err=0 cached=100  rate=23.0/s  elapsed=4s  eta=361s
+[progress] 200/8406  ok=0 err=0 cached=200  rate=24.2/s  elapsed=8s  eta=339s
+[progress] 300/8406  ok=0 err=0 cached=300  rate=24.1/s  elapsed=12s  eta=336s
+[progress] 400/8406  ok=0 err=0 cached=400  rate=24.3/s  elapsed=16s  eta=330s
+[progress] 500/8406  ok=0 err=0 cached=500  rate=24.4/s  elapsed=21s  eta=325s
+[progress] 600/8406  ok=0 err=0 cached=600  rate=24.7/s  elapsed=24s  eta=316s
+[progress] 700/8406  ok=0 err=0 cached=700  rate=24.6/s  elapsed=29s  eta=314s
+[progress] 800/8406  ok=0 err=0 cached=800  rate=24.8/s  elapsed=32s  eta=307s
+[progress] 900/8406  ok=88 err=0 cached=812  rate=2.3/s  elapsed=385s  eta=3212s
+[progress] 1000/8406  ok=188 err=0 cached=812  rate=1.2/s  elapsed=808s  eta=5982s
+[progress] 1100/8406  ok=288 err=0 cached=812  rate=0.9/s  elapsed=1200s  eta=7971s
+[progress] 1200/8406  ok=388 err=0 cached=812  rate=0.7/s  elapsed=1648s  eta=9895s
+[progress] 1300/8406  ok=488 err=0 cached=812  rate=0.6/s  elapsed=2084s  eta=11394s
+[progress] 1400/8406  ok=588 err=0 cached=812  rate=0.5/s  elapsed=2566s  eta=12839s
+[progress] 1500/8406  ok=688 err=0 cached=812  rate=0.5/s  elapsed=3011s  eta=13863s
+[progress] 1600/8406  ok=788 err=0 cached=812  rate=0.5/s  elapsed=3411s  eta=14511s
+[progress] 1700/8406  ok=888 err=0 cached=812  rate=0.4/s  elapsed=3804s  eta=15007s
+[progress] 1800/8406  ok=988 err=0 cached=812  rate=0.4/s  elapsed=4265s  eta=15653s
+[progress] 1900/8406  ok=1088 err=0 cached=812  rate=0.4/s  elapsed=4691s  eta=16064s
+[progress] 2000/8406  ok=1188 err=0 cached=812  rate=0.4/s  elapsed=5107s  eta=16358s
+[progress] 2100/8406  ok=1288 err=0 cached=812  rate=0.4/s  elapsed=5538s  eta=16631s
+[progress] 2200/8406  ok=1388 err=0 cached=812  rate=0.4/s  elapsed=5896s  eta=16631s
+[progress] 2300/8406  ok=1488 err=0 cached=812  rate=0.4/s  elapsed=6311s  eta=16755s
+[progress] 2400/8406  ok=1588 err=0 cached=812  rate=0.4/s  elapsed=6766s  eta=16933s
+[progress] 2500/8406  ok=1688 err=0 cached=812  rate=0.4/s  elapsed=7126s  eta=16835s
+[progress] 2600/8406  ok=1788 err=0 cached=812  rate=0.3/s  elapsed=7505s  eta=16760s
+[progress] 2700/8406  ok=1888 err=0 cached=812  rate=0.3/s  elapsed=7937s  eta=16773s
+[progress] 2800/8406  ok=1988 err=0 cached=812  rate=0.3/s  elapsed=8315s  eta=16647s
+[progress] 2900/8406  ok=2088 err=0 cached=812  rate=0.3/s  elapsed=8680s  eta=16480s
+[progress] 3000/8406  ok=2188 err=0 cached=812  rate=0.3/s  elapsed=9043s  eta=16296s
+[progress] 3100/8406  ok=2288 err=0 cached=812  rate=0.3/s  elapsed=9397s  eta=16084s
+[progress] 3200/8406  ok=2388 err=0 cached=812  rate=0.3/s  elapsed=9793s  eta=15932s
+[progress] 3300/8406  ok=2488 err=0 cached=812  rate=0.3/s  elapsed=10203s  eta=15787s
+[progress] 3400/8406  ok=2588 err=0 cached=812  rate=0.3/s  elapsed=10566s  eta=15557s
+[progress] 3500/8406  ok=2688 err=0 cached=812  rate=0.3/s  elapsed=10950s  eta=15349s
+[progress] 3600/8406  ok=2788 err=0 cached=812  rate=0.3/s  elapsed=11365s  eta=15173s
+[progress] 3700/8406  ok=2888 err=0 cached=812  rate=0.3/s  elapsed=11720s  eta=14907s
+[progress] 3800/8406  ok=2988 err=0 cached=812  rate=0.3/s  elapsed=12112s  eta=14681s
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "multiprocessing\spawn.py", line 111, in spawn_main
+  File "multiprocessing\reduction.py", line 79, in duplicate
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "multiprocessing\spawn.py", line 111, in spawn_main
+PermissionError: [WinError 5] Access is denied
+  File "multiprocessing\reduction.py", line 79, in duplicate
+PermissionError: [WinError 5] Access is denied
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "multiprocessing\spawn.py", line 111, in spawn_main
+  File "multiprocessing\reduction.py", line 79, in duplicate
+PermissionError: [WinError 5] Access is denied
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "multiprocessing\spawn.py", line 111, in spawn_main
+  File "multiprocessing\reduction.py", line 79, in duplicate
+PermissionError: [WinError 5] Access is denied
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "multiprocessing\spawn.py", line 111, in spawn_main
+  File "multiprocessing\reduction.py", line 79, in duplicate
+PermissionError: [WinError 5] Access is denied
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "multiprocessing\spawn.py", line 120, in spawn_main
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "multiprocessing\spawn.py", line 120, in spawn_main
+  File "multiprocessing\spawn.py", line 130, in _main
+  File "multiprocessing\spawn.py", line 130, in _main
+  File "multiprocessing\connection.py", line 961, in rebuild_pipe_connection
+  File "multiprocessing\connection.py", line 961, in rebuild_pipe_connection
+  File "multiprocessing\reduction.py", line 131, in detach
+  File "multiprocessing\reduction.py", line 131, in detach
+PermissionError: [WinError 5] Access is denied
+PermissionError: [WinError 5] Access is denied
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "multiprocessing\spawn.py", line 111, in spawn_main
+  File "multiprocessing\reduction.py", line 79, in duplicate
+PermissionError: [WinError 5] Access is denied

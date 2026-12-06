@@ -1,0 +1,152 @@
+{
+  "ioctls_processed": 14,
+  "probes_present": 0,
+  "probes_missing": 14,
+  "max_struct_size_bytes": 448,
+  "handlers_with_tag_discriminator": 2,
+  "largest_struct_handler": "0x22E00F @ 0x1400C74A3",
+  "per_handler": {
+    "0x22E007": {
+      "va": 5369526721,
+      "insn_count": 234,
+      "field_offsets": [
+        8,
+        16,
+        24,
+        40,
+        48,
+        56,
+        64
+      ],
+      "has_probe": false,
+      "has_tag": false
+    },
+    "0x22E00F": {
+      "va": 5369525414,
+      "insn_count": 296,
+      "field_offsets": [
+        16,
+        64,
+        136,
+        440
+      ],
+      "has_probe": false,
+      "has_tag": false
+    },
+    "0x22E017": {
+      "va": 5369540291,
+      "insn_count": 223,
+      "field_offsets": [
+        2
+      ],
+      "has_probe": false,
+      "has_tag": false
+    },
+    "0x22E01B": {
+      "va": 5369541527,
+      "insn_count": 243,
+      "field_offsets": [
+        424
+      ],
+      "has_probe": false,
+      "has_tag": false
+    },
+    "0x22E01F": {
+      "va": 5369542199,
+      "insn_count": 240,
+      "field_offsets": [
+        424
+      ],
+      "has_probe": false,
+      "has_tag": false
+    },
+    "0x22E023": {
+      "va": 5369545525,
+      "insn_count": 198,
+      "field_offsets": [
+        64,
+        72,
+        80,
+        88,
+        96
+      ],
+      "has_probe": false,
+      "has_tag": false
+    },
+    "0x22E043": null,
+    "0x22E047": {
+      "va": 5369546541,
+      "insn_count": 238,
+      "field_offsets": [
+        60
+      ],
+      "has_probe": false,
+      "has_tag": true
+    },
+    "0x22E04B": {
+      "va": 5369067243,
+      "insn_count": 184,
+      "field_offsets": [
+        8
+      ],
+      "has_probe": false,
+      "has_tag": false
+    },
+    "0x22E04F": {
+      "va": 5369549423,
+      "insn_count": 226,
+      "field_offsets": [],
+      "has_probe": false,
+      "has_tag": false
+    },
+    "0x22E053": {
+      "va": 5369550081,
+      "insn_count": 226,
+      "field_offsets": [
+        2,
+        8
+      ],
+      "has_probe": false,
+      "has_tag": true
+    },
+    "0x22E05B": {
+      "va": 5369551011,
+      "insn_count": 224,
+      "field_offsets": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "has_probe": false,
+      "has_tag": false
+    },
+    "0x22E063": {
+      "va": 5369552181,
+      "insn_count": 172,
+      "field_offsets": [
+        73
+      ],
+      "has_probe": false,
+      "has_tag": false
+    },
+    "0x22E067": {
+      "va": 5369553199,
+      "insn_count": 208,
+      "field_offsets": [
+        4
+      ],
+      "has_probe": false,
+      "has_tag": false
+    },
+    "0x22E06B": {
+      "va": 5369553928,
+      "insn_count": 167,
+      "field_offsets": [
+        8
+      ],
+      "has_probe": false,
+      "has_tag": false
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# eossdk every unique imm64 loaded via movabs (with sample VA + annotation)
+0x7fffffffffffffff  count=4       sample_va=0x1800010dd  
+0x20c49ba5e353f7cf  count=1       sample_va=0x1800016bc  
+0x5d65707954677241  count=1       sample_va=0x180001fec  

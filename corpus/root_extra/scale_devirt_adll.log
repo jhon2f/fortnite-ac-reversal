@@ -1,0 +1,29 @@
+[scale_devirt] binary=adll chains=627 workers=2 step_limit=10000
+[progress] 25/627  ok=24 err=0 cached=1  rate=0.1/s  elapsed=279s  eta=6714s
+[progress] 50/627  ok=46 err=3 cached=1  rate=0.1/s  elapsed=583s  eta=6726s
+[progress] 75/627  ok=56 err=18 cached=1  rate=0.1/s  elapsed=751s  eta=5524s
+[progress] 100/627  ok=68 err=31 cached=1  rate=0.1/s  elapsed=890s  eta=4692s
+[progress] 125/627  ok=81 err=43 cached=1  rate=0.1/s  elapsed=1031s  eta=4140s
+[progress] 150/627  ok=93 err=56 cached=1  rate=0.1/s  elapsed=1224s  eta=3892s
+[progress] 175/627  ok=104 err=70 cached=1  rate=0.1/s  elapsed=1533s  eta=3959s
+[progress] 200/627  ok=120 err=79 cached=1  rate=0.1/s  elapsed=1810s  eta=3865s
+[progress] 225/627  ok=131 err=93 cached=1  rate=0.1/s  elapsed=2068s  eta=3695s
+[progress] 250/627  ok=143 err=106 cached=1  rate=0.1/s  elapsed=2297s  eta=3465s
+[progress] 275/627  ok=156 err=118 cached=1  rate=0.1/s  elapsed=2518s  eta=3223s
+[progress] 300/627  ok=168 err=131 cached=1  rate=0.1/s  elapsed=2754s  eta=3002s
+[progress] 325/627  ok=184 err=140 cached=1  rate=0.1/s  elapsed=3105s  eta=2885s
+[progress] 350/627  ok=197 err=152 cached=1  rate=0.1/s  elapsed=3424s  eta=2710s
+[progress] 375/627  ok=211 err=163 cached=1  rate=0.1/s  elapsed=3698s  eta=2485s
+[progress] 400/627  ok=225 err=174 cached=1  rate=0.1/s  elapsed=3967s  eta=2251s
+[progress] 425/627  ok=238 err=186 cached=1  rate=0.1/s  elapsed=4197s  eta=1995s
+[progress] 450/627  ok=250 err=199 cached=1  rate=0.1/s  elapsed=4442s  eta=1747s
+[progress] 475/627  ok=263 err=211 cached=1  rate=0.1/s  elapsed=4748s  eta=1519s
+[progress] 500/627  ok=278 err=221 cached=1  rate=0.1/s  elapsed=5023s  eta=1276s
+[progress] 525/627  ok=292 err=232 cached=1  rate=0.1/s  elapsed=5300s  eta=1030s
+[progress] 550/627  ok=302 err=247 cached=1  rate=0.1/s  elapsed=5620s  eta=787s
+[progress] 575/627  ok=316 err=258 cached=1  rate=0.1/s  elapsed=6018s  eta=544s
+[progress] 600/627  ok=327 err=272 cached=1  rate=0.1/s  elapsed=6302s  eta=284s
+[progress] 625/627  ok=340 err=284 cached=1  rate=0.1/s  elapsed=6560s  eta=21s
+[progress] 627/627  ok=341 err=285 cached=1  rate=0.1/s  elapsed=6642s  eta=0s
+
+[done] binary=adll total=627 errors=285 skipped=1 wall=6643s index=C:\Users\user\Downloads\eac\DEVIRT_SCALE_INDEX_adll.json

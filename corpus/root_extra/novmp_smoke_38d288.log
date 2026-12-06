@@ -1,0 +1,11 @@
+Press any key to continue . . . 
+##############################################################################
+# NoVmp  Copyright (C) 2020 Can Boluk                                        #
+# This program comes with absolutely no warranty, and it is free software.   #
+# You are welcome to redistribute it under certain conditions--for which you #
+# can refer to the GNU General Public License v3.                            #
+##############################################################################
+
+Lifting virtual-machine at 000000000038D288...
+[*] Unexpected error: Assertion failure, is[ 0 ].is( X86_INS_PUSH, { X86_OP_IMM } ) at C:\Users\user\Downloads\eac\tools\NoVmp\NoVmp\vmprotect\subroutines.cpp:354
+Error: Assertion failure, is[ 0 ].is( X86_INS_PUSH, { X86_OP_IMM } ) at C:\Users\user\Downloads\eac\tools\NoVmp\NoVmp\vmprotect\subroutines.cpp:354

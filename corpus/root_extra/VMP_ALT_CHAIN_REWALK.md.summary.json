@@ -1,0 +1,15 @@
+{
+  "alt_seeds": 12674,
+  "handlers_with_k_triple": 9566,
+  "chains_walked": 12674,
+  "chains_cleanly_terminated": 0,
+  "chains_reaching_long_handler": 0,
+  "chains_hit_primary_handler": 9064,
+  "max_chain_length": 1,
+  "caller_rax_known": 9232,
+  "stage32_reached_long": 0,
+  "improvement_over_stage32": 0,
+  "const_mode_reached_long": 0,
+  "const_mode_reached_primary": 9064,
+  "const_mode_max_len": 1
+}

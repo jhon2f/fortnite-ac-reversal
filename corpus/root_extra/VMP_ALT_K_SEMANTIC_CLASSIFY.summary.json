@@ -1,0 +1,32 @@
+{
+  "handlers_analyzed": 9566,
+  "unique_alt_targets": 12674,
+  "vm_context_offset": 0,
+  "image_relative": 0,
+  "hash_constant": 0,
+  "bitmask_fullfill": 1,
+  "small_int": 0,
+  "data_ptr": 0,
+  "unclassified": 28697,
+  "top_semantic": "unclassified",
+  "tlv_class_ids_loaded": 115,
+  "handlers_with_tlv_hit": 71,
+  "triple_sig_top10": [
+    {
+      "sig": [
+        "unclassified",
+        "unclassified",
+        "unclassified"
+      ],
+      "count": 9565
+    },
+    {
+      "sig": [
+        "unclassified",
+        "unclassified",
+        "bitmask_fullfill"
+      ],
+      "count": 1
+    }
+  ]
+}

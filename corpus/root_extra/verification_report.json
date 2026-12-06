@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-12-06T04:29:21.341011",
+  "checks": [
+    {
+      "name": "driver",
+      "status": "match",
+      "expected": "3EABCFE97E8A2BDE0B3DB1AB1645C66C8183F053588699D3409D93D2235C5D2B",
+      "actual": "3EABCFE97E8A2BDE0B3DB1AB1645C66C8183F053588699D3409D93D2235C5D2B",
+      "path": "C:\\Program Files (x86)\\EasyAntiCheat_EOS\\EasyAntiCheat_EOS.sys"
+    },
+    {
+      "name": "eac_usermode",
+      "status": "match",
+      "expected": "052C169C1F7384E119A75CA02E12E808237647076AC2522D0487E0A0FC527112",
+      "actual": "052C169C1F7384E119A75CA02E12E808237647076AC2522D0487E0A0FC527112",
+      "path": "C:\\Users\\user\\Downloads\\eac\\binaries\\eac_usermode\\eac_usermode_485212454814.dll"
+    },
+    {
+      "name": "eossdk",
+      "status": "match",
+      "expected": "35D960292E1C4D379D744913EF19169ACA3BF479683FB104CFCD270079635B60",
+      "actual": "35D960292E1C4D379D744913EF19169ACA3BF479683FB104CFCD270079635B60",
+      "path": "C:\\Users\\user\\Downloads\\eac\\binaries\\eossdk\\EOSSDK-Win64-Shipping.dll"
+    },
+    {
+      "name": "launcher",
+      "status": "match",
+      "expected": "623C2D5AB02D9B2ADDEA963AE9028BAA39AEAA424248287F700B9BCED48B2E02",
+      "actual": "623C2D5AB02D9B2ADDEA963AE9028BAA39AEAA424248287F700B9BCED48B2E02",
+      "path": "C:\\Users\\user\\Downloads\\eac\\binaries\\launcher\\FortniteClient-Win64-Shipping_EAC_EOS.exe"
+    },
+    {
+      "name": "service",
+      "status": "match",
+      "expected": "0BBE6D48F45FC155F1C1D029DF8DE67F221B7329010164EDA2DD06D7978340B9",
+      "actual": "0BBE6D48F45FC155F1C1D029DF8DE67F221B7329010164EDA2DD06D7978340B9",
+      "path": "C:\\Users\\user\\Downloads\\eac\\binaries\\service\\EasyAntiCheat_EOS.exe"
+    },
+    {
+      "name": "settings",
+      "status": "match",
+      "expected": "F14B14F41880553CE778372B9D608292A2E03C9AD5D6E94635C718081B4E46A4",
+      "actual": "F14B14F41880553CE778372B9D608292A2E03C9AD5D6E94635C718081B4E46A4",
+      "path": "C:\\Users\\user\\Downloads\\eac\\binaries\\eac_config\\settings.json"
+    },
+    {
+      "name": "base_bin",
+      "status": "match",
+      "expected": "62A00213BB178B055C1AA09A7743F56960C57EDEAE082AF1F019E2CE9FB7CF87",
+      "actual": "62A00213BB178B055C1AA09A7743F56960C57EDEAE082AF1F019E2CE9FB7CF87",
+      "path": "C:\\Users\\user\\Downloads\\eac\\binaries\\eac_config\\base.bin"
+    },
+    {
+      "name": "base_cer",
+      "status": "match",
+      "expected": "B67DB25DA454D789C441E397FC82A6D838DE0461B05B1EC34667BA1DC7382349",
+      "actual": "B67DB25DA454D789C441E397FC82A6D838DE0461B05B1EC34667BA1DC7382349",
+      "path": "C:\\Users\\user\\Downloads\\eac\\binaries\\eac_config\\base.cer"
+    },
+    {
+      "name": "runtime_conf",
+      "status": "match",
+      "expected": "23355CBED29A1B5FE44F09786F0ECB94D8E235552C0F5BC7E7C4763113C1D72E",
+      "actual": "23355CBED29A1B5FE44F09786F0ECB94D8E235552C0F5BC7E7C4763113C1D72E",
+      "path": "C:\\Users\\user\\Downloads\\eac\\binaries\\eac_config\\runtime.conf"
+    }
+  ],
+  "drift_detected": false
+}

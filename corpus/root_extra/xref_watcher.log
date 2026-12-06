@@ -1,0 +1,86 @@
+=== 2026-11-23 12:15:57 rebuilding xref ===
+[xref] parsing C:\Users\user\Downloads\eac\EAC_COMPLETE_DETECTION_MAP.md
+[xref]   master map:         70 findings
+[xref]   + per-category:     614 prose VAs across 12 dossiers
+[xref]   TOTAL:              684 findings
+[xref] scanning chain dossiers under C:\Users\user\Downloads\eac/devirt_chains/
+[xref]   driver: 780 chains
+[xref]   bdll: 66 chains
+[xref]   adll: 43 chains
+[xref] matching
+[xref]   125972 match records
+[xref] wrote C:\Users\user\Downloads\eac\EAC_DETECTION_TO_CHAIN_XREF.md  (26.2s)
+
+=== 2026-11-23 12:46:25 rebuilding xref ===
+[xref] parsing C:\Users\user\Downloads\eac\EAC_COMPLETE_DETECTION_MAP.md
+[xref]   master map:         70 findings
+[xref]   + per-category:     614 prose VAs across 12 dossiers
+[xref]   TOTAL:              684 findings
+[xref] scanning chain dossiers under C:\Users\user\Downloads\eac/devirt_chains/
+[xref]   driver: 1103 chains
+[xref]   bdll: 316 chains
+[xref]   adll: 250 chains
+[xref] matching
+[xref]   249326 match records
+[xref] wrote C:\Users\user\Downloads\eac\EAC_DETECTION_TO_CHAIN_XREF.md  (24.5s)
+
+=== 2026-11-23 13:16:49 rebuilding xref ===
+[xref] parsing C:\Users\user\Downloads\eac\EAC_COMPLETE_DETECTION_MAP.md
+[xref]   master map:         70 findings
+[xref]   + per-category:     614 prose VAs across 12 dossiers
+[xref]   TOTAL:              684 findings
+[xref] scanning chain dossiers under C:\Users\user\Downloads\eac/devirt_chains/
+[xref]   driver: 1507 chains
+[xref]   bdll: 545 chains
+[xref]   adll: 417 chains
+[xref] matching
+[xref]   368901 match records
+[xref] wrote C:\Users\user\Downloads\eac\EAC_DETECTION_TO_CHAIN_XREF.md  (35.9s)
+
+=== 2026-11-23 13:47:26 rebuilding xref ===
+[xref] parsing C:\Users\user\Downloads\eac\EAC_COMPLETE_DETECTION_MAP.md
+[xref]   master map:         70 findings
+[xref]   + per-category:     614 prose VAs across 12 dossiers
+[xref]   TOTAL:              684 findings
+[xref] scanning chain dossiers under C:\Users\user\Downloads\eac/devirt_chains/
+[xref]   driver: 1948 chains
+[xref]   bdll: 755 chains
+[xref]   adll: 570 chains
+[xref] matching
+[xref]   488938 match records
+[xref] wrote C:\Users\user\Downloads\eac\EAC_DETECTION_TO_CHAIN_XREF.md  (43.8s)
+
+=== 2026-11-23 14:18:10 rebuilding xref ===
+[xref] parsing C:\Users\user\Downloads\eac\EAC_COMPLETE_DETECTION_MAP.md
+[xref]   master map:         70 findings
+[xref]   + per-category:     614 prose VAs across 12 dossiers
+[xref]   TOTAL:              684 findings
+[xref] scanning chain dossiers under C:\Users\user\Downloads\eac/devirt_chains/
+
+=== 2026-11-23 14:48:59 rebuilding xref ===
+[xref] parsing C:\Users\user\Downloads\eac\EAC_COMPLETE_DETECTION_MAP.md
+[xref]   master map:         70 findings
+[xref]   + per-category:     614 prose VAs across 12 dossiers
+[xref]   TOTAL:              684 findings
+[xref] scanning chain dossiers under C:\Users\user\Downloads\eac/devirt_chains/
+[xref]   driver: 2870 chains
+[xref]   bdll: 1200 chains
+[xref]   adll: 627 chains
+[xref] matching
+[xref]   742020 match records
+[xref] wrote C:\Users\user\Downloads\eac\EAC_DETECTION_TO_CHAIN_XREF.md  (59.6s)
+
+=== 2026-11-23 15:19:59 rebuilding xref ===
+[xref] parsing C:\Users\user\Downloads\eac\EAC_COMPLETE_DETECTION_MAP.md
+[xref]   master map:         70 findings
+[xref]   + per-category:     614 prose VAs across 12 dossiers
+[xref]   TOTAL:              684 findings
+[xref] scanning chain dossiers under C:\Users\user\Downloads\eac/devirt_chains/
+[xref]   driver: 3367 chains
+[xref]   bdll: 1422 chains
+[xref]   adll: 627 chains
+[xref] matching
+[xref]   876407 match records
+[xref] wrote C:\Users\user\Downloads\eac\EAC_DETECTION_TO_CHAIN_XREF.md  (63.1s)
+
+=== 2026-11-23 15:51:03 rebuilding xref ===

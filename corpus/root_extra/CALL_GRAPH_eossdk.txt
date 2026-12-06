@@ -1,0 +1,129 @@
+# eossdk call edges (caller_VA -> target_VA or indirect operand)
+direct  0x180001090 -> 0x18167dcd0
+direct  0x1800010b6 -> 0x181a6d090
+direct  0x18000114f -> 0x180be8640
+direct  0x180001189 -> 0x181a6e1c0
+direct  0x1800011b9 -> 0x180be8660
+direct  0x1800011cc -> 0x181a6e1c0
+direct  0x1800011ea -> 0x180be8640
+direct  0x18000120c -> 0x1809dbf30
+direct  0x180001211 -> 0x1809dbf10
+direct  0x1800012a3 -> 0x180be8640
+direct  0x1800012e2 -> 0x181a6e1c0
+direct  0x1800012f1 -> 0x181a6e1c0
+direct  0x180001329 -> 0x180be8660
+direct  0x180001339 -> 0x181a6e1c0
+direct  0x180001348 -> 0x181a6e1c0
+direct  0x180001371 -> 0x180be8640
+direct  0x180001393 -> 0x1809dbf30
+direct  0x180001398 -> 0x1809dbf10
+direct  0x180001422 -> 0x180be8640
+direct  0x180001459 -> 0x181a6e1c0
+direct  0x180001494 -> 0x180be8660
+direct  0x1800014a4 -> 0x181a6e1c0
+direct  0x1800014ce -> 0x180be8640
+direct  0x1800014f0 -> 0x1809dbf30
+direct  0x1800014f5 -> 0x1809dbf10
+direct  0x180001583 -> 0x180be8640
+direct  0x1800015c2 -> 0x181a6e1c0
+direct  0x1800015d0 -> 0x181a6e1ba
+direct  0x180001609 -> 0x180be8660
+direct  0x180001619 -> 0x181a6e1c0
+direct  0x180001627 -> 0x181a6e1ba
+direct  0x180001650 -> 0x180be8640
+direct  0x180001672 -> 0x1809dbf30
+direct  0x180001677 -> 0x1809dbf10
+direct  0x1800016a2 -> 0x18005c7e0
+direct  0x180001700 -> 0x18005c820
+direct  0x180001729 -> 0x18005c870
+direct  0x180001745 -> 0x18005c8c0
+direct  0x18000175b -> 0x181a6d090
+direct  0x18000181b -> 0x180be8640
+direct  0x1800018dc -> 0x181a6d090
+direct  0x18000192f -> 0x180001680
+direct  0x18000198d -> 0x180be8640
+direct  0x180001a33 -> 0x180026bb0
+direct  0x180001a3b -> 0x180be8660
+direct  0x180001a52 -> 0x180026bb0
+direct  0x180001a5a -> 0x180be8660
+direct  0x180001a6a -> 0x181a6d090
+direct  0x180001b0b -> 0x180026bb0
+direct  0x180001b13 -> 0x180be8660
+direct  0x180001b20 -> 0x181a6d090
+direct  0x180001b65 -> 0x180026bb0
+direct  0x180001b6d -> 0x180be8660
+direct  0x180001c3d -> 0x1809dbf30
+direct  0x180001c64 -> 0x181a6e1c0
+direct  0x180001c95 -> 0x180be8640
+direct  0x180001cb8 -> 0x180be8640
+direct  0x180001cd8 -> 0x181a6e1c0
+direct  0x180001d41 -> 0x180be8660
+direct  0x180001d72 -> 0x180001bc0
+direct  0x180001e23 -> 0x180002040
+direct  0x180001e57 -> 0x181a6e21a
+direct  0x180001ee5 -> 0x180001220
+direct  0x180001f08 -> 0x180002040
+direct  0x180001f2f -> 0x180002040
+direct  0x180001f72 -> 0x180001220
+direct  0x180001f90 -> 0x181a6e1c6
+direct  0x180001fb7 -> 0x181a6e1c6
+direct  0x181a76163 -> 0x1806636a0
+direct  0x181a76189 -> 0x180663d20
+direct  0x181a761a4 -> 0x181a6f586
+direct  0x181a761ae -> 0x181a6f660
+direct  0x181a761c3 -> 0x180663bb0
+direct  0x181a7620a -> 0x1806636a0
+direct  0x181a7624b -> 0x181a6d090
+direct  0x181a7626a -> 0x181a6f586
+direct  0x181a762aa -> 0x1800ceaa0
+direct  0x181a762b4 -> 0x181a6f660
+direct  0x181a762ef -> 0x1800ceaa0
+direct  0x181a76327 -> 0x1800ceaa0
+direct  0x181a7635f -> 0x1800ceaa0
+direct  0x181a76397 -> 0x1800ceaa0
+direct  0x181a763c9 -> 0x1806636a0
+direct  0x181a763f6 -> 0x181a6f586
+direct  0x181a7643c -> 0x1800ceaa0
+direct  0x181a7646c -> 0x180663400
+direct  0x181a765bf -> 0x1806636a0
+direct  0x181a765e8 -> 0x180663d20
+direct  0x181a76603 -> 0x181a6f586
+direct  0x181a7660d -> 0x181a6f660
+direct  0x181a76626 -> 0x180663bb0
+direct  0x181a7666d -> 0x1806636a0
+direct  0x181a766b6 -> 0x181a6d090
+direct  0x181a766d9 -> 0x181a6f586
+direct  0x181a76719 -> 0x1800ceaa0
+direct  0x181a76727 -> 0x181a6f660
+direct  0x181a76762 -> 0x1800ceaa0
+direct  0x181a7679a -> 0x1800ceaa0
+direct  0x181a767d2 -> 0x1800ceaa0
+indir   0x1800010a6 -> qword ptr [rip + 0x1a77ef4]
+indir   0x180001206 -> qword ptr [rip + 0x1a77c54]
+indir   0x18000138d -> qword ptr [rip + 0x1a77acd]
+indir   0x1800014ea -> qword ptr [rip + 0x1a77970]
+indir   0x18000166c -> qword ptr [rip + 0x1a777ee]
+indir   0x1800017eb -> qword ptr [rip + 0x1a779bf]
+indir   0x180001849 -> qword ptr [rip + 0x1a77961]
+indir   0x1800018a6 -> qword ptr [rip + 0x1a77904]
+indir   0x1800018b9 -> qword ptr [rip + 0x1a778f1]
+indir   0x1800018cb -> qword ptr [rip + 0x1a778df]
+indir   0x18000195d -> qword ptr [rip + 0x1a7784d]
+indir   0x1800019b2 -> qword ptr [rip + 0x1a777f8]
+indir   0x180001a08 -> qword ptr [rip + 0x1a777a2]
+indir   0x180001a1b -> qword ptr [rip + 0x1a7778f]
+indir   0x180001a9e -> qword ptr [rip + 0x1a7770c]
+indir   0x180001af3 -> qword ptr [rip + 0x1a776b7]
+indir   0x180001b4f -> qword ptr [rip + 0x1a7765b]
+indir   0x180001be4 -> rdi
+indir   0x180001bf0 -> rbx
+indir   0x180001bf7 -> rdi
+indir   0x180001c09 -> qword ptr [rip + 0x1a773c1]
+indir   0x180001c14 -> rdi
+indir   0x180001c19 -> rbx
+indir   0x180001c1b -> qword ptr [rip + 0x1a76897]
+indir   0x180001c21 -> qword ptr [rip + 0x1a77269]
+indir   0x180001cff -> qword ptr [rip + 0x1a774ab]
+indir   0x180001d4b -> qword ptr [rip + 0x1a7710f]
+indir   0x181a76120 -> qword ptr [rip + 0x223a]
+indir   0x181a76577 -> r13

@@ -1,0 +1,78 @@
+verdict,slice,cluster_rank,representative_va,member_count,confidence,semantic_name
+confirmed,driver top-20 largest clusters,1,0x14038f750,3374,high,VMP handler body — pop operand; write result; jmp next-handler (rbp)
+confirmed,driver top-20 largest clusters,2,0x1403914b5,618,high,VMP handler with sub-dispatcher call pair (direct+indirect)
+confirmed,driver top-20 largest clusters,3,0x1400193c1,69,high,Inline-obf concurrent hash-slot CAS (lock cmpxchg on hashed index)
+confirmed,driver top-20 largest clusters,4,0x140220000,66,high,Inline-obf large function-pointer dispatcher (24 indirect calls; hash-decoded targets)
+confirmed,driver top-20 largest clusters,5,0x1401894ed,53,medium,Non-volatile reg save/restore frame zeroing one struct field (field-setter wrapper)
+confirmed,driver top-20 largest clusters,6,0x1401226b2,51,high,Inline-obf mid-size fn with single r12-dispatched indirect call
+confirmed,driver top-20 largest clusters,7,0x14038e2c1,51,high,VMP handler — 128-bit XMM operand move
+confirmed,driver clusters 21-60,21,0x1401d9c7d,19,high,Disk/MBR/partition device-identity fingerprint serializer
+confirmed,driver clusters 21-60,24,0x14003c5af,15,high,Inline-obf arithmetic chain (large leaf)
+confirmed,driver clusters 21-60,26,0x14038d9e3,15,high,VMP context WRMSR intrinsic helper
+confirmed,driver clusters 21-60,27,0x14039a9df,15,high,VMP context CRx-read intrinsic helper
+confirmed,driver clusters 21-60,28,0x14009762e,13,high,Pure inline-obf arithmetic leaf (no calls)
+confirmed,driver clusters 61-120,65,0x140002080,5,high,driver early-boot init chain
+confirmed,driver clusters 61-120,66,0x140002aa0,5,high,driver init helper w/ SSE ctx zero
+confirmed,driver clusters 61-120,67,0x140173402,5,high,SHA-256 round / message-schedule helper
+confirmed,driver clusters 121-200,121,0x14006718f,2,high,VMP inline-obf scalar helper (fmix64 mixer leaf; indirect-tail)
+confirmed,driver clusters 121-200,123,0x1400685c6,2,high,VMP inline-obf helper w/ single indirect dispatch
+confirmed,driver clusters 121-200,125,0x1400819cf,2,medium,VMP register-spill + inline-obf no-call leaf (8x push/pop balanced)
+confirmed,driver clusters 121-200,127,0x1400a1ffd,2,high,Large VMP-indirect dispatcher orchestrator (18 ic; nop-pad heavy)
+confirmed,bdll top-20 largest clusters,1,0x180390a33,531,high,VMP continuation-pop tail trampoline (3-case)
+confirmed,bdll top-20 largest clusters,2,0x18039221f,119,high,VMP handler shell wrapping an inline-obf work fn + 3-case tag exit
+confirmed,bdll top-20 largest clusters,3,0x18021e49c,99,high,Inline-obf hash-resolved API orchestrator (XL; ~40 indirect calls)
+confirmed,bdll top-20 largest clusters,4,0x18001e4ca,87,high,Inline-obf hash-resolved API wrapper (M; 2 resolved calls + memcpy)
+confirmed,bdll top-20 largest clusters,5,0x180073be0,77,high,Inline-obf hash-resolved API wrapper (M; 9 indirect; neg-heavy arith)
+confirmed,bdll top-20 largest clusters,6,0x180161a10,76,high,Inline-obf hash-resolved API orchestrator (L; 22 indirect; 20 lea)
+confirmed,bdll clusters 21-60,21,0x180126771,26,high,Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)
+confirmed,bdll clusters 21-60,22,0x180011f44,26,high,Single-round inline-obf mixer -> one indirect call (hashed trampoline)
+confirmed,bdll clusters 21-60,23,0x1800263e2,26,high,Two-call inline-obf trampoline (hash-tagged pair dispatcher)
+confirmed,bdll clusters 21-60,24,0x18006ece6,22,high,Multi-callback inline-obf state machine (8 hashed callbacks)
+confirmed,bdll clusters 21-60,25,0x180219721,20,high,Large inline-obf fan-out dispatcher (~30 hashed callbacks; tail-jmp)
+confirmed,bdll clusters 21-60,26,0x180197ab6,19,high,Inline-obf hashed-vtable dispatcher (24-slot)
+confirmed,bdll clusters 21-60,27,0x1800a25a2,18,high,Mega-orchestrator / module-manager (13 KB; 29 direct + 56 indirect calls)
+confirmed,bdll clusters 61-120,61,0x18021569e,6,high,inline-obf 8-reg-save dispatcher (no direct calls; 14 indirect)
+confirmed,bdll clusters 61-120,62,0x18013a602,6,high,inline-obf leaf with 2 indirect calls
+confirmed,bdll clusters 61-120,63,0x18000bcfa,6,high,SHA-1 block compression with CPUID feature probe (inline-obf header)
+confirmed,bdll clusters 61-120,64,0x180084320,6,high,inline-obf leaf (pure compute; no calls)
+confirmed,bdll clusters 61-120,65,0x18013d760,6,high,XMM-save thunk around single indirect call (context table dispatch)
+confirmed,bdll clusters 61-120,66,0x1801bfc50,6,high,XOR-cookie-authenticated callback thunk (2 direct calls)
+confirmed,bdll clusters 61-120,67,0x1801abb68,6,high,inline-obf orchestrator (5 direct + 6 indirect calls)
+confirmed,bdll clusters 61-120,68,0x180110e48,6,high,inline-obf single-callee wrapper with mixed branch
+confirmed,bdll clusters 121-200,122,0x1801f2ce9,3,high,0x58-byte object constructor (zero-init + allocator call)
+confirmed,bdll clusters 121-200,123,0x180239437,3,high,MSVC shared epilogue tail (restore RBX/RBP/RDI; pop NV; ret)
+confirmed,bdll clusters 121-200,125,0x18023c082,3,high,MSVC shared epilogue tail (4-mov + 3-pop + ret)
+confirmed,bdll clusters 121-200,126,0x180241663,3,high,MSVC shared epilogue tail (add+6 pop+ret)
+confirmed,adll top-30 clusters,1,0x180022c8e,28,high,inline-obf hash-dispatched helper (mid-size; no IAT)
+confirmed,adll top-30 clusters,3,0x1800403d0,24,high,LoadLibraryW module-loader wrapper (inline-obf)
+confirmed,adll top-30 clusters,4,0x1800449a4,19,high,inline-obf indirect-fan-out helper (callback batch invoker)
+confirmed,adll top-30 clusters,5,0x18001ead4,19,high,LoadLibraryW module-loader wrapper variant-B (smaller)
+confirmed,adll top-30 clusters,7,0x1800515c3,14,high,pure inline-obf computation / table initializer (zero calls)
+confirmed,adll top-30 clusters,8,0x180074b3a,14,high,tail-call policy/handler dispatcher (jmp-terminal)
+confirmed,adll clusters 31-80,31,0x1800b14e0,5,high,inline-obf pointer-arithmetic leaf (indirect-dispatch)
+confirmed,adll clusters 31-80,32,0x1800ade19,5,high,inline-obf medium orchestrator (jmp tail-call)
+confirmed,adll clusters 31-80,35,0x18000b510,4,high,inline-obf indirect-dispatch leaf (push/pop frame)
+confirmed,adll clusters 31-80,36,0x18007e860,4,high,ErrRpt (error-report) registry state-machine init
+confirmed,adll clusters 31-80,37,0x18002046b,4,high,LoadLibraryW dynamic-import wrapper
+confirmed,svc top-30 clusters,1,0x44dd6e,37,high,SEH/__EH_prolog-wrapped CRT helper (push exc-size; mov eax;funclet; call 0x46a73b)
+confirmed,svc top-30 clusters,2,0x48b203,34,medium,MSVC CRT formatted-I/O argument fetch / stream state reader
+confirmed,svc top-30 clusters,3,0x499cd9,34,high,MSVC CRT stream wrapper: validate FILE*; set errno=EINVAL on failure; invoke inner op
+confirmed,svc top-30 clusters,4,0x46df86,30,high,SEH-wrapped object constructor (__EH_prolog + heap alloc + init)
+confirmed,svc top-30 clusters,6,0x407750,27,medium,MFC/ATL CStringT append-and-grow helper (int32 overflow-checked size math)
+confirmed,svc top-30 clusters,7,0x40a070,27,medium,MFC/ATL CStringT release/copy-on-write helper (refcount decrement + alloc+copy)
+confirmed,svc clusters 31-80,31,0x413f20,0,high,MSVC _SEH3 __try/__except frame (ScopeTable + fs:[0]) wrapping small-object init
+confirmed,svc clusters 31-80,32,0x440da0,0,high,Record deep-equality comparator -- 8 field compares dispatched to common sub-comparator 0x44a8c0
+confirmed,svc clusters 81-150,88,0x421b20,4,medium,mid-level orchestrator (direct+indirect dispatch mix)
+uncertain,driver top-20 largest clusters,8,0x140007d00,36,high,Non-VMP MSVC dispatcher stub with /GS cookie (table-adjacent family)
+uncertain,driver clusters 21-60,22,0x1400a3e36,16,high,Buffer-zeroing scan-frame initializer
+uncertain,driver clusters 121-200,128,0x1400f68da,2,high,VMP inline-obf helper (neg-pair sign scrambler; single ic)
+uncertain,bdll top-20 largest clusters,7,0x1801ebd17,73,high,Inline-obf hash-resolved API orchestrator (XL; 4 memcpy + 17 indirect; mem-indirect call targets)
+uncertain,bdll clusters 121-200,121,0x1801a11aa,3,high,inline-obf keyed scalar/pointer decoder
+uncertain,bdll clusters 121-200,124,0x180239ec0,3,medium,Brotli meta-block header writer / context-model byte dispatcher
+uncertain,bdll clusters 121-200,127,0x18023f9e0,3,high,Knuth multiplicative hash histogram builder (frequency table)
+uncertain,bdll clusters 121-200,128,0x180273020,3,medium,Brotli ring-buffer append / dictionary-match extender
+uncertain,adll top-30 clusters,2,0x18004dd10,26,high,giant inline-obf state-machine dispatcher
+uncertain,adll top-30 clusters,6,0x18003c676,16,high,LoadLibraryW module-loader + symbol resolver (direct=4)
+uncertain,adll clusters 31-80,33,0x1800c260e,5,high,inline-obf argument-unpack leaf (ret-terminated)
+uncertain,svc clusters 31-80,37,0x416d10,0,high,SEH3-wrapped buffer/container initializer (zero-init + populate with ScopeTable 0x4170b0)
+uncertain,svc clusters 31-80,38,0x4078b0,0,high,One-time-init / lazy-initialization worker driving EnterCriticalSection via 0x44c77f

@@ -1,0 +1,60 @@
+[scale_devirt] binary=driver chains=8406 workers=4 step_limit=4000
+[progress] 100/8406  ok=0 err=0 cached=100  rate=11.0/s  elapsed=9s  eta=753s
+[progress] 200/8406  ok=0 err=0 cached=200  rate=11.0/s  elapsed=18s  eta=745s
+[progress] 300/8406  ok=0 err=0 cached=300  rate=11.0/s  elapsed=27s  eta=735s
+[progress] 400/8406  ok=0 err=0 cached=400  rate=11.0/s  elapsed=36s  eta=729s
+[progress] 500/8406  ok=0 err=0 cached=500  rate=10.9/s  elapsed=46s  eta=727s
+[progress] 600/8406  ok=0 err=0 cached=600  rate=10.7/s  elapsed=56s  eta=727s
+[progress] 700/8406  ok=0 err=0 cached=700  rate=10.7/s  elapsed=65s  eta=717s
+[progress] 800/8406  ok=0 err=0 cached=800  rate=10.6/s  elapsed=75s  eta=715s
+[progress] 900/8406  ok=0 err=0 cached=900  rate=10.7/s  elapsed=84s  eta=704s
+[progress] 1000/8406  ok=0 err=0 cached=1000  rate=10.7/s  elapsed=94s  eta=693s
+[progress] 1100/8406  ok=0 err=0 cached=1100  rate=10.7/s  elapsed=103s  eta=682s
+[progress] 1200/8406  ok=0 err=0 cached=1200  rate=10.7/s  elapsed=112s  eta=672s
+[progress] 1300/8406  ok=0 err=0 cached=1300  rate=10.7/s  elapsed=121s  eta=661s
+[progress] 1400/8406  ok=0 err=0 cached=1400  rate=10.7/s  elapsed=130s  eta=653s
+[progress] 1500/8406  ok=0 err=0 cached=1500  rate=10.7/s  elapsed=140s  eta=646s
+[progress] 1600/8406  ok=0 err=0 cached=1600  rate=10.7/s  elapsed=150s  eta=637s
+[progress] 1700/8406  ok=0 err=0 cached=1700  rate=10.5/s  elapsed=162s  eta=639s
+[progress] 1800/8406  ok=0 err=0 cached=1800  rate=10.4/s  elapsed=172s  eta=633s
+[progress] 1900/8406  ok=0 err=0 cached=1900  rate=10.4/s  elapsed=183s  eta=626s
+[progress] 2000/8406  ok=0 err=0 cached=2000  rate=10.3/s  elapsed=194s  eta=620s
+[progress] 2100/8406  ok=0 err=0 cached=2100  rate=10.3/s  elapsed=203s  eta=610s
+[progress] 2200/8406  ok=0 err=0 cached=2200  rate=10.4/s  elapsed=212s  eta=598s
+[progress] 2300/8406  ok=14 err=0 cached=2286  rate=5.0/s  elapsed=464s  eta=1233s
+Process SpawnPoolWorker-2383:
+Traceback (most recent call last):
+  File "multiprocessing\pool.py", line 131, in worker
+  File "multiprocessing\queues.py", line 374, in put
+  File "multiprocessing\connection.py", line 199, in send_bytes
+  File "multiprocessing\connection.py", line 279, in _send_bytes
+BrokenPipeError: [WinError 232] The pipe is being closed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "multiprocessing\process.py", line 314, in _bootstrap
+  File "multiprocessing\process.py", line 108, in run
+  File "multiprocessing\pool.py", line 136, in worker
+  File "multiprocessing\queues.py", line 374, in put
+  File "multiprocessing\connection.py", line 199, in send_bytes
+  File "multiprocessing\connection.py", line 279, in _send_bytes
+BrokenPipeError: [WinError 232] The pipe is being closed
+Process SpawnPoolWorker-2389:
+Traceback (most recent call last):
+  File "multiprocessing\pool.py", line 131, in worker
+  File "multiprocessing\queues.py", line 374, in put
+  File "multiprocessing\connection.py", line 199, in send_bytes
+  File "multiprocessing\connection.py", line 279, in _send_bytes
+BrokenPipeError: [WinError 232] The pipe is being closed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "multiprocessing\process.py", line 314, in _bootstrap
+  File "multiprocessing\process.py", line 108, in run
+  File "multiprocessing\pool.py", line 136, in worker
+  File "multiprocessing\queues.py", line 374, in put
+  File "multiprocessing\connection.py", line 199, in send_bytes
+  File "multiprocessing\connection.py", line 279, in _send_bytes
+BrokenPipeError: [WinError 232] The pipe is being closed

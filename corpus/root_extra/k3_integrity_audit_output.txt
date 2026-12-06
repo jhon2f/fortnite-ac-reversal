@@ -1,0 +1,38 @@
+K3 integrity audit — human-readable summary
+============================================================
+
+prior_entries                                      9064
+fixed_entries                                      9191
+corrected_handlers                                 164
+shortfall_handlers                                 127
+k1_restored                                        101
+classifier_labelled_vas                            112
+k3_top50_groups                                    50
+corrected_handlers_with_body_label                 0
+k3_top50_groups_touched_by_correction              3
+fully_bogus_k3_top50_groups                        0
+partial_k3_top50_groups                            3
+fixed_k3s_landing_on_top50                         3
+
+CV4 reference check (VA 0x141faf5a5):
+  {'va': '0x141faf5a5', 'prior_k3': '0xd0e899d0ba13a537', 'fixed_k3': '0x5c66e913d2f10ada', 'expected_prior': '0xd0e899d0ba13a537', 'expected_fixed': '0x5c66e913d2f10ada', 'prior_match': True, 'fixed_match': True}
+
+Rank-1 K3 0xd0e899d0ba13a537 in top-50 prior groups: None
+
+Body-derived opcode labels found on corrected handlers:
+  (none — classifier labels do not overlap the 164-corrected set)
+
+K3-top-50 groups touched by the 164 K3 corrections:
+  K3 0x63211a3fb070a7f  status=partial  moved=2/4
+  K3 0xa071b800d5fa116  status=partial  moved=3/4
+  K3 0xa48a7a50a3f0d4e  status=partial  moved=2/4
+
+Classifier label counts (aggregate):
+  CAS                  20
+  CAS128               20
+  CPUID                20
+  WRMSR                20
+  RDMSR                20
+  INVLPG               15
+  OUT                  10
+  IN                   7

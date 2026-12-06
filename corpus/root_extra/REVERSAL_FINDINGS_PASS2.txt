@@ -1,0 +1,293 @@
+================================================================================
+ SECOND-PASS DEEP FINDINGS — Nov 20 2026 (continued from REVERSAL_FINDINGS.txt)
+ Additional probes revealed MAJOR corrections to earlier analysis
+================================================================================
+
+HASH ALGORITHM CHANGED — MAJOR DETECTED
+
+  OLD build (MinaMeow v3.2.0.0) used splitmix64 finalizer constant:
+     0x9E3779B185EBCA87 — 1071 sites in driver
+
+  NEW driver uses a MurmurHash3-style finalizer constant instead:
+     0xFF51AFD7ED558CCD — 1176 sites in driver .text
+     (SplitMix64 0x9E3779B185EBCA87 count = 0 in new driver)
+
+  Note: only the FIRST MurmurHash3 finalizer constant is present —
+  MurmurHash3's full finalizer uses TWO constants:
+       h *= 0xFF51AFD7ED558CCD
+       h ^= h >> 33
+       h *= 0xC4CEB9FE1A85EC53     ← this one has 0 sites
+  So EAC uses a CUSTOM FINALIZER with just the first multiplier.
+  "Splitmix-variant with MurmurHash3's first multiplier" is the right
+  characterization.
+
+  Driver-only change. The agent DLL (b.dll) still has 4 sites of the
+  old splitmix64 constant 0x9E3779B185EBCA87. Different hash functions
+  per module.
+
+  Impact: anyone using hash-reverse tables pre-computed against
+  MinaMeow's splitmix64 will FAIL on the new driver. New tables must
+  be derived against 0xFF51AFD7ED558CCD.
+
+RECORD WALKER MAGIC ROTATED
+
+  OLD magic:       0xE7AECCAE (4 bytes, big-endian compare)
+  OLD multiplier:  -0x5163F18C
+  NEW build:       both constants = 0 occurrences. Rotated. New
+                   constants not yet identified in this pass.
+
+CRYPTO LAYER — WHAT'S ACTUALLY USED (contradicts prior repo claims)
+
+  Scanned all 4 binaries for crypto algorithm names / OIDs:
+    ChaCha20     → 0 refs anywhere
+    Poly1305     → 0 refs anywhere
+    Ed25519      → 0 refs anywhere (NO Ed25519 OID in any binary)
+    EdDSA        → 0 refs
+    Curve25519   → 0 refs
+    X25519       → 0 refs
+
+  WHAT IS PRESENT:
+    RSA               — 24 refs in service, 12 RSA pubkey OID matches
+                        in driver, 8 in launcher, 1 in agent
+    ECDSA (CALG_ECDSA) — service EXE
+    secp256r1         — in agent DLL and driver
+    secp384r1         — agent
+    secp521r1         — agent
+    secp256k1         — agent (Bitcoin curve — surprising)
+    secp224r1         — agent
+    secp192r1         — agent
+    brainpoolP256r1   — agent
+    brainpoolP384r1   — agent
+    brainpoolP512r1   — agent
+    AES-128-CBC       — 6 refs in agent
+    AES-128-GCM       — 3 refs in agent
+    AES-256-CBC       — 6 refs in agent
+    AES-256-GCM       — 3 refs in agent
+    SHA256, SHA384    — present
+    SHA512            — 1 ref in agent
+    SHA1, MD5         — present (legacy chains)
+
+  THE CORRECTION:
+    Previous repo claims about "Ed25519 replaced RSA-PSS" and
+    "ChaCha20-Poly1305 replaced plain ChaCha20" are WRONG. There is
+    no Ed25519, ChaCha20, or Poly1305 anywhere in this build.
+    EAC's actual crypto is:
+      - RSA (unknown mode: PKCS#1v1.5 or PSS) for signatures
+      - ECDSA with secp256r1 or brainpool curves (session/platform)
+      - AES-128/256 in CBC or GCM mode for symmetric encryption
+      - SHA256 / SHA384 hashes
+
+TLS VERSION — TLS 1.2 ONLY
+
+  TLS labels present in agent DLL:
+    "master secret"         — TLS 1.2
+    "key expansion"         — TLS 1.2
+    "client finished"       — TLS 1.2
+    "server finished"       — TLS 1.2
+    "extended master secret"— RFC 7627 (TLS 1.2 extension)
+
+  TLS 1.3 labels ABSENT:
+    "tls13", "derived", "exporter", "traffic" (all 0 refs)
+
+  Conclusion: EAC's agent speaks TLS 1.2 only. TLS 1.3 unsupported.
+
+COMPRESSION
+
+  Agent DLL (b.dll) has 2 occurrences of zstd magic 0x28B52FFD at
+  offset 0x233B87. Confirms MinaMeow's hint about telemetry being
+  zstd-compressed. No zstd markers in launcher, service, or driver.
+
+  Oodle codec names FULLY present in LAUNCHER WRAPPER (packed.dll):
+    Kraken, Selkie, Mermaid, Leviathan, Hydra, BitKnit,
+    LZB16, LZBLW, LZHLW, LZNA, LZNIB,
+    Optimal1-5, HyperFast1-4, SuperFast, VeryFast, Too High, Fast,
+    Normal, aggressive, disable
+
+  DRIVER has reduced Oodle set as noted previously.
+
+EAC'S TOOL / DRIVER / ANTICHEAT BLACKLIST (plaintext in launcher wrapper)
+
+  MASSIVE find — pre-flight blacklist fires BEFORE game launches.
+  All entries are literal byte-strings in packed.dll:
+
+  Anti-cheat conflicts (refuses to run alongside):
+    BattlEye
+    ACE-BASE (ACE anticheat, Chinese games)
+    EchoAC (Chinese anticheat)
+    MyhProt2
+
+  Cheat / cheat-dev tools:
+    Cheat Engine
+    Xenos Injector
+    HideToolz
+    Global Hack
+    Iuebesks (short name, specific cheat ID)
+
+  Reverse-engineering / debug tools:
+    WinDbg
+    LiveKD
+    PCHunter64
+    PowerTool X64
+    WIN64AST (Chinese RE suite)
+    Windows Kernel Explorer
+    BlEM, CAIs, WinD64, TermDD
+
+  System / fingerprint / BYOVD-source tools:
+    CPU-Z (BYOVD source — cpuz141.sys / cpuz149.sys)
+    WinIO (BYOVD)
+    RWDrv (BYOVD)
+    WinPmem (memory forensics driver)
+    WinDivert (packet filter driver)
+
+  Streaming / overlays:
+    Moonlight Engine (NVIDIA GameStream FOSS clone)
+
+  Exploit technique names (specific SMEP bypass variant fingerprints):
+    "SMEP Bypass (B)"
+    "SMEP Bypass (C)"
+
+  New error codes observed:
+    (0xC0010002), (0xC0020015), (0xC0020016), (0xC0030004)
+
+  Short identifier codes (possibly cheat-family IDs):
+    B957, S10, S11, S12, S13, N11, N14, XT15, UZF1, 2RT5, 99fT,
+    2r@W, 01DB42, W2U8_ERROR
+
+RSA PUBLIC KEYS EMBEDDED (byte-aligned DER)
+
+  Scanned for RSA SubjectPublicKeyInfo OID
+  (300D06092A864886F70D010101):
+
+    driver (.sys)         : 12 occurrences (first @ 0x2C035B6)
+    agent (b.dll)         :  1 occurrence  (first @ 0x2F482D)
+    service (.exe)        :  7 occurrences (first @ 0xFBBB6)
+    launcher (packed.dll) :  8 occurrences (first @ 0xF4EBD)
+
+  Driver has 12 RSA pubkeys — likely multiple Epic session-attestation
+  pubkeys (for rotation) + Anti-Cheat Integrity CA pubkeys + rules.bin
+  signing pubkey + self-check verification pubkey.
+
+  secp256r1 OID present in driver (1 site @ 0x303F8E) and agent.
+
+PEM BLOCKS IN SERVICE
+
+  Service EXE contains:
+    "-----BEGIN PUBLIC KEY-----" (1)
+    "-----BEGIN CERTIFICATE-----" (1)
+
+  At least one PEM-encoded key/cert embedded as resource.
+
+TPM2 COMMAND CODES IN SERVICE (big-endian u32)
+
+  TPM2_CC_Create  (0x153)  @ 0x688FA
+  TPM2_CC_Load    (0x157)  × 3 @ 0x45C8E
+
+  Service creates and loads TPM2 keys. Quote (0x158) and ReadPublic
+  (0x173) not found as direct constants — may be computed or lie
+  inside code regions.
+
+ETW THREAT-INTELLIGENCE GUID — CONFIRMED PRESENT
+
+  GUID {F4E1897C-BB5D-5668-F1D8-040F4D8DD344} found at driver offset
+  0x2FCAE0. Current build still subscribes to the ETW TI provider.
+
+NEW DRIVER DETECTION PROSE (in launcher wrapper)
+
+  "The driver {0} is loaded but its file is missing. Please reboot your
+   system to unload the driver."
+    → Detects kdmapper-dropped drivers (loaded without an on-disk file).
+
+  "The driver {0} is loaded without valid signature. Please reboot your
+   system to unload the driver."
+    → Detects unsigned drivers in kernel memory.
+
+  "Patched Windows boot loader detected. (Kernel Patch Protection disabled)"
+    → Measures bootmgr / winload for tampering + PatchGuard state.
+
+HASH TABLE BEFORE MANIFEST TAGS
+
+  45 entries × 16 bytes = 720 bytes = 0x2D0 bytes. Table starts at
+  driver file offset 0x303260.
+
+  First 5 sampled:
+    [0]  ClfC : 98c8eef1a5d3a5a5a1ea9ec0c0c2c0e6
+    [1]  ClfI : 037f117f017f013f0101ab8b90645b5b
+    [2]  ClfO : 5b5b5b925b5b769092925b5b5b5b5b5b
+    [3]  Clfs : 5b5b5b5b5b5b6a73905b525252525b5b
+    [4]  CM11 : 5b5b777c77855b5b705b7aaf76765b5b
+
+  Last 3 entries look like code bytes, not hashes:
+    [42] SmBf : 00000000488b0000ffd00f1f0065488b
+    [43] SmMm : 000018000000cfb8462c81f7e74b374f
+    [44] SmMs : 8a11cac7d0e77545da66900000000000
+
+  `48 8b 00` = MOV; `0f 1f 00` = NOP. These are CODE bytes bleeding
+  into the tag block. MinaMeow's interpretation of "16-byte hash blob
+  per module" may be WRONG — the 16 bytes before each tag may include
+  unrelated code tail or masked/obfuscated data, not pure hashes.
+  Needs byte-level alignment analysis to confirm.
+
+================================================================================
+ CORRECTIONS NEEDED IN THE REPO (REVISED LIST)
+================================================================================
+
+1. doc 00 current-build notes — strike / correct:
+     - "Signature from RSA-PSS to Ed25519"
+       → NO Ed25519 anywhere. Signature algorithm is still RSA
+         (unknown mode) or ECDSA. Walk back the Ed25519 claim.
+     - "AEAD on the pipe. ChaCha20-Poly1305 replaced plain ChaCha20"
+       → NO ChaCha20 or Poly1305 anywhere. Pipe is likely AES-GCM
+         (both AES-128-GCM and AES-256-GCM present in agent).
+
+2. doc 00 + 02 — hash constant correction:
+     - Driver's hash-dispatch constant is NOT splitmix64
+       0x9E3779B185EBCA87 (0 sites in new build).
+     - Driver uses MurmurHash3-style finalizer
+       **0xFF51AFD7ED558CCD** (1176 sites).
+     - This is new in the Nov 17 2026 driver build.
+
+3. doc 02 — 46-tag manifest:
+     - Count is 45, not 46 (IZ tag removed).
+     - Offset moved to 0x303530.
+     - "16-byte hash blob per module" interpretation may be wrong —
+       bytes before each tag look like code tails or masked data.
+
+4. doc 02 — SELF_CHECK IOCTL crypto:
+     - Previous: "ed25519 private key" → wrong.
+     - Actual crypto is likely RSA (12 RSA pubkey OIDs in driver)
+       with SHA384 or SHA256. SELF_CHECK sig is probably 256-512
+       bytes (RSA-2048 or RSA-4096), not 64 bytes Ed25519.
+
+5. doc 06 rules.bin — correct crypto:
+     - Previous: "u8 sig[64] — Ed25519" → wrong.
+     - Likely actual: RSA signature (256 bytes RSA-2048) OR
+       ECDSA-P256 DER-encoded (~70 bytes).
+     - HKDF info label "EACRULES2026" was reconstruction, unverified.
+
+6. doc 04 user-mode agent — correct crypto:
+     - Previous: "ChaCha20-Poly1305 upgraded from plain ChaCha20"
+       → wrong.
+     - Likely actual: pipe encryption uses AES-128-GCM or
+       AES-256-GCM.
+     - TLS: TLS 1.2 ONLY; no TLS 1.3 labels in binary.
+
+7. doc 12 cheat detection — ADD explicit tool blacklist from
+   packed.dll (not previously documented).
+
+8. doc 12 — ADD new launcher-wrapper detection error codes:
+     error_dtrace_enabled, error_dotlocal,
+     error_patched_boot_loader, error_missing_secure_core_feature,
+     error_unsupported_arm64, error_win10_22h2_required,
+     error_unrecognized_blacklisted_driver.
+
+9. doc 14 audit — add correction entries for every item above.
+
+10. New concept missing from repo: EAC's "Anti-Cheat Integrity CA"
+    private PKI (CA11 + Intermediate CA1 + CA10). Document.
+
+11. New concept missing from repo: per-game `game.bin` hash
+    catalogue. Signed by EAC's private CA. Scanned at launch.
+
+================================================================================
+ END OF PASS 2
+================================================================================
