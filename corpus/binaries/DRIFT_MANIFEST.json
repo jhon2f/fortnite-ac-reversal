@@ -1,0 +1,22 @@
+[
+    {
+        "Path":  "C:\\Users\\user\\Downloads\\eac\\binaries\\service\\EasyAntiCheat_EOS.exe",
+        "Hash":  "0BBE6D48F45FC155F1C1D029DF8DE67F221B7329010164EDA2DD06D7978340B9"
+    },
+    {
+        "Path":  "C:\\Users\\user\\Downloads\\eac\\binaries\\eac_config\\base.bin",
+        "Hash":  "62A00213BB178B055C1AA09A7743F56960C57EDEAE082AF1F019E2CE9FB7CF87"
+    },
+    {
+        "Path":  "C:\\Users\\user\\Downloads\\eac\\binaries\\eac_config\\base.cer",
+        "Hash":  "B67DB25DA454D789C441E397FC82A6D838DE0461B05B1EC34667BA1DC7382349"
+    },
+    {
+        "Path":  "C:\\Users\\user\\Downloads\\eac\\binaries\\eac_config\\runtime.conf",
+        "Hash":  "23355CBED29A1B5FE44F09786F0ECB94D8E235552C0F5BC7E7C4763113C1D72E"
+    },
+    {
+        "Path":  "C:\\Users\\user\\Downloads\\eac\\binaries\\eac_config\\settings.json",
+        "Hash":  "F14B14F41880553CE778372B9D608292A2E03C9AD5D6E94635C718081B4E46A4"
+    }
+]
