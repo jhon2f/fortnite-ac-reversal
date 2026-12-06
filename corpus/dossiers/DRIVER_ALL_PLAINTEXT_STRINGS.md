@@ -1,0 +1,355 @@
+# driver — complete plaintext string inventory
+
+- ASCII strings (6+ chars): 13401
+- Wide UTF-16LE strings (6+ chars): 45
+
+## Top 300 ASCII strings (alphabetical)
+
+- `    @@`
+- `   LvxC`
+- `  :'i3`
+- `  D[-)H`
+- `  N',8SL1`
+- ` !X}vL1`
+- ` !jgVH`
+- ` "\rL1`
+- ` $`}L1`
+- ` $qYiK`
+- ` %N]t5H!`
+- ` %d@KkE1`
+- ` %mrL1`
+- ` %wDtdI9`
+- ` &SvIL1`
+- ` '+EE1`
+- ` '_XL1`
+- ` '}1M1`
+- ` *i LH`
+- ` +<2wL1`
+- ` +G+;P`
+- ` .v)PeL`
+- ` /!WYX`
+- ` /5@b-@b`
+- ` 1'n]*`
+- ` 1U*L1`
+- ` 2 lwOCL1`
+- ` 2Lv=H`
+- ` 30TSH1`
+- ` 3:ZDL`
+- ` 5=x_{H`
+- ` 5A.E `
+- ` 6,ck^`
+- ` 6vw7v+6vwaccccwww`
+- ` 7/Co>`
+- ` 87y%y`
+- ` 9wniH`
+- ` :^[}'`
+- ` :}KiL`
+- ` ;D$8uc`
+- ` ;E{RV4`
+- ` ;_xH9`
+- ` =>BI9`
+- ` >>>>>>Jc`
+- ` ?+]!L`
+- ` @uuM1`
+- ` ATAPI`
+- ` A^AVI`
+- ` A_A^A\`
+- ` A_A^A]A\_`
+- ` A_A^A]A\_^]`
+- ` A_A^]`
+- ` A_A^_`
+- ` A~JL1`
+- ` BLIO<`
+- ` C6726I`
+- ` CLVr4H)`
+- ` D#{0D`
+- ` D+l$(D`
+- ` DuT:I`
+- ` F:rR~`
+- ` FO@ej`
+- ` FVoE)`
+- ` FuivH`
+- ` GFJM1`
+- ` GK"{Q`
+- ` G}aTRbOsXe/FJm`
+- ` H3L$PH`
+- ` H3T$ H`
+- ` H;D$HvP`
+- ` HDNlOI`
+- ` I;L$ v2H`
+- ` I;|$(@`
+- ` J97d+`
+- ` JWRyX1`
+- ` Jz@L1`
+- ` M>/L1`
+- ` M@}7H`
+- ` NmQl:`
+- ` O,s`1`
+- ` O,s`I9`
+- ` O2YrH`
+- ` OG9H1`
+- ` OJ4I!`
+- ` P/h4H3E`
+- ` Q_;dMMH`
+- ` Rc`H1`
+- ` T'[$1`
+- ` T>n/b`$P&1`
+- ` TNH3M`
+- ` UrmI1`
+- ` Uv#l `
+- ` VRTL1`
+- ` WHvL1`
+- ` W[JoC]"I`
+- ` X>LAj`
+- ` XTyL1`
+- ` ZO3'H`
+- ` ZnDm H`
+- ` []_^A\A]A^A_`
+- ` []_^A\A^A_`
+- ` []_^A\A^A_H`
+- ` []_^A^`
+- ` []_^A^I`
+- ` [_^A\A]A^A_`
+- ` [_^A\A]A^A_H`
+- ` [_^A\A]A^A_I`
+- ` [_^A^A_`
+- ` [_^A^A_H`
+- ` [_^A^A_I`
+- ` [z]aL1`
+- ` \ I.I`
+- ` \oPfU`
+- ` ]L3-^`
+- ` ]X3 M1`
+- ` ]|e4d`
+- ` ^|NI1`
+- ` _7:^rF`
+- ` _fEM\`
+- ` aYpH3`
+- ` bG*L1`
+- ` cA)tw `
+- ` cd{I1`
+- ` dI)L1`
+- ` e%>XB`
+- ` hS!L1`
+- ` i]@Jh``
+- ` identity`
+- ` ifCuM`
+- ` k+?*H`
+- ` kPk,M[vw`
+- ` lBPE1`
+- ` nBcL1`
+- ` nu ;Z`
+- ` oGR2/H)`
+- ` oSV$H`
+- ` oSV$L`
+- ` pnoE1`
+- ` py]L1`
+- ` qN<y4P`
+- ` rm5KJ`
+- ` s=xG!M`
+- ` sPy'H1`
+- ` sQ_JyH@H`
+- ` t-l`H1`
+- ` t1*_$b`
+- ` tdO~{;`
+- ` t|#Rv%H`
+- ` t|#Rv%M`
+- ` u"3ZKL1`
+- ` u`68KTIH`
+- ` w~%H9`
+- ` xt9H1`
+- ` {p?VH`
+- ` |Jr4@`
+- ` } bI1`
+- `!!/8. `
+- `!!GvW `
+- `!!Us*H`
+- `!!Us*L`
+- `!#w(L1`
+- `!$?Q._`
+- `!$M&@j`
+- `!%eesP|L)`
+- `!%}v]>`
+- `!+zB]Q5`
+- `!,?:L1`
+- `!,M=@EL`
+- `!/6|u=`
+- `!0#|/O`
+- `!0$4WH`
+- `!0%vLF`
+- `!01KH)`
+- `!10Hhk`
+- `!1R'fL`
+- `!1RN2I`
+- `!2OH3M`
+- `!2aRzH`
+- `!35)[H`
+- `!5c]L1`
+- `!6BkB7`
+- `!7X#L1`
+- `!:]|H)`
+- `!<>If*`
+- `!<X1L1`
+- `!<yJiH1`
+- `!?hCVH`
+- `!A;Q]CnI9`
+- `!ATVWUSH`
+- `!B/;H1`
+- `!B`EK`I`
+- `!C8TQM1`
+- `!CMGL1`
+- `!C~'S|M1`
+- `!D /2uI`
+- `!D"R3I9`
+- `!D,wI9`
+- `!D;s/H`
+- `!Dc}L1`
+- `!DqlL1`
+- `!E#IiH`
+- `!F-x$1H`
+- `!H;T$(L`
+- `!H;\$PH`
+- `!H;t$hA`
+- `!H;|$0E`
+- `!HC%DYT`
+- `!H_jL1`
+- `!H{&Pm`
+- `!J2trC`
+- `!Kd<&c`
+- `!L;D$HA`
+- `!L;L$HE`
+- `!L;T$pL`
+- `!L;\$@L`
+- `!L;l$ A`
+- `!L;t$HA`
+- `!L;t$`H`
+- `!L;|$0`
+- `!M.tL1`
+- `!N#nhI`
+- `!N:YH)`
+- `!OBP1H`
+- `!P~HvH`
+- `!R;$HI`
+- `!This program cannot be run in DOS mode.$`
+- `!UXl#H1`
+- `!UiJDCH1`
+- `!XrVH1`
+- `!YJOL)`
+- `!['o$H1`
+- `![n@gU`
+- `!^2fH3M`
+- `!^7tFE1`
+- `!_G(f4J1H`
+- `!a#atw`
+- `!ajlH1`
+- `!b'$L1`
+- `!b3x\O`
+- `!bf$L1`
+- `!bg@vL`
+- `!bo@H3M`
+- `!c4}Sc`
+- `!cGD-x`
+- `!e=`Za`
+- `!g.SeH1`
+- `!jXrI)`
+- `!jj70H1`
+- `!m,6nb`
+- `!m9$3RBM`
+- `!mzgHrWL1`
+- `!noO/JH`
+- `!noO/JL`
+- `!nsXu"=E1`
+- `!nuNL1`
+- `!o*1mj`
+- `!p6Q< `
+- `!r@AL1`
+- `!rZn<^H`
+- `!w+?WQcH)`
+- `!wG.{V\I9`
+- `!wm0H1`
+- `!xX!I1`
+- `!xX!IH9`
+- `!ya9LH`
+- `!zE3~H`
+- `!{\jT 1`
+- `!{i[x;`
+- `!{}['L`
+- `!|s<$shH`
+- `!|v4]m+`
+- `!~*DiZ`
+- `!~^pH1`
+- `!~|AZ?`
+- `" \YL1`
+- `"!,]ZM`
+- `"!D{AJ`
+- `"!]5gvH`
+- `"#A[ASI`
+- `"#KLDH`
+- `"$!}I1`
+- `"'Xl%R`
+- `"'^BhH`
+- `"'p"'1`
+- `"(8,I1`
+- `"([V$H`
+- `") ;ED7`
+- `"*nNI9`
+- `"+TaLL1`
+- `"+jv%*&KH`
+- `"+kNmH`
+- `"+~!L1`
+- `"-%|L1`
+- `".5["R`
+- `"00z*b`
+- `"17rH1`
+- `"1J-oL1`
+- `"2<dM1`
+- `"2XP2k{`
+- `"3b2H+}`
+
+## Top 200 Wide strings (alphabetical)
+
+- ` EasyAntiCheat O`
+- `%016llx-%016llx`
+- `%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x`
+- `%02x:%02x:%02x:%02x:%02x:%02x`
+- `%s\SOFTWARE\Microsoft\SystemCertificates\%s\Certificates\`
+- `%u.%u.%u.%u`
+- `00AAC56B-CD44-11D0-8CC2-00C04FC295EE`
+- `040904b0`
+- `:lun=%llx`
+- `AuthRoot`
+- `CertCheck`
+- `Certificate`
+- `CompanyName`
+- `Copyright Epic Games, Inc. All Rights Reserved.`
+- `DriverCleanupPolicy`
+- `DriverFinalPolicy`
+- `DriverInitializePolicy`
+- `Easy Anti-Cheat (EOS)`
+- `Easy Anti-Cheat (EOS) driver`
+- `EasyAntiCheat Oy`
+- `EasyAntiCheat_EOS.sys`
+- `F750E6C3-38EE-11D1-85E5-00C04FC295EE`
+- `FileDescription`
+- `FlightRoot`
+- `Initialization`
+- `InternalName`
+- `LegalCopyright`
+- `MBR:%08x`
+- `Part:%u`
+- `ProductName`
+- `ProductVersion`
+- `SoftpubAuthenticode`
+- `SoftpubCheckCert`
+- `SoftpubCleanup`
+- `SoftpubInitialize`
+- `SoftpubLoadMessage`
+- `SoftpubLoadSignature`
+- `StringFileInfo`
+- `Translation`
+- `TrustedAppRoot`
+- `VS_VERSION_INFO`
+- `VarFileInfo`
+- `WintrustCertificateTrust`
+- `\??\UNC\\\.\\\?\`
+- `\EasyAntiCheat_EOS\`

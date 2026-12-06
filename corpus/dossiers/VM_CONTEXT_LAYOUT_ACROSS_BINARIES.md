@@ -1,0 +1,233 @@
+# EAC - VM context layout comparison across binaries
+
+Each binary has a DIFFERENT register save order in its VMP dispatcher.
+A context slot `[r12+N]` has different meaning in each binary.
+
+## driver primary dispatcher (0x14038d063)
+
+| [r12+off] | Saved reg |
+|---|---|
+| 0x008 | rcx |
+| 0x010 | xmm2 |
+| 0x020 | xmm12 |
+| 0x030 | r8 |
+| 0x038 | xmm9 |
+| 0x048 | r12 |
+| 0x050 | r14 |
+| 0x058 | xmm3 |
+| 0x068 | xmm8 |
+| 0x078 | xmm5 |
+| 0x088 | rsi |
+| 0x098 | rax |
+| 0x098 | xmm15 |
+| 0x0b0 | rax |
+| 0x0b0 | xmm7 |
+| 0x0c8 | xmm14 |
+| 0x0d8 | xmm6 |
+| 0x0e8 | r9 |
+| 0x0f0 | rax |
+| 0x0f8 | r13 |
+| 0x100 | r15 |
+| 0x108 | r11 |
+| 0x110 | xmm11 |
+| 0x120 | rbp |
+| 0x128 | r10 |
+| 0x130 | xmm4 |
+| 0x140 | xmm10 |
+| 0x150 | rbx |
+| 0x158 | rdi |
+| 0x160 | xmm0 |
+| 0x170 | rdx |
+| 0x178 | xmm1 |
+| 0x188 | xmm13 |
+
+## driver alt dispatcher (0x14038d2b0)
+
+| [r12+off] | Saved reg |
+|---|---|
+| 0x000 | rcx |
+| 0x008 | xmm2 |
+| 0x018 | xmm12 |
+| 0x028 | r8 |
+| 0x030 | xmm9 |
+| 0x040 | r12 |
+| 0x048 | r14 |
+| 0x050 | xmm3 |
+| 0x060 | xmm8 |
+| 0x070 | xmm5 |
+| 0x080 | rsi |
+| 0x090 | rax |
+| 0x090 | xmm15 |
+| 0x0a8 | rax |
+| 0x0a8 | xmm7 |
+| 0x0c0 | xmm14 |
+| 0x0d0 | xmm6 |
+| 0x0e0 | r9 |
+| 0x0e8 | rax |
+| 0x0f0 | r13 |
+| 0x0f8 | r15 |
+| 0x100 | r11 |
+| 0x108 | xmm11 |
+| 0x118 | rbp |
+| 0x120 | r10 |
+| 0x128 | xmm4 |
+| 0x138 | xmm10 |
+| 0x148 | rbx |
+| 0x150 | rdi |
+| 0x158 | xmm0 |
+| 0x168 | rdx |
+| 0x170 | xmm1 |
+| 0x180 | xmm13 |
+
+## bdll primary dispatcher (0x180390136)
+
+| [r12+off] | Saved reg |
+|---|---|
+| 0x008 | rdi |
+| 0x018 | rax |
+| 0x018 | xmm2 |
+| 0x028 | xmm3 |
+| 0x038 | r8 |
+| 0x040 | xmm11 |
+| 0x058 | xmm8 |
+| 0x068 | xmm7 |
+| 0x078 | rcx |
+| 0x080 | rdx |
+| 0x088 | r11 |
+| 0x090 | xmm10 |
+| 0x0a0 | r15 |
+| 0x0a8 | xmm13 |
+| 0x0b8 | r14 |
+| 0x0c8 | rax |
+| 0x0c8 | r9 |
+| 0x0d0 | xmm14 |
+| 0x0e0 | xmm4 |
+| 0x0f0 | rbx |
+| 0x0f8 | r12 |
+| 0x100 | xmm15 |
+| 0x110 | xmm5 |
+| 0x120 | rsi |
+| 0x128 | xmm9 |
+| 0x138 | r13 |
+| 0x140 | xmm1 |
+| 0x150 | xmm6 |
+| 0x160 | xmm12 |
+| 0x170 | rax |
+| 0x178 | rbp |
+| 0x180 | xmm0 |
+| 0x190 | r10 |
+
+## bdll alt dispatcher (0x1803902dd)
+
+| [r12+off] | Saved reg |
+|---|---|
+| 0x000 | rdi |
+| 0x010 | rax |
+| 0x010 | xmm2 |
+| 0x020 | xmm3 |
+| 0x030 | r8 |
+| 0x038 | xmm11 |
+| 0x050 | xmm8 |
+| 0x060 | xmm7 |
+| 0x070 | rcx |
+| 0x078 | rdx |
+| 0x080 | r11 |
+| 0x088 | xmm10 |
+| 0x098 | r15 |
+| 0x0a0 | xmm13 |
+| 0x0b0 | r14 |
+| 0x0c0 | rax |
+| 0x0c0 | r9 |
+| 0x0c8 | xmm14 |
+| 0x0d8 | xmm4 |
+| 0x0e8 | rbx |
+| 0x0f0 | r12 |
+| 0x0f8 | xmm15 |
+| 0x108 | xmm5 |
+| 0x118 | rsi |
+| 0x120 | xmm9 |
+| 0x130 | r13 |
+| 0x138 | xmm1 |
+| 0x148 | xmm6 |
+| 0x158 | xmm12 |
+| 0x168 | rax |
+| 0x170 | rbp |
+| 0x178 | xmm0 |
+| 0x188 | r10 |
+
+## adll primary dispatcher (0x18221a000)
+
+| [r12+off] | Saved reg |
+|---|---|
+| 0x008 | rbx |
+| 0x010 | r12 |
+| 0x018 | xmm7 |
+| 0x028 | r15 |
+| 0x030 | rdx |
+| 0x038 | r13 |
+| 0x040 | xmm0 |
+| 0x050 | r14 |
+| 0x058 | xmm14 |
+| 0x068 | r8 |
+| 0x070 | xmm6 |
+| 0x080 | xmm12 |
+| 0x090 | r10 |
+| 0x098 | xmm8 |
+| 0x0a8 | xmm13 |
+| 0x0b8 | xmm9 |
+| 0x0c8 | xmm11 |
+| 0x0d8 | rdi |
+| 0x0e0 | xmm15 |
+| 0x0f0 | xmm5 |
+| 0x100 | xmm3 |
+| 0x110 | r11 |
+| 0x118 | rsi |
+| 0x120 | xmm10 |
+| 0x130 | rbp |
+| 0x138 | xmm4 |
+| 0x150 | rax |
+| 0x150 | xmm2 |
+| 0x160 | rcx |
+| 0x168 | r9 |
+| 0x170 | xmm1 |
+| 0x188 | rax |
+| 0x188 | rax |
+
+## adll alt dispatcher (0x18221a60e)
+
+| [r12+off] | Saved reg |
+|---|---|
+| 0x000 | rbx |
+| 0x008 | r12 |
+| 0x010 | xmm7 |
+| 0x020 | r15 |
+| 0x028 | rdx |
+| 0x030 | r13 |
+| 0x038 | xmm0 |
+| 0x048 | r14 |
+| 0x050 | xmm14 |
+| 0x060 | r8 |
+| 0x068 | xmm6 |
+| 0x078 | xmm12 |
+| 0x088 | r10 |
+| 0x090 | xmm8 |
+| 0x0a0 | xmm13 |
+| 0x0b0 | xmm9 |
+| 0x0c0 | xmm11 |
+| 0x0d0 | rdi |
+| 0x0d8 | xmm15 |
+| 0x0e8 | xmm5 |
+| 0x0f8 | xmm3 |
+| 0x108 | r11 |
+| 0x110 | rsi |
+| 0x118 | xmm10 |
+| 0x128 | rbp |
+| 0x130 | xmm4 |
+| 0x148 | rax |
+| 0x148 | xmm2 |
+| 0x158 | rcx |
+| 0x160 | r9 |
+| 0x168 | xmm1 |
+| 0x180 | rax |
+| 0x180 | rax |
+

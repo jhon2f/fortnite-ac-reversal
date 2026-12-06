@@ -1,0 +1,206 @@
+# svc - orphan functions (0 static callers, size > 500B)
+
+219 orphan functions. These are reached only via VMP indirect dispatch or are entry points.
+
+---
+
+- `0x48e551` (7248B, 26 out)
+- `0x484356` (5066B, 0 out)
+- `0x4aa768` (3656B, 27 out)
+- `0x455ed9` (3571B, 76 out) strs:24
+- `0x462a30` (3440B, 51 out) strs:47
+- `0x44b8dd` (3120B, 7 out) strs:6
+- `0x45f453` (3101B, 83 out) strs:18
+- `0x458ce5` (2923B, 58 out) strs:14
+- `0x40b936` (2910B, 10 out)
+- `0x47f69f` (2907B, 38 out) IAT:2 strs:21
+- `0x4639dc` (2612B, 51 out) IAT:8 strs:16
+- `0x403d20` (2436B, 17 out)
+- `0x435bc0` (2399B, 43 out) strs:4
+- `0x402106` (2052B, 38 out) strs:15
+- `0x402c96` (1997B, 10 out)
+- `0x407a09` (1879B, 30 out) IAT:1 strs:26
+- `0x486e79` (1805B, 19 out)
+- `0x443dba` (1790B, 21 out) strs:2
+- `0x45e6a2` (1758B, 41 out) strs:16
+- `0x41b106` (1739B, 30 out) IAT:4 strs:12
+- `0x461e4d` (1699B, 26 out) strs:2
+- `0x44b23c` (1668B, 9 out)
+- `0x45ba65` (1643B, 26 out) strs:4
+- `0x4586a3` (1602B, 32 out) strs:16
+- `0x464413` (1597B, 25 out) strs:5
+- `0x4aa137` (1585B, 11 out) strs:4
+- `0x498b2d` (1569B, 7 out)
+- `0x40aafb` (1521B, 17 out) strs:1
+- `0x48c99a` (1500B, 5 out)
+- `0x4099b6` (1458B, 15 out)
+- `0x45eea3` (1453B, 38 out) strs:9
+- `0x449967` (1417B, 30 out) IAT:5 strs:4
+- `0x465ce3` (1405B, 21 out) strs:5
+- `0x47d893` (1405B, 37 out) strs:1
+- `0x401506` (1372B, 8 out)
+- `0x46627f` (1340B, 14 out) strs:1
+- `0x4035d7` (1332B, 27 out) strs:5
+- `0x4306a6` (1306B, 0 out)
+- `0x4351a5` (1303B, 5 out)
+- `0x409049` (1274B, 8 out) IAT:1
+- `0x4300d6` (1274B, 0 out)
+- `0x48ac69` (1269B, 16 out)
+- `0x470840` (1265B, 23 out) strs:7
+- `0x4752d0` (1265B, 23 out) strs:7
+- `0x47bc00` (1265B, 23 out) strs:7
+- `0x4814e3` (1261B, 35 out) strs:12
+- `0x469196` (1258B, 17 out) strs:1
+- `0x43a263` (1245B, 11 out) IAT:1
+- `0x46d3e3` (1229B, 30 out)
+- `0x471f93` (1229B, 30 out)
+- `0x48d9bf` (1224B, 9 out)
+- `0x45d2ea` (1206B, 29 out)
+- `0x4607f3` (1181B, 20 out) strs:3
+- `0x47f0c3` (1149B, 17 out) strs:4
+- `0x46f66f` (1128B, 25 out)
+- `0x47413f` (1128B, 25 out)
+- `0x491c82` (1128B, 26 out)
+- `0x488615` (1119B, 25 out) IAT:1
+- `0x469c23` (1101B, 9 out)
+- `0x42b9e6` (1097B, 7 out)
+- `0x42fb76` (1083B, 4 out)
+- `0x432194` (1083B, 9 out) IAT:7
+- `0x49b3f5` (1083B, 4 out)
+- `0x454e97` (1081B, 28 out) strs:1
+- `0x441c03` (1069B, 14 out) strs:3
+- `0x47ac28` (1065B, 26 out)
+- `0x49c531` (1059B, 9 out)
+- `0x41e639` (1058B, 10 out) IAT:3 strs:3
+- `0x489ee9` (1054B, 17 out)
+- `0x43ad59` (1051B, 35 out)
+- `0x40d096` (1050B, 6 out)
+- `0x41d716` (1019B, 6 out) strs:3
+- `0x437895` (1003B, 0 out) strs:85
+- `0x45e2ca` (984B, 20 out) strs:6
+- `0x492cb2` (977B, 23 out)
+- `0x413444` (972B, 2 out)
+- `0x47a272` (961B, 24 out)
+- `0x493276` (940B, 14 out)
+- `0x497eaa` (938B, 8 out) IAT:3
+- `0x445597` (937B, 9 out) strs:3
+- `0x46763d` (931B, 18 out) strs:12
+- `0x4366d8` (925B, 20 out)
+- `0x49e389` (924B, 29 out)
+- `0x4804e9` (920B, 16 out) IAT:4 strs:10
+- `0x446b2d` (915B, 28 out) strs:2
+- `0x4877f0` (915B, 17 out)
+- `0x455b4a` (911B, 11 out) strs:5
+- `0x464c83` (909B, 24 out) IAT:1 strs:8
+- `0x445127` (905B, 20 out) strs:10
+- `0x41aa4c` (903B, 19 out) IAT:5 strs:1
+- `0x4a5dd9` (903B, 3 out)
+- `0x496347` (900B, 24 out) IAT:4
+- `0x4495d2` (894B, 32 out) IAT:2 strs:1
+- `0x43ee67` (889B, 19 out) strs:16
+- `0x41bb76` (886B, 16 out) IAT:2 strs:5
+- `0x43c2e2` (874B, 12 out) strs:4
+- `0x424c62` (869B, 20 out) IAT:4 strs:3
+- `0x40a2a6` (868B, 13 out) strs:1
+- `0x446783` (860B, 15 out)
+- `0x461a5a` (854B, 17 out) strs:1
+- `0x421736` (849B, 9 out)
+- `0x44f052` (846B, 22 out)
+- `0x45c136` (842B, 14 out) strs:1
+- `0x45d7a3` (841B, 10 out) IAT:1
+- `0x4a24b5` (823B, 13 out)
+- `0x41a09f` (817B, 0 out)
+- `0x4950d2` (814B, 2 out) IAT:1
+- `0x41bfe3` (806B, 17 out) IAT:4 strs:1
+- `0x457e03` (797B, 15 out) strs:8
+- `0x45db03` (797B, 10 out) IAT:1
+- `0x426800` (796B, 9 out)
+- `0x432d24` (796B, 4 out)
+- `0x40da06` (789B, 7 out)
+- `0x434e96` (783B, 0 out)
+- `0x427475` (769B, 10 out)
+- `0x448782` (766B, 18 out) IAT:1 strs:1
+- `0x46a14f` (754B, 0 out)
+- `0x4916e1` (751B, 16 out)
+- `0x4882f9` (750B, 8 out) strs:1
+- `0x42a1c6` (747B, 12 out) IAT:2 strs:5
+- `0x48c377` (742B, 10 out)
+- `0x48e012` (739B, 10 out)
+- `0x40a60a` (735B, 10 out) IAT:1
+- `0x457141` (735B, 22 out) strs:2
+- `0x444593` (730B, 5 out)
+- `0x481206` (730B, 20 out)
+- `0x467364` (729B, 10 out) strs:5
+- `0x489a25` (722B, 10 out)
+- `0x436a75` (720B, 15 out)
+- `0x43173b` (719B, 16 out) IAT:10 strs:8
+- `0x4a4879` (711B, 15 out)
+- `0x4148e0` (709B, 6 out)
+- `0x47e1b3` (706B, 15 out)
+- `0x408166` (693B, 5 out)
+- `0x4236a0` (688B, 2 out)
+- `0x45a972` (686B, 10 out) strs:2
+- `0x498880` (683B, 9 out)
+- `0x4460ea` (678B, 7 out) strs:3
+- `0x4ad515` (676B, 2 out) IAT:1
+- `0x428c36` (673B, 3 out)
+- `0x4581b3` (669B, 14 out) strs:5
+- `0x4a948f` (668B, 8 out) IAT:1
+- `0x405066` (666B, 14 out)
+- `0x482907` (665B, 6 out) strs:1
+- `0x45b1af` (660B, 22 out) strs:5
+- `0x456eaf` (658B, 18 out) strs:6
+- `0x4a7433` (656B, 14 out) strs:3
+- `0x43d673` (653B, 18 out) strs:1
+- `0x4624f3` (653B, 15 out) IAT:1 strs:2
+- `0x415cd6` (650B, 5 out)
+- `0x416146` (650B, 5 out)
+- `0x4a0289` (650B, 20 out)
+- `0x4a7758` (645B, 27 out) IAT:1
+- `0x4065f0` (641B, 4 out)
+- `0x4395ba` (637B, 0 out)
+- `0x4685a3` (637B, 5 out) strs:3
+- `0x47e843` (637B, 19 out)
+- `0x4937c4` (632B, 7 out)
+- `0x4459da` (630B, 5 out)
+- `0x405d1d` (628B, 4 out)
+- `0x452100` (624B, 12 out)
+- `0x468ae3` (621B, 5 out)
+- `0x4128b6` (620B, 12 out)
+- `0x429160` (607B, 3 out)
+- `0x409543` (605B, 7 out)
+- `0x42ce07` (602B, 10 out) IAT:1 strs:1
+- `0x428513` (600B, 8 out) IAT:3 strs:5
+- `0x43b598` (600B, 24 out)
+- `0x444b49` (599B, 13 out) strs:2
+- `0x468f40` (598B, 3 out) strs:1
+- `0x408d1c` (594B, 8 out)
+- `0x4ade41` (594B, 3 out)
+- `0x4a5155` (591B, 12 out) IAT:1
+- `0x45cd76` (586B, 5 out) strs:8
+- `0x487c01` (583B, 8 out)
+- `0x4a6989` (583B, 0 out)
+- `0x4ac5d9` (583B, 10 out)
+- `0x4801fa` (582B, 12 out) strs:11
+- `0x43579d` (581B, 0 out)
+- `0x45845d` (579B, 7 out) strs:2
+- `0x4a71f2` (575B, 14 out) strs:3
+- `0x431f56` (574B, 8 out) IAT:3 strs:3
+- `0x442e53` (573B, 5 out)
+- `0x448ec3` (573B, 21 out) IAT:3 strs:4
+- `0x42b656` (569B, 8 out) IAT:4 strs:1
+- `0x43b360` (568B, 15 out)
+- `0x475e48` (566B, 16 out)
+- `0x42ee4d` (564B, 3 out) strs:3
+- `0x42d9aa` (562B, 8 out) IAT:3 strs:2
+- `0x412e4f` (558B, 14 out)
+- `0x417546` (554B, 4 out) IAT:3 strs:18
+- `0x453756` (554B, 4 out)
+- `0x47c6c9` (553B, 15 out)
+- `0x419cd4` (550B, 5 out) IAT:1
+- `0x433cc4` (545B, 0 out)
+- `0x4180fb` (543B, 10 out) strs:3
+- `0x4146c6` (538B, 1 out)
+- `0x417cf6` (538B, 1 out)
+- `0x453516` (538B, 4 out)
+- `0x41e096` (537B, 2 out)

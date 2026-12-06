@@ -1,0 +1,249 @@
+# EAC driver VMP — per-instruction semantic tagging of 676 dynamically-reached handlers
+
+Byte-verified line-by-line across 23,304 instructions.
+
+## Aggregate tag frequency
+
+| Tag | Count | % |
+|---|---|---|
+| JMP | 4,962 | 21.29% |
+| CALL | 4,209 | 18.06% |
+| LEA | 2,973 | 12.76% |
+| STORE_SLOT | 2,300 | 9.87% |
+| MOV | 2,011 | 8.63% |
+| SUB | 1,464 | 6.28% |
+| AND | 1,461 | 6.27% |
+| LOAD_SLOT | 1,440 | 6.18% |
+| LOAD_IMM64 | 1,109 | 4.76% |
+| JMP_REG_EXIT | 549 | 2.36% |
+| XOR | 417 | 1.79% |
+| RET | 127 | 0.54% |
+| PUSHFQ | 56 | 0.24% |
+| POP | 56 | 0.24% |
+| LOCK CMPXCHG16B | 40 | 0.17% |
+| MOVUPS | 31 | 0.13% |
+| INT | 18 | 0.08% |
+| XCHG | 12 | 0.05% |
+| PAUSE | 12 | 0.05% |
+| LOCK CMPXCHG | 10 | 0.04% |
+| ADD | 9 | 0.04% |
+| JNE | 6 | 0.03% |
+| PRIV_WRMSR | 5 | 0.02% |
+| LOCK INC | 4 | 0.02% |
+| TEST | 3 | 0.01% |
+| JS | 3 | 0.01% |
+| CMP | 3 | 0.01% |
+| PRIV_CPUID | 3 | 0.01% |
+| PRIV_SIDT | 3 | 0.01% |
+| MULSD | 2 | 0.01% |
+| LOCK XADD | 1 | 0.00% |
+| LOCK OR | 1 | 0.00% |
+| PRIV_SGDT | 1 | 0.00% |
+| ADDSD | 1 | 0.00% |
+| XSETBV | 1 | 0.00% |
+| CLI | 1 | 0.00% |
+
+## Per-handler summary (first 200)
+
+| Handler VA | Insn count | Top 3 ops |
+|---|---|---|
+| `0x14038d51d` | 24 | MOVUPS:4, MOV:3, ADD:3 |
+| `0x14038d643` | 24 | MOVUPS:4, MOV:3, ADD:3 |
+| `0x14038dbe2` | 30 | CALL:6, LEA:4, STORE_SLOT:3 |
+| `0x14038e020` | 47 | JMP:9, CALL:9, LEA:6 |
+| `0x14038e605` | 9 | STORE_SLOT:3, LOAD_SLOT:2, JMP:1 |
+| `0x14038e891` | 9 | LOAD_SLOT:3, STORE_SLOT:2, JMP:1 |
+| `0x14038efb6` | 24 | MOVUPS:4, MOV:3, ADD:3 |
+| `0x14038faff` | 19 | CALL:3, STORE_SLOT:3, LOAD_SLOT:3 |
+| `0x140391783` | 19 | JMP:4, MOV:4, CALL:4 |
+| `0x140391ccc` | 13 | JMP:5, LOAD_SLOT:3, STORE_SLOT:2 |
+| `0x140392047` | 8 | LOAD_SLOT:3, JMP:1, MOV:1 |
+| `0x140393840` | 10 | LOAD_SLOT:3, JMP:2, STORE_SLOT:2 |
+| `0x14039396d` | 4 | MOV:1, CALL:1, LEA:1 |
+| `0x140393a78` | 37 | CALL:7, JMP:6, LEA:5 |
+| `0x140393d42` | 17 | JMP:4, LOAD_SLOT:3, STORE_SLOT:2 |
+| `0x14039440b` | 32 | CALL:6, JMP:5, LEA:4 |
+| `0x140394b37` | 77 | JMP:25, CALL:13, LEA:9 |
+| `0x140395f33` | 22 | JMP:4, CALL:3, STORE_SLOT:3 |
+| `0x140398b98` | 43 | JMP:12, CALL:6, MOV:5 |
+| `0x140398ce4` | 34 | JMP:10, STORE_SLOT:5, CALL:4 |
+| `0x140399250` | 9 | STORE_SLOT:3, LOAD_SLOT:2, JMP:1 |
+| `0x14039999d` | 11 | JMP:3, LOAD_SLOT:3, STORE_SLOT:2 |
+| `0x140399d7d` | 122 | JMP:34, CALL:24, LEA:17 |
+| `0x140399e06` | 96 | JMP:26, CALL:19, LEA:13 |
+| `0x14039a0fd` | 33 | JMP:6, CALL:6, LEA:4 |
+| `0x14039a4da` | 20 | JMP:6, CALL:4, LEA:3 |
+| `0x14039a841` | 11 | JMP:3, STORE_SLOT:3, LOAD_SLOT:2 |
+| `0x14039a891` | 5 | JMP:1, MOV:1, CALL:1 |
+| `0x14039ab80` | 11 | JMP:3, STORE_SLOT:3, LOAD_SLOT:2 |
+| `0x14039ab85` | 10 | STORE_SLOT:3, JMP:2, LOAD_SLOT:2 |
+| `0x14039ad01` | 14 | JMP:7, LOAD_SLOT:2, STORE_SLOT:2 |
+| `0x14039af38` | 9 | STORE_SLOT:3, LOAD_SLOT:2, JMP:1 |
+| `0x14039c179` | 37 | JMP:11, CALL:6, LEA:4 |
+| `0x14039c192` | 32 | JMP:6, CALL:6, LEA:4 |
+| `0x14039cbe2` | 5 | JMP:1, MOV:1, CALL:1 |
+| `0x14039d0e8` | 12 | JMP:4, STORE_SLOT:3, LOAD_SLOT:2 |
+| `0x14039da15` | 9 | STORE_SLOT:3, LOAD_SLOT:2, JMP:1 |
+| `0x14039da8e` | 4 | MOV:1, CALL:1, LEA:1 |
+| `0x14039e0bf` | 162 | CALL:36, JMP:35, LEA:25 |
+| `0x14039e238` | 91 | JMP:20, CALL:18, LEA:13 |
+| `0x14039ea91` | 64 | CALL:14, JMP:10, LEA:10 |
+| `0x14039ec92` | 9 | STORE_SLOT:3, LOAD_SLOT:2, JMP:1 |
+| `0x14039ef6d` | 33 | JMP:8, CALL:6, LEA:4 |
+| `0x14039ef77` | 31 | JMP:6, CALL:6, LEA:4 |
+| `0x14039f270` | 9 | LOAD_SLOT:3, STORE_SLOT:2, JMP:1 |
+| `0x14039fba5` | 32 | JMP:7, CALL:6, LEA:4 |
+| `0x14039fc1e` | 9 | LOAD_SLOT:3, JMP:2, MOV:1 |
+| `0x1403a00d9` | 9 | LOAD_SLOT:3, JMP:2, MOV:1 |
+| `0x1403a044e` | 4 | MOV:1, CALL:1, LEA:1 |
+| `0x1403a0513` | 22 | JMP:4, CALL:3, STORE_SLOT:3 |
+| `0x1403a059b` | 53 | CALL:13, JMP:9, LEA:9 |
+| `0x1403a05a5` | 51 | CALL:13, LEA:9, JMP:7 |
+| `0x1403a0e2f` | 8 | LOAD_SLOT:3, JMP:1, MOV:1 |
+| `0x1403a1116` | 160 | CALL:37, JMP:28, LEA:25 |
+| `0x1403a1dbc` | 45 | JMP:11, CALL:9, LEA:6 |
+| `0x1403a41b6` | 35 | CALL:7, JMP:5, LEA:5 |
+| `0x1403a44e6` | 21 | STORE_SLOT:4, JMP:3, CALL:3 |
+| `0x1403a4962` | 29 | CALL:7, JMP:5, LEA:5 |
+| `0x1403a4ee1` | 32 | JMP:18, CALL:4, LEA:3 |
+| `0x1403a544c` | 11 | JMP:3, LOAD_SLOT:3, STORE_SLOT:2 |
+| `0x1403a58cf` | 42 | CALL:9, LEA:6, STORE_SLOT:6 |
+| `0x1403a6d5d` | 34 | JMP:6, CALL:6, STORE_SLOT:5 |
+| `0x1403a6e7f` | 9 | LOAD_SLOT:3, STORE_SLOT:2, JMP:1 |
+| `0x1403a7693` | 16 | CALL:4, LEA:3, JMP:2 |
+| `0x1403a799f` | 8 | LOAD_SLOT:2, STORE_SLOT:2, JMP:1 |
+| `0x1403a7e8f` | 23 | JMP:9, CALL:4, LEA:3 |
+| `0x1403a8ea6` | 106 | JMP:28, CALL:21, LEA:15 |
+| `0x1403a92c7` | 4 | MOV:1, CALL:1, LEA:1 |
+| `0x1403a942c` | 49 | JMP:11, CALL:9, LEA:6 |
+| `0x1403a96a4` | 20 | JMP:6, CALL:4, LEA:3 |
+| `0x1403aa7ff` | 9 | JMP:2, LOAD_SLOT:2, STORE_SLOT:2 |
+| `0x1403ac1cd` | 57 | CALL:12, JMP:9, LEA:8 |
+| `0x1403acdf5` | 78 | CALL:17, JMP:14, LEA:12 |
+| `0x1403add66` | 28 | JMP:6, CALL:4, LEA:3 |
+| `0x1403ae177` | 13 | JMP:5, LOAD_SLOT:3, STORE_SLOT:2 |
+| `0x1403ae1cc` | 23 | JMP:8, MOV:4, CALL:4 |
+| `0x1403ae59f` | 11 | JMP:5, LOAD_SLOT:3, XCHG:1 |
+| `0x1403ae6ba` | 4 | MOV:1, CALL:1, LEA:1 |
+| `0x1403aefc5` | 5 | LOAD_SLOT:2, JMP:1, INT:1 |
+| `0x1403af090` | 34 | JMP:6, CALL:6, LEA:4 |
+| `0x1403af1d4` | 31 | JMP:7, CALL:7, LEA:5 |
+| `0x1403af4dd` | 9 | LOAD_SLOT:3, JMP:2, MOV:1 |
+| `0x1403afd86` | 37 | JMP:13, STORE_SLOT:5, CALL:4 |
+| `0x1403b0131` | 23 | JMP:5, STORE_SLOT:4, CALL:3 |
+| `0x1403b0443` | 76 | JMP:28, CALL:13, LEA:9 |
+| `0x1403b04ee` | 43 | JMP:13, CALL:7, LEA:5 |
+| `0x1403b066c` | 18 | JMP:6, CALL:4, LEA:3 |
+| `0x1403b0760` | 8 | JMP:4, MOV:1, CALL:1 |
+| `0x1403b1168` | 51 | JMP:13, CALL:9, LEA:6 |
+| `0x1403b20af` | 15 | LOAD_SLOT:6, STORE_SLOT:3, JMP:2 |
+| `0x1403b20b4` | 14 | LOAD_SLOT:6, STORE_SLOT:3, JMP:1 |
+| `0x1403b2152` | 9 | JMP:5, MOV:1, CALL:1 |
+| `0x1403b2210` | 44 | JMP:11, CALL:6, LOAD_SLOT:6 |
+| `0x1403b25b5` | 4 | MOV:1, CALL:1, LEA:1 |
+| `0x1403b30ff` | 122 | JMP:29, CALL:24, LEA:17 |
+| `0x1403b3203` | 74 | JMP:17, CALL:14, LEA:10 |
+| `0x1403b3996` | 6 | JMP:3, LOAD_SLOT:1, PAUSE:1 |
+| `0x1403b3d28` | 32 | JMP:8, CALL:7, LEA:5 |
+| `0x1403b4b55` | 19 | STORE_SLOT:4, CALL:3, MOV:2 |
+| `0x1403b4d8e` | 53 | CALL:10, JMP:9, LEA:8 |
+| `0x1403b51c8` | 16 | CALL:4, LEA:3, JMP:2 |
+| `0x1403b55dd` | 77 | CALL:15, JMP:14, LEA:10 |
+| `0x1403b5a74` | 9 | STORE_SLOT:3, LOAD_SLOT:2, JMP:1 |
+| `0x1403b5b40` | 8 | LOAD_SLOT:4, JMP:2, PRIV_WRMSR:1 |
+| `0x1403b5e2d` | 53 | JMP:13, CALL:10, LEA:7 |
+| `0x1403b660c` | 10 | LOAD_SLOT:3, JMP:2, STORE_SLOT:2 |
+| `0x1403b7044` | 10 | JMP:2, LEA:2, CALL:2 |
+| `0x1403b7147` | 12 | JMP:9, LOAD_SLOT:1, PAUSE:1 |
+| `0x1403b74c2` | 25 | CALL:6, JMP:4, LEA:4 |
+| `0x1403b9679` | 91 | JMP:27, CALL:18, LEA:12 |
+| `0x1403b96f7` | 67 | JMP:21, CALL:12, LEA:8 |
+| `0x1403b9b61` | 14 | LOAD_SLOT:6, STORE_SLOT:3, JMP:1 |
+| `0x1403b9bd9` | 9 | STORE_SLOT:3, LOAD_SLOT:2, JMP:1 |
+| `0x1403ba290` | 32 | JMP:11, MOV:4, STORE_SLOT:4 |
+| `0x1403ba43a` | 24 | LOAD_SLOT:6, STORE_SLOT:4, CALL:3 |
+| `0x1403ba8cd` | 19 | STORE_SLOT:4, CALL:3, MOV:2 |
+| `0x1403bacd3` | 21 | JMP:3, CALL:3, STORE_SLOT:3 |
+| `0x1403bbcdd` | 20 | STORE_SLOT:4, CALL:3, MOV:2 |
+| `0x1403bbeaa` | 13 | JMP:5, LOAD_SLOT:3, STORE_SLOT:2 |
+| `0x1403bc60e` | 51 | CALL:10, JMP:9, LEA:7 |
+| `0x1403bcfd5` | 5 | LOAD_SLOT:2, JMP:1, INT:1 |
+| `0x1403bd5f6` | 30 | JMP:8, CALL:7, LEA:5 |
+| `0x1403bd8b2` | 9 | LOAD_SLOT:3, STORE_SLOT:2, JMP:1 |
+| `0x1403bdacd` | 9 | LOAD_SLOT:3, STORE_SLOT:2, JMP:1 |
+| `0x1403bdcfc` | 30 | JMP:7, CALL:6, LEA:4 |
+| `0x1403bdef2` | 37 | CALL:6, JMP:6, LOAD_SLOT:6 |
+| `0x1403be2e1` | 8 | LOAD_SLOT:2, STORE_SLOT:2, JMP:1 |
+| `0x1403be53f` | 17 | STORE_SLOT:4, JMP:3, LOAD_SLOT:2 |
+| `0x1403be66c` | 85 | CALL:19, JMP:16, LEA:13 |
+| `0x1403bed4b` | 17 | CALL:4, JMP:3, LEA:3 |
+| `0x1403bf41b` | 10 | STORE_SLOT:3, JMP:2, LOAD_SLOT:2 |
+| `0x1403c048f` | 48 | JMP:14, CALL:9, LEA:6 |
+| `0x1403c1241` | 49 | JMP:10, CALL:9, LEA:6 |
+| `0x1403c138b` | 10 | STORE_SLOT:3, JMP:2, LOAD_SLOT:2 |
+| `0x1403c2e14` | 54 | JMP:10, CALL:8, LEA:7 |
+| `0x1403c37b5` | 21 | LOAD_SLOT:4, CALL:3, STORE_SLOT:3 |
+| `0x1403c38c1` | 12 | JMP:5, LOAD_SLOT:3, MOV:1 |
+| `0x1403c38cb` | 10 | JMP:3, LOAD_SLOT:3, MOV:1 |
+| `0x1403c3b14` | 92 | CALL:22, JMP:16, LEA:15 |
+| `0x1403c42a0` | 111 | JMP:31, CALL:22, LEA:15 |
+| `0x1403c4dc1` | 73 | JMP:18, CALL:14, LEA:10 |
+| `0x1403c56db` | 39 | JMP:11, CALL:5, STORE_SLOT:5 |
+| `0x1403c5f41` | 27 | CALL:7, LEA:5, JMP:3 |
+| `0x1403c6156` | 33 | CALL:6, STORE_SLOT:5, JMP:5 |
+| `0x1403c64e9` | 5 | LOAD_SLOT:2, JMP:1, INT:1 |
+| `0x1403c7a53` | 51 | JMP:21, CALL:8, LEA:6 |
+| `0x1403c84e0` | 35 | JMP:6, CALL:6, MOV:5 |
+| `0x1403c8987` | 8 | LOAD_SLOT:2, STORE_SLOT:2, JMP:1 |
+| `0x1403c8b4f` | 43 | JMP:12, CALL:7, LEA:5 |
+| `0x1403c8c84` | 60 | JMP:12, CALL:12, LEA:8 |
+| `0x1403c9274` | 145 | CALL:33, JMP:31, LEA:22 |
+| `0x1403c94dc` | 30 | CALL:6, JMP:4, LEA:4 |
+| `0x1403c96a3` | 51 | JMP:13, CALL:9, LEA:6 |
+| `0x1403c9784` | 9 | STORE_SLOT:3, LOAD_SLOT:2, JMP:1 |
+| `0x1403c9a34` | 44 | JMP:10, CALL:9, LEA:6 |
+| `0x1403c9ebb` | 142 | JMP:34, CALL:30, LEA:21 |
+| `0x1403ca54b` | 40 | JMP:10, CALL:6, LEA:4 |
+| `0x1403ca676` | 89 | CALL:22, LEA:15, JMP:15 |
+| `0x1403cafb9` | 20 | STORE_SLOT:4, CALL:3, JMP:2 |
+| `0x1403cb8f6` | 28 | LOAD_SLOT:6, JMP:5, STORE_SLOT:4 |
+| `0x1403cbab2` | 10 | LOAD_SLOT:4, STORE_SLOT:2, LOCK CMPXCHG:1 |
+| `0x1403cbd33` | 44 | JMP:10, CALL:7, STORE_SLOT:6 |
+| `0x1403cbd38` | 43 | JMP:9, CALL:7, STORE_SLOT:6 |
+| `0x1403cc1db` | 23 | JMP:5, STORE_SLOT:4, CALL:3 |
+| `0x1403cd013` | 20 | JMP:4, CALL:3, STORE_SLOT:3 |
+| `0x1403cd62e` | 16 | JMP:4, CALL:3, MOV:2 |
+| `0x1403cd6d6` | 18 | JMP:4, CALL:4, LEA:3 |
+| `0x1403cde9f` | 56 | CALL:12, LEA:8, JMP:6 |
+| `0x1403cef13` | 24 | CALL:5, JMP:4, LEA:4 |
+| `0x1403cf0b2` | 8 | LOAD_SLOT:2, STORE_SLOT:2, JMP:1 |
+| `0x1403cf1a5` | 9 | LOAD_SLOT:3, STORE_SLOT:2, JMP:1 |
+| `0x1403cf611` | 32 | CALL:6, STORE_SLOT:5, LEA:4 |
+| `0x1403cf6cf` | 30 | CALL:6, JMP:4, LEA:4 |
+| `0x1403cfd13` | 100 | CALL:21, JMP:20, LEA:15 |
+| `0x1403d0cdc` | 19 | JMP:5, CALL:4, LEA:3 |
+| `0x1403d115a` | 17 | CALL:3, MOVUPS:3, LEA:2 |
+| `0x1403d1c05` | 23 | JMP:5, STORE_SLOT:4, CALL:3 |
+| `0x1403d1cd6` | 4 | MOV:1, CALL:1, LEA:1 |
+| `0x1403d1d57` | 17 | LOAD_SLOT:6, JMP:4, STORE_SLOT:3 |
+| `0x1403d31b8` | 97 | JMP:27, CALL:19, LEA:13 |
+| `0x1403d386f` | 32 | CALL:8, JMP:6, LEA:6 |
+| `0x1403d41c3` | 38 | CALL:6, LOAD_SLOT:6, JMP:5 |
+| `0x1403d45ef` | 10 | STORE_SLOT:3, JMP:2, LOAD_SLOT:2 |
+| `0x1403d4a41` | 29 | STORE_SLOT:5, JMP:5, CALL:4 |
+| `0x1403d4e53` | 98 | JMP:21, CALL:21, LEA:15 |
+| `0x1403d505d` | 4 | LOAD_SLOT:1, MOV:1, STORE_SLOT:1 |
+| `0x1403d5c7e` | 10 | STORE_SLOT:3, JMP:2, LOAD_SLOT:2 |
+| `0x1403d6ade` | 9 | LOAD_SLOT:3, STORE_SLOT:2, JMP:1 |
+| `0x1403d6bf1` | 24 | JMP:4, CALL:4, LEA:3 |
+| `0x1403d6dae` | 42 | CALL:9, LEA:6, STORE_SLOT:5 |
+| `0x1403d7224` | 52 | CALL:12, JMP:10, LEA:8 |
+| `0x1403d7334` | 22 | LOAD_SLOT:6, CALL:3, STORE_SLOT:3 |
+| `0x1403d745b` | 31 | JMP:9, CALL:6, LEA:4 |
+| `0x1403d7c65` | 35 | JMP:8, CALL:6, LEA:4 |
+| `0x1403d848a` | 22 | STORE_SLOT:4, JMP:4, CALL:3 |
+| `0x1403d85c8` | 6 | JMP:2, MOV:1, CALL:1 |
+| `0x1403d8756` | 9 | LOAD_SLOT:3, STORE_SLOT:2, JMP:1 |
+| `0x1403d8866` | 9 | LOAD_SLOT:3, STORE_SLOT:2, JMP:1 |
+| `0x1403d8910` | 24 | JMP:11, LOAD_SLOT:6, STORE_SLOT:3 |
+| `0x1403d8ea2` | 11 | MOV:2, LOAD_SLOT:2, STORE_SLOT:2 |

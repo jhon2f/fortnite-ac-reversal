@@ -1,0 +1,274 @@
+# EAC - complete FF 15 IAT call enumeration (all 4 binaries)
+
+---
+
+## driver — 0 imports with FF 15 callers (0 call sites)
+
+
+---
+
+## bdll — 0 imports with FF 15 callers (0 call sites)
+
+
+---
+
+## adll — 29 imports with FF 15 callers (118 call sites)
+
+- `KERNEL32.dll!LoadLibraryW` (52 callers): `0x18001e275`, `0x18001e5bf`, `0x18001e953`, `0x18001ed10`, `0x18001f0ca` +47 more
+- `KERNEL32.dll!GetLastError` (11 callers): `0x180092420`, `0x180097cd9`, `0x1800985e8`, `0x180098e6c`, `0x1800990be` +6 more
+- `KERNEL32.dll!CloseHandle` (7 callers): `0x18007d972`, `0x18008eabe`, `0x18008eaf8`, `0x18008eb15`, `0x18009826f` +2 more
+- `ADVAPI32.dll!CloseServiceHandle` (7 callers): `0x18008ed40`, `0x18008ed49`, `0x1800978d8`, `0x18009b198`, `0x18009b1a6` +2 more
+- `ADVAPI32.dll!OpenServiceW` (4 callers): `0x18008ecf7`, `0x18009789c`, `0x180097b3c`, `0x1800a3dcc`
+- `KERNEL32.dll!SetEvent` (3 callers): `0x180079daf`, `0x18008ea47`, `0x18009f0eb`
+- `ADVAPI32.dll!OpenSCManagerW` (3 callers): `0x18008ecbc`, `0x180097816`, `0x1800a3d8f`
+- `KERNEL32.dll!OpenEventW` (3 callers): `0x18009bd6d`, `0x18009bd89`, `0x18009bdc0`
+- `KERNEL32.dll!GetLocaleInfoW` (2 callers): `0x18001211f`, `0x18001246e`
+- `KERNEL32.dll!GetExitCodeProcess` (2 callers): `0x18007d554`, `0x180098261`
+- `ADVAPI32.dll!QueryServiceStatus` (2 callers): `0x1800978c6`, `0x180097b59`
+- `ADVAPI32.dll!StartServiceW` (2 callers): `0x180097cb7`, `0x18009ba23`
+- `KERNEL32.dll!WaitForSingleObject` (2 callers): `0x180098242`, `0x18009f113`
+- `KERNEL32.dll!GetProcessHeap` (2 callers): `0x1800cab90`, `0x1800cabe9`
+- `KERNEL32.dll!OutputDebugStringA` (2 callers): `0x1800cac59`, `0x1800caca4`
+- `KERNEL32.dll!CreateThread` (1 callers): `0x1800473a0`
+- `KERNEL32.dll!OpenProcess` (1 callers): `0x18007d536`
+- `KERNEL32.dll!GetSystemTimeAsFileTime` (1 callers): `0x18007ef81`
+- `KERNEL32.dll!UnmapViewOfFile` (1 callers): `0x18008eadb`
+- `ADVAPI32.dll!ControlService` (1 callers): `0x18008ed37`
+- `KERNEL32.dll!GetModuleHandleW` (1 callers): `0x180090ca1`
+- `KERNEL32.dll!SetEnvironmentVariableW` (1 callers): `0x1800918e5`
+- `KERNEL32.dll!GetTempPathW` (1 callers): `0x180091c99`
+- `KERNEL32.dll!CreateEventW` (1 callers): `0x180092117`
+- `KERNEL32.dll!DeleteFileW` (1 callers): `0x18009667f`
+- `ADVAPI32.dll!QueryServiceConfigW` (1 callers): `0x180097d60`
+- `KERNEL32.dll!OpenFileMappingW` (1 callers): `0x18009bea2`
+- `KERNEL32.dll!MapViewOfFile` (1 callers): `0x18009bed1`
+- `KERNEL32.dll!HeapAlloc` (1 callers): `0x1800caba2`
+
+---
+
+## svc — 221 imports with FF 15 callers (815 call sites)
+
+- `KERNEL32.dll!GetLastError` (121 callers): `0x4197b4`, `0x419c5a`, `0x419dc2`, `0x419e6e`, `0x419f70` +116 more
+- `KERNEL32.dll!CloseHandle` (41 callers): `0x40d821`, `0x413d45`, `0x413e87`, `0x413eb8`, `0x41ad18` +36 more
+- `KERNEL32.dll!GetProcAddress` (40 callers): `0x4029e1`, `0x402a04`, `0x402a24`, `0x40993d`, `0x409962` +35 more
+- `KERNEL32.dll!FreeLibrary` (19 callers): `0x4011e5`, `0x4093ed`, `0x4093fb`, `0x40998e`, `0x409996` +14 more
+- `WS2_32.dll!WSAGetLastError` (16 callers): `0x43e139`, `0x43e143`, `0x43e1af`, `0x447dcb`, `0x447e7b` +11 more
+- `KERNEL32.dll!CreateFileW` (13 callers): `0x40d802`, `0x41af80`, `0x41afda`, `0x424a7b`, `0x424b61` +8 more
+- `KERNEL32.dll!MultiByteToWideChar` (13 callers): `0x414e0d`, `0x414e52`, `0x452d68`, `0x452d83`, `0x47cf10` +8 more
+- `KERNEL32.dll!SetLastError` (12 callers): `0x437d61`, `0x437de4`, `0x438256`, `0x4891c4`, `0x48927f` +7 more
+- `KERNEL32.dll!Sleep` (11 callers): `0x41ac40`, `0x41b406`, `0x41e895`, `0x4245c8`, `0x424609` +6 more
+- `WS2_32.dll!closesocket` (11 callers): `0x438d86`, `0x438d92`, `0x43944c`, `0x439458`, `0x43de02` +6 more
+- `KERNEL32.dll!GetLocaleInfoW` (11 callers): `0x49f7be`, `0x4a4ff3`, `0x4a500e`, `0x4a51a7`, `0x4a51eb` +6 more
+- `KERNEL32.dll!LoadLibraryW` (10 callers): `0x40992b`, `0x40994f`, `0x417254`, `0x4175aa`, `0x4175cc` +5 more
+- `KERNEL32.dll!LeaveCriticalSection` (10 callers): `0x413de5`, `0x43db6d`, `0x43dda9`, `0x43e16b`, `0x43e1c1` +5 more
+- `KERNEL32.dll!EnterCriticalSection` (9 callers): `0x413dcc`, `0x43db61`, `0x43dd96`, `0x43e15d`, `0x46a68e` +4 more
+- `KERNEL32.dll!GetCurrentProcess` (9 callers): `0x417f91`, `0x41ab28`, `0x41c848`, `0x424301`, `0x42b0db` +4 more
+- `ADVAPI32.dll!CloseServiceHandle` (9 callers): `0x41b766`, `0x41eeae`, `0x4242a9`, `0x4287a0`, `0x4287a9` +4 more
+- `ADVAPI32.dll!RegCloseKey` (9 callers): `0x41f47f`, `0x42531a`, `0x428c1c`, `0x42c91d`, `0x42d60a` +4 more
+- `KERNEL32.dll!DeleteCriticalSection` (8 callers): `0x413db4`, `0x43df9f`, `0x46a680`, `0x488dc9`, `0x4961c8` +3 more
+- `KERNEL32.dll!SetFileAttributesW` (8 callers): `0x41bde1`, `0x41c166`, `0x41e857`, `0x424a47`, `0x431bda` +3 more
+- `KERNEL32.dll!WriteFile` (8 callers): `0x424bf0`, `0x432abf`, `0x497c64`, `0x498142`, `0x498188` +3 more
+- `WS2_32.dll!htons` (8 callers): `0x449b86`, `0x449cea`, `0x449d43`, `0x449d6a`, `0x46149b` +3 more
+- `KERNEL32.dll!WideCharToMultiByte` (7 callers): `0x414c64`, `0x414cd7`, `0x452bc6`, `0x47d059`, `0x48119c` +2 more
+- `KERNEL32.dll!IsProcessorFeaturePresent` (7 callers): `0x46008e`, `0x46016b`, `0x46a140`, `0x46a4b7`, `0x495efc` +2 more
+- `CRYPT32.dll!CertFreeCertificateContext` (7 callers): `0x4628d0`, `0x463f58`, `0x463fc3`, `0x464bf6`, `0x464fac` +2 more
+- `KERNEL32.dll!DeleteFileW` (6 callers): `0x41c063`, `0x41c176`, `0x43299e`, `0x4329fc`, `0x432b32` +1 more
+- `ADVAPI32.dll!RegOpenKeyExW` (6 callers): `0x41f465`, `0x4252d6`, `0x42d56f`, `0x42d812`, `0x42d9ff` +1 more
+- `KERNEL32.dll!ReadFile` (6 callers): `0x432a9f`, `0x480b04`, `0x49660e`, `0x496960`, `0x496ae0` +1 more
+- `KERNEL32.dll!GlobalFree` (5 callers): `0x402a73`, `0x402a81`, `0x402a8f`, `0x4047ae`, `0x4047bc`
+- `KERNEL32.dll!GetFileAttributesW` (5 callers): `0x40d672`, `0x42a266`, `0x432979`, `0x4329d7`, `0x432b0d`
+- `KERNEL32.dll!CreateEventW` (5 callers): `0x413d25`, `0x424394`, `0x424490`, `0x4244a7`, `0x4244be`
+- `KERNEL32.dll!WaitForSingleObject` (5 callers): `0x413d78`, `0x413eb0`, `0x41cb43`, `0x423d3c`, `0x43252f`
+- `KERNEL32.dll!LocalFree` (5 callers): `0x41792a`, `0x417998`, `0x4244d3`, `0x4318d9`, `0x4318e7`
+- `KERNEL32.dll!GetModuleFileNameW` (5 callers): `0x41aeb5`, `0x41c913`, `0x41e5d7`, `0x42b7e8`, `0x494329`
+- `ADVAPI32.dll!OpenSCManagerW` (5 callers): `0x41b292`, `0x4284f8`, `0x430bd8`, `0x430f31`, `0x431397`
+- `KERNEL32.dll!RemoveDirectoryW` (5 callers): `0x41c1f4`, `0x431bf0`, `0x4329ad`, `0x432a05`, `0x432b3b`
+- `KERNEL32.dll!OpenProcess` (5 callers): `0x424379`, `0x42462c`, `0x428463`, `0x432454`, `0x4328a6`
+- `WS2_32.dll!recv` (5 callers): `0x43a67e`, `0x447dbe`, `0x447e64`, `0x448229`, `0x45a641`
+- `WS2_32.dll!ntohs` (5 callers): `0x448db2`, `0x448de0`, `0x449dc9`, `0x47fa99`, `0x48016b`
+- `WS2_32.dll!setsockopt` (5 callers): `0x448eb0`, `0x449504`, `0x44a153`, `0x45a569`, `0x45c10d`
+- `KERNEL32.dll!VerSetConditionMask` (5 callers): `0x44a5f0`, `0x44a5fb`, `0x44a60c`, `0x44a617`, `0x44a629`
+- `KERNEL32.dll!FindClose` (4 callers): `0x40d623`, `0x40d9a6`, `0x4a5c27`, `0x4a5c4a`
+- `KERNEL32.dll!TerminateProcess` (4 callers): `0x42430a`, `0x46027b`, `0x4927cb`, `0x495f26`
+- `KERNEL32.dll!WaitForMultipleObjects` (4 callers): `0x424595`, `0x4245fa`, `0x425441`, `0x4254fb`
+- `ADVAPI32.dll!SetServiceStatus` (4 callers): `0x42b6e3`, `0x42b765`, `0x42b84f`, `0x42c486`
+- `KERNEL32.dll!GetModuleHandleW` (4 callers): `0x432009`, `0x44a69a`, `0x46a45a`, `0x47d0c6`
+- `WS2_32.dll!socket` (4 callers): `0x44934c`, `0x45480d`, `0x45a509`, `0x45a5be`
+- `KERNEL32.dll!GetStringTypeW` (4 callers): `0x452bf6`, `0x452c1a`, `0x4a0ca7`, `0x4ab757`
+- `KERNEL32.dll!SetUnhandledExceptionFilter` (4 callers): `0x460260`, `0x46a4a4`, `0x46a59c`, `0x496030`
+- `ADVAPI32.dll!CryptReleaseContext` (4 callers): `0x461e0c`, `0x461e1b`, `0x4652e8`, `0x465614`
+- `ADVAPI32.dll!CryptGetHashParam` (4 callers): `0x4652ad`, `0x4652ca`, `0x4655dc`, `0x4655f6`
+- `KERNEL32.dll!LCMapStringEx` (4 callers): `0x47cf98`, `0x47cfd7`, `0x47d036`, `0x47d1a9`
+- `KERNEL32.dll!GetCPInfo` (4 callers): `0x483382`, `0x48871a`, `0x4a1255`, `0x4a1779`
+- `KERNEL32.dll!GetFileType` (4 callers): `0x4973df`, `0x4a1072`, `0x4a110a`, `0x4abf56`
+- `KERNEL32.dll!LoadLibraryExW` (4 callers): `0x49fb02`, `0x49fb4a`, `0x4a9adf`, `0x4a9b11`
+- `KERNEL32.dll!EnumSystemLocalesW` (4 callers): `0x49fe54`, `0x4a511b`, `0x4a53ee`, `0x4a5518`
+- `KERNEL32.dll!GetFullPathNameW` (4 callers): `0x4a8260`, `0x4a829b`, `0x4a82c6`, `0x4a8301`
+- `KERNEL32.dll!GetSystemTimeAsFileTime` (3 callers): `0x407b61`, `0x4838a7`, `0x4976f1`
+- `KERNEL32.dll!SetEvent` (3 callers): `0x413d55`, `0x42450b`, `0x424eff`
+- `KERNEL32.dll!CreateThread` (3 callers): `0x413e60`, `0x43251c`, `0x49250c`
+- `KERNEL32.dll!GetSystemDirectoryW` (3 callers): `0x417571`, `0x44a72f`, `0x44a782`
+- `KERNEL32.dll!GetFileInformationByHandle` (3 callers): `0x41af99`, `0x41afef`, `0x497439`
+- `KERNEL32.dll!GetCurrentProcessId` (3 callers): `0x41ccc5`, `0x432019`, `0x4838bf`
+- `ADVAPI32.dll!OpenServiceW` (3 callers): `0x430bf4`, `0x430f4d`, `0x4313b6`
+- `KERNEL32.dll!GetProcessHeap` (3 callers): `0x4315dc`, `0x4318f4`, `0x4a0f30`
+- `KERNEL32.dll!HeapAlloc` (3 callers): `0x4315e6`, `0x49ed15`, `0x4a0934`
+- `WS2_32.dll!send` (3 callers): `0x43e1a5`, `0x447f30`, `0x45a628`
+- `WS2_32.dll!WSASetLastError` (3 callers): `0x448845`, `0x45de31`, `0x461377`
+- `WS2_32.dll!getsockname` (3 callers): `0x448f92`, `0x449e1d`, `0x45a597`
+- `WS2_32.dll!bind` (3 callers): `0x449d92`, `0x449de4`, `0x45a57f`
+- `KERNEL32.dll!QueryPerformanceCounter` (3 callers): `0x452db7`, `0x453fa5`, `0x4838cc`
+- `KERNEL32.dll!UnhandledExceptionFilter` (3 callers): `0x460269`, `0x46a5a6`, `0x49603d`
+- `ADVAPI32.dll!CryptAcquireContextW` (3 callers): `0x461dea`, `0x465267`, `0x465573`
+- `KERNEL32.dll!VirtualProtect` (3 callers): `0x49f5d6`, `0x49fbbf`, `0x49fbe7`
+- `KERNEL32.dll!IsValidCodePage` (3 callers): `0x4a1219`, `0x4a4641`, `0x4a4f98`
+- `KERNEL32.dll!GetACP` (3 callers): `0x4a13ff`, `0x4a460a`, `0x4a56aa`
+- `KERNEL32.dll!FindFirstFileW` (2 callers): `0x40d614`, `0x40d884`
+- `KERNEL32.dll!CreateDirectoryW` (2 callers): `0x40d695`, `0x431c0e`
+- `KERNEL32.dll!FileTimeToSystemTime` (2 callers): `0x416d73`, `0x4975e5`
+- `KERNEL32.dll!LocalAlloc` (2 callers): `0x417829`, `0x4178d9`
+- `ADVAPI32.dll!OpenProcessToken` (2 callers): `0x41ab38`, `0x41c855`
+- `ADVAPI32.dll!GetTokenInformation` (2 callers): `0x41ab58`, `0x41c86e`
+- `ADVAPI32.dll!CreateServiceW` (2 callers): `0x41eda5`, `0x428549`
+- `ADVAPI32.dll!RegSetValueExW` (2 callers): `0x425300`, `0x42cb65`
+- `ADVAPI32.dll!DeleteService` (2 callers): `0x428799`, `0x4311bb`
+- `ADVAPI32.dll!RegCreateKeyExW` (2 callers): `0x428bdb`, `0x42c775`
+- `ADVAPI32.dll!RegQueryValueExW` (2 callers): `0x42cdc7`, `0x432c2f`
+- `ADVAPI32.dll!RegDeleteKeyW` (2 callers): `0x42d627`, `0x42d838`
+- `ADVAPI32.dll!QueryServiceStatus` (2 callers): `0x430d38`, `0x430d70`
+- `ADVAPI32.dll!QueryServiceObjectSecurity` (2 callers): `0x4313d4`, `0x4315ff`
+- `ADVAPI32.dll!LookupAccountSidW` (2 callers): `0x43142d`, `0x431928`
+- `KERNEL32.dll!HeapFree` (2 callers): `0x4318fe`, `0x49eca6`
+- `ole32.dll!CoTaskMemFree` (2 callers): `0x431bac`, `0x431f15`
+- `KERNEL32.dll!InitializeCriticalSectionEx` (2 callers): `0x43e05a`, `0x46a672`
+- `WS2_32.dll!getsockopt` (2 callers): `0x448e8b`, `0x449493`
+- `WS2_32.dll!WSAIoctl` (2 callers): `0x44957d`, `0x45c0f0`
+- `WS2_32.dll!connect` (2 callers): `0x44986a`, `0x45a5d6`
+- `KERNEL32.dll!QueryPerformanceFrequency` (2 callers): `0x44a503`, `0x452de7`
+- `KERNEL32.dll!AcquireSRWLockExclusive` (2 callers): `0x44c78a`, `0x44c7db`
+- `KERNEL32.dll!ReleaseSRWLockExclusive` (2 callers): `0x44c7c7`, `0x44c80e`
+- `WS2_32.dll!select` (2 callers): `0x45da1a`, `0x45dd64`
+- `KERNEL32.dll!MoveFileExA` (2 callers): `0x4610c5`, `0x461111`
+- `CRYPT32.dll!CertOpenStore` (2 callers): `0x463dd6`, `0x480615`
+- `CRYPT32.dll!CertCloseStore` (2 callers): `0x463f05`, `0x4808da`
+- `ADVAPI32.dll!CryptCreateHash` (2 callers): `0x46527f`, `0x46558c`
+- `ADVAPI32.dll!CryptHashData` (2 callers): `0x465294`, `0x4655b1`
+- `ADVAPI32.dll!CryptDestroyHash` (2 callers): `0x4652d8`, `0x465604`
+- `KERNEL32.dll!IsDebuggerPresent` (2 callers): `0x46a583`, `0x496026`
+- `KERNEL32.dll!EncodePointer` (2 callers): `0x46a6b7`, `0x49e7cb`
+- `KERNEL32.dll!DecodePointer` (2 callers): `0x46a707`, `0x4ad528`
+- `KERNEL32.dll!GetFileSizeEx` (2 callers): `0x480a42`, `0x4a8d40`
+- `KERNEL32.dll!CompareStringEx` (2 callers): `0x483515`, `0x4835b1`
+- `KERNEL32.dll!RaiseException` (2 callers): `0x483a0d`, `0x495318`
+- `KERNEL32.dll!RtlUnwind` (2 callers): `0x483adc`, `0x49ec5f`
+- `KERNEL32.dll!GetModuleHandleExW` (2 callers): `0x49258b`, `0x492769`
+- `KERNEL32.dll!ExitThread` (2 callers): `0x4925fa`, `0x4926ae`
+- `KERNEL32.dll!GetConsoleMode` (2 callers): `0x4965a8`, `0x497e75`
+- `KERNEL32.dll!GetDriveTypeW` (2 callers): `0x497213`, `0x4aca32`
+- `KERNEL32.dll!GetUserDefaultLCID` (2 callers): `0x49f839`, `0x4a4f5a`
+- `KERNEL32.dll!IsValidLocale` (2 callers): `0x49f883`, `0x4a4fab`
+- `KERNEL32.dll!SetFilePointerEx` (2 callers): `0x4a6e13`, `0x4a8d31`
+- `KERNEL32.dll!SetStdHandle` (2 callers): `0x4a7d40`, `0x4a7dd0`
+- `KERNEL32.dll!GetCurrentDirectoryW` (2 callers): `0x4a7fef`, `0x4a8022`
+- `KERNEL32.dll!WriteConsoleW` (2 callers): `0x4acbd3`, `0x4acc04`
+- `KERNEL32.dll!LoadLibraryA` (1 callers): `0x402997`
+- `KERNEL32.dll!ExpandEnvironmentStringsW` (1 callers): `0x40d738`
+- `KERNEL32.dll!GetFileTime` (1 callers): `0x40d815`
+- `KERNEL32.dll!ResetEvent` (1 callers): `0x413d65`
+- `KERNEL32.dll!InitializeCriticalSection` (1 callers): `0x413d97`
+- `SHELL32.dll!SHGetFolderPathW` (1 callers): `0x4140e5`
+- `KERNEL32.dll!GetSystemTime` (1 callers): `0x416c83`
+- `KERNEL32.dll!IsWow64Process2` (1 callers): `0x417fa1`
+- `SHELL32.dll!ShellExecuteExW` (1 callers): `0x41cb23`
+- `KERNEL32.dll!GetExitCodeProcess` (1 callers): `0x41cb53`
+- `ADVAPI32.dll!ChangeServiceConfig2W` (1 callers): `0x41eea2`
+- `ADVAPI32.dll!RegDeleteValueW` (1 callers): `0x41f476`
+- `KERNEL32.dll!GetTempPathW` (1 callers): `0x41f59c`
+- `KERNEL32.dll!MoveFileW` (1 callers): `0x41f689`
+- `SHELL32.dll!SHFileOperationW` (1 callers): `0x41f9d4`
+- `KERNEL32.dll!UnmapViewOfFile` (1 callers): `0x424224`
+- `KERNEL32.dll!CreateFileMappingW` (1 callers): `0x424412`
+- `KERNEL32.dll!MapViewOfFile` (1 callers): `0x424436`
+- `ADVAPI32.dll!StartServiceW` (1 callers): `0x42855e`
+- `KERNEL32.dll!IsWow64Process` (1 callers): `0x42b0e9`
+- `ADVAPI32.dll!StartServiceCtrlDispatcherW` (1 callers): `0x42b0ff`
+- `ADVAPI32.dll!RegisterServiceCtrlHandlerExW` (1 callers): `0x42b68c`
+- `ADVAPI32.dll!ControlService` (1 callers): `0x4311b4`
+- `ADVAPI32.dll!GetSecurityDescriptorDacl` (1 callers): `0x4313f4`
+- `ADVAPI32.dll!BuildExplicitAccessWithNameW` (1 callers): `0x431945`
+- `ADVAPI32.dll!SetEntriesInAclW` (1 callers): `0x431955`
+- `ADVAPI32.dll!InitializeSecurityDescriptor` (1 callers): `0x4319a2`
+- `ADVAPI32.dll!SetSecurityDescriptorDacl` (1 callers): `0x4319b4`
+- `ADVAPI32.dll!SetServiceObjectSecurity` (1 callers): `0x4319c4`
+- `KERNEL32.dll!QueryDosDeviceW` (1 callers): `0x4320cd`
+- `KERNEL32.dll!DuplicateHandle` (1 callers): `0x432495`
+- `KERNEL32.dll!TerminateThread` (1 callers): `0x432543`
+- `KERNEL32.dll!MoveFileExW` (1 callers): `0x432b45`
+- `ADVAPI32.dll!RegGetValueW` (1 callers): `0x432c5d`
+- `KERNEL32.dll!FormatMessageA` (1 callers): `0x4387e3`
+- `WS2_32.dll!getpeername` (1 callers): `0x448f1e`
+- `KERNEL32.dll!SleepEx` (1 callers): `0x449478`
+- `WS2_32.dll!WSAStartup` (1 callers): `0x44a475`
+- `WS2_32.dll!WSACleanup` (1 callers): `0x44a490`
+- `KERNEL32.dll!VerifyVersionInfoW` (1 callers): `0x44a63a`
+- `KERNEL32.dll!WakeAllConditionVariable` (1 callers): `0x44c819`
+- `KERNEL32.dll!SleepConditionVariableSRW` (1 callers): `0x44c830`
+- `KERNEL32.dll!GetTickCount` (1 callers): `0x454002`
+- `WS2_32.dll!htonl` (1 callers): `0x45a53f`
+- `WS2_32.dll!listen` (1 callers): `0x45a5a9`
+- `WS2_32.dll!accept` (1 callers): `0x45a5ea`
+- `WS2_32.dll!ioctlsocket` (1 callers): `0x45c49b`
+- `WS2_32.dll!getaddrinfo` (1 callers): `0x4611b2`
+- `WS2_32.dll!freeaddrinfo` (1 callers): `0x4612dd`
+- `KERNEL32.dll!WaitForSingleObjectEx` (1 callers): `0x4618be`
+- `ADVAPI32.dll!CryptGenRandom` (1 callers): `0x461dfd`
+- `KERNEL32.dll!GetModuleHandleA` (1 callers): `0x463a81`
+- `CRYPT32.dll!CryptStringToBinaryW` (1 callers): `0x463e90`
+- `CRYPT32.dll!CertFindCertificateInStore` (1 callers): `0x463eb5`
+- `CRYPT32.dll!CertEnumCertificatesInStore` (1 callers): `0x464bd4`
+- `KERNEL32.dll!GetEnvironmentVariableA` (1 callers): `0x465341`
+- `CRYPT32.dll!CertCreateCertificateChainEngine` (1 callers): `0x4806cc`
+- `CRYPT32.dll!CertGetCertificateChain` (1 callers): `0x48074e`
+- `CRYPT32.dll!CertFreeCertificateChainEngine` (1 callers): `0x4808c7`
+- `CRYPT32.dll!CertFreeCertificateChain` (1 callers): `0x4808eb`
+- `CRYPT32.dll!CryptQueryObject` (1 callers): `0x480bc8`
+- `CRYPT32.dll!CertAddCertificateContextToStore` (1 callers): `0x480bf7`
+- `CRYPT32.dll!CertGetNameStringW` (1 callers): `0x480db8`
+- `CRYPT32.dll!CertFindExtension` (1 callers): `0x480e0c`
+- `CRYPT32.dll!CryptDecodeObjectEx` (1 callers): `0x480e45`
+- `KERNEL32.dll!GetLocaleInfoEx` (1 callers): `0x482df7`
+- `KERNEL32.dll!GetCurrentThreadId` (1 callers): `0x4838b6`
+- `KERNEL32.dll!InitializeSListHead` (1 callers): `0x4838ed`
+- `KERNEL32.dll!GetCommandLineA` (1 callers): `0x488e00`
+- `KERNEL32.dll!GetCommandLineW` (1 callers): `0x488e0b`
+- `KERNEL32.dll!FreeLibraryAndExitThread` (1 callers): `0x4926a5`
+- `KERNEL32.dll!ExitProcess` (1 callers): `0x4927dd`
+- `KERNEL32.dll!ReadConsoleW` (1 callers): `0x4965c8`
+- `KERNEL32.dll!PeekNamedPipe` (1 callers): `0x497509`
+- `KERNEL32.dll!SystemTimeToTzSpecificLocalTime` (1 callers): `0x4975f9`
+- `KERNEL32.dll!GetConsoleOutputCP` (1 callers): `0x497eec`
+- `KERNEL32.dll!CompareStringW` (1 callers): `0x49f697`
+- `KERNEL32.dll!GetDateFormatW` (1 callers): `0x49f77f`
+- `KERNEL32.dll!GetTimeFormatW` (1 callers): `0x49f803`
+- `KERNEL32.dll!LCMapStringW` (1 callers): `0x49f8e0`
+- `KERNEL32.dll!GetTimeZoneInformation` (1 callers): `0x4a0151`
+- `KERNEL32.dll!GetStartupInfoW` (1 callers): `0x4a1008`
+- `KERNEL32.dll!GetStdHandle` (1 callers): `0x4a10f8`
+- `KERNEL32.dll!GetOEMCP` (1 callers): `0x4a13e8`
+- `KERNEL32.dll!GetFileAttributesExW` (1 callers): `0x4a33a2`
+- `KERNEL32.dll!FindFirstFileExW` (1 callers): `0x4a5b8a`
+- `KERNEL32.dll!FindNextFileW` (1 callers): `0x4a5c05`
+- `KERNEL32.dll!GetEnvironmentStringsW` (1 callers): `0x4a76c6`
+- `KERNEL32.dll!FreeEnvironmentStringsW` (1 callers): `0x4a7705`
+- `KERNEL32.dll!SetEnvironmentVariableW` (1 callers): `0x4a797e`
+- `KERNEL32.dll!FlushFileBuffers` (1 callers): `0x4a88fc`
+- `KERNEL32.dll!HeapReAlloc` (1 callers): `0x4a915d`
+- `KERNEL32.dll!TlsFree` (1 callers): `0x4a9a09`
+- `KERNEL32.dll!TlsGetValue` (1 callers): `0x4a9a44`
+- `KERNEL32.dll!TlsSetValue` (1 callers): `0x4a9a82`
+- `KERNEL32.dll!InitializeCriticalSectionAndSpinCount` (1 callers): `0x4a9ac9`
+- `KERNEL32.dll!HeapSize` (1 callers): `0x4abb6b`
+- `KERNEL32.dll!SetEndOfFile` (1 callers): `0x4ad404`
+
+---
+

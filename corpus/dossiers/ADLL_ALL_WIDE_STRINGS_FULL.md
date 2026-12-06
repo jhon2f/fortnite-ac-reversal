@@ -1,0 +1,91 @@
+# a.dll - all wide strings (89 total)
+
+- `%s %i (%s)`
+- `%s (%i)`
+- `%s/?error_id=%i&source=client`
+- `Application`
+- `Application Error`
+- `Button`
+- `CSFalconService.exe`
+- `Config`
+- `Config file data empty`
+- `Config parsing error`
+- `CrowdStrike`
+- `EAC_CLICKABLESTATIC`
+- `EasyAntiCheat`
+- `EasyAntiCheat/Localization`
+- `EasyAntiCheat\Certificates\`
+- `EasyAntiCheat\Localization\`
+- `EasyAntiCheat_EOS\EasyAntiCheat_EOS.sys`
+- `EasyAntiCheat_EOS_Setup.exe`
+- `ErrRpt_GameCrashCreateTime`
+- `ErrRpt_GameCrashExitStatus`
+- `ErrRpt_GameCrashExitTime`
+- `ErrRpt_GameCrashInfo01`
+- `ErrRpt_GameCrashInfo07`
+- `ErrRpt_GameCrashInfo08`
+- `ErrRpt_GameCrashInfo09`
+- `ErrRpt_GameCrashInfo10`
+- `ErrRpt_GameCrashInfo11`
+- `ErrRpt_GameCrashInfo12`
+- `ErrRpt_GameCrashInfo13`
+- `ErrRpt_GameCrashInfo14`
+- `ErrRpt_GameCrashPID`
+- `ErrRpt_GameCrashProductId`
+- `ErrRpt_GameState`
+- `ErrRpt_LastInitBuildId`
+- `ErrRpt_LastInitDeploymentId`
+- `ErrRpt_LastInitInfo1`
+- `ErrRpt_LastInitInfo2`
+- `ErrRpt_LastInitProductId`
+- `ErrRpt_LastInitSandboxId`
+- `ErrRpt_LastInitTime`
+- `ErrRpt_LastProductId`
+- `ErrRpt_LastUnloadDuration`
+- `ErrRpt_ServiceState`
+- `Error getting current executable path.`
+- `Expected '=' at position %i`
+- `Expected '{' at position %i`
+- `Expected an expression at position %i`
+- `File not found '`
+- `Global\EasyAntiCheat_EOSBin`
+- `Global\EasyAntiCheat_EOSEventDriver`
+- `Global\EasyAntiCheat_EOSEventGame`
+- `Global\EasyAntiCheat_EOSEventModule`
+- `McAfee`
+- `McSvHost.exe`
+- `Microsoft-Windows-WER-SystemErrorReporting`
+- `MsMpeng.exe`
+- `No localization directory specified`
+- `RichEdit20W`
+- `Shell32.dll`
+- `Software\Wow6432Node\EasyAntiCheat_EOS`
+- `Static`
+- `SysWOW64`
+- `System`
+- `System32`
+- `U82W_E`
+- `U82W_ERROR`
+- `Verdana`
+- `Windows Defender`
+- `\?\GLOBALROOT\`
+- `_PRE.e`
+- `base.cer`
+- `bassmididrv.d`
+- `config "EasyAntiCheat_EOS" start= demand`
+- `dnsapi.dll`
+- `dows D`
+- `eac_bugreport`
+- `en_us.cfg`
+- `es_es.cfg`
+- `gdi32.dll`
+- `https://www.easy.ac/r/gameissues`
+- `kernelbase.dll`
+- `ntdll.dll`
+- `riched20.dll`
+- `runtime.conf`
+- `sc.exe`
+- `shell32.dll`
+- `user32.dll`
+- `ws2_32.dll`
+- `zh_tw.cfg`

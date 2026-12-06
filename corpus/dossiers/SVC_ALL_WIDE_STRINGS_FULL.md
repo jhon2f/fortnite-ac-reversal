@@ -1,0 +1,371 @@
+# svc.exe - all wide (UTF-16LE) strings (367 total)
+
+These are the user-facing + service-config strings svc.exe embeds.
+
+- `         (((((                  H`
+- `      (                          `
+- ` --elevated`
+- ` and Event/System/EventID=`
+- ` and Event/System/Provider[@EventSourceName='`
+- ` and Event/System/Provider[@Name='`
+- `!_is_double`
+- `%02u:%02u:%02u:%03u`
+- `'%s' (pid: %i) is preventing EAC from starting`
+- `(null)`
+- `--help`
+- `--version`
+- `00:00:00:000`
+- `040904b0`
+- `:AM:am:PM:pm`
+- `:Jan:January:Feb:February:Mar:March:Apr:April:May:May:Jun:June:Jul:July:Aug:August:Sep:September:Oct:October:Nov:November:Dec:December`
+- `:Sun:Sunday:Mon:Monday:Tue:Tuesday:Wed:Wednesday:Thu:Thursday:Fri:Friday:Sat:Saturday`
+- `<QueryList><Query Path='{{0}}'><Select>{{1}}</Select></Query></QueryList>`
+- `<invalid>`
+- `APP_ICON`
+- `Argument handling done, requested action: %u.`
+- `AttestationKey`
+- `August`
+- `CONOUT$`
+- `Code signing certificate validation timed out (1/2)`
+- `Code signing certificate validation timed out (2/2)`
+- `CompanyName`
+- `ConvertStringSidToSid failed with %i`
+- `CopyFileData failed with %i`
+- `Copyright Epic Games, Inc. All Rights Reserved.`
+- `CreateFile failed with %i.`
+- `CreateFile for read failed with %i.`
+- `CreateService failed with %i`
+- `CreateService failed with %i.`
+- `CurrentService`
+- `CurrentUser`
+- `CurrentUserGroupPolicy`
+- `D:(A;OICI;GA;;;BG)(A;OICI;GA;;;AN)(A;OICI;GRGWGX;;;AU)(A;OICI;GA;;;BA)`
+- `December`
+- `DeleteFile failed with %i`
+- `DeleteService failed with %i`
+- `EAC unload timeout`
+- `EacQuoteKey`
+- `Easy Anti-Cheat (Epic Online Services)`
+- `Easy Anti-Cheat Service `
+- `Easy Anti-Cheat Service (EOS)`
+- `EasyAntiCheat`
+- `EasyAntiCheat Oy`
+- `EasyAntiCheat\Localization\`
+- `EasyAntiCheat_EOS.exe`
+- `EasyAntiCheat_EOS.sys`
+- `EasyAntiCheat_EOSSys`
+- `EasyAntiCheat_Setup.exe.tmp`
+- `Elevated process failed with %i.`
+- `Elevated process still lacks admin privileges, terminating.`
+- `Empty service executable image path`
+- `Epic Games Inc`
+- `Epic Games Inc.`
+- `Epic Games, Inc`
+- `Epic Games, Inc.`
+- `ErrRpt_GameCrashCreateTime`
+- `ErrRpt_GameCrashExitStatus`
+- `ErrRpt_GameCrashExitTime`
+- `ErrRpt_GameCrashInfo01`
+- `ErrRpt_GameCrashInfo07`
+- `ErrRpt_GameCrashInfo08`
+- `ErrRpt_GameCrashInfo09`
+- `ErrRpt_GameCrashInfo10`
+- `ErrRpt_GameCrashInfo11`
+- `ErrRpt_GameCrashInfo12`
+- `ErrRpt_GameCrashInfo13`
+- `ErrRpt_GameCrashInfo14`
+- `ErrRpt_GameCrashPID`
+- `ErrRpt_GameCrashProductId`
+- `ErrRpt_GameState`
+- `ErrRpt_LastInitBuildId`
+- `ErrRpt_LastInitDeploymentId`
+- `ErrRpt_LastInitInfo1`
+- `ErrRpt_LastInitInfo2`
+- `ErrRpt_LastInitProductId`
+- `ErrRpt_LastInitSandboxId`
+- `ErrRpt_LastInitTime`
+- `ErrRpt_LastProductId`
+- `ErrRpt_LastUnloadDuration`
+- `ErrRpt_ServiceState`
+- `Error reading the driver code signing certificate.`
+- `Error validating the driver code signing certificate.`
+- `Event/System/TimeCreated[timediff(@SystemTime) &lt;= `
+- `Failed to allocate %i bytes`
+- `Failed to delete the directory '%s' with: %i.`
+- `February`
+- `FileDescription`
+- `Friday`
+- `GetFileVersionInfoSizeW returned %i. LastErrorCode: %i.`
+- `GetFileVersionInfoW failed. LastErrorCode: %i.`
+- `GetModuleFileName failed with %i`
+- `GetSecurityDescriptorDacl failed with %i`
+- `GetServiceImagePathByType failed with %i`
+- `GetServicePath failed with %i.`
+- `Global\EasyAntiCheat_EOSBin`
+- `Global\EasyAntiCheat_EOSEventDriver`
+- `Global\EasyAntiCheat_EOSEventGame`
+- `Global\EasyAntiCheat_EOSEventModule`
+- `HH:mm:ss`
+- `HeapAlloc failed with %i`
+- `InitializeSecurityDescriptor failed with %i`
+- `InternalName`
+- `Invalid ProductId`
+- `Invalid arguments, missing the operation with a valid ProductId.`
+- `Invalid binary size.`
+- `Invalid file attributes %X for QueryFileVersionInfo. LastErrorCode: %i.`
+- `Invalid parameters`
+- `January`
+- `Kerberos`
+- `K{%08X-%04X-%04X-%02X%02X-%02X%02X%02X%02X%02X%02X}`
+- `LC_ALL`
+- `LC_COLLATE`
+- `LC_CTYPE`
+- `LC_MONETARY`
+- `LC_NUMERIC`
+- `LC_TIME`
+- `LegalCopyright`
+- `LocalMachine`
+- `LocalMachineEnterprise`
+- `LocalMachineGroupPolicy`
+- `LookupAccountSid failed with %i`
+- `MM/dd/yy`
+- `Malformed command-line parameters (%i)!`
+- `Microsoft Platform Crypto Provider`
+- `Microsoft Unified Security Protocol Provider`
+- `Microsoft-Windows-WER-SystemErrorReporting`
+- `Monday`
+- `Negotiate`
+- `No setup action was requested, terminating.`
+- `November`
+- `October`
+- `OpaqueKeyBlob`
+- `OpenSCManager failed with %i`
+- `OpenSCManager failed with %i.`
+- `OpenService failed with %i`
+- `Operation %u completed successfully.`
+- `Operation %u failed with %i.`
+- `Operation requires admin elevation, attempting relaunch with admin privileges.`
+- `PcpTpmPersistentKeyBlob`
+- `Process started, running as admin: %s.`
+- `ProductId already marked as installed, no action needed.`
+- `ProductId already not installed, no action needed.`
+- `ProductName`
+- `ProductVersion`
+- `ProductsInstalled`
+- `QueryServiceObjectSecurity failed with %i`
+- `QuoteKeyStatus`
+- `QuoteKeyStatusCode`
+- `RegCreateKeyEx failed with %i`
+- `RegDeleteKeyW failed with %i`
+- `RegOpenKeyEx failed with %i`
+- `RegQueryValueEx failed with %i`
+- `RegSetValueEx failed with %i`
+- `S-1-1-0`
+- `SOFTWARE\Microsoft\Windows NT\CurrentVersion`
+- `SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS\Attestation`
+- `SYSTEM\CurrentControlSet\Services\Tpm\PlatformQuoteKeys`
+- `Saturday`
+- `September`
+- `Services`
+- `SetEntriesInAcl failed with %i`
+- `SetSecurityDescriptorDacl failed with %i`
+- `SetServiceObjectSecurity failed with %i`
+- `SetupAction already specified. New OptionId: %i; Existing SetupAction: %i.`
+- `Software\EasyAntiCheat_EOS`
+- `StartService failed with %i.`
+- `Started with '%s'.`
+- `StringFileInfo`
+- `Sunday`
+- `System`
+- `Thursday`
+- `TpmCoreProvisioning.dll`
+- `Translation`
+- `Tuesday`
+- `U82W_ERROR`
+- `UTF-16LEUNICODE`
+- `Unknown driver certificate publisher: '%s'.`
+- `Unrecognized command-line parameters!`
+- `Unsupported OS. 64-bit (x86-64) version of Windows is required.`
+- `VS_FIXEDFILEINFO invalid. ValueLen: %i`
+- `VS_VERSION_INFO`
+- `VarFileInfo`
+- `VerQueryValueW failed. LastErrorCode: %i.`
+- `WDigest`
+- `Wadvapi32.dll`
+- `Wednesday`
+- `Wevtapi.dll`
+- `Wkernel32.dll`
+- `WriteFile failed with %i.`
+- `[EAC Setup] [`
+- `\*.dmp`
+- `\Device\`
+- `\StringFileInfo\040904b0\InternalName`
+- `__crt_strtox::floating_point_value::as_double`
+- `__crt_strtox::floating_point_value::as_float`
+- `_is_double`
+- `advapi32`
+- `america`
+- `american english`
+- `american-english`
+- `api-ms-`
+- `api-ms-win-appmodel-runtime-l1-1-2`
+- `api-ms-win-core-datetime-l1-1-1`
+- `api-ms-win-core-fibers-l1-1-1`
+- `api-ms-win-core-fibers-l1-1-2`
+- `api-ms-win-core-file-l1-2-2`
+- `api-ms-win-core-file-l1-2-4`
+- `api-ms-win-core-file-l2-1-4`
+- `api-ms-win-core-localization-l1-2-1`
+- `api-ms-win-core-localization-obsolete-l1-2-0`
+- `api-ms-win-core-processthreads-l1-1-2`
+- `api-ms-win-core-string-l1-1-0`
+- `api-ms-win-core-synch-l1-2-0`
+- `api-ms-win-core-sysinfo-l1-2-1`
+- `api-ms-win-core-winrt-l1-1-0`
+- `api-ms-win-core-xstate-l2-1-0`
+- `api-ms-win-rtcore-ntuser-window-l1-1-0`
+- `api-ms-win-security-systemfunctions-l1-1-0`
+- `australian`
+- `az-AZ-Cyrl`
+- `az-AZ-Latn`
+- `az-az-cyrl`
+- `az-az-latn`
+- `belgian`
+- `bs-BA-Latn`
+- `bs-ba-latn`
+- `canadian`
+- `chinese`
+- `chinese-hongkong`
+- `chinese-simplified`
+- `chinese-singapore`
+- `chinese-traditional`
+- `crypt32.dll`
+- `dProvides security for online multiplayer games.`
+- `dbgeng.dll`
+- `dddd, MMMM dd, yyyy`
+- `div-MV`
+- `div-mv`
+- `dutch-belgian`
+- `england`
+- `english-american`
+- `english-aus`
+- `english-belize`
+- `english-can`
+- `english-caribbean`
+- `english-ire`
+- `english-jamaica`
+- `english-nz`
+- `english-south africa`
+- `english-trinidad y tobago`
+- `english-uk`
+- `english-us`
+- `english-usa`
+- `ext-ms-`
+- `ext-ms-win-ntuser-dialogbox-l1-1-0`
+- `ext-ms-win-ntuser-windowstation-l1-1-0`
+- `french-belgian`
+- `french-canadian`
+- `french-luxembourg`
+- `french-swiss`
+- `german-austrian`
+- `german-lichtenstein`
+- `german-luxembourg`
+- `german-swiss`
+- `great britain`
+- `holland`
+- `hong-kong`
+- `install %s`
+- `iphlpapi.dll`
+- `irish-english`
+- `italian-swiss`
+- `kernel32`
+- `kernel32.dll`
+- `kernelbase`
+- `kok-IN`
+- `kok-in`
+- `minkernel\crts\ucrt\inc\corecrt_internal_strtox.h`
+- `mscoree.dll`
+- `new-zealand`
+- `norwegian`
+- `norwegian-bokmal`
+- `norwegian-nynorsk`
+- `ntdll.dll`
+- `ole32.dll`
+- `portuguese-brazilian`
+- `pr china`
+- `pr-china`
+- `puerto-rico`
+- `qa-factory-reset`
+- `quz-BO`
+- `quz-EC`
+- `quz-PE`
+- `quz-bo`
+- `quz-ec`
+- `quz-pe`
+- `repair`
+- `rtbs.dll`
+- `secur32.dll`
+- `security.dll`
+- `service.log`
+- `slovak`
+- `sma-NO`
+- `sma-SE`
+- `sma-no`
+- `sma-se`
+- `smj-NO`
+- `smj-SE`
+- `smj-no`
+- `smj-se`
+- `smn-FI`
+- `smn-fi`
+- `sms-FI`
+- `sms-fi`
+- `south korea`
+- `south-africa`
+- `south-korea`
+- `spanish-argentina`
+- `spanish-bolivia`
+- `spanish-chile`
+- `spanish-colombia`
+- `spanish-costa rica`
+- `spanish-dominican republic`
+- `spanish-ecuador`
+- `spanish-el salvador`
+- `spanish-guatemala`
+- `spanish-honduras`
+- `spanish-mexican`
+- `spanish-modern`
+- `spanish-nicaragua`
+- `spanish-panama`
+- `spanish-paraguay`
+- `spanish-peru`
+- `spanish-puerto rico`
+- `spanish-uruguay`
+- `spanish-venezuela`
+- `sr-BA-Cyrl`
+- `sr-BA-Latn`
+- `sr-SP-Cyrl`
+- `sr-SP-Latn`
+- `sr-ba-cyrl`
+- `sr-ba-latn`
+- `sr-sp-cyrl`
+- `sr-sp-latn`
+- `swedish-finland`
+- `syr-SY`
+- `syr-sy`
+- `trinidad & tobago`
+- `uninstall`
+- `united-kingdom`
+- `united-states`
+- `user32`
+- `uz-UZ-Cyrl`
+- `uz-UZ-Latn`
+- `uz-uz-cyrl`
+- `uz-uz-latn`
+- `verify-and-install`
+- `verify-installation`
+- `wintrust.dll`
+- `zh-CHS`
+- `zh-CHT`
+- `zh-chs`
+- `zh-cht`

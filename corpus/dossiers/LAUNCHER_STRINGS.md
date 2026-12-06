@@ -1,0 +1,204 @@
+# launcher — Bootstrap-/EAC-relevant Strings
+
+Found: 334 unique strings
+
+- `0x42718` `Epic GamH3E`
+- `0x35cc30` `"DeploymentId":"`
+- `0x35cc41` `https://api.epicgames.dev/telemetry/data/datarouter/api/v1/public/data?AppVersion=1.0.0&AppEnvironment=Production&UploadType=sdkevents&AppID=EOSSDK.AntiCheatExt`
+- `0x35cce1` `.Launcher&SessionId=`
+- `0x35ccf6` `https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?AppVersion=1.0.0&AppEnvironment=Production&UploadType=eteventstream&AppID=easyanticheat&Sessio`
+- `0x35cd9b` `Bootstrapper/2.0.0`
+- `0x35ce19` `Easy Anti-Cheat EOS Bootstrapper/2.0.0`
+- `0x35dba0` `Failed at creating the background thread!`
+- `0x35dc90` `Easy Anti-Cheat Launch Info`
+- `0x35e190` `Easy Anti-Cheat successfully loaded in-game`
+- `0x35e260` `~Code signature EasyAntiCheat OyEpic Games, Inc.# DigiCert Trusted Root G4`
+- `0x35ec60` `Failed to create the game process: {0}`
+- `0x35ec90` `Error validating Easy Anti-Cheat code signing certificate`
+- `0x35ecd0` `Failed to load the anti-cheat module.`
+- `0x35ed10` `Failed to locate the game binary (Wine)`
+- `0x35ee40` `Failed to query the working directory.`
+- `0x35ee70` `EasyAntiCheatLauncherSemaphore`
+- `0x35ee90` `Failed at essential procedures, please run the system repair.`
+- `0x35eed0` `Only a single instance of Easy Anti-Cheat launcher is allowed to run at any given time.`
+- `0x35ef60` `Launch Canceled`
+- `0x35ef70` `Launch Error`
+- `0x35ef8b` `Install Error`
+- `0x35efa0` `Failed to parse the settings file with: 0x%X.`
+- `0x35efe0` `Failed to initialize the bootstrapper window`
+- `0x35f010` `Failed to load the embedded resources.`
+- `0x35f040` `Failed to create the user interface elements.`
+- `0x35f070` `Failed to initialize the user interface elements.`
+- `0x369a6e` `Version 1.001`
+- `0x398f48` `/1.0/" xmp:CreatorTool="Adobe Photoshop 22.3 (Windows)" xmp:CreateDate="2021-04-28T07:52:08+03:00" xmp:MetadataDate="2021-04-28T07:52:08+03:00" xmp:ModifyDate="`
+- `0x4135d0` `Failed to initialize Wine helper buffer`
+- `0x413600` `Easy Anti-Cheat Launch Error`
+- `0x413620` `Failed to initialize dependencies.`
+- `0x413650` `Failed to start the anti-cheat module download.`
+- `0x413680` `The Easy Anti-Cheat launcher encountered an internal error.`
+- `0x413fb4` `https://modules-cdn.eac-gamedev.on.epicgames.com/modules/{{productid}}/{{deploymentid}}/{{system}}`
+- `0x414017` `https://modules-cdn.eac-prod.on.epicgames.com/modules/{{productid}}/{{deploymentid}}/{{system}}`
+- `0x414170` `WinVerifyTrust`
+- `0x4141c4` `AntiCheat.Info.BootstrapperResult`
+- `0x4141e6` `LaunchResult`
+- `0x414281` `CryptQueryObject`
+- `0x414292` `CryptDecodeObject`
+- `0x4142cb` `EasyAntiCheat`
+- `0x4142e7` `Failed at retrieving one or more required assets`
+- `0x4143b2` `DownloadDurationMs`
+- `0x41445f` `DownloadCancelledByUser`
+- `0x4144b5` `Easy Anti-Cheat Bootstrapper`
+- `0x41453d` `BootstrapperIcon.ico`
+- `0x4145a7` `AntiCheat.Info.BootstrapperGameWindowVisibilityCheckDuration`
+- `0x41466f` `WTHelperGetProvSignerFromChain`
+- `0x4146b7` `CryptMsgGetParam`
+- `0x414747` `DownloadBytesTotal`
+- `0x41491d` `AntiCheat.Info.BootstrapperInitPerf`
+- `0x414941` `AntiCheat.Info.BootstrapperDownloadPerf`
+- `0x4149a2` `CryptMsgClose`
+- `0x414c30` `DownloadBytesCompleted`
+- `0x414e0d` `DownloadRateKBPS`
+- `0x415345` `User-Agent: EasyAntiCheat-Client/1.0`
+- `0x415373` `https://modules-cdn.eac-gamedev.on.epicgames.com/`
+- `0x4153a5` `https://modules-cdn.eac-prod.on.epicgames.com/`
+- `0x415475` `Failed to render the drop shadow for object type %u.`
+- `0x41551a` `Failed to query the process executable directory, result: %u.`
+- `0x415558` `Successfully loaded the embedded font key: '%u', size: %u.`
+- `0x415593` `Successfully loaded the system font: '%s', size: %u.`
+- `0x4155c8` `Failed to confirm underlying system architecture: %u.`
+- `0x415620` `Could not reach the Easy Anti-Cheat CDN, launching with null client, result code: %u.`
+- `0x415749` `Launching with null client due to an explicit request.`
+- `0x4157ca` `Failed to load required font file for the locale: '%s', falling back to default locale: en_us.`
+- `0x415829` `Failed to load the Easy Anti-Cheat Game Launcher's assets.`
+- `0x415a20` ` - HideBootstrapper: %s.`
+- `0x415a39` `Failed to load localization: %s.`
+- `0x415b30` ` - DeploymentId: %s.`
+- `0x415bd1` `Failed to query the working directory of the launcher.`
+- `0x415cd2` `Failed to load the custom icon from disk, attempting to extract the game executable's own icon.`
+- `0x415d9b` `Failed to load a custom icon off the disk.`
+- `0x415ebc` `Failed to enable focus click-through.`
+- `0x415ee2` `Failed to set linear texture filtering.`
+- `0x415ff0` `Failed to extract the game executable's own icon, defaulting to using the embedded one.`
+- `0x416048` `Failed to map the anti-cheat module.`
+- `0x416129` `Successfully initialized the Easy Anti-Cheat module, waiting for game window to become visible.`
+- `0x4163ed` `Failed in loading requested splash from file: '%s', will fall back to using the embedded one instead.`
+- `0x416453` `Could not find a compatible Easy Anti-Cheat module on CDN.`
+- `0x416502` `Downloaded %u bytes in %u ms (%.2f KB/s).`
+- `0x41652c` `[EAC Callback] Code: {0}. Message: '{1}'.`
+- `0x416556` `Failed in loading font from memory: '%u'.`
+- `0x416580` `Failed in loading the following texture: '%u'.`
+- `0x4165af` `Failed to load localization file: '%ls'.`
+- `0x4165d8` `Failed to detect the user's locale, defaulting to: '%s_%s'.`
+- `0x416708` `Failed to initialize the settings: '%s'.`
+- `0x416731` `[Initialize] SDL_ttf could not initialize! SDL_ttf Error: '%s'.`
+- `0x416771` `Unable to load image '%s'. SDL_image Error: '%s'.`
+- `0x4167a3` `SDL_image could not initialize! SDL_image Error: '%s'.`
+- `0x4167da` `Unable to create texture from embedded texture, size: %i. SDL Error: '%s'.`
+- `0x416825` `Unable to load embedded texture, size: %i. SDL Error: '%s'.`
+- `0x416861` `Unable to create texture from '%s'. SDL Error: '%s'.`
+- `0x416896` `Unable to create texture, size: '%i'. SDL Error: '%s'.`
+- `0x4168cd` `SDL could not initialize! SDL Error: '%s'.`
+- `0x4168f8` `Failed in creating the texture for: '%s'.`
+- `0x4169f3` `Failed to use flash effect with: '%s'.`
+- `0x416a40` `Failed at parsing the following: '%s'.`
+- `0x416a7a` `Failed in loading font from file: '%s'.`
+- `0x416ae2` `Launcher finished with: %u, '%s'.`
+- `0x416b68` `Failed to get the renderer color: %i, '%s'.`
+- `0x416b94` `Failed with: %i, '%s'.`
+- `0x416dfb` `Failed to perform a cast on the provided object!`
+- `0x416e6a` `Failed to initialize curl!`
+- `0x416fac` `Failed to retrieve the cache directory path, log files will be unavailable!`
+- `0x416ff8` `Failed to create GameLauncher instance!`
+- `0x41707b` `Failed at parsing the file contents, ensure the file is valid .json and is UTF-8 encoded!`
+- `0x4170d5` `Failed to start AnalyticsWorker background thread!`
+- `0x417108` `Could not reach the Easy Anti-Cheat CDN!`
+- `0x417199` `Downloading undeployed anti-cheat module, build id: `
+- `0x4197d0` `Failed sending CONNECT to proxy`
+- `0x41a3e8` `CMS_SignerInfo_verify`
+- `0x41a4e8` `PKCS7_signatureVerify`
+- `0x41a500` `PKCS7_dataVerify`
+- `0x41a518` `CMS_Attributes_Verify`
+- `0x41b9d8` `schannel: Failed to open cert store %x %s, last error is %x`
+- `0x41cb40` `WriteFile/WaitForSingleObject Timeout`
+- `0x41cd40` `Failed sending PUT request`
+- `0x41cd60` `Failed sending POST request`
+- `0x41cd80` `Failed sending HTTP POST request`
+- `0x41cda8` `Failed sending HTTP request`
+- `0x41d850` `setext-genCrypt`
+- `0x41de30` `CMS_SignerInfo_verify_content`
+- `0x41f1f0` `id-GostR3411-94-CryptoProParamSet`
+- `0x41f218` `id-Gost28147-89-CryptoPro-D-ParamSet`
+- `0x41f240` `id-GostR3410-94-CryptoPro-D-ParamSet`
+- `0x41f268` `id-GostR3410-94-CryptoPro-XchC-ParamSet`
+- `0x41f290` `id-Gost28147-89-CryptoPro-C-ParamSet`
+- `0x41f2b8` `id-GostR3410-94-CryptoPro-C-ParamSet`
+- `0x41f2e0` `id-GostR3410-2001-CryptoPro-C-ParamSet`
+- `0x41f308` `id-GostR3410-94-CryptoPro-XchB-ParamSet`
+- `0x41f330` `id-GostR3410-2001-CryptoPro-XchB-ParamSet`
+- `0x41f360` `id-Gost28147-89-CryptoPro-B-ParamSet`
+- `0x41f388` `id-GostR3410-94-CryptoPro-B-ParamSet`
+- `0x41f3b0` `id-GostR3410-2001-CryptoPro-B-ParamSet`
+- `0x41f3d8` `id-GostR3410-94-CryptoPro-XchA-ParamSet`
+- `0x41f400` `id-GostR3410-2001-CryptoPro-XchA-ParamSet`
+- `0x41f430` `id-Gost28147-89-CryptoPro-A-ParamSet`
+- `0x41f458` `id-GostR3410-94-CryptoPro-A-ParamSet`
+- `0x41f480` `id-GostR3410-2001-CryptoPro-A-ParamSet`
+- `0x41f4a8` `id-Gost28147-89-CryptoPro-RIC-1-ParamSet`
+- `0x41f4d8` `id-Gost28147-89-CryptoPro-Oscar-1-1-ParamSet`
+- `0x41f508` `id-Gost28147-89-CryptoPro-Oscar-1-0-ParamSet`
+- `0x41f538` `GOST 28147-89 Cryptocom ParamSet`
+- `0x41f630` `Failed to create message window for joystick autodetect`
+- `0x41f668` `Failed to create register class for joystick autodetect`
+- `0x41f6a0` `Failed to create notify device for joystick autodetect`
+- `0x41f7a0` `Signing Tool of Subject`
+- `0x423278` `schannel: Failed to get certificate location for %s`
+- `0x423320` `schannel: Failed to read remote certificate context: %s`
+- `0x423550` `Failed to load the shader: %s`
+- `0x423570` `SOCKS4: Failed receiving connect request ack: %s`
+- `0x423738` `Failed to connect to %s port %ld: %s`
+- `0x423b60` `Failed to compile shader:`
+- `0x423fb8` `OCSP Service Locator`
+- `0x424ba8` `Could not retrieve EGL function eglGetError`
+- `0x424bd8` `glGetError`
+- `0x424be8` `Fatal Error`
+- `0x424bf8` `Write Error`
+- `0x424c08` `Read Error`
+- `0x424ce8` `Error in the HTTP2 framing layer`
+- `0x424d40` `Error in the SSH layer`
+- `0x424fe8` `Signing Tool of Issuer`
+- `0x4255a8` `Object Signer`
+- `0x4255b8` `CT Precertificate Signer`
+- `0x425cb8` `CMS_SignerIdentifier`
+- `0x425cd0` `cms_set1_SignerIdentifier`
+- `0x426188` `Failed sending data to the peer`
+- `0x426340` `Failed to load the shader`
+- `0x4265a8` `Failed writing header`
+- `0x427300` `Microsoft Server Gated Crypto`
+- `0x427320` `Netscape Server Gated Crypto`
+- `0x427b08` `CMS_SignerInfo`
+- `0x427b90` `id-it-caKeyUpdateInfo`
+- `0x4283b0` `Failed to shut down the SSL connection`
+- `0x428498` `Failed initialization`
+- `0x428908` `Failed writing received data to disk/application`
+- `0x428940` `Failed to open/read local data from file/application`
+- `0x428ba8` `CIDFontVersion`
+- `0x428bb8` `documentVersion`
+- `0x428bc8` `RtlGetVersion`
+- `0x428f88` `cms_SignerInfo_content_sign`
+- `0x428fa8` `CMS_SignerInfo_sign`
+- `0x4290a0` `keyCertSign`
+- `0x4290b0` `CMS_Attributes_Sign`
+- `0x4290e0` `Certificate Sign`
+- `0x4295c8` `setAttr-GenCryptgrm`
+- `0x429640` `GOST R 3410-2001 Parameter Set Cryptocom`
+- `0x429670` `GOST 34.10-94 Cryptocom`
+- `0x429688` `GOST R 34.11-94 with GOST R 34.10-94 Cryptocom`
+- `0x4296b8` `GOST 34.10-2001 Cryptocom`
+- `0x4296d8` `GOST R 34.11-94 with GOST R 34.10-2001 Cryptocom`
+- `0x429ad0` `Signature Algorithm`
+- `0x429d68` `Failed to link shader program`
+- `0x429e48` `Error writing to datastream`
+- `0x429e68` `Error seeking in datastream`
+- `0x429e88` `Error reading from datastream`
+- `0x429f58` `Failed reading the chunked-encoded stream`
+- `0x42a5c0` `subjectSignTool`

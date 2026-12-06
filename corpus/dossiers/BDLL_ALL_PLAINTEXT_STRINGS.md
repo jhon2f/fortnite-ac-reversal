@@ -1,0 +1,350 @@
+# bdll — complete plaintext string inventory
+
+- ASCII strings (6+ chars): 7467
+- Wide UTF-16LE strings (6+ chars): 40
+
+## Top 300 ASCII strings (alphabetical)
+
+- `    @@`
+- `  !!""##$$$$%%%%&&&&&&&&''''''''(((((((((((((((())))))))))))))))********************************`
+- ` $+FMXUH1`
+- ` &;M8H`
+- ` &G#qc H1`
+- ` '%)H)`
+- ` '75KVH1`
+- ` 'nI\*]I`
+- ` )a<M1`
+- ` *AQDM`
+- ` *blq'`
+- ` +D$(+D$ +D$P+`
+- ` +SGnH`
+- ` +t$(+t$ +t$P`
+- ` +t$@+`
+- ` +x}nI`
+- ` 2Z.>&v`
+- ` 4!OL1`
+- ` 5|EDUL1`
+- ` 693-M`
+- ` 9+ta)M`
+- ` 9,(l8`
+- ` ;u&t1`
+- ` <Bwaq`
+- ` >('=*!I`
+- ` ?ty 1`
+- ` @LwpH9`
+- ` A_A^A\`
+- ` A_A^A]`
+- ` A_A^A]A\_`
+- ` A_A^A]A\_^]`
+- ` A_A^A]_]`
+- ` A_A^]`
+- ` CWtq,`
+- ` D4sL1`
+- ` D8Q_=L`
+- ` D=mI9`
+- ` E|SuM1`
+- ` HP@q1`
+- ` HTTP/1.1`
+- ` Ip4H1`
+- ` Iv*I9`
+- ` K: L1`
+- ` KUqzS`
+- ` L;t$XI`
+- ` L;|$P`
+- ` N:ZM3`
+- ` OV/M1`
+- ` Ov^L1`
+- ` Pr*L1`
+- ` T5:7R--L`
+- ` U+PiRy`
+- ` UU$NL)`
+- ` Uy_L1`
+- ` W-aD)`
+- ` YppK+`
+- ` []_^A\A]A^A_`
+- ` []_^A\A^A_`
+- ` []_^A\A^A_H`
+- ` []_^A\A^A_I`
+- ` []_^A^`
+- ` [_^A\A]A^A_`
+- ` [_^A\A]A^A_H`
+- ` [_^A\A]A^A_I`
+- ` [_^A^A_`
+- ` [_^A^A_H`
+- ` [_^A^A_I`
+- ` ^4)(1`
+- ` `CeYpv1`
+- ` d=DH9`
+- ` f)*H)`
+- ` f07r1`
+- ` h3eJH`
+- ` m"P"\`
+- ` o$AL1`
+- ` pC;FtI`
+- ` qhhTb`
+- ` qr:H1`
+- ` s'!M1`
+- ` s~kZ\`
+- ` u(lOH)`
+- ` v9f H`
+- ` yO0Mb`
+- ` zC)Z[@`
+- ` |]#E1`
+- ` |n/L1`
+- ` }<H3E`
+- ` ~<7?]l`
+- `!!9q!KM`
+- `!$e?L1`
+- `!'?N*L`
+- `!'DEdH`
+- `!*@G#L`
+- `!,gDH3`
+- `!/#uYH3U`
+- `!/LSH1`
+- `!2YMOI`
+- `!55DM1`
+- `!6EIOH`
+- `!6FpoP4vL1`
+- `!7D'M1`
+- `!9D$Hu`
+- `!:4r!H`
+- `!;gF1I`
+- `!=+wM1`
+- `!>%#"6;63!69#602W`
+- `!@FNM1`
+- `!CUsL1`
+- `!C`loH`
+- `!C~1L1`
+- `!GdzVH`
+- `!H~#(a`
+- `!J"{bI`
+- `!Liqc46`
+- `!OE?kiH`
+- `!Q%K@1`
+- `!Ri5/H`
+- `!S[au6I1`
+- `!This program cannot be run in DOS mode.$`
+- `!UN5L1`
+- `!W#A"L1`
+- `!XJ0PI`
+- `!Ze=5]qI1`
+- `!Zo)6p`
+- `![pQJv`
+- `!]#cw~`
+- `!^M~eL1`
+- `!^s-EyH`
+- `!dHKrH`
+- `!f )VL1`
+- `!fjcP@`
+- `!g5zg71`
+- `!g<uQH`
+- `!gtsH9`
+- `!iI8FD`
+- `!r8EQH`
+- `!r{-]Qo`
+- `!vZqE2`
+- `!we&w1`
+- `!w}&!I`
+- `!zMMhI`
+- `!zm[H1`
+- `!{_oL1`
+- `!~#'%H`
+- `"!Yj7A`
+- `"$xy$3`
+- `"&FsL1`
+- `"&IygM`
+- `"(J;vd`
+- `"(Z6~/`
+- `")8:SmZFL`
+- `",|gx9`
+- `"/8^%H`
+- `"/Y`L1`
+- `"2Q I1`
+- `"4YA|H`
+- `"9=u9H`
+- `">1C\-H1`
+- `">u<,/H`
+- `"B=H3L$0H1`
+- `"B\7(]`
+- `"D$@@ `
+- `"H!^6I`
+- `"H;*L1`
+- `"L$("L$`
+- `"Ll@8H`
+- `"M69R~W`
+- `"P#vH3U`
+- `"QY#I)`
+- `"RmkM1`
+- `"V%SI1`
+- `"V%SL1`
+- `"XOYI1`
+- `"[NgH1`
+- `"]3TOH)`
+- `"^G"(r`
+- `"dBi,H`
+- `"dS]I9`
+- `"f&hbRFL`
+- `"fZt^N`
+- `"v@Ej1=`
+- `"wWWt{*`
+- `"y,=L1`
+- `"}#E&L)`
+- `"}Q_wSx1`
+- `"~yrP{I9`
+- `#$xy$3`
+- `#''UL1`
+- `#)8:SmZFH`
+- `#)8:SmZFI`
+- `#.2_2h`
+- `#.@pz#`
+- `#2L3L$HI1`
+- `#2PaL1`
+- `#3wpH1`
+- `#5RGI9`
+- `#6hA H`
+- `#8h"m@`
+- `#:FI5#`
+- `#<YjBH`
+- `#BX3,I`
+- `#C*DE0`
+- `#C0000002`
+- `#C0000004`
+- `#D$$#D$ D`
+- `#D$43D$8=`
+- `#D$P#D$T`
+- `#D$XH)`
+- `#D$h#D$p`
+- `#D$hD!`
+- `#D$lA!`
+- `#EEY(I3`
+- `#EOyL1`
+- `#H3T$0H1`
+- `#H;D$H`
+- `#IT7[";`
+- `#L$Lf;L$Hv`
+- `#L$P#L$X`
+- `#L$T3L$P`
+- `#Lqe4I`
+- `#M}:n`1`
+- `#RqbQL1`
+- `#U]fNrnH`
+- `#U]fNrnH1`
+- `#U]fNrnI`
+- `#U]fNrnL`
+- `#U]fNrnM`
+- `#U]fNrnM1`
+- `#V+D_k`
+- `#Z##A\L1`
+- `#\$XD!`
+- `#\+{o}`
+- `#^)0sbH1`
+- `#^zC'_H`
+- `#^zC'_L`
+- `#`nxSZI`
+- `#aR/7jkmH`
+- `#fcD(X`
+- `#hx;4(`
+- `#m_PL1`
+- `#mv;F6O'I`
+- `#oeM`41`
+- `#q80<I`
+- `#qxqDM`
+- `#x>K4I9`
+- `#xH+#H`
+- `#|$,#|$0#|$4`
+- `#|XoK/H`
+- `#}DNL1`
+- `$ U=-I`
+- `$!2OpJH1`
+- `$!W[VH1`
+- `$"{BL1`
+- `$$78H1`
+- `$%W88I`
+- `$%djWmpH`
+- `$&xJL1`
+- `$'x[hH`
+- `$*":{FI1`
+- `$+:Y/0`
+- `$+\$PH`
+- `$,(2$7 E`
+- `$-<<[m`
+- `$-UuH3E`
+- `$.yB7H`
+- `$/*/^TH`
+- `$/KZ@M`
+- `$0HY%@=oH`
+- `$1g"L+]`
+- `$2}R]H1`
+- `$3$.?H9`
+- `$3D$`D`
+- `$3V|e9`
+- `$5.47>g$/"&34G`
+- `$:;U;H`
+- `$:xgH9`
+- `$;Y/I9`
+- `$;hz38`
+- `$<7BhG1`
+- `$<7BhGH`
+- `$<ghhH`
+- `$D3D$(A`
+- `$D3L$`D`
+- `$EIZH1`
+- `$Gx^:b+`
+- `$H!E)Hq>H`
+- `$JmHh-`
+- `$L+D$xM)`
+- `$Qf)I9`
+- `$QfD9e`
+- `$Rd3TH`
+- `$S'X%I`
+- `$SDLaH1`
+- `$[ODYE`
+- `$_N*Sa`
+- `$dscHH`
+- `$dy)<U`
+- `$i\}M1`
+- `$ot[G'H`
+- `$pK%_A`
+
+## Top 200 Wide strings (alphabetical)
+
+- `%04d-%02d-%02d`
+- `%04u-%02u-%02u %02u:%02u:%02u`
+- `CSFalconService.exe`
+- `Config file data empty`
+- `Config parsing error`
+- `CrowdStrike`
+- `EAC_LAUNCHERDIR`
+- `EasyAntiCheat/Certificates/`
+- `EasyAntiCheat\Localization\`
+- `Expected '=' at position %i`
+- `Expected '{' at position %i`
+- `Expected an expression at position %i`
+- `File not found '`
+- `McSvHost.exe`
+- `MsMpeng.exe`
+- `No localization directory specified`
+- `OriginalFilename`
+- `SteamPath`
+- `SysWOW64`
+- `System32`
+- `U82W_ERROR`
+- `Windows Defender`
+- `\Binaries\Win64\`
+- `\\?\GLOBALROOT\Device\`
+- `\mswsock.dll`
+- `_PRE.exe`
+- `apphelp.dll`
+- `bassmidi.dll`
+- `bassmididrv.dll`
+- `dnsapi.dll`
+- `en_us.cfg`
+- `es_es.cfg`
+- `game.bin`
+- `imm32.dll`
+- `ntdll.dll`
+- `physxupdateloader.dll`
+- `scrobj.dll`
+- `user32.dll`
+- `ws2_32.dll`
+- `zh_tw.cfg`

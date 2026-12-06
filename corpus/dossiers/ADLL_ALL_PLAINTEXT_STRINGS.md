@@ -1,0 +1,399 @@
+# adll — complete plaintext string inventory
+
+- ASCII strings (6+ chars): 60548
+- Wide UTF-16LE strings (6+ chars): 89
+
+## Top 300 ASCII strings (alphabetical)
+
+- `    Ei`
+- `  ((0088@@HHPPXX``hhppxM`
+- `  ((00p8`
+- `  )7KK'`
+- `  E8x(`
+- `  H(((I`
+- `  KO|y-`
+- `  KTTX`
+- `  VSrV`
+- `  XI#ZO`
+- `  _2tXNa`
+- `  ba'-`
+- `  g %i`
+- `  m|]_gM`
+- ` !"25BF`
+- ` !"v:T`
+- ` !(&BM`
+- ` !7}M(L`
+- ` !88-R`
+- ` !Z{Icl`
+- ` !n5?9]`
+- ` !p2./`
+- ` "6_GL1`
+- ` "9#bI`
+- ` "Lz[(`
+- ` "ZIso`
+- ` "h1{(`
+- ` "im+?JO`
+- ` #"'*+/247`
+- ` #")03N{`
+- ` #&),+`
+- ` #&),-=`
+- ` #&),/258;`
+- ` #&),/258;>ADGIKNQTWZ]`cfiloruwy|`
+- ` #&),/258;>ADGJMPS`
+- ` #&),/258;>ADGJMPSVY\_behknqtwz}`
+- ` #&),/258;>ADGJMPSVY\_behknqt{~}`
+- ` #&),/258;>ADGJMPSVY^abehknqtwz}`
+- ` #&),/258P`
+- ` #&),/25:`
+- ` #&),/25<?>ADILMPSVY\_behkn`
+- ` #&),/2EPC>QTGjmP`
+- ` #&),/368;>ADGJMPSVY\_behknqtwz}`
+- ` #&),7`
+- ` #&)47:`
+- ` #&9</4,`
+- ` #)s|_`
+- ` #*-,/ru8;>EHGJ`
+- ` #,$QJ`
+- ` #,f=x`
+- ` #.1,/`
+- ` #.1<?JMX`
+- ` #.1<?JMX[fitw`
+- ` #0UDf`
+- ` #3E5o`
+- ` #6#vuK`
+- ` #69LObex{`
+- ` #69LObex|`
+- ` #8&EC`
+- ` #<??o'`
+- ` #B*9E`
+- ` #BEdg`
+- ` #ML.qt7`
+- ` #RUX[`
+- ` #]Bls`
+- ` #^WIW`
+- ` #bev(`
+- ` #gJ!#v55M`
+- ` #i4_>D;`
+- ` #q\o&`
+- ` #r`j[ID`
+- ` $'),?B58;?BDGZ]PSVZ]_buxknquxz`
+- ` $+FMXU`
+- ` $36GO`
+- ` $f+?L`
+- ` $ujpL`
+- ` $weK^`
+- ` $|(6-CjUi`
+- ` %(H}}E`
+- ` %8oK^`
+- ` %DNSp`
+- ` %I(EH6:BE`
+- ` %U-gcw`
+- ` %_mX,`
+- ` %oo#-`
+- ` &5L&V8`j%wqq`
+- ` &;M8G4|N`
+- ` &=g$-`
+- ` &>W,<`
+- ` &@r{1S`
+- ` &G#qc `
+- ` &L\p>`
+- ` &` _\h`
+- ` &g^H&l`
+- ` '-Fe=`
+- ` '75KVH'b`
+- ` '8Q~H`
+- ` 'I,hqe`
+- ` 'SOQw`
+- ` '[ZlZI9g`
+- ` '`V<U`
+- ` 'a[G-`
+- ` 'nI\*]I`
+- ` 'zPJ}V`
+- ` (/Ny1`
+- ` (08@D`
+- ` (08@HP`
+- ` (0p(xh p`
+- ` (0xC0010002)`
+- ` (0xC0020015)`
+- ` (0xC0020016)`
+- ` (0xC0030004)`
+- ` (8@P`px`
+- ` (J>MHV`
+- ` (JX*}`
+- ` (MK74N`
+- ` (y2v.`
+- ` )&l)I`
+- ` ):4Oy`
+- ` );BI4`
+- ` )=.ic`
+- ` )Eg8.`
+- ` )I?x4`
+- ` )KjYi`
+- ` )P$iw`
+- ` )\q|Q]`
+- ` ){A'VtZ4`
+- ` *"S)G`
+- ` *-0jN`
+- ` *AQDM`
+- ` *o=M3G`
+- ` *xiBH`
+- ` +.9<GJUXcfqt`
+- ` +.9<GKVYdgru`
+- ` +Kp/:`
+- ` +Lec!`
+- ` +OU.^`
+- ` +`JJm`
+- ` +k(c&`
+- ` +t$(+t$P`
+- ` +x}nh`
+- ` +|[r!k`
+- ` , +.1-`
+- ` ,1ou;`
+- ` ,6'tw`
+- ` ,D+vC`
+- ` ,o|OX`
+- ` ,|4J]`
+- ` -%T* `
+- ` -3|/C`
+- ` -9}Ru`
+- ` -?9!cs`
+- ` -B[+~`
+- ` -MNxJp5&`
+- ` -{'lg`
+- ` .#9hg`
+- ` .$/:)5`
+- ` .*X\T`
+- ` .9>1+`
+- ` .;ay6`
+- ` .D5!V`
+- ` .i?|?r`
+- ` /+2"_._ckv`
+- ` /:WV^`
+- ` /BUh{`
+- ` /aFE(-`
+- ` /d<wQta`
+- ` /d]Dxh`
+- ` /l5rO`
+- ` /n-/\U`
+- ` /oIE/`
+- ` /uzPQ`
+- ` 036Rj`
+- ` 0;pN\`
+- ` 0N34>w`
+- ` 0Q`\gr`
+- ` 0X8hpx`
+- ` 0[s?c`
+- ` 0jBN[`
+- ` 0oZ%m`
+- ` 1!wn~m`
+- ` 1KAqs`
+- ` 1RTWz`
+- ` 1r\G,.`
+- ` 1va$R_`
+- ` 2,fKm`
+- ` 2ASd'`
+- ` 2Hb(Coa`
+- ` 2XpGP`
+- ` 2Z.>&v`
+- ` 2ei  `
+- ` 2j@iPEu`
+- ` 2vFU@8`
+- ` 3&1,Oz`
+- ` 3'NBD`
+- ` 3kl}b`
+- ` 4"7H][`
+- ` 4)")=PitR`
+- ` 4=1y `
+- ` 4ROat`
+- ` 4poVd`
+- ` 5b~sp`
+- ` 5uuR_xt`
+- ` 5|EDUP`
+- ` 6&X+u`
+- ` 6(x2<3`
+- ` 6[|"``
+- ` 6h>.4``
+- ` 7%SDTJ`
+- ` 7t)4A`
+- ` 7~:w2`
+- ` 85yEL`
+- ` 8@'Q1`
+- ` 8@0(4`
+- ` 8LT/x`
+- ` 8M!B8`
+- ` 8Nv$w=`
+- ` 8XHH@`
+- ` 8Zu=U|?g`
+- ` 8aUpe`
+- ` 8uk[2`
+- ` 8{X{E#`
+- ` 9+ta)M`
+- ` 9,(l8`
+- ` 9W,\k`
+- ` 9Y44vv3`
+- ` 9Z)6~`
+- ` 9ZD@g)&o`
+- ` 9vC,``
+- ` :$YeL`
+- ` :)Rri`
+- ` :2|z&`
+- ` :?F!d`
+- ` :E]GH`
+- ` :L6,~`
+- ` :LAI"`
+- ` :R%8K!`
+- ` :aJ]?`
+- ` :pF8%6`
+- ` :y74e`
+- ` ;-_TG;:`
+- ` ;6H!)$`
+- ` ;C|xg`
+- ` ;Hk37`
+- ` ;]%C&`
+- ` ;wfRY`
+- ` ;x7|>=`
+- ` ;yA,V`
+- ` <([Y{`
+- ` <<Y>d`
+- ` <=9-TK`
+- ` <>-3u`
+- ` <Bwaq`
+- ` <dj3E`
+- ` <wou`c^YU`b`
+- ` <y>5.`
+- ` ="1qD`
+- ` =68S4`
+- ` =?+=n!>`
+- ` =AiM$`
+- ` =WZF9h`
+- ` =\7NB`
+- ` =_niF`
+- ` =}uPp`
+- ` >('=*!I`
+- ` >>>>>>Jc`
+- ` >TRm=`
+- ` ?#.PA`
+- ` ?.;Mz`
+- ` ?:it-`
+- ` ??e8X`
+- ` ?TM1E`
+- ` ?U&Kl`
+- ` ?^1h0Y`
+- ` ?eC9I`
+- ` ?q(~3`
+- ` ?ty 1`
+- ` @.Z*Vke`
+- ` @4G=_`
+- ` @=aU5`
+- ` @HPtP`
+- ` @P8Hx1`
+- ` A$duN`
+- ` A>&]Q`
+- ` A_A^A]A\_`
+- ` A_A^_`
+- ` AuAZ&`
+- ` A}~0m`
+- ` B+xSe`
+- ` B1(EC`
+- ` B\sJE`
+- ` B_n(=`
+- ` Brg_X~`
+- ` C%!:UN`
+- ` C0>^x`
+- ` CF),1458;^aDGLOPSVy|_bgjknq`
+- ` CGu0.*`
+- ` CWtq,`
+- ` Ck}F]`
+- ` D#{0D`
+
+## Top 200 Wide strings (alphabetical)
+
+- `%s %i (%s)`
+- `%s (%i)`
+- `%s/?error_id=%i&source=client`
+- `Application`
+- `Application Error`
+- `Button`
+- `CSFalconService.exe`
+- `Config`
+- `Config file data empty`
+- `Config parsing error`
+- `CrowdStrike`
+- `EAC_CLICKABLESTATIC`
+- `EasyAntiCheat`
+- `EasyAntiCheat/Localization`
+- `EasyAntiCheat\Certificates\`
+- `EasyAntiCheat\Localization\`
+- `EasyAntiCheat_EOS\EasyAntiCheat_EOS.sys`
+- `EasyAntiCheat_EOS_Setup.exe`
+- `ErrRpt_GameCrashCreateTime`
+- `ErrRpt_GameCrashExitStatus`
+- `ErrRpt_GameCrashExitTime`
+- `ErrRpt_GameCrashInfo01`
+- `ErrRpt_GameCrashInfo07`
+- `ErrRpt_GameCrashInfo08`
+- `ErrRpt_GameCrashInfo09`
+- `ErrRpt_GameCrashInfo10`
+- `ErrRpt_GameCrashInfo11`
+- `ErrRpt_GameCrashInfo12`
+- `ErrRpt_GameCrashInfo13`
+- `ErrRpt_GameCrashInfo14`
+- `ErrRpt_GameCrashPID`
+- `ErrRpt_GameCrashProductId`
+- `ErrRpt_GameState`
+- `ErrRpt_LastInitBuildId`
+- `ErrRpt_LastInitDeploymentId`
+- `ErrRpt_LastInitInfo1`
+- `ErrRpt_LastInitInfo2`
+- `ErrRpt_LastInitProductId`
+- `ErrRpt_LastInitSandboxId`
+- `ErrRpt_LastInitTime`
+- `ErrRpt_LastProductId`
+- `ErrRpt_LastUnloadDuration`
+- `ErrRpt_ServiceState`
+- `Error getting current executable path.`
+- `Expected '=' at position %i`
+- `Expected '{' at position %i`
+- `Expected an expression at position %i`
+- `File not found '`
+- `Global\EasyAntiCheat_EOSBin`
+- `Global\EasyAntiCheat_EOSEventDriver`
+- `Global\EasyAntiCheat_EOSEventGame`
+- `Global\EasyAntiCheat_EOSEventModule`
+- `McAfee`
+- `McSvHost.exe`
+- `Microsoft-Windows-WER-SystemErrorReporting`
+- `MsMpeng.exe`
+- `No localization directory specified`
+- `RichEdit20W`
+- `Shell32.dll`
+- `Software\Wow6432Node\EasyAntiCheat_EOS`
+- `Static`
+- `SysWOW64`
+- `System`
+- `System32`
+- `U82W_E`
+- `U82W_ERROR`
+- `Verdana`
+- `Windows Defender`
+- `\?\GLOBALROOT\`
+- `_PRE.e`
+- `base.cer`
+- `bassmididrv.d`
+- `config "EasyAntiCheat_EOS" start= demand`
+- `dnsapi.dll`
+- `dows D`
+- `eac_bugreport`
+- `en_us.cfg`
+- `es_es.cfg`
+- `gdi32.dll`
+- `https://www.easy.ac/r/gameissues`
+- `kernelbase.dll`
+- `ntdll.dll`
+- `riched20.dll`
+- `runtime.conf`
+- `sc.exe`
+- `shell32.dll`
+- `user32.dll`
+- `ws2_32.dll`
+- `zh_tw.cfg`

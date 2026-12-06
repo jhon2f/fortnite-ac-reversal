@@ -1,0 +1,230 @@
+# EAC — confirmed labels organized per binary
+
+104 confirmed representatives mapped to the binary they belong to.
+
+---
+
+## driver — 24 confirmed labels
+
+- `0x140002080` (257B, 1 callers) — **driver early-boot init chain**
+  - These are the plain-language init shims the driver executes before VMP hands control over: they test boolean flags, pop context off the stack, and tai
+- `0x140002aa0` (320B, 0 callers) — **driver init helper w/ SSE ctx zero**
+  - These helpers zero a block of adjacent 128-bit context slots with movups and then invoke the sibling early-init helpers to populate them; they are the
+- `0x1400193c1` (497B, 0 callers) — **Inline-obf concurrent hash-slot CAS (lock cmpxchg on hashed index)**
+  - Each function in this cluster takes a key in rcx, derives an index and a payload through the MurmurHash3 fmix64 finalizer constant `0xff51afd7ed558ccd
+- `0x14003c5af` (889B, 0 callers) — **Inline-obf arithmetic chain (large leaf)**
+  - A 889-byte leaf of the pervasive inline-obf idiom: murmur3-fmix64 constant 0xff51afd7ed558ccd is multiplied against a seed, mixed with per-function un
+- `0x14006718f` (206B, 0 callers) — **VMP inline-obf scalar helper (fmix64 mixer leaf, indirect-tail)**
+  - Pair of inline-obf leaf helpers that take a parameter-tuple in registers, mix it through the EAC obfuscator's standard `movabs K;imul rSEED;shr rX,imm
+- `0x1400685c6` (218B, 0 callers) — **VMP inline-obf helper w/ single indirect dispatch**
+  - Clone of #121 topology - inline fmix64 mixer that resolves a function pointer in a register, performs one `call rX`, then returns. Serves as an indire
+- `0x1400819cf` (299B, 0 callers) — **VMP register-spill + inline-obf no-call leaf (8x push/pop balanced)**
+  - Large register-pressure leaves that spill all 8 non-volatile regs, run a straight-line obf arithmetic-with-lea pointer chain, and return. Shape fits a
+- `0x14009762e` (1701B, 0 callers) — **Pure inline-obf arithmetic leaf (no calls)**
+  - A 1701-byte, 416-instruction obf chain that performs no calls at all: it mixes a seed through fmix and 4 unique 64-bit keys, repeatedly resolves `qwor
+- `0x1400a1ffd` (2115B, 0 callers) — **Large VMP-indirect dispatcher orchestrator (18 ic, nop-pad heavy)**
+  - Orchestrator-level function: constructs ~18 distinct callees in registers via fmix64 mix+per-site keys and dispatches each as `call rX`, with large no
+- `0x14011d6a8` (10632B, 0 callers) — **eac_scan_handler_structured_writeback**
+  - Mid-tier handler reached through a dispatcher. Four register args (rcx=context, rdx=output-record pointer, r8=input, r9=sub-arg); it runs the fmix64 v
+- `0x1401226b2` (256B, 0 callers) — **Inline-obf mid-size fn with single r12-dispatched indirect call**
+  - Each ~256 B inline-obf body performs the usual MurmurHash3-style arithmetic chain to compute a single callee pointer loaded into r12 and `call r12`, t
+- `0x140140bf5` (5342B, 0 callers) — **eac_scan_handler_global_state_offset**
+  - Mid-size scan handler. After the standard fmix64 variant on rcx into rax, it multiplies by a per-handler key (movabs rcx,0xebcab2f421780696; imul rcx,
+- `0x140173402` (971B, 0 callers) — **SHA-256 round / message-schedule helper**
+  - Each member performs a vectorised SHA-256-style message-schedule expansion: movdqa loads of the 16-word window, psrlq/shuf lane shifts for sigma0/sigm
+- `0x1401894ed` (67B, 0 callers) — **Non-volatile reg save/restore frame zeroing one struct field (field-setter wrapp**
+  - Each function pushes all 8 non-volatile GPRs (rbx/rsi/rdi/r12-r15/rbp), saves xmm6 on shadow space, writes zero to a single struct field (e.g. `mov qw
+- `0x1401d9c7d` (6394B, 0 callers) — **Disk/MBR/partition device-identity fingerprint serializer**
+  - A 6394-byte obfuscated serializer that converts raw physical-disk descriptors (MBR signature, partition offset, LUN, SCSI GUID, IP/MAC) into determini
+- `0x1401ef684` (21002B, 0 callers) — **eac_virt_dispatcher_with_keyed_handlers**
+  - Second top-tier dispatcher, structurally the sibling of 0x1402058f2 but keyed differently. Prologue stashes three 64-bit decryption keys (0x682382c05e
+- `0x1402058f2` (19905B, 0 callers) — **eac_virt_command_dispatcher_large**
+  - Top-tier virtualized command/RPC handler. Receives a parameter blob on the stack (reads up to [rsp+0x5d8], an 8-arg window) and runs a bespoke fmix64 
+- `0x140220000` (2705B, 0 callers) — **Inline-obf large function-pointer dispatcher (24 indirect calls, hash-decoded ta**
+  - Each function is a ~2.7 KB inline-obfuscated body that performs 20+ indirect calls through rax/r8/r9/r10 after the usual `movabs K; imul rSEED; xor` a
+- `0x140385000` (31744B, 0 callers) — **eac_obf_indirect_call_trampoline_block**
+  - Highly-obfuscated 31 KB block of call-site trampolines used by EAC's control-flow-flattening obfuscator. Each node (1) loads a 64-bit constant with mo
+- `0x14038d9e3` (67B, 0 callers) — **VMP context WRMSR intrinsic helper**
+  - An 11-instruction, 67-byte stub inside the VMP region (0x14038dXXX+): loads rbp=[r12+0x1a4] (next-handler), ecx/edx/eax from the virtual CPU context a
+- `0x14038e2c1` (61B, 0 callers) — **VMP handler — 128-bit XMM operand move**
+  - This cluster is the XMM/SSE variant of cluster #1: loads next-IP into rbp from VM state at r12+0x198, reads a 16-byte operand via `movups xmm1,[r12+0x
+- `0x14038f750` (72B, 0 callers) — **VMP handler body — pop operand, write result, jmp next-handler (rbp)**
+  - Each function in this cluster is one leaf VMP bytecode handler inside the virtualized region (0x14038d063 primary context). The body loads the next vi
+- `0x1403914b5` (108B, 0 callers) — **VMP handler with sub-dispatcher call pair (direct+indirect)**
+  - These 618 handlers call two VMP machinery routines in sequence: a direct call to a sub-dispatcher inside the VMP region (e.g. 0x14038d3d8, 0x1403902ad
+- `0x14039a9df` (52B, 0 callers) — **VMP context CRx-read intrinsic helper**
+  - A 52-byte, 9-instruction sibling family of cluster 26 that performs `mov rax, cr4` (or cr0/cr3 in siblings) inside the VMP VCPU, saves the result into
+
+---
+
+## bdll — 41 confirmed labels
+
+- `0x18000bcfa` (5672B, 0 callers) — **SHA-1 block compression with CPUID feature probe (inline-obf header)**
+  - Scalar fallback implementation of SHA-1 block compression. The prologue mixes its SHA state pointer/length argument through the standard inline-obf mi
+- `0x18000d322` (703B, 0 callers) — **SHA-1 hardware-accelerated compression (SHA-NI)**
+  - Single-block SHA-1 compression using the Intel SHA-NI extension instructions (sha1rnds4, sha1nexte, sha1msg1, sha1msg2). Loads 16-word state with movd
+- `0x180011f44` (203B, 0 callers) — **Single-round inline-obf mixer -> one indirect call (hashed trampoline)**
+  - 203-byte leaf function implementing one round of the shared xorshift-multiply mixer: multiplies its 3rd arg r8 by 0x94d049bb133111eb, extracts a varia
+- `0x18001e4ca` (1514B, 0 callers) — **Inline-obf hash-resolved API wrapper (M, 2 resolved calls + memcpy)**
+  - Medium-sized hash-resolved API wrapper. Resolves 2 API pointers via the same Murmur-mixing `imul 0x94d049bb133111eb` + `sub rip-table, hash` pattern, 
+- `0x1800263e2` (431B, 0 callers) — **Two-call inline-obf trampoline (hash-tagged pair dispatcher)**
+  - 431-byte mixer that consumes four args plus an extra from [rsp+0xA8], runs several rounds of the 0x94d049bb133111eb xorshift-multiply mixer, and then 
+- `0x18006ece6` (1955B, 0 callers) — **Multi-callback inline-obf state machine (8 hashed callbacks)**
+  - 1955-byte, 415-instruction body heavy on imul/xor/neg/sub that runs the xorshift-multiply mixer with input multipliers 0xba8ee149eca6fcad, 0xf71ef7c30
+- `0x180073be0` (1768B, 0 callers) — **Inline-obf hash-resolved API wrapper (M, 9 indirect, neg-heavy arith)**
+  - Hash-resolved API wrapper with a heavier arithmetic component: 17 `neg` and 42 `imul` instructions suggest each call site also obfuscates its argument
+- `0x180084320` (255B, 0 callers) — **inline-obf leaf (pure compute, no calls)**
+  - Pure inline-obf leaf functions: receive one or two 64-bit inputs, run them through 3 rounds of the EAC obfuscation mixer (imul by 0x94d049bb..., shr-s
+- `0x1800a25a2` (13322B, 0 callers) — **Mega-orchestrator / module-manager (13 KB, 29 direct + 56 indirect calls)**
+  - The second-largest function in the DLL at 13322 bytes / 2457 insns, with a 0x7F8 stack frame that saves XMM6. It materialises six baked keys (0xf5e459
+- `0x1800d4ba4` (2566B, 0 callers) — **SHA-256 hardware-accelerated round function (SHA-NI)**
+  - Runs the 64-round SHA-256 compression using sha256rnds2+paddd. Confirmed in prior pass; cluster is isolated by its 32 sha256rnds2 + 21 pshufd + 45 mov
+- `0x1800f4d14` (21850B, 0 callers) — **Localization .cfg file loader / parser (EasyAntiCheat\Localization\*.cfg)**
+  - 21,850-byte orchestrator that enumerates '%Localization%\\*.cfg' files, chooses the 'en_us' default, opens each, and parses an INI/brace-structured fo
+- `0x1801090e0` (10660B, 0 callers) — **EOS-protocol message framer / size-and-integrity validator**
+  - 10,660-byte message dispatcher that validates inbound protocol frames, emitting telemetry tokens 'MessageTooSmallA/B/C', 'MessageTooLarge', 'MMCorrupt
+- `0x180110e48` (442B, 0 callers) — **inline-obf single-callee wrapper with mixed branch**
+  - Inline-obf wrappers that mix one input, compare the mixed value against a hard-coded obfuscated magic, and route to one of two sibling handlers (1 dir
+- `0x180126771` (1822B, 0 callers) — **Large inline-obf hashed-dispatch orchestrator (W:\?\ DOS-namespace path handler)**
+  - Multi-round xorshift-multiply mixer that folds 6-8 baked-in 64-bit salts (0x64ee5ebc386dc5be, 0x32e08d05195030e1, 0x1622e0098087ae7d, 0x83a68746f423ce
+- `0x180126f55` (8008B, 0 callers) — **bdll_obf_vtable_or_service_struct_builder**
+  - 8 KB obfuscated interface/vtable constructor. After the canonical mixer (seed in rax), the prologue stores a dense stream of descrambled function poin
+- `0x18013206c` (9645B, 0 callers) — **bdll_obf_validated_indirect_dispatch_runner**
+  - 9.6 KB obfuscated runner that first performs an indirect-dispatch validation call then branches to one of many descrambled handlers. After the canonic
+- `0x180135891` (6085B, 0 callers) — **bdll_obf_multi_buffer_zero_and_fill_pipeline**
+  - 6 KB obfuscated pipeline that zero-initialises several parallel output buffers with the same size (rbx), tags each with the same 32-bit scrambled corr
+- `0x180137c3f` (5542B, 0 callers) — **bdll_obf_pipeline_with_validator_front**
+  - 5.5 KB obfuscated sibling of 0x180135891: same descrambled-pointer/scrambled-magic shape, but the body is gated by a validator call before entering th
+- `0x18013a602` (541B, 0 callers) — **inline-obf leaf with 2 indirect calls**
+  - Each is an inline-obfuscated mid-sized routine (~130 insns, 541B) that mixes a 64-bit input argument through the 0x94d049bb constant, derives a shift 
+- `0x18013d760` (97B, 0 callers) — **XMM-save thunk around single indirect call (context table dispatch)**
+  - Each thunk establishes a C++-style stack frame (8 GPR pushes + XMM6 save + 0x48-byte home area), loads one XOR-encoded parameter (slot-pair at ctx+0x1
+- `0x180161a10` (2364B, 0 callers) — **Inline-obf hash-resolved API orchestrator (L, 22 indirect, 20 lea)**
+  - Medium-large hash-resolved API orchestrator that assembles argument blocks on the stack (20 `lea` instructions = many pointer-into-locals addresses) a
+- `0x18017cb02` (16819B, 0 callers) — **bdll_obf_toplevel_request_orchestrator_large**
+  - Largest obfuscated top-level request/pipeline handler in bdll (16.8 KB, 3307 insns). Prologue derives a per-call seed from rcx via the canonical EAC m
+- `0x180197ab6` (2249B, 0 callers) — **Inline-obf hashed-vtable dispatcher (24-slot)**
+  - 2249-byte routine whose first act is to materialise three large 64-bit keys (0xe874dc8897b2ab23 at +0x16, 0x6c26ae14814e8fc3 at +0x20, 0x94d049bb13311
+- `0x1801abb68` (1309B, 0 callers) — **inline-obf orchestrator (5 direct + 6 indirect calls)**
+  - Mid-sized inline-obf multi-step routines: run many rounds of the mixer on 2-3 inputs (builder state + request), do 5 direct calls to sibling helpers, 
+- `0x1801bfc50` (192B, 0 callers) — **XOR-cookie-authenticated callback thunk (2 direct calls)**
+  - Thunks that unseal an XOR-protected cookie or capability stored at ctx+0x920 (XOR constant 0x2e4bef43d1101fb7 or sibling), decompose it into (index AN
+- `0x1801f2ce9` (59B, 0 callers) — **0x58-byte object constructor (zero-init + allocator call)**
+  - Thin wrapper that allocates a fixed-size structure (0x58 bytes), zero-initialises it with five xmm0 stores plus a final qword store, and returns the p
+- `0x18021569e` (2130B, 0 callers) — **inline-obf 8-reg-save dispatcher (no direct calls, 14 indirect)**
+  - Each function pushes all 8 non-volatile regs, allocates a large frame (0xe8..0xf8), runs the inline-obf mixer on the first argument to derive a select
+- `0x180219721` (2983B, 0 callers) — **Large inline-obf fan-out dispatcher (~30 hashed callbacks, tail-jmp)**
+  - 2983-byte, 590-instruction routine that first unmasks 15-20 hashed callback pointers via the shared 0x94d049bb133111eb mixer (movabs x86), stashes the
+- `0x18021e49c` (5138B, 0 callers) — **Inline-obf hash-resolved API orchestrator (XL, ~40 indirect calls)**
+  - Each function is a large inline-obfuscated import stub that resolves and invokes ~30-40 API pointers in sequence via the recurring Murmur-style finali
+- `0x18022d2d0` (37B, 0 callers) — **x86 single-instruction emulator stubs for cmpxchg16b / string-op / port-IO famil**
+  - Clusters 381-396 are sixteen tiny wrappers that each execute exactly one x86 instruction — cmpxchg16b, LOCK cmpxchg16b, insb/insw/insd, outsb/outsw/ou
+- `0x18022ddc0` (8B, 0 callers) — **cld + indirect-call + jmp rax ABI-safety trampoline**
+  - Cluster 397: 8-byte three-insn thunk that clears DF (as required by the Windows x64 ABI before calling foreign code), invokes a resolver/dispatcher (0
+- `0x18022de30` (250B, 0 callers) — **full-GPR + XMM CPU-context snapshot builder**
+  - Cluster 398: reserves a 0xB8-byte frame, then writes every integer register (rax, rcx, rdx, rbp, r8, r9, r10, r11, rsi, rdi, rbx) and multiple XMM reg
+- `0x180239437` (26B, 0 callers) — **MSVC shared epilogue tail (restore RBX/RBP/RDI, pop NV, ret)**
+  - Pure epilogue-only function recovered by the extractor as a separate entity because another function jumps directly to it as a shared tail. Restores s
+- `0x18023c082` (36B, 0 callers) — **MSVC shared epilogue tail (4-mov + 3-pop + ret)**
+  - Shared MSVC epilogue referenced via `jmp` from multiple hot-path returns inside the compressor engine; restores four nonvolatile GPRs from spill slots
+- `0x18023f0b3` (330B, 0 callers) — **xxHash64 scalar single-shot digest (short-input path)**
+  - Standalone function containing the complete xxHash64 32-byte-per-iteration round schedule using all five primes. Already CONFIRMED in prior pass; re-s
+- `0x18023f2e0` (343B, 0 callers) — **xxHash64 four-lane 32-byte stripe round (bulk-block path)**
+  - 343-byte / 84-insn routine that loads PRIME64_1 and PRIME64_2 up-front, calls memcpy(0x180291f30) to copy a 32-byte stripe into a local buffer, then p
+- `0x18023f49b` (170B, 0 callers) — **xxHash64 avalanche/finalization (mergeAccumulator + tail-merge)**
+  - 170-byte routine with no outbound calls that materializes PRIME1, PRIME3, PRIME4 via movabs, then runs imul x11 / rol x8 / xor x4 — the exact shape of
+- `0x18023fbd2` (167B, 0 callers) — **AVX-VPMULLQ SIMD |a*c - b*d| accumulator (cross-product L1)**
+  - Hot inner loop streaming 16-byte strides through two input vectors. Each iteration does pmovzxdq to load 32->64-bit, vpmullq xmm,xmm6 and vpmullq xmm,
+- `0x180241663` (15B, 0 callers) — **MSVC shared epilogue tail (add+6 pop+ret)**
+  - Another shared return-path tail folded out of large functions. Deallocates 0x18 of locals, pops six nonvolatile registers, returns. Three sibling copi
+- `0x180390a33` (72B, 0 callers) — **VMP continuation-pop tail trampoline (3-case)**
+  - Each of the 531 functions is a tiny 72-byte VMP-generated tail trampoline that advances a continuation-list stored in the VM context pointed to by r12
+- `0x18039221f` (123B, 0 callers) — **VMP handler shell wrapping an inline-obf work fn + 3-case tag exit**
+  - Each function is a VMP-generated handler shell that (a) re-anchors rsp from r12 (`mov rsp, r12`), (b) calls the common VMP register-restore epilogue a
+
+---
+
+## adll — 24 confirmed labels
+
+- `0x18000b510` (327B, 2 callers) — **inline-obf indirect-dispatch leaf (push/pop frame)**
+  - Each member saves 8 GPRs, deobfuscates its RCX/RDX with the standard inline-obf chain, then pop-restores and routes through 1-2 indirect calls. These 
+- `0x18001ead4` (975B, 0 callers) — **LoadLibraryW module-loader wrapper variant-B (smaller)**
+  - A smaller (208 insn) sibling of Cluster #3: 19 functions that resolve a single encoded module name and call LoadLibraryW once, with lighter post-proce
+- `0x18002046b` (993B, 0 callers) — **LoadLibraryW dynamic-import wrapper**
+  - Each member deobfuscates a wide-string DLL name (standard imul*K / shr / xor chain against the 0x94d049bb133111eb seed), invokes KERNEL32!LoadLibraryW
+- `0x180022c8e` (2536B, 0 callers) — **inline-obf hash-dispatched helper (mid-size, no IAT)**
+  - Each of the 28 functions is a mid-sized obfuscated worker that takes an encrypted pointer/handle in RDX, decrypts it via the universal SEED chain (mov
+- `0x1800403d0` (1035B, 0 callers) — **LoadLibraryW module-loader wrapper (inline-obf)**
+  - 24 variants of an obfuscated dynamic-library loader stub. Each takes an encrypted DWORD/pointer, decodes it via SEED, synthesizes a wide module-name s
+- `0x1800449a4` (1461B, 0 callers) — **inline-obf indirect-fan-out helper (callback batch invoker)**
+  - 19 medium functions (~300 insn) with 0 direct calls and 15 indirect calls — they dereference a decrypted table pointer (SEED-decoded input), then issu
+- `0x1800515c3` (2873B, 0 callers) — **pure inline-obf computation / table initializer (zero calls)**
+  - 14 leaf functions with 0 direct AND 0 indirect calls, 200-700 instructions dominated by mov/xor/imul/sub/shl/shr. They are pure MBA transforms that co
+- `0x180074b3a` (4704B, 0 callers) — **tail-call policy/handler dispatcher (jmp-terminal)**
+  - 14 very-large (~940 insn, ~4.7 kB) obfuscated orchestrators that end in `jmp` rather than `ret` — they are terminal dispatchers that tail-call into a 
+- `0x18007e860` (63331B, 1 callers) — **ErrRpt (error-report) registry state-machine init**
+  - The representative is the EAC-EOS 'last-init' error-reporting orchestrator. It stamps `GetSystemTimeAsFileTime` into `ErrRpt_LastInitTime`, writes the
+- `0x18008f1b6` (30718B, 0 callers) — **launcher-preinit-orchestrator-arm64-win10-22H2**
+  - Huge VMP-wrapped launcher pre-flight: loads kernel32/user32/gdi32 via LoadLibraryW, sets temp-path env var, detects ARM64 CPU (writes 'ARM64 CPU is no
+- `0x180097740` (17454B, 0 callers) — **eac-service-controller-sc-manager-driver**
+  - Service-manager driver: OpenSCManagerW, OpenServiceW, QueryServiceConfigW/QueryServiceStatus, StartServiceW, WaitForSingleObject, GetExitCodeProcess; 
+- `0x18009bb6e` (20495B, 0 callers) — **service-ipc-bridge-filemap-event**
+  - IPC bridge to the EAC service: OpenFileMappingW/MapViewOfFile for shared command buffer, OpenEventW/SetEvent/WaitForSingleObject for handshake, CloseH
+- `0x1800a6a9b` (138B, 0 callers) — **vmp-leaf-handler-small-mba-128B**
+  - Small VMP virtual-machine opcode handler leaf (~34 insns, 138 B): mixed-boolean-arithmetic sequence composed of imul/movabs/shr/xor over 2 scratch reg
+- `0x1800a6f3a` (133B, 0 callers) — **vmp-leaf-handler-small-mba-133B**
+  - Near-sibling of #164: 33-instruction VMP handler with the same shape (movabs/imul/xor/shr), different handler-local keys (0x1b7368560f0be966, 0xac02f1
+- `0x1800a73ce` (137B, 0 callers) — **vmp-leaf-handler-mba-137B-pop3**
+  - Variant VMP handler with 3-push/3-pop register save pattern, 36 insns; same MBA-style body (imul/movabs/xor) with distinct keys 0x77829e127fa85af3/0xc
+- `0x1800ab6f8` (1675B, 0 callers) — **adll_tagged_value_equals_obfuscated**
+  - Tagged/variant equality operator inside the EAC VM-obfuscation shell. After the canonical key-derivation prelude from rdx, reads the type tag from [rc
+- `0x1800ade19` (1840B, 0 callers) — **inline-obf medium orchestrator (jmp tail-call)**
+  - Medium-size inline-obf dispatch nodes: each deobfuscates several arguments with the 0x94d049bb133111eb seed, performs a sequence of `cmp/jne` state ch
+- `0x1800b14e0` (383B, 0 callers) — **inline-obf pointer-arithmetic leaf (indirect-dispatch)**
+  - Each function in the cluster is a short VMP/inline-obf wrapper that deobfuscates its RCX/RDX arguments with the 0x94d049bb133111eb multiplicative seed
+- `0x1800c4b00` (2813B, 0 callers) — **adll_build_http_request_obfuscated**
+  - VM-obfuscated builder for an outbound HTTP request descriptor. Derives a per-call mixing key from argument r8 using the EAC canonical hash (movabs 0x9
+- `0x1800c8fa0` (663B, 0 callers) — **SSE unrolled 16-byte block mover/copier**
+  - 164 instructions dominated by 30 movdqu + 8 movdqa with 18 ret paths and zero calls; copies/initializes 16-byte aligned blocks via SIMD, likely an inl
+- `0x1800cca80` (1991B, 1 callers) — **adll_dispatch_message_variant_A**
+  - Range-checking message/block parser dispatched by variant index in ecx. Bounds-checks the discriminant (cmp ecx,1; jg fallthrough), loads a callback p
+- `0x1800da1c0` (1746B, 1 callers) — **adll_dispatch_message_variant_B**
+  - Sibling of 0x1800cca80 - same jump-table parser for a second message family. Reads a callback pointer from a different .data table (lea rdx,[rip+0x20f
+- `0x1800e2300` (4567B, 3 callers) — **identity-key parser / prefix classifier**
+  - 4567 B, 1101 ins, 16 direct calls, references string 'A: identity'; initial code computes rdx-rcx and compares with 3, i.e. inspects a 3-byte prefix/h
+- `0x1800e5b00` (1240B, 1 callers) — **adll_reader_decode_varint_stream**
+  - Streaming bitstream / varint decoder on a reader context in rcx. Loads pos ([rcx+0x18]->r15), end ([rcx+0x20]->r8), limit ([rcx+0x10]->r12), base ([rc
+
+---
+
+## svc — 13 confirmed labels
+
+- `0x407750` (6B, 1 callers) — **MFC/ATL CStringT append-and-grow helper (int32 overflow-checked size math)**
+  - Each member is an MSVC-style string/buffer grow helper for CStringT or CAtlArray. The signature is `push rbp; mov; push rbx/rdi/rsi; sub esp,0x10; mov
+- `0x40a070` (6B, 3 callers) — **MFC/ATL CStringT release/copy-on-write helper (refcount decrement + alloc+copy)**
+  - Each member reads `[rcx+0x14]` (ref count/length), compares against 0x10/0x1000 size thresholds, loads the backing buffer `[rcx]`, decrements a shared
+- `0x413f20` (6B, 1 callers) — **MSVC _SEH3 __try/__except frame (ScopeTable + fs:[0]) wrapping small-object init**
+  - Each function installs an MSVC _SEH3 structured-exception frame (ScopeTable pointer at [ebp-0x14], chains the fs:[0] handler), zero-initializes a smal
+- `0x421b20` (6B, 2 callers) — **mid-level orchestrator (direct+indirect dispatch mix)**
+  - ~566 B, 178 insn, 7 direct + 12 indirect calls — mid-tier worker that fans into 7 named leafs (incl. 0x44c6f4=hot utility, 0x44d132=hot leaf, 0x44ccb7
+- `0x43a9a0` (3B, 1 callers) — **curl_easy_phase_timeout_formatter_x86**
+  - libcurl phase-timeout error formatter / dispatcher on a Curl_easy handle. Validates [esi+0x1108] == 0xC0DEDBAD (libcurl's easy-handle magic); on misma
+- `0x440da0` (240B, 4 callers) — **Record deep-equality comparator -- 8 field compares dispatched to common sub-com**
+  - Each cluster member compares two identically-laid-out structures slot-by-slot: a 4+4-byte header plus a 3-byte tag followed by up to eight sub-objects
+- `0x44dd6e` (152B, 16 callers) — **SEH/__EH_prolog-wrapped CRT helper (push exc-size, mov eax,funclet, call 0x46a73**
+  - Each function in this cluster is an MSVC CRT-style routine wrapped in structured exception handling. The prologue is the diagnostic three-tuple `push 
+- `0x455ed9` (3571B, 0 callers) — **libcurl_curl_http_request_header_builder_x86**
+  - libcurl's `Curl_http()` — assembles the outbound HTTP request: detects multipart/form-data vs chunked transfer encoding, builds Host/Accept/Cookie/Ran
+- `0x46df86` (165B, 2 callers) — **SEH-wrapped object constructor (__EH_prolog + heap alloc + init)**
+  - Same `push imm; mov eax,funclet_rva; call 0x46a7a4` SEH-prolog as cluster #1 but using the alternate EH prolog (0x46a7a4). After the prolog the body c
+- `0x484356` (5066B, 0 callers) — **mode_dispatched_unrolled_byte_lex_compare_leaf_x86**
+  - Leaf (no CALL) byte-comparison routine dispatched by a 6-way mode selector. On entry it consumes `eax` as a mode code and uses MSVC's `sub eax, N / je
+- `0x48e551` (7248B, 0 callers) — **msvc_dtoa_bignum_float_formatter_x86**
+  - Big-number double-to-decimal string formatter. Converts an IEEE-754 double into a decimal ASCII string using multi-precision base-10^9 arithmetic (cla
+- `0x4aa768` (3656B, 0 callers) — **msvc_dtoa_bignum_shift_normalize_helper_x86**
+  - Sister bignum helper used alongside 0x48e551 for IEEE double ↔ decimal conversion. Performs multi-precision left-shift / normalization on the same 0x1
+- `0x4ae6e1` (5897B, 2 callers) — **msvc_fp_mxcsr_to_ntstatus_translator_x86**
+  - CRT floating-point exception translator (SSE/MXCSR → NTSTATUS). Given an incoming exception code (0xC00002B4 STATUS_FLOAT_MULTIPLE_FAULTS / 0xC00002B5
+
+---
+
