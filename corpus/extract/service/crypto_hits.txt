@@ -1,0 +1,8 @@
+SHA256  ansi=6  wide=0  first_ansi=1035654  first_wide=-
+SHA384  ansi=6  wide=0  first_ansi=1031075  first_wide=-
+SHA1  ansi=2  wide=0  first_ansi=799017  first_wide=-
+MD5  ansi=3  wide=0  first_ansi=798264  first_wide=-
+ECDSA  ansi=1  wide=0  first_ansi=797613  first_wide=-
+ECDH  ansi=2  wide=0  first_ansi=795625  first_wide=-
+HMAC  ansi=1  wide=0  first_ansi=797581  first_wide=-
+NCryptOpenStorageProvider  ansi=1  wide=0  first_ansi=837148  first_wide=-

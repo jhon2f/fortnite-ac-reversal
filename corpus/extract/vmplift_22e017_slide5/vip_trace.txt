@@ -1,0 +1,23 @@
+; vip trace
+; seed=none
+; steps=4
+
+VOP_0:
+  handler  0x1400caec7
+  next     0x1400c8d3a
+  ; xfer
+
+VOP_1:
+  handler  0x1400c8d3a
+  next     0x1400ca167
+  ; xfer
+
+VOP_2:
+  handler  0x1400ca167
+  next     0x1400cb108
+  ; stall_recover
+
+VOP_3:
+  handler  0x1400cb108
+  ; ret
+

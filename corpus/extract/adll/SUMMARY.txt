@@ -1,0 +1,28 @@
+=== EAC EXTRACTION SUMMARY ===
+File: EasyAntiCheat.packed (1).dll
+Size: 36,403,128 bytes
+SHA256: 28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7
+MD5: cadfe3b7b118cee81fda2866dd2ff487
+Machine: IMAGE_FILE_MACHINE_AMD64
+TimeDateStamp: 1794922814 (0x6afc593e)
+ImageBase: 0x180000000
+SizeOfImage: 0x22fd000
+EntryPoint RVA: 0x545aa
+PDB: [{'type': 2, 'sizeofdata': 112, 'CvSignature': 'RSDS', 'Signature_Data1': '0x0', 'Signature_Data2': '0x0', 'Signature_Data3': '0x0', 'Signature_Data4': '0x0', 'Age': '0x1', 'PdbFileName': ''}]
+Exports: 5  Internal DLL name: a.dll
+Imports: 31 funcs across 2 DLLs
+Delay imports: 0 DLLs
+Sections: 7
+Functions (.pdata): 689  total bytes 905,057
+ANSI strings (>=6): 62156
+WIDE strings (>=6): 89
+RSA SPKI OID sites: 8
+ecPublicKey OID sites: 0
+secp256r1 OID sites: 0
+secp384r1 OID sites: 0
+secp521r1 OID sites: 0
+x509 cert candidates: 6
+PEM blocks: 0
+Embedded PE sigs: 1
+GUIDs: 0
+VM section candidates: 1

@@ -1,0 +1,2 @@
+CRC-32C poly      0x82F63B78
+  count=1  first10=['0xaf700']

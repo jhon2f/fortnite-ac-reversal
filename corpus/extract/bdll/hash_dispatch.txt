@@ -1,0 +1,18 @@
+splitmix64  0x9E3779B185EBCA87 (golden ratio seed; also xxHash64 PRIME64_1)
+  count=4  first10=['0x23e4f4', '0x23e6f6', '0x23e8e2', '0x23e985']
+splitmix64  0x94D049BB133111EB (real splitmix64 mult2)
+  count=1973  first10=['0x413', '0x502', '0x5f2', '0x66f', '0x6d8', '0x754', '0x8c4', '0x9ee', '0xc24', '0xd5d']
+xxHash64 PRIME64_2 0xC2B2AE3D27D4EB4F
+  count=5  first10=['0x23e4d2', '0x23e663', '0x23e6e7', '0x23e880', '0x23e97b']
+xxHash64 PRIME64_3 0x165667B19E3779F9
+  count=1  first10=['0x23e9dc']
+xxHash64 PRIME64_4 0x85EBCA77C2B2AE63
+  count=2  first10=['0x23e5e4', '0x23e90c']
+xxHash64 PRIME64_5 0x27D4EB2F165667C5
+  count=3  first10=['0x23e5ff', '0x23e947', '0x23ea0d']
+FNV1a-64 offset   0xCBF29CE484222325
+  count=1  first10=['0x118d222']
+FNV1a-64 prime    0x100000001B3
+  count=1  first10=['0x824fb0']
+CRC-32C poly      0x82F63B78
+  count=1  first10=['0x2e7a90']

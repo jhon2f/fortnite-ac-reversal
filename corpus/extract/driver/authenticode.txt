@@ -1,0 +1,172 @@
+# IMAGE_DIRECTORY_ENTRY_SECURITY  VA=0x2c03400  Size=0x52a0
+WIN_CERTIFICATE Length=0x52a0  Revision=0x200  Type=0x2 (2=PKCS7_SIGNED_DATA, 0x200=TS_STACK_SIGNED)
+PKCS#7 blob size: 21144
+Saved raw PKCS#7 to authenticode.p7s
+  DigiCert Inc1
+  www.digicert.com1!0
+  DigiCert Trusted Root G40
+  210429000000Z
+  360428235959Z0i1
+  DigiCert, Inc.1A0?
+  8DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA10
+  [K]taM?
+  SA|X=G
+  http://ocsp.digicert.com0A
+  5http://cacerts.digicert.com/DigiCertTrustedRootG4.crt0C
+  2http://crl3.digicert.com/DigiCertTrustedRootG4.crl0
+  jj@0HK4
+  DigiCert, Inc.1A0?
+  8DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA10
+  260202000000Z
+  290201235959Z0
+  Maryland1
+  Private Organization1
+  D037527631
+  North Carolina1
+  Epic Games Inc.1
+  Epic Games Inc.0
+  http://www.digicert.com/CPS0
+  Mhttp://crl3.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0S
+  Mhttp://crl4.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0
+  http://ocsp.digicert.com0\
+  Phttp://cacerts.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crt0
+  &5l7V9v!
+  @4Jqp4
+  DigiCert, Inc.1A0?
+  8DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1
+  1T<@YD
+  8+ tom
+  20261117054402Z
+  DigiCert, Inc.1A0?
+  8DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA10
+  260805000000Z
+  371104235959Z0c1
+  DigiCert, Inc.1;09
+  2DigiCert SHA256 RSA4096 Timestamp Responder 2026 10
+  @!z\0%=
+  http://ocsp.digicert.com0]
+  Qhttp://cacerts.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crt0_
+  Nhttp://crl3.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crl0 
+  kxXgMt
+  DigiCert Inc1
+  www.digicert.com1!0
+  DigiCert Trusted Root G40
+  250507000000Z
+  380114235959Z0i1
+  DigiCert, Inc.1A0?
+  8DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA10
+  http://ocsp.digicert.com0A
+  5http://cacerts.digicert.com/DigiCertTrustedRootG4.crt0C
+  2http://crl3.digicert.com/DigiCertTrustedRootG4.crl0 
+  :U|r*C
+  DigiCert Inc1
+  www.digicert.com1$0"
+  DigiCert Assured ID Root CA0
+  220801000000Z
+  311109235959Z0b1
+  DigiCert Inc1
+  www.digicert.com1!0
+  DigiCert Trusted Root G40
+  ]J<0"0i3
+  v=Y]Bv
+  http://ocsp.digicert.com0C
+  7http://cacerts.digicert.com/DigiCertAssuredIDRootCA.crt0E
+  4http://crl3.digicert.com/DigiCertAssuredIDRootCA.crl0
+  ~qj#k"
+  DigiCert, Inc.1A0?
+  8DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1
+  261117054402Z0+
+  /1(0&0$0"
+  Washington1
+  Redmond1
+  Microsoft Corporation1806
+  /Microsoft Windows Third Party Component CA 20140
+  260513181734Z
+  270511181734Z0
+  Washington1
+  Redmond1
+  Microsoft Corporation1;09
+  2Microsoft Windows Hardware Compatibility Publisher0
+  o=Am~QI4
+  I0G1-0+
+  $Microsoft Ireland Operations Limited1
+  232147+5081130
+  chttp://www.microsoft.com/pkiops/crl/Microsoft%20Windows%20Third%20Party%20Component%20CA%202014.crl0
+  ehttp://www.microsoft.com/pkiops/certs/Microsoft%20Windows%20Third%20Party%20Component%20CA%202014.crt0
+  Washington1
+  Redmond1
+  Microsoft Corporation1200
+  )Microsoft Root Certificate Authority 20100
+  141015203127Z
+  291015204127Z0
+  Washington1
+  Redmond1
+  Microsoft Corporation1806
+  /Microsoft Windows Third Party Component CA 20140
+  =)x(0t
+  3http://www.microsoft.com/pkiops/Docs/Repository.htm0
+  Ehttp://crl.microsoft.com/pki/crl/products/MicRooCerAut_2010-06-23.crl0Z
+  >http://www.microsoft.com/pki/certs/MicRooCerAut_2010-06-23.crt0
+  iE'?s#2
+  UYd`3>.
+  Washington1
+  Redmond1
+  Microsoft Corporation1806
+  /Microsoft Windows Third Party Component CA 2014
+  (https://www.microsoft.com/en-us/windows 0
+  .qTay_y:a
+  20261117055417.143Z0
+  Washington1
+  Redmond1
+  Microsoft Corporation1-0+
+  $Microsoft Ireland Operations Limited1'0%
+  nShield TSS ESN:591A-05E0-D9471%0#
+  Microsoft Time-Stamp Service
+  Washington1
+  Redmond1
+  Microsoft Corporation1&0$
+  Microsoft Time-Stamp PCA 20100
+  261015183747Z
+  280111183747Z0
+  Washington1
+  Redmond1
+  Microsoft Corporation1-0+
+  $Microsoft Ireland Operations Limited1'0%
+  nShield TSS ESN:591A-05E0-D9471%0#
+  Microsoft Time-Stamp Service0
+  Nhttp://www.microsoft.com/pkiops/crl/Microsoft%20Time-Stamp%20PCA%202010(1).crl0l
+  Phttp://www.microsoft.com/pkiops/certs/Microsoft%20Time-Stamp%20PCA%202010(1).crt0
+  Washington1
+  Redmond1
+  Microsoft Corporation1200
+  )Microsoft Root Certificate Authority 20100
+  210930182225Z
+  300930183225Z0|1
+  Washington1
+  Redmond1
+  Microsoft Corporation1&0$
+  Microsoft Time-Stamp PCA 20100
+  3http://www.microsoft.com/pkiops/Docs/Repository.htm0
+  Ehttp://crl.microsoft.com/pki/crl/products/MicRooCerAut_2010-06-23.crl0Z
+  >http://www.microsoft.com/pki/certs/MicRooCerAut_2010-06-23.crt0
+  as.,k{n?,
+  Washington1
+  Redmond1
+  Microsoft Corporation1-0+
+  $Microsoft Ireland Operations Limited1'0%
+  nShield TSS ESN:591A-05E0-D9471%0#
+  Microsoft Time-Stamp Service
+  Washington1
+  Redmond1
+  Microsoft Corporation1&0$
+  Microsoft Time-Stamp PCA 20100
+  20261116190856Z
+  20261117190856Z0w0=
+  Washington1
+  Redmond1
+  Microsoft Corporation1&0$
+  Microsoft Time-Stamp PCA 2010
+  Washington1
+  Redmond1
+  Microsoft Corporation1&0$
+  Microsoft Time-Stamp PCA 2010

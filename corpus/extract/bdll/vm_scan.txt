@@ -1,0 +1,4 @@
+# High-entropy large section candidates (possible VM bytecode or encrypted payload):
+
+# VM-entry call sites (CALLs from .text into high-entropy exec regions):
+  total vm-entry call/jmp sites: 0

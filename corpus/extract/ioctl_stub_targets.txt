@@ -1,0 +1,79 @@
+
+0x22E007 RVA 0xC79C0
+  slide +0: adc eax, 0x24d7cb | sub r10, rax | mov rcx, r11 | mov r8, rsi
+  slide +1: retf  | xlatb  | and al, 0 | sub r10, rax
+  slide +2: xlatb  | and al, 0 | sub r10, rax | mov rcx, r11
+  slide +3: and al, 0 | sub r10, rax | mov rcx, r11 | mov r8, rsi
+  slide +4: add byte ptr [rcx + 0x29], cl | ret 0x894c
+  slide +5: sub r10, rax | mov rcx, r11 | mov r8, rsi | mov r14, r11
+
+0x22E017 RVA 0xCAEC2
+  slide +1: xchg edi, eax | jb 0x1400cae7b | imul rax, rdi | mov rdx, qword ptr [rip + 0x24a2d7]
+  slide +2: jb 0x1400cae7b | imul rax, rdi | mov rdx, qword ptr [rip + 0x24a2d7] | sub rdx, rax
+  slide +3: mov ch, 0x48 | imul eax, edi | mov rdx, qword ptr [rip + 0x24a2d7] | sub rdx, rax
+  slide +4: imul rax, rdi | mov rdx, qword ptr [rip + 0x24a2d7] | sub rdx, rax | mov qword ptr [rsp + 0x20], r12
+  slide +5: imul eax, edi | mov rdx, qword ptr [rip + 0x24a2d7] | sub rdx, rax | mov qword ptr [rsp + 0x20], r12
+
+0x22E01B RVA 0xCB391
+  slide +0: fimul dword ptr [rdi - 0x80] | sub eax, 0x8990ca6b | and al, 0x2c | movabs rcx, 0x3e549a0c891d0a9b
+  slide +1: xor r11b, 0x2d | imul ecx, edx, -0x70 | mov dword ptr [rsp + 0x2c], ecx | movabs rcx, 0x3e549a0c891d0a9b
+  slide +2: xor bl, 0x2d | imul ecx, edx, -0x70 | mov dword ptr [rsp + 0x2c], ecx | movabs rcx, 0x3e549a0c891d0a9b
+  slide +3: sub eax, 0x8990ca6b | and al, 0x2c | movabs rcx, 0x3e549a0c891d0a9b | imul rcx, r13
+  slide +4: sub eax, 0x8990ca6b | and al, 0x2c | movabs rcx, 0x3e549a0c891d0a9b | imul rcx, r13
+  slide +5: imul ecx, edx, -0x70 | mov dword ptr [rsp + 0x2c], ecx | movabs rcx, 0x3e549a0c891d0a9b | imul rcx, r13
+
+0x22E01F RVA 0xCB637
+  slide +0: mov al, 0x48 | mov ecx, edi | call rax | test al, al
+  slide +1: mov rcx, rdi | call rax | test al, al | jne 0x1400cb67f
+  slide +2: mov ecx, edi | call rax | test al, al | jne 0x1400cb67f
+  slide +3: stc  | call rax | test al, al | jne 0x1400cb67f
+  slide +4: call rax | test al, al | jne 0x1400cb67f | jmp 0x1400cb6e9
+  slide +5: rol byte ptr [rax + rax*8 - 0x5c16c18b], 1 | add byte ptr [rax], al | add byte ptr [rax + 0x20458b48], dl | xor rax, rsi
+
+0x22E023 RVA 0xCC32F
+  slide +0: add byte ptr [rax], al | add byte ptr [rcx - 0x75], al | mov ah, 0x24 | sbb byte ptr [rcx], al
+  slide +1: add byte ptr [rax], al | mov esi, dword ptr [r12 + 0x118] | mov rax, qword ptr [r12 + 0x168] | lea r11, [rdx + 0x333d05]
+  slide +2: add byte ptr [rcx - 0x75], al | mov ah, 0x24 | sbb byte ptr [rcx], al | add byte ptr [rax], al
+  slide +3: mov esi, dword ptr [r12 + 0x118] | mov rax, qword ptr [r12 + 0x168] | lea r11, [rdx + 0x333d05] | mov edi, dword ptr [r12 + 0xe8]
+  slide +4: mov esi, dword ptr [rsp + 0x118] | mov rax, qword ptr [r12 + 0x168] | lea r11, [rdx + 0x333d05] | mov edi, dword ptr [r12 + 0xe8]
+  slide +5: mov ah, 0x24 | sbb byte ptr [rcx], al | add byte ptr [rax], al | mov rax, qword ptr [r12 + 0x168]
+
+0x22E053 RVA 0xCD4FA
+  slide +0: mov cl, 0x49 | imul eax, ebp | movabs r14, 0xb096201b4eab5fab | xor r14, rdi
+  slide +1: imul rax, r13 | movabs r14, 0xb096201b4eab5fab | xor r14, rdi | xor r14, rax
+  slide +2: imul eax, ebp | movabs r14, 0xb096201b4eab5fab | xor r14, rdi | xor r14, rax
+  slide +3: scasd eax, dword ptr [rdi]
+  slide +5: movabs r14, 0xb096201b4eab5fab | xor r14, rdi | xor r14, rax | mov r9, rcx
+
+0x22E05B RVA 0xCD89E
+  slide +0: shl dword ptr [rcx + 0xe], 0xff | xchg byte ptr [rdi - 0x6c], ch | imul rax, r15 | movabs r8, 0xad64d0efeac4225
+  slide +3: inc dword ptr [rsi + 0x4942946f] | imul eax, edi | movabs r8, 0xad64d0efeac4225 | xor r8, rax
+  slide +4: xchg byte ptr [rdi - 0x6c], ch | imul rax, r15 | movabs r8, 0xad64d0efeac4225 | xor r8, rax
+  slide +5: outsd dx, dword ptr [rsi] | xchg esp, eax | imul rax, r15 | movabs r8, 0xad64d0efeac4225
+
+0x22E063 RVA 0xCDD2E
+  slide +1: push rsi | adc byte ptr [rcx], bl | push rax
+  slide +2: adc byte ptr [rcx], bl | push rax
+  slide +3: sbb dword ptr [rax + 0x27], edx
+  slide +4: push rax
+
+0x22E067 RVA 0xCE12D
+  slide +0: xor eax, dword ptr [rsp + 0x140] | mov rcx, r13 | mov r13, qword ptr [rsp + 0xe8] | call rax
+  slide +1: test byte ptr [rax + rax*2], ah | add dword ptr [rax], eax | add byte ptr [rcx + rcx*4 - 0x17], cl | mov r13, qword ptr [rsp + 0xe8]
+  slide +2: and al, 0x40 | add dword ptr [rax], eax | add byte ptr [rcx + rcx*4 - 0x17], cl | mov r13, qword ptr [rsp + 0xe8]
+  slide +3: add dword ptr [rax], eax | add byte ptr [rcx + rcx*4 - 0x17], cl | mov r13, qword ptr [rsp + 0xe8] | call rax
+  slide +4: add dword ptr [rax], eax | add byte ptr [rcx + rcx*4 - 0x17], cl | mov r13, qword ptr [rsp + 0xe8] | call rax
+  slide +5: add byte ptr [rax], al | mov rcx, r13 | mov r13, qword ptr [rsp + 0xe8] | call rax
+
+0x22E06B RVA 0xCE405
+  slide +0: xor dword ptr [rbp - 0x1e658721], ecx | or al, 0x49 | imul eax, ebp | mov r9, qword ptr [rip + 0x246ec1]
+  slide +2: fistp qword ptr [rax - 0x66] | loope 0x1400ce418 | imul rax, r13 | mov r9, qword ptr [rip + 0x246ec1]
+  slide +3: js 0x1400ce3a4 | loope 0x1400ce418 | imul rax, r13 | mov r9, qword ptr [rip + 0x246ec1]
+  slide +5: loope 0x1400ce418 | imul rax, r13 | mov r9, qword ptr [rip + 0x246ec1] | sub r9, rax
+
+0x22E04F RVA 0xCD26C
+  slide +0: sahf  | pop rsp
+  slide +1: pop rsp
+  slide +3: mov bl, 0xe2 | js 0x1400cd2bc | imul eax, esp | mov rcx, qword ptr [rip + 0x24ce2b]
+  slide +4: loop 0x1400cd2ea | imul rax, r12 | mov rcx, qword ptr [rip + 0x24ce2b] | neg rax
+  slide +5: js 0x1400cd2bc | imul eax, esp | mov rcx, qword ptr [rip + 0x24ce2b] | neg rax

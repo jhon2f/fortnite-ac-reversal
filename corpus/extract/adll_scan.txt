@@ -1,0 +1,65 @@
+[dbg] jmp rax -> 0x38bdb852f3fa426c r12=0x600000000400 [r12]=0xeb58f0f538ac9a4a [r12+c0]=0x180003dc3 rcx=0xeb58f0f538ac9a4a
+[dbg] jmp rax -> 0x38bdb852f3fa426c r12=0x600000000400 [r12]=0xeb58f0f538ac9a4a [r12+c0]=0x180003dc3 rcx=0xeb58f0f538ac9a4a
+[dbg] jmp rax -> 0x38bdb852f3fa426c r12=0x600000000400 [r12]=0xeb58f0f538ac9a4a [r12+c0]=0x180003dc3 rcx=0xeb58f0f538ac9a4a
+[96m                       _ _  __ _
+__   ___ __ ___  _ __ | (_)/ _| |_
+\ \ / / '_ ` _ \| '_ \| | | |_| __|
+ \ V /| | | | | | |_) | | |  _| |_
+  \_/ |_| |_| |_| .__/|_|_|_|  \__|
+                |_|                
+[0m[90mvmprotect 3.8 / 3.10 handler lifter
+[0m
+[92m[+] [0mLoading file: EasyAntiCheat.packed (1).dll
+[92m[+] [0mRead 0x022B77B8 bytes
+[92m[+] [0mPE parse ok
+
+    Image type:   PE32+
+    Machine:      AMD64
+    Image base:   0x180000000
+    Entry point:  0x1800545aa
+    Sections:     7
+
+[92m[+] [0mSections:
+    #   Name      VA            VSize       RawSize
+    0   .text     0x00001000    0x000E84CA  0x000E8600[0m
+    1   .rdata    0x000EA000    0x00018618  0x00018800[0m
+    2   .data     0x00103000    0x02110EC0  0x020CDA00[0m
+    3   .pdata    0x02214000    0x00002508  0x00002600[0m
+    4   _RDATA    0x02217000    0x000001F4  0x00000200[0m
+    5   .reloc    0x02218000    0x000016C0  0x00001800[0m
+[93m    6             0x0221A000    0x000E3000  0x000E2200  (VMP)[0m
+
+[92m[+] [0mVersion detect: VMProtect 3.x (push+call/chain)  conf=50
+[92m[+] [0mVersion why: ep=other push+call=0 chain=1 mixer=0 merged=0 hins=11 vip+=1 ent=6.87153
+[92m[+] [0mScanning for VM entrypoints (vmenter patterns) ...
+[92m[+] [0mFound 26 vmenter candidate(s):
+
+    #   Address           Score     Notes
+[93m    0   0x18221ce3b       92        export:a  target=0x18221ce3b  *[0m
+    1   0x18221f6ed       92        export:b  target=0x18221f6ed[0m
+    2   0x18222083e       92        export:c  target=0x18222083e[0m
+    3   0x182223386       92        export:e  target=0x182223386[0m
+    4   0x180013b20       67        .text:push_imm[0m
+    5   0x18001be50       67        .text:push_imm[0m
+    6   0x18001bff0       67        .text:push_imm[0m
+    7   0x180004760       66        .text:push_imm[0m
+    8   0x180020960       66        .text:push_imm[0m
+    9   0x1800168a0       65        .text[0m
+    10  0x18221b400       65        :push_imm  target=0x1822645c9[0m
+    11  0x18221d850       65        :push_imm  target=0x1822e9cc9[0m
+    12  0x1822210a0       65        :push_imm  target=0x18227e4e9[0m
+    13  0x182223930       65        :push_imm[0m
+    14  0x180003850       64        .text:push_imm[0m
+    15  0x180008ef0       64        .text:push_imm  target=0x18000a69d[0m
+    16  0x1822237e0       64        :push_imm[0m
+    17  0x18226b490       64        :push_imm  target=0x18226b4e1[0m
+    18  0x182221190       63        [0m
+    19  0x1822d96a0       63        [0m
+    20  0x1800075a0       62        .text[0m
+    21  0x182224cd0       62        [0m
+    22  0x180005e30       60        .text[0m
+    23  0x1822992c0       58        [0m
+    24  0x1822b56c0       58        [0m
+    25  0x1800545aa       56        entry  target=0x18221d3e3[0m
+
+[92m[+] [0mvmenter 0x18221ce3b score 92 export:a

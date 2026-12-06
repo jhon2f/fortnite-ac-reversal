@@ -1,0 +1,3 @@
+TPM2_CC_Create (0x00000153)  count=1  first=@0x000688fa  hex=00000153
+TPM2_CC_Load (0x00000157)  count=3  first=@0x00045c8e  hex=00000157
+TPM2_CC_Certify (0x00000148)  count=1  first=@0x00063a3e  hex=00000148

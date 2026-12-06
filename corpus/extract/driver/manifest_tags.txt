@@ -1,0 +1,57 @@
+# tag clusters found (biggest 5):
+
+--- cluster: 22 tags, @0x31c54c .. 0x31c766
+  @0x0031c54c  Fast  (.rdata)
+  @0x0031c56c  None  (.rdata)
+  @0x0031c5b0  LZNA  (.rdata)
+  @0x0031c5c9  iden  (.rdata)
+  @0x0031c5d8  Very  (.rdata)
+  @0x0031c5e8  Supe  (.rdata)
+  @0x0031c608  Levi  (.rdata)
+  @0x0031c61c  High  (.rdata)
+  @0x0031c630  aggr  (.rdata)
+  @0x0031c650  Opti  (.rdata)
+  @0x0031c660  Hype  (.rdata)
+  @0x0031c670  Opti  (.rdata)
+  @0x0031c680  Hype  (.rdata)
+  @0x0031c690  Opti  (.rdata)
+  @0x0031c6a8  Hype  (.rdata)
+  @0x0031c6b8  Opti  (.rdata)
+  @0x0031c6c8  Hype  (.rdata)
+  @0x0031c6d8  Opti  (.rdata)
+  @0x0031c6e8  mult  (.rdata)
+  @0x0031c714  type  (.rdata)
+  @0x0031c73d  type  (.rdata)
+  @0x0031c766  type  (.rdata)
+
+--- cluster: 11 tags, @0x2e12b0 .. 0x2e1490
+  @0x002e12b0  BBEx  (.rdata)
+  @0x002e12d0  BBUn  (.rdata)
+  @0x002e12f0  Blac  (.rdata)
+  @0x002e1310  BBAl  (.rdata)
+  @0x002e1330  IOCT  (.rdata)
+  @0x002e1370  Firs  (.rdata)
+  @0x002e13d0  List  (.rdata)
+  @0x002e13f0  Live  (.rdata)
+  @0x002e1430  Kern  (.rdata)
+  @0x002e1470  Rele  (.rdata)
+  @0x002e1490  Rele  (.rdata)
+
+--- cluster: 8 tags, @0x2e1550 .. 0x2e1710
+  @0x002e1550  File  (.rdata)
+  @0x002e15d0  kldb  (.rdata)
+  @0x002e15f0  Usin  (.rdata)
+  @0x002e1610  Read  (.rdata)
+  @0x002e1650  wind  (.rdata)
+  @0x002e1670  Rele  (.rdata)
+  @0x002e16b0  QuJi  (.rdata)
+  @0x002e1710  Term  (.rdata)
+
+--- cluster: 3 tags, @0x2d9c68 .. 0x2d9cc8
+  @0x002d9c68  PAGE  (.rdata)
+  @0x002d9c98  PAGE  (.rdata)
+  @0x002d9cc8  PAGE  (.rdata)
+
+--- cluster: 2 tags, @0x2da138 .. 0x2da192
+  @0x002da138  PAGE  (.rdata)
+  @0x002da192  WATA  (.rdata)

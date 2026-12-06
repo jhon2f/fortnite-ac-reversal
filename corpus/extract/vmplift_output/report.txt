@@ -1,0 +1,23 @@
+vmp-lift report
+==============
+binary:      C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys
+image base:  0x140000000
+version:     VMProtect 3.0-3.4 (conf 30)
+version why: ep=other push+call=0 chain=0 mixer=0 merged=0 hins=0 vip+=0 ent=6.41769
+mode:        callgraph
+vmp sections:  
+
+VMENTER candidates (11, top 25):
+  0x14000db50 rva=0xdb50 conf=69 src=.text:push_imm
+  0x140004ef0 rva=0x4ef0 conf=66 src=.text
+  0x140007fd0 rva=0x7fd0 conf=66 src=.text:push_imm
+  0x14000da90 rva=0xda90 conf=66 src=.text:push_imm target=0x14000dae7
+  0x1400171f0 rva=0x171f0 conf=66 src=.text:push_imm
+  0x140016ec0 rva=0x16ec0 conf=65 src=.text:push_imm
+  0x140017cb0 rva=0x17cb0 conf=62 src=.text
+  0x140015860 rva=0x15860 conf=59 src=.text
+  0x14001d050 rva=0x1d050 conf=59 src=.text
+  0x14027c438 rva=0x27c438 conf=58 src=entry
+  0x1400150f0 rva=0x150f0 conf=58 src=.text
+
+Handlers lifted (0 blocks):

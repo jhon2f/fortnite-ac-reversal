@@ -1,0 +1,14 @@
+splitmix64  0xBF58476D1CE4E5B9 (real splitmix64 mult1)
+  count=1  first10=['0x265b95a']
+splitmix64  0x94D049BB133111EB (real splitmix64 mult2)
+  count=1  first10=['0x265b972']
+MurmurHash3 fmix64 0xFF51AFD7ED558CCD (first mult)
+  count=1176  first10=['0x9eb3', '0xa9bb', '0xaa87', '0xaebe', '0xaf31', '0xafdc', '0xdef4', '0xe0b7', '0xe2d3', '0xe664']
+FNV1a-64 offset   0xCBF29CE484222325
+  count=5  first10=['0x1b5c43', '0x1cee3cd', '0x224bc28', '0x23e5f4d', '0x256cfc5']
+FNV1a-64 prime    0x100000001B3
+  count=3  first10=['0xa619', '0x1cee397', '0x2483bda']
+CRC-32C poly      0x82F63B78
+  count=1  first10=['0x303c00']
+CRC-32 reflected  0xEDB88320
+  count=1  first10=['0x2fce90']

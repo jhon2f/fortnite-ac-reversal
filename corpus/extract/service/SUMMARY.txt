@@ -1,0 +1,28 @@
+=== EAC EXTRACTION SUMMARY ===
+File: EasyAntiCheat_EOS.exe
+Size: 1,041,336 bytes
+SHA256: 0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9
+MD5: a49ee812c88fba5bc7753e3b0d9a6bd1
+Machine: IMAGE_FILE_MACHINE_I386
+TimeDateStamp: 1788963648 (0x6aa16b40)
+ImageBase: 0x400000
+SizeOfImage: 0x103000
+EntryPoint RVA: 0x83840
+PDB: [{'type': 2, 'sizeofdata': 52, 'CvSignature': 'RSDS', 'Signature_Data1': '0x709aa6ef', 'Signature_Data2': '0x8010', 'Signature_Data3': '0x1810', 'Signature_Data4': '0x4c', 'Age': '0x1', 'PdbFileName': 'EasyAntiCheat_EOS_Setup.pdb'}]
+Exports: 0  Internal DLL name: None
+Imports: 245 funcs across 9 DLLs
+Delay imports: 0 DLLs
+Sections: 7
+Functions (.pdata): 0  total bytes 0
+ANSI strings (>=6): 2798
+WIDE strings (>=6): 375
+RSA SPKI OID sites: 7
+ecPublicKey OID sites: 0
+secp256r1 OID sites: 0
+secp384r1 OID sites: 0
+secp521r1 OID sites: 0
+x509 cert candidates: 5
+PEM blocks: 2
+Embedded PE sigs: 1
+GUIDs: 4
+VM section candidates: 0

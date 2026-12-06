@@ -1,0 +1,42 @@
+vmp-lift report
+==============
+binary:      EasyAntiCheat_EOS.sys
+image base:  0x140000000
+version:     VMProtect 3.0-3.4 (conf 30)
+version why: ep=other push+call=0 chain=0 mixer=0 merged=0 hins=0 vip+=0 ent=6.41769
+mode:        chain
+vmp sections:   
+
+VMENTER candidates (181, top 25):
+  0x1403be130 rva=0x3be130 conf=70 src=:push+fq
+  0x14000db50 rva=0xdb50 conf=69 src=.text:push_imm
+  0x14038b640 rva=0x38b640 conf=67 src=:push_imm
+  0x14038f260 rva=0x38f260 conf=67 src=
+  0x1403900b0 rva=0x3900b0 conf=67 src=
+  0x140390b80 rva=0x390b80 conf=67 src=
+  0x140391880 rva=0x391880 conf=67 src=
+  0x140391b50 rva=0x391b50 conf=67 src=
+  0x140399600 rva=0x399600 conf=67 src=
+  0x14039ccd0 rva=0x39ccd0 conf=67 src=
+  0x1403a4af0 rva=0x3a4af0 conf=67 src=
+  0x1403ad9a0 rva=0x3ad9a0 conf=67 src=
+  0x1403b36e0 rva=0x3b36e0 conf=67 src=
+  0x1403b53b0 rva=0x3b53b0 conf=67 src=
+  0x1403b54c0 rva=0x3b54c0 conf=67 src=
+  0x1403b7390 rva=0x3b7390 conf=67 src=
+  0x1403be260 rva=0x3be260 conf=67 src=
+  0x1403c0570 rva=0x3c0570 conf=67 src=
+  0x1403c5a70 rva=0x3c5a70 conf=67 src=
+  0x1403c5b10 rva=0x3c5b10 conf=67 src=
+  0x1403c6750 rva=0x3c6750 conf=67 src=
+  0x1403c9840 rva=0x3c9840 conf=67 src=
+  0x1403cc840 rva=0x3cc840 conf=67 src=
+  0x1403d3140 rva=0x3d3140 conf=67 src=
+  0x1403d6600 rva=0x3d6600 conf=67 src=
+  ... 156 more
+
+Handlers lifted (2 blocks):
+  [0] 0x14046e812 insns=7 -> 0x142517718 {tail_jmp}
+  [1] 0x142517718 insns=11 {unknown}
+
+(note: hit handler cap — bump --max-handlers)

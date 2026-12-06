@@ -1,0 +1,124 @@
+
+=== 0x248220 ===
+0x140248220 mov r10, qword ptr [rsp + 0x28]
+0x140248225 mov r11, qword ptr [rsp + 0x30]
+0x14024822a push rbx
+0x14024822b mov rbx, rdx
+0x14024822e push qword ptr [rbx]
+0x140248230 popfq 
+0x140248231 call rcx
+0x140248233 pushfq 
+0x140248234 pop qword ptr [rbx]
+0x140248236 pop rbx
+0x140248237 cld 
+0x140248238 ret 
+
+=== 0x2482a0 ===
+0x1402482a0 sub rsp, 0x218
+0x1402482a7 mov qword ptr [rsp + 0x100], rcx
+0x1402482af mov qword ptr [rsp + 0x108], rdx
+0x1402482b7 movaps xmmword ptr [rsp + 0x110], xmm4
+0x1402482bf movaps xmmword ptr [rsp + 0x120], xmm5
+0x1402482c7 movaps xmmword ptr [rsp + 0x130], xmm6
+0x1402482cf movaps xmmword ptr [rsp + 0x140], xmm7
+0x1402482d7 movaps xmmword ptr [rsp + 0x150], xmm8
+0x1402482e0 movaps xmmword ptr [rsp + 0x160], xmm9
+0x1402482e9 movaps xmmword ptr [rsp + 0x170], xmm10
+0x1402482f2 movaps xmmword ptr [rsp + 0x180], xmm11
+0x1402482fb movaps xmmword ptr [rsp + 0x190], xmm12
+0x140248304 movaps xmmword ptr [rsp + 0x1a0], xmm13
+0x14024830d movaps xmmword ptr [rsp + 0x1b0], xmm14
+0x140248316 movaps xmmword ptr [rsp + 0x1c0], xmm15
+0x14024831f mov qword ptr [rsp + 0x1d0], rbx
+0x140248327 mov qword ptr [rsp + 0x1d8], rbp
+0x14024832f mov qword ptr [rsp + 0x1e0], rsi
+0x140248337 mov qword ptr [rsp + 0x1e8], rdi
+0x14024833f mov qword ptr [rsp + 0x1f0], r12
+0x140248347 mov qword ptr [rsp + 0x1f8], r13
+0x14024834f mov qword ptr [rsp + 0x200], r14
+0x140248357 mov qword ptr [rsp + 0x208], r15
+0x14024835f mov rbx, rcx
+0x140248362 mov rcx, rsp
+0x140248365 mov rdx, qword ptr [rbx + 0x28]
+0x140248369 mov r8, 0x100
+0x140248370 sub rsp, 0x20
+0x140248374 call 0x14027bf40
+0x140248379 add rsp, 0x20
+0x14024837d movups xmm0, xmmword ptr [rbx + 0x90]
+0x140248384 movups xmm1, xmmword ptr [rbx + 0xa0]
+0x14024838b movups xmm2, xmmword ptr [rbx + 0xb0]
+0x140248392 movups xmm3, xmmword ptr [rbx + 0xc0]
+0x140248399 movups xmm4, xmmword ptr [rbx + 0xd0]
+0x1402483a0 movups xmm5, xmmword ptr [rbx + 0xe0]
+0x1402483a7 movups xmm6, xmmword ptr [rbx + 0xf0]
+0x1402483ae movups xmm7, xmmword ptr [rbx + 0x100]
+0x1402483b5 movups xmm8, xmmword ptr [rbx + 0x110]
+0x1402483bd movups xmm9, xmmword ptr [rbx + 0x120]
+0x1402483c5 movups xmm10, xmmword ptr [rbx + 0x130]
+0x1402483cd movups xmm11, xmmword ptr [rbx + 0x140]
+0x1402483d5 movups xmm12, xmmword ptr [rbx + 0x150]
+0x1402483dd movups xmm13, xmmword ptr [rbx + 0x160]
+0x1402483e5 movups xmm14, xmmword ptr [rbx + 0x170]
+0x1402483ed movups xmm15, xmmword ptr [rbx + 0x180]
+0x1402483f5 mov rax, qword ptr [rbx + 8]
+0x1402483f9 mov rcx, qword ptr [rbx + 0x10]
+0x1402483fd mov rdx, qword ptr [rbx + 0x18]
+0x140248401 mov rbp, qword ptr [rbx + 0x30]
+0x140248405 mov rsi, qword ptr [rbx + 0x38]
+0x140248409 mov rdi, qword ptr [rbx + 0x40]
+0x14024840d mov r8, qword ptr [rbx + 0x48]
+0x140248411 mov r9, qword ptr [rbx + 0x50]
+0x140248415 mov r10, qword ptr [rbx + 0x58]
+0x140248419 mov r11, qword ptr [rbx + 0x60]
+0x14024841d mov r12, qword ptr [rbx + 0x68]
+0x140248421 mov r13, qword ptr [rbx + 0x70]
+0x140248425 mov r14, qword ptr [rbx + 0x78]
+0x140248429 mov r15, qword ptr [rbx + 0x80]
+0x140248430 mov rbx, qword ptr [rbx + 0x20]
+0x140248434 call qword ptr [rsp + 0x108]
+0x14024843b mov qword ptr [rsp + 0x108], rbx
+0x140248443 mov rbx, qword ptr [rsp + 0x100]
+0x14024844b movups xmmword ptr [rbx + 0x90], xmm0
+0x140248452 movups xmmword ptr [rbx + 0xa0], xmm1
+0x140248459 movups xmmword ptr [rbx + 0xb0], xmm2
+0x140248460 movups xmmword ptr [rbx + 0xc0], xmm3
+0x140248467 movups xmmword ptr [rbx + 0xd0], xmm4
+0x14024846e movups xmmword ptr [rbx + 0xe0], xmm5
+0x140248475 movups xmmword ptr [rbx + 0xf0], xmm6
+0x14024847c movups xmmword ptr [rbx + 0x100], xmm7
+0x140248483 movups xmmword ptr [rbx + 0x110], xmm8
+0x14024848b movups xmmword ptr [rbx + 0x120], xmm9
+0x140248493 movups xmmword ptr [rbx + 0x130], xmm10
+0x14024849b movups xmmword ptr [rbx + 0x140], xmm11
+0x1402484a3 movups xmmword ptr [rbx + 0x150], xmm12
+0x1402484ab movups xmmword ptr [rbx + 0x160], xmm13
+0x1402484b3 movups xmmword ptr [rbx + 0x170], xmm14
+0x1402484bb movups xmmword ptr [rbx + 0x180], xmm15
+
+=== 0x27be40 ===
+0x14027be40 sub rdx, rcx
+0x14027be43 cmp r8, 8
+0x14027be47 jb 0x14027be6b
+0x14027be49 test cl, 7
+0x14027be4c je 0x14027be62
+0x14027be4e nop 
+0x14027be50 mov al, byte ptr [rcx]
+0x14027be52 cmp al, byte ptr [rcx + rdx]
+0x14027be55 jne 0x14027be83
+0x14027be57 inc rcx
+0x14027be5a dec r8
+0x14027be5d test cl, 7
+0x14027be60 jne 0x14027be50
+0x14027be62 mov r9, r8
+0x14027be65 shr r9, 3
+0x14027be69 jne 0x14027be8a
+0x14027be6b test r8, r8
+0x14027be6e je 0x14027be7f
+0x14027be70 mov al, byte ptr [rcx]
+0x14027be72 cmp al, byte ptr [rcx + rdx]
+0x14027be75 jne 0x14027be83
+0x14027be77 inc rcx
+0x14027be7a dec r8
+0x14027be7d jne 0x14027be70
+0x14027be7f xor rax, rax
+0x14027be82 ret 

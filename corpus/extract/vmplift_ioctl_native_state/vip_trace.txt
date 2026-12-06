@@ -1,0 +1,190 @@
+; vip trace
+; seed=movabs movabs=0x8686ba577ae3b6a8
+; steps=27
+
+VOP_0:
+  handler  0x140433822
+  next     0x141b8236c
+  ; xfer
+
+VOP_1:
+  handler  0x141b8236c
+  vip      0x14044a070 (rax)
+  fetch    0x0  ; enc dword @ vip
+  next     0x14044a070
+  ; xfer
+
+VOP_2:
+  handler  0x14044a070
+  vip      0x14044a070 (rax)
+  fetch    0x0  ; enc dword @ vip
+  next     0x141f675f3
+  ; xfer
+
+VOP_3:
+  handler  0x141f675f3
+  vip      0x14038d51d (rax)
+  fetch    0x0  ; enc dword @ vip
+  next     0x14038d51d
+  ; xfer
+
+VOP_4:
+  handler  0x14038d51d
+  vip      0x14043e891 (rbx)
+  fetch    0x0  ; enc dword @ vip
+  next     0x14043e891
+  ; xfer
+
+VOP_5:
+  handler  0x14043e891
+  vip      0x14043e891 (rbx)
+  fetch    0x0  ; enc dword @ vip
+  next     0x141d53128
+  ; xfer
+
+VOP_6:
+  handler  0x141d53128
+  vip      0x14043e891 (rbx)
+  fetch    0x0  ; enc dword @ vip
+  next     0x14040772c
+  ; xfer
+
+VOP_7:
+  handler  0x14040772c
+  vip      0x14043e891 (rbx)
+  fetch    0x0  ; enc dword @ vip
+  next     0x1414e8928
+  ; xfer
+
+VOP_8:
+  handler  0x1414e8928
+  vip      0x14042058d (rax)
+  fetch    0x0  ; enc dword @ vip
+  next     0x14042058d
+  ; xfer
+
+VOP_9:
+  handler  0x14042058d
+  vip      0x14042058d (rax)
+  fetch    0x0  ; enc dword @ vip
+  next     0x1418a2371
+  ; xfer
+
+VOP_10:
+  handler  0x1418a2371
+  vip      0x1403a06c4 (rcx)
+  fetch    0x0  ; enc dword @ vip
+  next     0x1403a06c4
+  ; xfer
+
+VOP_11:
+  handler  0x1403a06c4
+  vip      0x1403a06c4 (rcx)
+  fetch    0x0  ; enc dword @ vip
+  next     0x141d0e795
+  ; xfer
+
+VOP_12:
+  handler  0x141d0e795
+  vip      0x1403d8a26 (rax)
+  fetch    0x0  ; enc dword @ vip
+  next     0x1403d8a26
+  ; xfer
+
+VOP_13:
+  handler  0x1403d8a26
+  vip      0x1403d8a26 (rax)
+  fetch    0x0  ; enc dword @ vip
+  next     0x140ea3788
+  ; xfer
+
+VOP_14:
+  handler  0x140ea3788
+  vip      0x14039ffcb (rax)
+  fetch    0x0  ; enc dword @ vip
+  next     0x14039ffcb
+  ; xfer
+
+VOP_15:
+  handler  0x14039ffcb
+  vip      0x14039ffcb (rax)
+  fetch    0x0  ; enc dword @ vip
+  next     0x1429de376
+  ; xfer
+
+VOP_16:
+  handler  0x1429de376
+  vip      0x1403bb9af (rax)
+  fetch    0x0  ; enc dword @ vip
+  next     0x1403bb9af
+  ; xfer
+
+VOP_17:
+  handler  0x1403bb9af
+  vip      0x1403bb9af (rax)
+  fetch    0x0  ; enc dword @ vip
+  next     0x140a984f5
+  ; xfer
+
+VOP_18:
+  handler  0x140a984f5
+  vip      0x14038d643 (rax)
+  fetch    0x0  ; enc dword @ vip
+  next     0x14038d643
+  ; xfer
+
+VOP_19:
+  handler  0x14038d643
+  vip      0x1403d18da (rbx)
+  fetch    0x0  ; enc dword @ vip
+  next     0x14038d691
+  ; xfer
+
+VOP_20:
+  handler  0x14038d691
+  vip      0x1403d18da (rbx)
+  fetch    0x0  ; enc dword @ vip
+  next     0x1403d18da
+  ; xfer
+
+VOP_21:
+  handler  0x1403d18da
+  vip      0x1403d18da (rbx)
+  fetch    0x0  ; enc dword @ vip
+  next     0x14021629d
+  ; xfer
+
+VOP_22:
+  handler  0x14021629d
+  vip      0x1403d18da (rbx)
+  fetch    0x0  ; enc dword @ vip
+  next     0x14040cc9a
+  ; xfer
+
+VOP_23:
+  handler  0x14040cc9a
+  vip      0x1403d18da (rbx)
+  fetch    0x0  ; enc dword @ vip
+  next     0x1415a8eec
+  ; xfer
+
+VOP_24:
+  handler  0x1415a8eec
+  vip      0x14047fc5b (rcx)
+  fetch    0x0  ; enc dword @ vip
+  next     0x14047fc5b
+  ; xfer
+
+VOP_25:
+  handler  0x14047fc5b
+  vip      0x14047fc5b (rcx)
+  fetch    0x0  ; enc dword @ vip
+  next     0x140001000
+  ; xfer
+
+VOP_26:
+  handler  0x140001000
+  vip      0x14047fc5b (rcx)
+  fetch    0x0  ; enc dword @ vip
+  ; ret
+

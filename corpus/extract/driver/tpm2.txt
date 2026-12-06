@@ -1,0 +1,9 @@
+TPM2_CC_FirstCreate (0x00000131)  count=1  first=@0x002d2a96  hex=00000131
+TPM2_CC_CreatePrimary (0x00000131)  count=1  first=@0x002d2a96  hex=00000131
+TPM2_CC_Load (0x00000157)  count=3  first=@0x002baf90  hex=00000157
+TPM2_CC_Certify (0x00000148)  count=632  first=@0x0001165f  hex=00000148
+TPM2_CC_CertifyCreation (0x0000014A)  count=2  first=@0x002d1812  hex=0000014a
+TPM2_CC_GetCapability (0x0000017A)  count=2  first=@0x002d076a  hex=0000017a
+TPM2_CC_PCR_Read (0x0000017E)  count=1  first=@0x01a99bb6  hex=0000017e
+TPM2_CC_PCR_Extend (0x00000182)  count=1  first=@0x001df214  hex=00000182
+TPM2_CC_Sign (0x0000015D)  count=1  first=@0x02bd780e  hex=0000015d

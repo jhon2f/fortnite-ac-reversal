@@ -1,0 +1,15 @@
+FILE C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.sys
+ Machine 0x8664 TimeDateStamp 0x6afbe7dd
+ Linker 14 0
+ Entry 0x27c438
+ Debug type 2
+  PDB b'Core.pdb\x00'
+ Debug type 20
+ Rich None
+FILE C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe
+ Machine 0x14c TimeDateStamp 0x6aa16b40
+ Linker 14 0
+ Entry 0x83840
+ Debug type 2
+  PDB b'EasyAntiCheat_EOS_Setup.pdb\x00'
+ Rich None

@@ -1,0 +1,2 @@
+# Embedded PE (MZ+PE signature pair) at any offset: 1
+  @ 0x00000000

@@ -1,0 +1,5 @@
+gzip  1F8B  count=60  first=@0x0000aa6c  last=0x000ada8a
+lzma  5D000000  count=10  first=@0x00034148  last=0x000d7327
+zlib  789C  count=2  first=@0x000d32ef  last=0x000d5adc
+zlib  7801  count=35  first=@0x00002a82  last=0x000b4268
+zlib  78DA  count=2  first=@0x00030b51  last=0x000d2899

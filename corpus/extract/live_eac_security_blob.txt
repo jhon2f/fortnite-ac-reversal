@@ -1,0 +1,131 @@
+﻿=== HKLM\...\EasyAntiCheat_EOS\Security values ===
+ERROR reading Security subkey: Requested registry access is not allowed.
+Attempting raw read via reg.exe...
+reg.exe : ERROR: Access is denied.
+At C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\eac_securi
+ty_blob.ps1:29 char:5
++     & reg.exe query $secKey.Replace('HKLM:','HKLM') 2>&1 | Out-File $ ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: Access is denied.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+
+=== ACL on service via Get-Acl HKLM:\...\EasyAntiCheat_EOS ===
+
+
+PSPath                  : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Easy
+                          AntiCheat_EOS
+PSParentPath            : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services
+PSChildName             : EasyAntiCheat_EOS
+PSDrive                 : HKLM
+PSProvider              : Microsoft.PowerShell.Core\Registry
+CentralAccessPolicyId   : 
+CentralAccessPolicyName : 
+Path                    : Microsoft.PowerShell.Core\Registry::HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Easy
+                          AntiCheat_EOS
+Owner                   : BUILTIN\Administrators
+Group                   : NT AUTHORITY\SYSTEM
+Access                  : {System.Security.AccessControl.RegistryAccessRule, 
+                          System.Security.AccessControl.RegistryAccessRule, 
+                          System.Security.AccessControl.RegistryAccessRule, 
+                          System.Security.AccessControl.RegistryAccessRule...}
+Sddl                    : O:BAG:SYD:AI(A;CIID;KR;;;BU)(A;CIID;KA;;;BA)(A;CIID;KA;;;SY)(A;CIIOID;KA;;;CO)(A;CIID;KR;;;AC
+                          )(A;CIID;KR;;;S-1-15-3-1024-1065365936-1281604716-3511738428-1654721687-432734479-3232135806-
+                          4053264122-3456934681)
+AccessToString          : BUILTIN\Users Allow  ReadKey
+                          BUILTIN\Administrators Allow  FullControl
+                          NT AUTHORITY\SYSTEM Allow  FullControl
+                          CREATOR OWNER Allow  FullControl
+                          APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES Allow  ReadKey
+                          S-1-15-3-1024-1065365936-1281604716-3511738428-1654721687-432734479-3232135806-4053264122-345
+                          6934681 Allow  ReadKey
+AuditToString           : 
+AccessRightType         : System.Security.AccessControl.RegistryRights
+AccessRuleType          : System.Security.AccessControl.RegistryAccessRule
+AuditRuleType           : System.Security.AccessControl.RegistryAuditRule
+AreAccessRulesProtected : False
+AreAuditRulesProtected  : False
+AreAccessRulesCanonical : True
+AreAuditRulesCanonical  : True
+
+
+
+
+=== File ACL on EasyAntiCheat_EOS.exe ===
+
+
+PSPath                  : Microsoft.PowerShell.Core\FileSystem::C:\Program Files 
+                          (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe
+PSParentPath            : Microsoft.PowerShell.Core\FileSystem::C:\Program Files (x86)\EasyAntiCheat_EOS
+PSChildName             : EasyAntiCheat_EOS.exe
+PSDrive                 : C
+PSProvider              : Microsoft.PowerShell.Core\FileSystem
+CentralAccessPolicyId   : 
+CentralAccessPolicyName : 
+Path                    : Microsoft.PowerShell.Core\FileSystem::C:\Program Files 
+                          (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe
+Owner                   : BUILTIN\Administrators
+Group                   : NT AUTHORITY\SYSTEM
+Access                  : {System.Security.AccessControl.FileSystemAccessRule, 
+                          System.Security.AccessControl.FileSystemAccessRule, 
+                          System.Security.AccessControl.FileSystemAccessRule, 
+                          System.Security.AccessControl.FileSystemAccessRule...}
+Sddl                    : O:BAG:SYD:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a
+                          9;;;S-1-15-2-2)
+AccessToString          : NT AUTHORITY\SYSTEM Allow  FullControl
+                          BUILTIN\Administrators Allow  FullControl
+                          BUILTIN\Users Allow  ReadAndExecute, Synchronize
+                          APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES Allow  ReadAndExecute, Synchronize
+                          APPLICATION PACKAGE AUTHORITY\ALL RESTRICTED APPLICATION PACKAGES Allow  ReadAndExecute, 
+                          Synchronize
+AuditToString           : 
+AccessRightType         : System.Security.AccessControl.FileSystemRights
+AccessRuleType          : System.Security.AccessControl.FileSystemAccessRule
+AuditRuleType           : System.Security.AccessControl.FileSystemAuditRule
+AreAccessRulesProtected : False
+AreAuditRulesProtected  : False
+AreAccessRulesCanonical : True
+AreAuditRulesCanonical  : True
+
+
+
+
+=== File ACL on EasyAntiCheat_EOS.sys ===
+
+
+PSPath                  : Microsoft.PowerShell.Core\FileSystem::C:\Program Files 
+                          (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.sys
+PSParentPath            : Microsoft.PowerShell.Core\FileSystem::C:\Program Files (x86)\EasyAntiCheat_EOS
+PSChildName             : EasyAntiCheat_EOS.sys
+PSDrive                 : C
+PSProvider              : Microsoft.PowerShell.Core\FileSystem
+CentralAccessPolicyId   : 
+CentralAccessPolicyName : 
+Path                    : Microsoft.PowerShell.Core\FileSystem::C:\Program Files 
+                          (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.sys
+Owner                   : BUILTIN\Administrators
+Group                   : NT AUTHORITY\SYSTEM
+Access                  : {System.Security.AccessControl.FileSystemAccessRule, 
+                          System.Security.AccessControl.FileSystemAccessRule, 
+                          System.Security.AccessControl.FileSystemAccessRule, 
+                          System.Security.AccessControl.FileSystemAccessRule...}
+Sddl                    : O:BAG:SYD:AI(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;0x1200a9;;;BU)(A;ID;0x1200a9;;;AC)(A;ID;0x1200a
+                          9;;;S-1-15-2-2)
+AccessToString          : NT AUTHORITY\SYSTEM Allow  FullControl
+                          BUILTIN\Administrators Allow  FullControl
+                          BUILTIN\Users Allow  ReadAndExecute, Synchronize
+                          APPLICATION PACKAGE AUTHORITY\ALL APPLICATION PACKAGES Allow  ReadAndExecute, Synchronize
+                          APPLICATION PACKAGE AUTHORITY\ALL RESTRICTED APPLICATION PACKAGES Allow  ReadAndExecute, 
+                          Synchronize
+AuditToString           : 
+AccessRightType         : System.Security.AccessControl.FileSystemRights
+AccessRuleType          : System.Security.AccessControl.FileSystemAccessRule
+AuditRuleType           : System.Security.AccessControl.FileSystemAuditRule
+AreAccessRulesProtected : False
+AreAuditRulesProtected  : False
+AreAccessRulesCanonical : True
+AreAuditRulesCanonical  : True
+
+
+

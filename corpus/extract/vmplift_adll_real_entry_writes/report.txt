@@ -1,0 +1,42 @@
+vmp-lift report
+==============
+binary:      EasyAntiCheat.packed (1).dll
+image base:  0x180000000
+version:     VMProtect 3.x (push+call/chain) (conf 50)
+version why: ep=other push+call=0 chain=1 mixer=0 merged=0 hins=11 vip+=1 ent=6.87153
+mode:        chain
+vmp sections: 
+
+VMENTER candidates (26, top 25):
+  0x18221ce3b rva=0x221ce3b conf=92 src=export:a target=0x18221ce3b
+  0x18221f6ed rva=0x221f6ed conf=92 src=export:b target=0x18221f6ed
+  0x18222083e rva=0x222083e conf=92 src=export:c target=0x18222083e
+  0x182223386 rva=0x2223386 conf=92 src=export:e target=0x182223386
+  0x180013b20 rva=0x13b20 conf=67 src=.text:push_imm
+  0x18001be50 rva=0x1be50 conf=67 src=.text:push_imm
+  0x18001bff0 rva=0x1bff0 conf=67 src=.text:push_imm
+  0x180004760 rva=0x4760 conf=66 src=.text:push_imm
+  0x180020960 rva=0x20960 conf=66 src=.text:push_imm
+  0x1800168a0 rva=0x168a0 conf=65 src=.text
+  0x18221b400 rva=0x221b400 conf=65 src=:push_imm target=0x1822645c9
+  0x18221d850 rva=0x221d850 conf=65 src=:push_imm target=0x1822e9cc9
+  0x1822210a0 rva=0x22210a0 conf=65 src=:push_imm target=0x18227e4e9
+  0x182223930 rva=0x2223930 conf=65 src=:push_imm
+  0x180003850 rva=0x3850 conf=64 src=.text:push_imm
+  0x180008ef0 rva=0x8ef0 conf=64 src=.text:push_imm target=0x18000a69d
+  0x1822237e0 rva=0x22237e0 conf=64 src=:push_imm
+  0x18226b490 rva=0x226b490 conf=64 src=:push_imm target=0x18226b4e1
+  0x182221190 rva=0x2221190 conf=63 src=
+  0x1822d96a0 rva=0x22d96a0 conf=63 src=
+  0x1800075a0 rva=0x75a0 conf=62 src=.text
+  0x182224cd0 rva=0x2224cd0 conf=62 src=
+  0x180005e30 rva=0x5e30 conf=60 src=.text
+  0x1822992c0 rva=0x22992c0 conf=58 src=
+  0x1822b56c0 rva=0x22b56c0 conf=58 src=
+  ... 1 more
+
+Handlers lifted (2 blocks):
+  [0] 0x18221d3e3 insns=7 -> 0x182257c99 {tail_jmp}
+  [1] 0x182257c99 insns=11 {unknown}
+
+(note: hit handler cap — bump --max-handlers)

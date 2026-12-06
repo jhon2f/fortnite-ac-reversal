@@ -1,0 +1,13 @@
+; vip trace
+; seed=movabs movabs=0x8686ba577ae3b6a8
+; steps=2
+
+VOP_0:
+  handler  0x140433822
+  next     0x14038d0d7
+  ; xfer
+
+VOP_1:
+  handler  0x14038d0d7
+  ; ret
+

@@ -1,0 +1,3176 @@
+# ANSI strings (len>=6): 2798
+0x0000004d  A  !This program cannot be run in DOS mode.$
+0x00000197  A  `.rdata
+0x000001bf  A  @.data
+0x000001e8  A  .fptable
+0x0000025f  A  @.reloc
+0x000007e4  A  t~PWhoN
+0x000008b1  A  t,PWSh
+0x00000b31  A  ffffff.
+0x00000ca2  A  fffff.
+0x00000d92  A  fffff.
+0x00001277  A  tSPh''
+0x0000129a  A  t0PWh''
+0x000013cc  A  t[PWjP
+0x000013fa  A  t-PWj6h
+0x00001462  A  t-PWj<h
+0x00001d21  A  ffffff.
+0x000033d2  A  fffff.
+0x000037e1  A  ffffff.
+0x00003c22  A  fffff.
+0x00004ac1  A  ffffff.
+0x000051d2  A  fffff.
+0x00005ab2  A  fffff.
+0x000061c1  A  Pfffff.
+0x00007d02  A  fffff.
+0x000090c0  A  2ffffff.
+0x0000a233  A  B9V t-
+0x0000af02  A  R?K3H0
+0x0000af12  A  Ze4i3H4
+0x0000c301  A  ffffff.
+0x0000ccd2  A  fffff.
+0x0000d301  A  ffffff.
+0x0000d522  A  3ffff.
+0x0000d9d0  A  t.fffff.
+0x0000e6a2  A  fffff.
+0x0000eebc  A  @/ey>"
+0x0000f682  A  ,ffff.
+0x0000f761  A  8fffff.
+0x0000f892  A  tffff.
+0x0000fa80  A  .ffffff.
+0x00010662  A  tffff.
+0x00011391  A  ffffff.
+0x00011691  A  ffffff.
+0x000138b2  A  t(fff.
+0x00013961  A  ffffff.
+0x00014246  A  ?RPQWj
+0x000143f2  A  fffff.
+0x000144f6  A  <{VQWS
+0x00014fa2  A  fffff.
+0x00015492  A  1ffff.
+0x0001602b  A  QRWSPV
+0x00016be3  A  PRWSVj
+0x00017132  A  fffff.
+0x000172e2  A  <Qf;<S
+0x00017731  A  ffffff.
+0x0001784a  A  RPQj W
+0x00019b12  A  fffff.
+0x0001b596  A  <Fj\WV
+0x0001ba92  A  4_f;4Yu
+0x0001cda0  A  =ffffff.
+0x0001d5d1  A  ?fffff.
+0x0001f630  A  <ffffff.
+0x0001feed  A  N8^_[]
+0x000205c2  A  -ffff.
+0x00020851  A  Kfffff.
+0x00020a61  A  ffffff.
+0x00020d31  A  ffffff.
+0x00020d81  A  ffffff.
+0x00020e32  A  fffff.
+0x000219a1  A  ffffff.
+0x00024c71  A  ffffff.
+0x00024de2  A  fffff.
+0x00025112  A  fffff.
+0x00026b63  A  ~p;~tt 
+0x00027d91  A  ffffff.
+0x00028591  A  ffffff.
+0x0002a401  A  ffffff.
+0x0002af60  A  t!fffff.
+0x0002b9c1  A  ffffff.
+0x0002bf02  A  t,fff.
+0x0002cd61  A  offfff.
+0x0002ce92  A  t,fff.
+0x0002d3c0  A  Cffffff.
+0x0002e640  A   ffffff.
+0x0002e6d2  A  2ffff.
+0x0002e822  A  fffff.
+0x0002e97f  A  t/ffffff.
+0x0002eac1  A  ffffff.
+0x0002f1b1  A  ffffff.
+0x0002f2cf  A  s+ffffff.
+0x0002f732  A  fffff.
+0x0002f772  A  fffff.
+0x0002f822  A  fffff.
+0x0002f881  A  ]fffff.
+0x0002f8b1  A  ffffff.
+0x0002f922  A  fffff.
+0x0002fb52  A  fffff.
+0x00031e82  A  fffff.
+0x00033666  A  |$$wMJu
+0x000365ad  A  EEEEEEEEE
+0x000365cc  A  EEEEEE
+0x000365f5  A  EE E!"EE#EEEEE$%&EEE'E()E*EEE+E,EE-./01EEEE2E3EEEEEEEEEEEEEE4EE567EEEEEEEE8EEEE9:;<EE=EEEE>EEEE?@EEEEEEEABCEEEEEEEEEEEEEEEEEEEEEEEED
+0x00036862  A  ;;;;;;;;;;;;;;;;;
+0x0003687c  A  ;;;;;;;;;;
+0x00036894  A  ;;; ;!;";;#;$%&;;;;';;;;;;;;(;;;;;;;;;;;;);;;*;;;;;;;;;;;;;+;;;;;;;;;;;;;;,-;;./0;;12345;6;;;;;;;;;;;;;;;;;;;;;;;7;;;;;8;;;;;;;;;;9;;;:
+0x0003727f  A  VPh(IL
+0x00037b5b  A  .......
+0x00037b65  A  ..........
+0x00037b8a  A   !"#$%&'()...................*+,.......-
+0x00039f26  A  t2QRWS
+0x0003b008  A  t 8]$u
+0x0003b0e7  A  t$hp9L
+0x0003b2f8  A  SVhPUL
+0x0003cc0f  A  t{VhtYL
+0x0003d50d  A  ^Dh$(L
+0x0003d8f3  A  Oh;Olt
+0x0003e394  A  u29_4u%9_8u 
+0x0003ee95  A  Bh;Blr
+0x0004259b  A  PQh8iL
+0x00043287  A  t#hdSL
+0x0004524a  A  v6Vh0hL
+0x00045386  A  >:t;j:V
+0x00045497  A  x Sh8cL
+0x00045696  A  48h(JL
+0x0004898d  A  PWhPcL
+0x0004adc7  A  9%u2AS
+0x0004cfb9  A  tC97u?j
+0x0004ed5e  A  tJ97uFj
+0x0004f4e8  A  YPhs!K
+0x0004fe8d  A  j5Xj8_
+0x0005011f  A  jeXjpZ
+0x00055796  A  <AtX<DtT<ItP
+0x00055b32  A  RQVhppL
+0x00055b44  A  RQVhPpL
+0x0005a4f1  A  tvVhD'L
+0x0005a77f  A  t$hXPL
+0x0005ab1a  A  w-hp[L
+0x0005b33a  A  u,h(&L
+0x0005c14d  A  RWhd&L
+0x0005c74d  A  QWhXaL
+0x0005d5c5  A  u#VQPW
+0x0005ddea  A  QRh QL
+0x0005de03  A  t`hdQL
+0x0005de4b  A  u"hPdL
+0x0005eb12  A  Qt$hH@L
+0x0005eb81  A  t$h\CL
+0x0005ec9a  A  u$hLDL
+0x0005f220  A  Qt$ht?L
+0x0005f2e8  A  t$h4EL
+0x0005f8d5  A  PAhxSK
+0x0006150d  A  A +A(;
+0x000615ea  A  aPhhbL
+0x00061b15  A  6VhlHL
+0x00061c81  A  tAhTOL
+0x00063e62  A  t*hTOL
+0x000641d1  A  /1.1;A
+0x00065208  A  @<;G0uo
+0x00065405  A  F<;G0u
+0x00066457  A  <]t(<%u5
+0x0006648e  A  t7<:t'_^
+0x0006650c  A  uUWh, L
+0x00066f9a  A  uGhx)L
+0x000678ff  A  uHh4`L
+0x0006794c  A  u'hL`L
+0x0006aeac  A  tC97u?j4
+0x0006d13c  A  tJ97uFj
+0x0006ec9f  A  GE$PVR
+0x0006ed04  A  GE$PQR
+0x0006ed32  A  GE$PVR
+0x0006f551  A  tI97uEjD
+0x0006f8dc  A  <:t4<,t0</u4
+0x0006fa82  A  <:t4<,t0</u4
+0x00071c62  A  tJ97uFj
+0x0007376f  A  GE$PVR
+0x000737d4  A  GE$PQR
+0x00073802  A  GE$PVR
+0x00073fe9  A  tI97uEjD
+0x0007436c  A  <:t4<,t0</u4
+0x00074512  A  <:t4<,t0</u4
+0x000752ff  A  uL93}H8G
+0x00075ac9  A  YPh3^K
+0x00075f69  A  YPhQ^K
+0x000765fb  A  j5Xj8^
+0x0007660f  A  j(Xj6Z
+0x00076f10  A  YPho^K
+0x00077a42  A  j5Xj8^
+0x00077a56  A  j(Xj6Z
+0x0007a224  A  GE$PVR
+0x0007a28a  A  GE$PQR
+0x0007a2b8  A  GE$PVR
+0x0007a969  A  tI97uEjD
+0x0007ace1  A  <:t%<,t!</u%
+0x0007ae63  A  <:t%<,t!</u%
+0x0007bb30  A  u593}18G
+0x0007bec7  A  <xt)<Xu(
+0x0007c11a  A  <xt)<Xu(
+0x0007c38b  A  PPPPPWS
+0x0008058d  A  thVVVVj
+0x00080f70  A  =TUUUwO
+0x00081494  A  ,u4@A;
+0x00082ebb  A  QQSVWd
+0x00085d51  A  uSSSSj
+0x000876ea  A  SVWQRP
+0x000876f7  A  RSVWQRP
+0x00087ba9  A  ARPRQh
+0x00088d02  A  VSSSSS
+0x00088d2a  A  PRRRRR
+0x000891da  A  <ItC<Lt3<Tt#<h
+0x00089283  A  A<lt'<tt
+0x0008948c  A  V +V4+
+0x00089d5f  A  vj*Xf;
+0x00089d98  A  =j*Xf;
+0x00089f43  A  Tt)jhZf;
+0x00089ff9  A  JjlZf;
+0x0008a1c2  A  V.jx_f;
+0x0008a224  A  F +F4+
+0x0008af84  A  j0Z9^4t
+0x0008b116  A  j0Z9^4t
+0x0008b2a8  A  j0Z9^4t
+0x0008bbd9  A  sj*Xf;
+0x0008bc13  A  9j*Xf;
+0x0008cb4a  A  G0_^[]
+0x00090682  A  W8^.uc
+0x000907ee  A  W8^.ue
+0x00090b0d  A  PSSSSS
+0x00091f66  A  SWt@jU
+0x000925fb  A  _t^PVj@
+0x00092633  A  u/j,Xf;
+0x00093027  A  pLh UM
+0x00093855  A  j"^f92
+0x00093927  A  j"_f9z
+0x00093ea8  A  ;1t+;u
+0x00095bf7  A  D8(Ht5F
+0x00095f05  A  D8(HXtIf
+0x000964a4  A  :u"f9z
+0x00096903  A  WPWWWS
+0x00096986  A  WWWSHSh
+0x0009715d  A  PVVVVV
+0x00098f94  A  PVVVVV
+0x00099042  A  PVVVVV
+0x0009917d  A  QPPPPP
+0x00099f98  A  PWWWWW
+0x0009a178  A  PVVVVV
+0x0009b2f6  A  PPPPPPPP
+0x0009b656  A  PPPPPPPP
+0x0009b696  A  PPPPPPPP
+0x0009c1ef  A  f9<H_}
+0x0009df2f  A  URPQQh
+0x0009f8b8  A  j-Xf9E
+0x0009fa1c  A  ^[kE$<
+0x0009fb27  A  f95@VM
+0x000a0203  A  PPPPPWV
+0x000a02bc  A  PP9E u
+0x000a15b2  A  M$j"^Q
+0x000a18d3  A  M,j"^QRRRRR
+0x000a1ae3  A  Vj0XPW
+0x000a1fa1  A  VPPPPP
+0x000a29bd  A  C PjPW
+0x000a29d1  A  C$PjQW
+0x000a2a10  A  C*PjTW
+0x000a2a24  A  C+PjUW
+0x000a2a38  A  C,PjVW
+0x000a2a4f  A  C-PjWW
+0x000a2a63  A  C.PjRW
+0x000a2a77  A  C/PjSW
+0x000a2ade  A  CHPjPW
+0x000a2af5  A  CLPjQW
+0x000a39b2  A  Y9CXu>Wj@h 
+0x000a3e19  A  NX9F`t1
+0x000a4744  A  9C`u99C\t4
+0x000a4892  A  u29K\t-
+0x000a4c29  A  t^j*Yf
+0x000a4f7e  A  SSSPSW
+0x000a6116  A  PVVVVV
+0x000a67a6  A  <=upG8
+0x000a68c4  A  Swvtb+
+0x000a6b1c  A  f9:t!V
+0x000a70ed  A  xg;5`XM
+0x000a717e  A  xi;5`XM
+0x000a7208  A  QQSVj8j@
+0x000a7b2d  A  xK;5`XM
+0x000a7c56  A  xE;5`XM
+0x000a85f3  A  PVVVVV
+0x000a8791  A  [PVVVVV
+0x000a8814  A  j"[WVVVV
+0x000a88c9  A  WVVVVV
+0x000a899c  A  VSRSQV
+0x000a8b72  A  _PSSSSS
+0x000a8bc7  A  j"_VSSSS
+0x000a9034  A  UQPXY]Y[
+0x000a9342  A  ^PQQQQQ
+0x000a9385  A  E ^PQQQQ
+0x000af430  A                  
+0x000af460  A  ;;;;;;;;;;;;;;;;;
+0x000af973  A  R|K5eZi
+0x000afa60  A  GetFinalPathNameByHandleW
+0x000afba8  A  {"Events":[
+0x000afbb4  A  {"EventName":"
+0x000afbc3  A  "Source":"
+0x000afbce  A  "BuildTime":"
+0x000afbdc  A  "ProductId":"
+0x000afbea  A  "SandboxId":"
+0x000afbf8  A  "DeploymentId":"
+0x000afc09  A  "OSName":"
+0x000afc14  A  "OSVer":"
+0x000afc1e  A  "BuildId":
+0x000afc2c  A  https://api.epicgames.dev/telemetry/data/datarouter/api/v1/public/data?AppVersion=1.0.0&AppEnvironment=Production&UploadType=sdkevents&AppID=EOSSDK.AntiCheatExt.Service&SessionId=
+0x000afce0  A  https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?AppVersion=1.0.0&AppEnvironment=Production&UploadType=eteventstream&AppID=easyanticheat&SessionId=
+0x000afd85  A  Service/1.5.9
+0x000afdee  A  application/json
+0x000afdff  A  Content-Type
+0x000afe0c  A  Easy Anti-Cheat EOS/1.0.0
+0x000afe26  A  User-Agent
+0x000afe31  A  AntiCheat.Generic.TestValue
+0x000afe4d  A  AntiCheat.Error.Bugcheck
+0x000afe66  A  AntiCheat.Error.BugcheckDetailed
+0x000afe87  A  AntiCheat.Error.GameTrust
+0x000afea1  A  AntiCheat.Error.GameApplicationError
+0x000afec6  A  AntiCheat.Error.IntegrityViolation
+0x000afee9  A  AntiCheat.Warning.ChunkFailure
+0x000aff08  A  AntiCheat.Warning.GameTerminationAbnormal
+0x000aff32  A  AntiCheat.Error.GameHardError
+0x000aff50  A  AntiCheat.Warning.AbnormalShutdown
+0x000aff73  A  AntiCheat.Error.Launch
+0x000aff8a  A  AntiCheat.Warning.BadOSVersion
+0x000affa9  A  AntiCheat.Error.ValidateError
+0x000affc7  A  AntiCheat.Info.DriverInitResult
+0x000affe7  A  AntiCheat.Error.ServiceUpdateFailed
+0x000b000b  A  AntiCheat.Info.DriverInitTime
+0x000b0029  A  AntiCheat.Info.DriverUnloadDuration
+0x000b004d  A  AntiCheat.Error.GameException
+0x000b006b  A  AntiCheat.Error.NetworkProtocol
+0x000b008b  A  AntiCheat.Error.Theia
+0x000b00a1  A  AntiCheat.Info.SandboxInfo
+0x000b00bc  A  AntiCheat.Info.SandboxEventInfoFile
+0x000b00e0  A  AntiCheat.Info.SandboxProcess
+0x000b00fe  A  AntiCheat.Error.Undefined
+0x000b0660  A  %08x-%04x-%04x-%04x-%08x%04x
+0x000b067e  A  RegOpenKeyExW
+0x000b06a6  A  RegCloseKey
+0x000b06b2  A  RegCreateKeyExW
+0x000b06c2  A  RegDeleteValueW
+0x000b06d2  A  RegQueryValueExW
+0x000b06e3  A  RegSetValueExW
+0x000b070c  A  EvtClose
+0x000b0715  A  EvtQuery
+0x000b071e  A  EvtRender
+0x000b0728  A  EvtCreateRenderContext
+0x000b0940  A  Access to registry denied
+0x000b0b7c  A  iostream stream error
+0x000b0ba2  A  Tbsi_GetDeviceInfo
+0x000b0be6  A  TpmRetrieveEkCertificate
+0x000b0d08  A  LastBuildId
+0x000b10b0  A  ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+0x000b11f8  A  0123456789ABCDEF
+0x000b1210  A  ----------------
+0x000b1350  A  0123456789abcdefghijklmnopqrstuvwxyz
+0x000b1378  A  0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ
+0x000b1558  A  0123456789ABCDEFabcdef-+Xx
+0x000b1574  A  0123456789ABCDEFabcdef-+XxPp
+0x000b4778  A  0123456789
+0x000b4784  A  0123456789abcdef
+0x000b4798  A  0123456789ABCDEF
+0x000b4c18  A  ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+0x000b4c60  A  ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_
+0x000b4cc8  A           (((((                  
+0x000b4d09  A  AAAAAA
+0x000b4d29  A  BBBBBB
+0x000b5200  A  0123456789-
+0x000b520c  A  0123456789-
+0x000b5218  A  0123456789ABCDEFabcdef-+Xx
+0x000b5234  A  0123456789ABCDEFabcdef-+XxPp
+0x000b5254  A  0123456789ABCDEFabcdef-+Xx
+0x000b5270  A  0123456789ABCDEFabcdef-+XxPp
+0x000b5290  A  0123456789-
+0x000b529c  A  0123456789-
+0x000b5404  A  0123456789-
+0x000b5410  A  0123456789-
+0x000b541c  A  0123456789abcdefghijklmnopqrstuvwxyz
+0x000b546c  A  0123456789abcdefghijklmnopqrstuvwxyz
+0x000b5628  A  2.5.4.3
+0x000b5630  A  2.5.29.17
+0x000b5ca8  A   !"#$%&'()*+,-./0123456789:;<=>?@abcdefghijklmnopqrstuvwxyz[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+0x000b5e28  A   !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`ABCDEFGHIJKLMNOPQRSTUVWXYZ{|}~
+0x000b645c  A  [aOni*{
+0x000b663d  A  ~ $s%r
+0x000b664c  A  @b;zO]
+0x000b6a27  A  v2!L.2
+0x000b6d80  A  IND)ind)d
+0x000b6f0f  A   !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+0x000b7300  A  IND)ind)(
+0x000b7d84  A  UTF-16LEUNICODE
+0x000b8f27  A  ?5Wg4p
+0x000b918a  A  "B <1=
+0x000baf79  A  setup_error.error_registry
+0x000baf94  A  invalid map<K, T> key
+0x000bafaa  A  CoInitializeEx
+0x000bafc7  A  CertFreeCertificateContext
+0x000bafe2  A  WinVerifyTrust
+0x000baff1  A  bad cast
+0x000baffa  A  ios_base::failbit set
+0x000bb010  A  ios_base::eofbit set
+0x000bb025  A  ios_base::badbit set
+0x000bb03a  A  CryptQueryObject
+0x000bb04b  A  NtQueryObject
+0x000bb059  A  CryptDecodeObject
+0x000bb06b  A  EasyAntiCheat
+0x000bb088  A  Trying proxy: %s
+0x000bb099  A  Setting NOPROXY URLs: %s
+0x000bb0b2  A  Connect result: %s (%i) Response Code: %i Destination IP: %s
+0x000bb0ef  A  Connecting to URL: %s
+0x000bb105  A  WinHttpGetIEProxyConfigForCurrentUser
+0x000bb133  A  Unknown
+0x000bb13b  A  Unknown exception
+0x000bb14d  A  invalid string position
+0x000bb165  A  NtQuerySystemInformation
+0x000bb17e  A  bad conversion
+0x000bb18d  A  WTHelperGetProvCertFromChain
+0x000bb1aa  A  WTHelperGetProvSignerFromChain
+0x000bb1c9  A  WinHttpOpen
+0x000bb1d8  A  CryptMsgGetParam
+0x000bb1e9  A  iostream
+0x000bb1f2  A  WinHttpGetProxyForUrl
+0x000bb208  A  winhttp.dll
+0x000bb216  A  bad array new length
+0x000bb22b  A  map/set too long
+0x000bb23c  A  vector too long
+0x000bb24c  A  string too long
+0x000bb25f  A  CoUninitialize
+0x000bb26e  A  DebugCreate
+0x000bb27a  A  CryptMsgClose
+0x000bb288  A  CertEnumCertificatesInStore
+0x000bb2a4  A  CertFindCertificateInStore
+0x000bb2bf  A  CertCloseStore
+0x000bb2ce  A  bad locale name
+0x000bb2de  A  Unavailable
+0x000bb2ed  A  WTHelperProvDataFromStateData
+0x000bb30e  A  %04d-%02d-%02dT%02d:%02d:%02d.%03dZ
+0x000bb332  A  0x%llX
+0x000bb339  A  \u%04X
+0x000bb345  A  %s:%X:%X
+0x000bb34e  A  CertGetNameStringW
+0x000bb361  A  CertOpenSystemStoreW
+0x000bb376  A  W2U8_ERROR
+0x000bb531  A  Sep  9 2026 14:20:37
+0x000bb5d9  A  x86-64
+0x000bb652  A  x86-32
+0x000bb6c8  A  https://
+0x000bb6d1  A  socks5h://
+0x000bb6dc  A  socks4a://
+0x000bb6e7  A  socks5://
+0x000bb6f1  A  socks4://
+0x000bb6fb  A  curl_easy_setopt failed! Option: %i ErrCode: %i ErrStr: %s.
+0x000bb73e  A  %u.%u %s (Build %u.%u)
+0x000bb755  A  Easy Anti-Cheat Service (EOS)
+0x000bb773  A  Key not found '
+0x000bb783  A  Section not found '
+0x000bb79a  A  Identifier syntax error: expected "<section>.<key>"
+0x000bb7d5  A   Copyright(C) Epic Games, Inc.
+0x000bb7f7  A  This utility installs the Epic Online Services version of Easy Anti-Cheat service.
+0x000bb84a  A  The following operations are supported:
+0x000bb873  A    install: (requires admin privileges)
+0x000bb89a  A      Installs the Easy Anti-Cheat service for the provided Epic Online Services Product Id.
+0x000bb8f5  A      Should this be the first Easy Anti-Cheat protected game on the system, the service setup will be copied
+0x000bb961  A      under Program Files (x86), which by default is under the C drive. (C:\Program Files (x86)\EasyAntiCheat_EOS)
+0x000bb9d2  A      The same copy behavior occurs should the executed service setup be newer than the installed one.
+0x000bba38  A      Args:
+0x000bba42  A        productid: Epic Online Services product identifier
+0x000bba7c  A      Example: EasyAntiCheat_EOS_Setup.exe install 95e760e6a6a447c28dc50db3e78d060f
+0x000bbacf  A    uninstall: (requires admin privileges)
+0x000bbaf8  A      Uninstalls the Easy Anti-Cheat service for the provided Epic Online Services Product Id.
+0x000bbb55  A      Should this be the last remaining Easy Anti-Cheat protected game installed on the system, the setup will be removed
+0x000bbbcd  A      from Program Files (x86), which by default is under the C drive. (C:\Program Files (x86)\EasyAntiCheat_EOS)
+0x000bbc3d  A      In addition, the cache directory will be removed which is under %AppData%\EasyAntiCheat
+0x000bbc9a  A      Args:
+0x000bbca4  A        productid: Epic Online Services product identifier
+0x000bbcde  A      Example: EasyAntiCheat_EOS_Setup.exe uninstall 95e760e6a6a447c28dc50db3e78d060f
+0x000bbd33  A    repair: (requires admin privileges)
+0x000bbd59  A      Repairs the Easy Anti-Cheat service by reinstalling it, this essentially runs the uninstall, followed by install.
+0x000bbdcf  A      For both uninstall and install, the most recently installed game's Epic Online Services Product Id is used. Should that be the only
+0x000bbe57  A      Easy Anti-Cheat protected game installed on the system, the removal of the service is completed as part of the uninstall step.
+0x000bbedb  A      Example: EasyAntiCheat_EOS_Setup.exe repair
+0x000bbf0c  A    qa-factory-reset: (requires admin privileges)
+0x000bbf3c  A      Completely removes Easy Anti-Cheat from the machine, this means removal of the service setup from Program Files (x86)
+0x000bbfb6  A      which by default is under the C drive. (C:\Program Files (x86)\EasyAntiCheat_EOS)
+0x000bc00d  A      Example: EasyAntiCheat_EOS_Setup.exe qa-factory-reset
+0x000bc048  A    verify-installation:
+0x000bc05f  A      Verifies the installation for the provided Epic Online Services Product Id.
+0x000bc0af  A      Should the service be installed for the provided identifier, success (0) is returned, otherwise a non-zero error code is returned.
+0x000bc137  A      Args:
+0x000bc141  A        productid: Epic Online Services product identifier
+0x000bc17b  A      Example: EasyAntiCheat_EOS_Setup.exe verify-installation 95e760e6a6a447c28dc50db3e78d060f
+0x000bc1da  A    verify-and-install: (may require admin privileges)
+0x000bc20f  A      Verifies the installation for the provided Epic Online Services Product Id.
+0x000bc25f  A      Should the service be installed for the provided identifier, success (0) is returned and the setup will exit.
+0x000bc2d1  A      However, if the service has not been installed the installation will take place. In the case of the running process not
+0x000bc34d  A      having administrator privileges a child process is spawned that will request them, and said child process will complete the installation.
+0x000bc3db  A      The exit code of the child process is then returned by the process running this command.
+0x000bc439  A      Args:
+0x000bc443  A        productid: Epic Online Services product identifier
+0x000bc47d  A      Example: EasyAntiCheat_EOS_Setup.exe verify-and-install 95e760e6a6a447c28dc50db3e78d060f
+0x000bc4db  A    Universal args:
+0x000bc4ed  A      --version: Display the version of the service setup
+0x000bc525  A      --help: Display this message and exit
+0x000be500  A  dddd, MMMM dd, yyyy
+0x000be514  A  MM/dd/yy
+0x000be520  A  http_proxy
+0x000be52c  A  no_proxy
+0x000be538  A  all_proxy
+0x000be544  A  _proxy
+0x000be54c  A  Failed sending CONNECT to proxy
+0x000be57c  A  directory not empty
+0x000be590  A  Directory not empty
+0x000be5a4  A  Not empty
+0x000be5b0  A  identity
+0x000be5bc  A   GSS-API integrity
+0x000be5d0  A  integrity
+0x000be5dc  A  schannel: failed to setup confidentiality
+0x000be608  A   GSS-API confidentiality
+0x000be624  A  confidentiality
+0x000be634  A  text file busy
+0x000be644  A  device or resource busy
+0x000be65c  A  no such file or directory
+0x000be678  A  No such file or directory
+0x000be694  A  not a directory
+0x000be6a4  A  Not a directory
+0x000be6b4  A  is a directory
+0x000be6c4  A  Is a directory
+0x000be6d4  A  AddDllDirectory
+0x000be6e4  A  not enough memory
+0x000be6f8  A  Out of memory
+0x000be708  A  schannel: unable to re-allocate memory
+0x000be730  A  schannel: unable to allocate memory
+0x000be754  A  February
+0x000be760  A  January
+0x000be768  A  binary
+0x000be778  A  Weird server reply
+0x000be78c  A  FTP: unknown PASV reply
+0x000be7a4  A  FTP: unknown PASS reply
+0x000be7bc  A  httponly
+0x000be7c8  A  serially
+0x000be7d4  A  SSL public key does not match pinned public key
+0x000be804  A  ecPublicKey
+0x000be810  A  RSA Public Key
+0x000be820  A  Winsock library is not ready
+0x000be840  A  Thursday
+0x000be84c  A  Tuesday
+0x000be854  A  Wednesday
+0x000be860  A  Saturday
+0x000be86c  A  Sunday
+0x000be874  A  Monday
+0x000be87c  A  Friday
+0x000be888  A  %d / %m / %y
+0x000be898  A  %m / %d / %y
+0x000be8b4  A  can multiplex
+0x000be8c4  A  if_nametoindex
+0x000be8d4  A  GetDateFormatEx
+0x000be8e4  A  GetTimeFormatEx
+0x000be8f4  A  EnumSystemLocalesEx
+0x000be908  A  GetLocaleInfoEx
+0x000be918  A  InitializeCriticalSectionEx
+0x000be934  A  LCMapStringEx
+0x000be944  A  CompareStringEx
+0x000be954  A  schannel: CertGetCertificateChain error mask: 0x%08x
+0x000be98c  A  %s%02x%02x
+0x000be998  A  %%%02x
+0x000be9a4  A  schannel: Failed to open cert store %x %s, last error is %x
+0x000be9f8  A  Socket not ready for send/recv
+0x000bea34  A  schannel: failed to retrieve remote cert context
+0x000bea68  A  InitializeSecurityContext
+0x000bea88  A  Could only read %I64d bytes from the input
+0x000beab4  A  Proxy CONNECT aborted due to timeout
+0x000beadc  A  SSL/TLS connection timeout
+0x000beaf8  A  stream timeout
+0x000beb08  A  Connection time-out
+0x000beb1c  A  FTP: Accepting server connect has timed out
+0x000beb48  A  timed out
+0x000beb54  A  Timed out
+0x000beb60  A  August
+0x000beb68  A  localhost
+0x000beb84  A  Unable to parse FTP file list
+0x000beba4  A  Failed sending PUT request
+0x000bebc0  A  Failed sending POST request
+0x000bebdc  A  Failed sending HTTP POST request
+0x000bec00  A  Failed sending HTTP request
+0x000bec1c  A  Digest
+0x000bec2c  A  FTP: The server failed to connect to data port
+0x000bec68  A  Accept
+0x000bec70  A  _hypot
+0x000bec78  A  Number of redirects hit maximum amount
+0x000beca0  A  No content
+0x000becac  A  invalid argument
+0x000becc0  A  Invalid argument
+0x000becd4  A  A libcurl function was given a bad argument
+0x000bed00  A  Bad argument
+0x000bed10  A  attachment
+0x000bed1c  A  User-Agent
+0x000bed28  A  schannel: failed to retrieve ALPN result
+0x000bed54  A  Can not set SSL crypto engine as default
+0x000bed80  A  default
+0x000bed98  A  operator co_await
+0x000bedac  A  Connection was reset
+0x000bedc4  A  connection reset
+0x000bedd8  A  Network has been reset
+0x000bedf0  A  network reset
+0x000bee00  A  ios_base::failbit set
+0x000bee18  A  ios_base::eofbit set
+0x000bee30  A  ios_base::badbit set
+0x000bee48  A  Descriptor is not a socket
+0x000bee64  A  not a socket
+0x000bee74  A  __restrict
+0x000bee88  A  Expect
+0x000bee90  A  Subject
+0x000bee98  A  Connection #%ld to host %s left intact
+0x000beec4  A  Malformat
+0x000beed0  A  FTP: unknown 227 response format
+0x000beef8  A  anonymous
+0x000bef04  A  Remote file already exists
+0x000bef20  A  file exists
+0x000bef2c  A  File exists
+0x000bef38  A  basicConstraints
+0x000bef4c  A  Invalid arguments
+0x000bef60  A  connection already in progress
+0x000bef80  A  operation in progress
+0x000bef98  A  Blocking call in progress
+0x000befb4  A  no such device or address
+0x000befd0  A  No such device or address
+0x000befec  A  Need destination address
+0x000bf008  A  bad address
+0x000bf014  A  Bad address
+0x000bf020  A  streetAddress
+0x000bf030  A  emailAddress
+0x000bf040  A  no such process
+0x000bf050  A  No such process
+0x000bf060  A  no child process
+0x000bf074  A  CorExitProcess
+0x000bf084  A  success
+0x000bf08c  A  Bad access
+0x000bf098  A  HH:mm:ss
+0x000bf0a4  A  Out of file descriptors
+0x000bf0bc  A  Too many users
+0x000bf0e0  A  Caller must register CURLOPT_CONV_ callback options
+0x000bf114  A  too many symbolic link levels
+0x000bf134  A  initials
+0x000bf140  A  too many links
+0x000bf150  A  Too many links
+0x000bf168  A  schannel: CA file exceeds max size of %u bytes
+0x000bf198  A  QueryContextAttributes
+0x000bf1b0  A  QueryCredentialAttributes
+0x000bf1cc  A  Shuffling %i addresses
+0x000bf1e4  A  No child processes
+0x000bf1f8  A  expires
+0x000bf200  A  Too many open files
+0x000bf214  A  no stream resources
+0x000bf228  A  Too many references
+0x000bf23c  A  Connection timed out after %I64d milliseconds
+0x000bf26c  A  Resolving timed out after %I64d milliseconds
+0x000bf2ac  A  %.4s-%.2s-%.2s %.2s:%.2s:%c%c%s%.*s%s%.*s
+0x000bf2d8  A  %u%.2s-%.2s-%.2s %.2s:%.2s:%.2s %.*s
+0x000bf308  A  %s://%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s
+0x000bf32c  A  %s HTTP/%s
+0x000bf338  A  %s%s%s%s%s%s%s%s%s%s%s%s
+0x000bf354  A  Content-Disposition: %s%s%s%s%s%s%s
+0x000bf378  A  CONNECT %s HTTP/%s
+0x000bf38c  A  %s%s%s%s
+0x000bf398  A  file://%s%s%s
+0x000bf3a8  A  Content-Type: %s%s%s
+0x000bf3c0  A  %s%s%s
+0x000bf3d8  A  ftp://%s:%s@%s
+0x000bf3f4  A  %s?dns=%s
+0x000bf400  A  %s%s=%s
+0x000bf418  A  %s://%s
+0x000bf421  A  %3I64d %s  %3I64d %s  %3I64d %s  %s  %s %s %s %s %s
+0x000bf458  A  schannel: Failed to get certificate location for %s
+0x000bf48c  A  schannel: Failed to read remote certificate context: %s
+0x000bf4c4  A  Negotiate: noauthpersist -> %d, header part: %s
+0x000bf4f4  A  Could not resolve %s: %s
+0x000bf510  A  The requested URL returned error: %s
+0x000bf538  A  SOCKS4: Failed receiving connect request ack: %s
+0x000bf56c  A  Content-Transfer-Encoding: %s
+0x000bf58c  A  Could not DOH-resolve: %s
+0x000bf5a8  A  Recv failure: %s
+0x000bf5bc  A  schannel: ApplyControlToken failure: %s
+0x000bf5e4  A  Send failure: %s
+0x000bf5f8  A  schannel: failed to create certificate store: %s
+0x000bf62c  A  schannel: failed to create certificate chain engine: %s
+0x000bf664  A  Failed to connect to %s port %ld: %s
+0x000bf68c  A  schannel: next InitializeSecurityContext failed: %s
+0x000bf6c0  A  schannel: initial InitializeSecurityContext failed: %s
+0x000bf6f8  A  InitializeSecurityContext failed: %s
+0x000bf720  A  SSPI error: %s failed: %s
+0x000bf73c  A  schannel: CertGetCertificateChain failed: %s
+0x000bf76c  A  CompleteAuthToken failed: %s
+0x000bf78c  A  schannel: SNI or certificate check failed: %s
+0x000bf7bc  A  schannel: AcquireCredentialsHandle failed: %s
+0x000bf7ec  A  bind failed with errno %d: %s
+0x000bf80c  A  sa_addr inet_ntop() failed with errno %d: %s
+0x000bf83c  A  ssrem inet_ntop() failed with errno %d: %s
+0x000bf868  A  ssloc inet_ntop() failed with errno %d: %s
+0x000bf894  A  getpeername() failed with errno %d: %s
+0x000bf8bc  A  getsockname() failed with errno %d: %s
+0x000bf8e4  A  schannel: invalid path name for CA file '%s': %s
+0x000bf918  A  schannel: failed to open CA file '%s': %s
+0x000bf944  A  schannel: failed to extract certificate from CA file '%s': %s
+0x000bf984  A  schannel: failed to read from CA file '%s': %s
+0x000bf9b4  A  schannel: failed to determine size of CA file '%s': %s
+0x000bf9ec  A  %s - %s
+0x000bf9f4  A  %s%s%s
+0x000bfa10  A  resource deadlock would occur
+0x000bfa34  A  bad file descriptor
+0x000bfa48  A  Bad file descriptor
+0x000bfa5c  A  operator
+0x000bfa68  A  Input/output error
+0x000bfa7c  A  SSL connect error
+0x000bfa90  A  executable format error
+0x000bfaa8  A  Exec format error
+0x000bfabc  A  io error
+0x000bfac8  A  No error
+0x000bfad4  A  unknown error
+0x000bfae4  A  Unknown error
+0x000bfaf4  A  QUIC connection error
+0x000bfb0c  A  RTSP session error
+0x000bfb20  A  Domain error
+0x000bfb30  A  An authentication function returned an error
+0x000bfb60  A  protocol error
+0x000bfb70  A  Remote error
+0x000bfb80  A  HTTP response code said error
+0x000bfba0  A  select/poll returned error
+0x000bfbbc  A  Quote command returned error
+0x000bfbdc  A  HTTP/3 error
+0x000bfbf4  A  Error in the HTTP2 framing layer
+0x000bfc18  A  Stream error in the HTTP/2 framing layer
+0x000bfc44  A  Error in the SSH layer
+0x000bfc5c  A  Unrecoverable error in call to nameserver
+0x000bfc88  A  Couldn't connect to server
+0x000bfca4  A  Empty reply from server
+0x000bfcbc  A  Requested range was not delivered by the server
+0x000bfcec  A  Server
+0x000bfcf4  A  Issuer
+0x000bfcfc  A  _nextafter
+0x000bfd08  A  TFTP: No such user
+0x000bfd1c  A  Referer
+0x000bfd24  A  Bearer
+0x000bfd2c  A  X500UniqueIdentifier
+0x000bfd44  A  generationQualifier
+0x000bfd58  A  dnQualifier
+0x000bfd64  A  Couldn't use specified SSL cipher
+0x000bfd88  A  Failed sending data to the peer
+0x000bfda8  A  Failure when receiving data from the peer
+0x000bfdd4  A  Failed writing header
+0x000bfdec  A  October
+0x000bfdf4  A  dhpublicnumber
+0x000bfe04  A  Too long hexadecimal number
+0x000bfe20  A  serialNumber
+0x000bfe30  A  Serial Number
+0x000bfe40  A  November
+0x000bfe4c  A  September
+0x000bfe58  A  December
+0x000bfe68  A  RTSP CSeq mismatch or invalid CSeq
+0x000bfeb4  A  Label loop
+0x000bfec0  A  %s.%s.tmp
+0x000bfee0  A  %I : %M : %S %p
+0x000bfefc  A  unknown
+0x000bff04  A  Socket has been shut down
+0x000bff20  A  Host down
+0x000bff2c  A  network down
+0x000bff3c  A  Network down
+0x000bff54  A  rsaEncryption
+0x000bff64  A  sha256WithRSAEncryption
+0x000bff7c  A  md5WithRSAEncryption
+0x000bff94  A  sha384WithRSAEncryption
+0x000bffac  A  sha224WithRSAEncryption
+0x000bffc4  A  md2WithRSAEncryption
+0x000bffdc  A  sha512WithRSAEncryption
+0x000bfff4  A  sha1WithRSAEncryption
+0x000c000c  A  Malformed telnet option
+0x000c0024  A  no protocol option
+0x000c0038  A  description
+0x000c0044  A  bad exception
+0x000c0054  A  Content-Disposition
+0x000c0068  A  invalid string position
+0x000c0080  A  schannel: failed to setup replay detection
+0x000c00ac  A  schannel: failed to setup sequence detection
+0x000c00dc  A  Failed to shut down the SSL connection
+0x000c0104  A  Proxy-Connection
+0x000c0118  A  Proxy-authorization
+0x000c012c  A  Authorization
+0x000c013c  A  Failed initialization
+0x000c0154  A  schannel: failed to setup stream orientation
+0x000c0184  A  inappropriate io control operation
+0x000c01a8  A  Inappropriate I/O control operation
+0x000c01cc  A  TFTP: Illegal operation
+0x000c01e4  A  TFTP: Access Violation
+0x000c01fc  A  schannel: failed to setup memory allocation
+0x000c0228  A  bad allocation
+0x000c0238  A  Failed writing received data to disk/application
+0x000c026c  A  Failed to open/read local data from file/application
+0x000c02a4  A  wine_get_version
+0x000c02b8  A  version
+0x000c02c0  A  Version
+0x000c02e0  A  argument out of domain
+0x000c02f8  A  text/plain
+0x000c0304  A  resource unavailable try again
+0x000c0324  A  Host not found, try again
+0x000c0340  A  unknown proxytype option given
+0x000c0360  A  too many files open
+0x000c0388  A  %02d:%02d:%02d%n
+0x000c039c  A  %02d:%02d%n
+0x000c03a8  A  %*[^]]%c%n
+0x000c03b4  A  [%*45[0123456789abcdefABCDEF:.]%c%n
+0x000c03d8  A  pseudonym
+0x000c03ec  A  :AM:am:PM:pm
+0x000c03fc  A  ftp@example.com
+0x000c0414  A  Public Key Algorithm
+0x000c042c  A  Signature Algorithm
+0x000c0440  A  Too many open files in system
+0x000c0460  A  too many files open in system
+0x000c0480  A  Read-only file system
+0x000c0498  A  read only file system
+0x000c04b0  A  application/octet-stream
+0x000c04cc  A  Could not seek stream
+0x000c04e4  A  Failed reading the chunked-encoded stream
+0x000c0510  A  not a stream
+0x000c0524  A  An unknown option was passed in to libcurl
+0x000c0550  A  Protocol "%s" not supported or disabled in libcurl
+0x000c0584  A  Unsupported protocol
+0x000c059c  A  Bad protocol
+0x000c05ac  A  application/xml
+0x000c05c4  A  image/svg+xml
+0x000c05d4  A  text/html
+0x000c05f0  A  Too small
+0x000c05fc  A  __fastcall
+0x000c0608  A  __thiscall
+0x000c0614  A  __vectorcall
+0x000c0624  A  __clrcall
+0x000c0630  A  __stdcall
+0x000c063c  A  Interrupted function call
+0x000c0668  A  schannel
+0x000c0674  A  Schannel
+0x000c0680  A  Bad label
+0x000c068c  A  __cdecl
+0x000c0694  A  Improper link
+0x000c06a4  A  no link
+0x000c06ac  A  cross device link
+0x000c06c0  A  invalid seek
+0x000c06d0  A  Invalid seek
+0x000c06e0  A  %4I64dk
+0x000c06e8  A  operation would block
+0x000c0700  A  Call would block
+0x000c0714  A  operation aborted by callback
+0x000c0734  A  operation aborted by trailing headers callback
+0x000c0764  A  Operation was aborted by an application callback
+0x000c0798  A  API function called from within callback
+0x000c07d0  A  __eabi
+0x000c07d8  A  Excessive user name length for proxy auth
+0x000c0804  A  Excessive password length for proxy auth
+0x000c0830  A  Persistent-Auth
+0x000c0840  A  bad array new length
+0x000c0858  A  RDATA length
+0x000c0868  A  Content-Length
+0x000c0898  A  %3I64dd %02I64dh
+0x000c08b4  A  socks5h
+0x000c08d4  A  image/png
+0x000c08e8  A  argument list too long
+0x000c0900  A  Arg list too long
+0x000c0914  A  filename too long
+0x000c0928  A  Filename too long
+0x000c093c  A  Name too long
+0x000c094c  A  transfer closed with outstanding read data remaining
+0x000c0984  A  %s in chunked-encoding
+0x000c099c  A  Accept-Encoding
+0x000c09ac  A  Content-Transfer-Encoding
+0x000c09c8  A  Unrecognized or bad HTTP Content or Transfer-Encoding
+0x000c0a00  A  image/jpeg
+0x000c0a18  A  image/gif
+0x000c0a2c  A  0123456789abcdef
+0x000c0a40  A  application/pdf
+0x000c0a68  A  Bad message size
+0x000c0a7c  A  RoUninitialize
+0x000c0a8c  A  RoInitialize
+0x000c0a9c  A  keep-alive
+0x000c0ab0  A  100-continue
+0x000c0ac0  A  read function returned funny value
+0x000c0ae4  A  Invalid Content-Length: value
+0x000c0b04  A  FlsSetValue
+0x000c0b10  A  FlsGetValue
+0x000c0b20  A   delete
+0x000c0b28  A  Negotiate
+0x000c0b34  A  SSL: failed retrieving public key from server certificate
+0x000c0b70  A  Problem with the local SSL certificate
+0x000c0b98  A  Start Date
+0x000c0ba4  A  Expire Date
+0x000c0bb0  A  Address already in use
+0x000c0bc8  A  address in use
+0x000c0be0  A  Unsupported HTTP version in response
+0x000c0c08  A  FTP: can't figure out the host in the PASV response
+0x000c0c44  A  Signature
+0x000c0c50  A  secure
+0x000c0c58  A  wrong protocol type
+0x000c0c6c  A  FTP: couldn't set file type
+0x000c0c88  A  No data record of requested type
+0x000c0cac  A  AppPolicyGetThreadInitializationType
+0x000c0cd4  A  Content-Type
+0x000c0ce4  A  broken pipe
+0x000c0cf0  A  Broken pipe
+0x000c0d04  A  __preserve_none
+0x000c0d1c  A  machine
+0x000c0d24  A  Failed to initialise SSL crypto engine
+0x000c0d4c  A  GetSystemTimePreciseAsFileTime
+0x000c0d6c  A  Couldn't resolve proxy name
+0x000c0d88  A  SOCKS4: too long host name
+0x000c0da4  A  Couldn't resolve host name
+0x000c0dc8  A  subjectAltName
+0x000c0dd8  A  issuerAltName
+0x000c0de8  A  givenName
+0x000c0df4  A  GetUserDefaultLocaleName
+0x000c0e10  A  LCIDToLocaleName
+0x000c0e24  A  IsValidLocaleName
+0x000c0e48  A  Transferred a partial file
+0x000c0e64  A  FTP: couldn't retrieve (RETR failed) the specified file
+0x000c0e9c  A  Bad file
+0x000c0ea8  A  Couldn't read a file:// file
+0x000c0ec8  A  schannel: failed to store credential handle
+0x000c0ef4  A  easy handle already used in multi handle
+0x000c0f20  A  AcquireCredentialsHandle
+0x000c0f3c  A  necessary data rewind wasn't possible
+0x000c0f64  A  quoted-printable
+0x000c0f78  A  state not recoverable
+0x000c0f90  A  Resource temporarily unavailable
+0x000c0fb4  A  address not available
+0x000c0fcc  A  Address not available
+0x000c0fe4  A  No locks available
+0x000c0ff8  A  no lock available
+0x000c100c  A  no message available
+0x000c1024  A  host unreachable
+0x000c1038  A  Host unreachable
+0x000c104c  A  network unreachable
+0x000c1060  A  Network unreachable
+0x000c1074  A  Something is stale
+0x000c1090  A  Cookie
+0x000c1098  A  Result too large
+0x000c10ac  A  value too large
+0x000c10bc  A  file too large
+0x000c10cc  A  File too large
+0x000c10dc  A  result out of range
+0x000c10f0  A  Out of range
+0x000c1100  A  Content-Range
+0x000c1110  A  memory shortage
+0x000c1120  A  Content-Type: application/dns-message
+0x000c1148  A  no message
+0x000c1154  A  bad message
+0x000c1160  A  EncryptMessage
+0x000c1170  A  DecryptMessage
+0x000c1180  A  max-age
+0x000c1188  A  FlsFree
+0x000c1190  A  bad error code
+0x000c11a0  A  postalCode
+0x000c11ac  A  Access denied to remote resource
+0x000c11d0  A  If-Unmodified-Since
+0x000c11e4  A  If-Modified-Since
+0x000c11f8  A  Illegal or missing hexadecimal sequence
+0x000c1220  A  illegal byte sequence
+0x000c1238  A  Illegal byte sequence
+0x000c1250  A  No space left on device
+0x000c1268  A  no space on device
+0x000c127c  A  no such device
+0x000c128c  A  No such device
+0x000c129c  A  Resource device
+0x000c12ac  A  no buffer space
+0x000c12bc  A  No buffer space
+0x000c12cc  A  Not enough space
+0x000c12e0  A  password
+0x000c12f4  A  AppPolicyGetProcessTerminationMethod
+0x000c131c  A  Host not found
+0x000c132c  A  A required function in the library was not found
+0x000c1360  A  SSL crypto engine not found
+0x000c137c  A  Remote file not found
+0x000c1394  A  Bad content-encoding found
+0x000c13b0  A  Malformed encoding found
+0x000c13cc  A  TFTP: File Not Found
+0x000c13e4  A  LDAP: cannot bind
+0x000c13f8  A  Failed binding local connection end
+0x000c1434  A  multipart/mixed
+0x000c1444  A  Maximum (%ld) redirects followed
+0x000c1468  A  identifier removed
+0x000c147c  A  operation not permitted
+0x000c1494  A  Operation not permitted
+0x000c14ac  A  schannel: CA file '%s' is not correctly formatted
+0x000c14e0  A  Socket is unsupported
+0x000c14f8  A  Protocol option is unsupported
+0x000c1518  A  Protocol is unsupported
+0x000c1530  A  address family not supported
+0x000c1550  A  Address family not supported
+0x000c1570  A  Protocol family not supported
+0x000c1590  A  function not supported
+0x000c15a8  A  operation not supported
+0x000c15c0  A  Operation not supported
+0x000c15d8  A  Winsock version not supported
+0x000c15f8  A  protocol not supported
+0x000c1610  A  not supported
+0x000c1620  A  schannel: TLS 1.3 is not yet supported
+0x000c1648  A  Connection was aborted
+0x000c1660  A  connection aborted
+0x000c1674  A  Callback aborted
+0x000c1688  A  Proxy CONNECT aborted
+0x000c16a0  A  Call interrupted
+0x000c16b4  A  interrupted
+0x000c16c0  A  Function not implemented
+0x000c16dc  A  Disconnected
+0x000c16ec  A  Socket is already connected
+0x000c1708  A  already connected
+0x000c171c  A  Socket is not connected
+0x000c1734  A  not connected
+0x000c1744  A  connection refused
+0x000c1758  A  Connection refused
+0x000c176c  A  Winsock library not initialised
+0x000c178c  A  destination address required
+0x000c17ac  A  __unaligned
+0x000c17b8  A  schannel: server certificate name verification failed
+0x000c17f0  A  Conversion failed
+0x000c1804  A  Send failed since rewinding of the data stream failed
+0x000c183c  A  Requested SSL level failed
+0x000c1858  A  Chunk callback failed
+0x000c1870  A  LDAP: search failed
+0x000c1884  A  Issuer check against peer certificate failed
+0x000c18b4  A  FTP: command REST failed
+0x000c18d0  A  FTP: command PORT failed
+0x000c18ec  A  operation canceled
+0x000c1900  A  chunked
+0x000c1908  A  permission denied
+0x000c191c  A  Permission denied
+0x000c1930  A  Login denied
+0x000c1940  A  Last-Modified
+0x000c1950  A  Process limit reached
+0x000c1968  A  The max connection limit is reached
+0x000c198c  A  Timeout was reached
+0x000c19a0  A  Resource deadlock avoided
+0x000c19bc  A  Disk full or allocation exceeded
+0x000c19e0  A  Maximum file size exceeded
+0x000c1a04  A  File already completely uploaded
+0x000c1a28  A  The entire document is already downloaded
+0x000c1a54  A  Replaced
+0x000c1a64  A  %7I64dd
+0x000c1a6c  A  Couldn't resume download
+0x000c1a88  A  transfer closed with %I64d bytes remaining to read
+0x000c1abc  A  owner dead
+0x000c1acc  A  %5I64d
+0x000c1ad4  A  %2I64d:%02I64d:%02I64d
+0x000c1aec  A   HTTP/%1d.%1d%c%3d
+0x000c1b00  A   RTSP/%1d.%1d%c%3d
+0x000c1b14  A   HTTP %3d
+0x000c1b20  A  %s%s%s:%d
+0x000c1b2c  A  %255[^:]:%d
+0x000c1b38  A  %d.%d.%d.%d
+0x000c1b44  A  ioctl callback returned error %d
+0x000c1b68  A  seek callback returned error %d
+0x000c1b88  A  HTTP/1.%d %d
+0x000c1b98  A   HTTP/%1[23] %d
+0x000c1ba8  A  The requested URL returned error: %d
+0x000c1bd0  A  select/poll on SSL/TLS socket, errno: %d
+0x000c1bfc  A  select/poll on SSL socket, errno: %d
+0x000c1c28  A  %s%s_netrc
+0x000c1c34  A  %s%s.netrc
+0x000c1c40  A  FlsAlloc
+0x000c1c58  A  %c%c%c%c
+0x000c1c64  A  ;type=%c
+0x000c1c80  A  Bad quota
+0x000c1c8c  A  multipart/form-data
+0x000c1ca0  A  form-data
+0x000c1cac  A  Cannot rewind mime/post data
+0x000c1ccc  A  out GSS-API data
+0x000c1ce4  A  socks4a
+0x000c1cf0  A  #HttpOnly_
+0x000c1d00  A  %31[ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz]
+0x000c1d3c  A  %%25%s]
+0x000c1d44  A   new[]
+0x000c1d4c  A   delete[]
+0x000c1d5c  A  %4095[^;
+0x000c1d66  A  =] =%4095[^;
+0x000c1d80  A  NO_PROXY
+0x000c1d8c  A  ALL_PROXY
+0x000c1d98  A  SEC_E_NO_AUTHENTICATING_AUTHORITY
+0x000c1dbc  A  SEC_E_INSUFFICIENT_MEMORY
+0x000c1dd8  A  CALG_AGREEDKEY_ANY
+0x000c1dec  A  SEC_E_NO_TGT_REPLY
+0x000c1e00  A  SEC_E_POLICY_NLTM_ONLY
+0x000c1e18  A  CALG_SCHANNEL_ENC_KEY
+0x000c1e30  A  CALG_SCHANNEL_MAC_KEY
+0x000c1e48  A  SEC_E_NO_KERB_KEY
+0x000c1e5c  A  SEC_E_DELEGATION_POLICY
+0x000c1e74  A  %b %d %H : %M : %S %Y
+0x000c1e8c  A  CALG_RSA_KEYX
+0x000c1e9c  A  CALG_DESX
+0x000c1ea8  A  LoadLibraryExW
+0x000c1eb8  A  InitSecurityInterfaceW
+0x000c1ed0  A  SEC_E_TIME_SKEW
+0x000c1ee0  A  GetTempPath2W
+0x000c1ef0  A  CALG_ECMQV
+0x000c1efc  A  7.69.1-DEV
+0x000c1f0c  A  %4I64dT
+0x000c1f14  A  SEC_I_NO_LSA_CONTEXT
+0x000c1f30  A  Internal problem setting up the POST
+0x000c1f58  A  SEC_E_KDC_INVALID_REQUEST
+0x000c1f78  A  SEC_E_NO_S4U_PROT_SUPPORT
+0x000c1f94  A  SEC_E_UNTRUSTED_ROOT
+0x000c1fbc  A  Received HTTP code %d from proxy after CONNECT
+0x000c1fec  A  CONNECT
+0x000c1ff4  A  SEC_E_MULTIPLE_ACCOUNTS
+0x000c200c  A  RSASSA-PSS
+0x000c2020  A  SEC_E_SHUTDOWN_IN_PROGRESS
+0x000c203c  A  Unexpected CLASS
+0x000c2058  A  OPTIONS
+0x000c2060  A  SEC_E_TOO_MANY_PRINCIPALS
+0x000c207c  A  SEC_E_NO_CREDENTIALS
+0x000c2094  A  SEC_E_UNKNOWN_CREDENTIALS
+0x000c20b0  A  SEC_I_INCOMPLETE_CREDENTIALS
+0x000c20d0  A  SEC_E_INCOMPLETE_CREDENTIALS
+0x000c20f0  A  SEC_E_BAD_BINDINGS
+0x000c2104  A  SEC_E_NO_IP_ADDRESSES
+0x000c211c  A  CALG_DES
+0x000c2128  A  CALG_3DES
+0x000c2134  A  CALG_AES
+0x000c2140  A  %H : %M : %S
+0x000c2150  A  SEC_E_INTERNAL_ERROR
+0x000c2168  A  CALG_SSL3_MASTER
+0x000c217c  A  CALG_SSL2_MASTER
+0x000c2190  A  CALG_PCT1_MASTER
+0x000c21a4  A  CALG_TLS1_MASTER
+0x000c21b8  A  SEC_E_INVALID_PARAMETER
+0x000c21d0  A  SEC_E_NOT_OWNER
+0x000c21e0  A  SEC_E_KDC_UNABLE_TO_REFER
+0x000c2200  A  %4I64dP
+0x000c2214  A  SEC_E_CERT_UNKNOWN
+0x000c2228  A  SEC_E_TARGET_UNKNOWN
+0x000c2244  A  SEC_E_UNSUPPORTED_FUNCTION
+0x000c2260  A  SEC_E_NO_IMPERSONATION
+0x000c2278  A  Unrecognized parameter passed via CURLOPT_SSLVERSION
+0x000c22b0  A  Unrecognized parameter value passed via CURLOPT_SSLVERSION
+0x000c22ec  A  CURL_SSLVERSION_MAX incompatible with CURL_SSLVERSION
+0x000c2324  A  SEC_I_LOCAL_LOGON
+0x000c2338  A  CALG_DSS_SIGN
+0x000c2348  A  CALG_NO_SIGN
+0x000c2358  A  CALG_RSA_SIGN
+0x000c2368  A  SEC_E_INVALID_TOKEN
+0x000c2380  A  1#SNAN
+0x000c2388  A  1#QNAN
+0x000c2394  A  %4I64dM
+0x000c239c  A  %2I64d.%0I64dM
+0x000c23b0  A  Forcing HTTP/1.1 for NTLM
+0x000c23d4  A  CALG_DH_EPHEM
+0x000c23e4  A  CALG_ECDH_EPHEM
+0x000c23f8  A  %H : %M
+0x000c2400  A  URL using bad/illegal format or missing URL
+0x000c242c  A  HTTP/3 requested for non-HTTPS URL
+0x000c2450  A  Invalid LDAP URL
+0x000c2464  A  SEC_E_CANNOT_INSTALL
+0x000c247c  A  SEC_E_BUFFER_TOO_SMALL
+0x000c2498  A  SEC_E_WRONG_PRINCIPAL
+0x000c24b0  A  CALG_SEAL
+0x000c24bc  A  SSL peer certificate or SSH remote key was not OK
+0x000c24f4  A  CALG_TEK
+0x000c2500  A  CALG_CYLINK_MEK
+0x000c2510  A  SEC_E_CANNOT_PACK
+0x000c2524  A  CALG_SKIPJACK
+0x000c253c  A  AreFileApisANSI
+0x000c254c  A  SEC_E_UNSUPPORTED_PREAUTH
+0x000c2570  A  CALG_SCHANNEL_MASTER_HASH
+0x000c2590  A  CALG_ECDH
+0x000c259c  A  SEC_E_ALGORITHM_MISMATCH
+0x000c25b8  A  SEC_E_PKINIT_NAME_MISMATCH
+0x000c25d4  A  %4I64dG
+0x000c25dc  A  %2I64d.%0I64dG
+0x000c25ec  A  Unable to set ciphers to passed via SSL_CONN_CONFIG
+0x000c2620  A  CALG_HASH_REPLACE_OWF
+0x000c2638  A  CALG_DH_SF
+0x000c2644  A  CALG_TLS1PRF
+0x000c266c  A  SEC_I_COMPLETE_AND_CONTINUE
+0x000c2688  A  Invalid TIMEVALUE
+0x000c269c  A  SEC_I_RENEGOTIATE
+0x000c26b8  A  SEC_E_ENCRYPT_FAILURE
+0x000c26d0  A  SEC_E_DECRYPT_FAILURE
+0x000c26e8  A  SEC_E_PKINIT_CLIENT_FAILURE
+0x000c2704  A  SEC_E_CROSSREALM_DELEGATION_FAILURE
+0x000c2728  A  SEC_E_KDC_UNKNOWN_ETYPE
+0x000c2740  A  Unexpected TYPE
+0x000c2758  A  SEC_E_WRONG_CREDENTIAL_HANDLE
+0x000c2778  A  SEC_E_INVALID_HANDLE
+0x000c2790  A  SEC_E_CERT_WRONG_USAGE
+0x000c27a8  A  SEC_E_INCOMPLETE_MESSAGE
+0x000c27c4  A  Bad RCODE
+0x000c27d0  A  SEC_E_OUT_OF_SEQUENCE
+0x000c27e8  A  SEC_E_SECPKG_NOT_FOUND
+0x000c2808  A  CURL_SSL_BACKEND
+0x000c281c  A  SEC_E_CRYPTO_SYSTEM_INVALID
+0x000c2838  A  SEC_E_BAD_PKGID
+0x000c2848  A  LocaleNameToLCID
+0x000c285c  A  TFTP: Unknown transfer ID
+0x000c2878  A  Bad ID
+0x000c2880  A  SEC_E_ISSUING_CA_UNTRUSTED
+0x000c289c  A  SEC_E_QOP_NOT_SUPPORTED
+0x000c28b4  A  SEC_E_STRONG_CRYPTO_NOT_SUPPORTED
+0x000c28d8  A  SEC_E_UNFINISHED_CONTEXT_DELETED
+0x000c28fc  A  SEC_E_DOWNGRADE_DETECTED
+0x000c2918  A  SEC_E_DELEGATION_REQUIRED
+0x000c2934  A  SEC_E_SMARTCARD_LOGON_REQUIRED
+0x000c2954  A  SEC_I_CONTEXT_EXPIRED
+0x000c296c  A  SEC_E_CONTEXT_EXPIRED
+0x000c2984  A  SEC_E_CERT_EXPIRED
+0x000c2998  A  SEC_E_SMARTCARD_CERT_EXPIRED
+0x000c29b8  A  SEC_E_KDC_CERT_EXPIRED
+0x000c29d0  A  SEC_E_MESSAGE_ALTERED
+0x000c29e8  A  SEC_E_SECURITY_QOS_FAILED
+0x000c2a04  A  SSL server certificate status verification FAILED
+0x000c2a38  A  SEC_E_SMARTCARD_CERT_REVOKED
+0x000c2a58  A  SEC_E_KDC_CERT_REVOKED
+0x000c2a70  A  CRYPT_E_REVOKED
+0x000c2a80  A  SEC_E_LOGON_DENIED
+0x000c2a94  A  SEC_I_CONTINUE_NEEDED
+0x000c2aac  A  SEC_I_COMPLETE_NEEDED
+0x000c2ac4  A  SEC_I_SIGNATURE_NEEDED
+0x000c2adc  A  SEC_E_MAX_REFERRALS_EXCEEDED
+0x000c2afc  A  RELOAD
+0x000c2b0c  A  SEC_E_REVOCATION_OFFLINE_C
+0x000c2b28  A  SEC_E_REVOCATION_OFFLINE_KDC
+0x000c2b48  A  SEC_E_MUST_BE_KDC
+0x000c2b5c  A  SEC_E_ISSUING_CA_UNTRUSTED_KDC
+0x000c2b7c  A  CALG_MAC
+0x000c2b88  A  CALG_HMAC
+0x000c2b94  A  SEC_E_NO_PA_DATA
+0x000c2ba8  A  CALG_ECDSA
+0x000c2bb4  A  CALG_SHA
+0x000c2bd0  A  Loop??
+0x000c2bdc  A  <no protocol>
+0x000c2bf0  A  operator<=>
+0x000c2c08  A  ; boundary=
+0x000c2c14  A  ;type=
+0x000c2c1c  A  %c%c%c=
+0x000c2c30  A  %c%c==
+0x000c2c7c  A  Expect:
+0x000c2c88  A  Retry-After:
+0x000c2c98  A  Proxy-Connection:
+0x000c2cac  A  Connection:
+0x000c2cb8  A  Authorization:
+0x000c2cc8  A  Location:
+0x000c2cd4  A  Content-Length:
+0x000c2ce4  A  Content-Encoding:
+0x000c2cf8  A  Transfer-Encoding:
+0x000c2d0c  A  Proxy-authenticate:
+0x000c2d20  A  WWW-Authenticate:
+0x000c2d34  A  Content-Type:
+0x000c2d44  A  Set-Cookie:
+0x000c2d50  A  Content-Range:
+0x000c2d60  A  Last-Modified:
+0x000c2d74  A  2.5.29.19
+0x000c2d80  A  2.5.4.9
+0x000c2d88  A  CALG_AES_128
+0x000c2d98  A  2.5.29.18
+0x000c2da4  A  2.5.4.8
+0x000c2dac  A  2.5.29.17
+0x000c2db8  A  2.5.4.17
+0x000c2dc4  A  2.5.4.7
+0x000c2dd4  A  sha256
+0x000c2ddc  A  CALG_AES_256
+0x000c2dec  A  CALG_SHA_256
+0x000c2dfc  A  2.5.4.46
+0x000c2e08  A  1.3.14.3.2.26
+0x000c2e18  A  2.5.4.6
+0x000c2e20  A  socks5
+0x000c2e2c  A  CALG_HUGHES_MD5
+0x000c2e3c  A  CALG_MD5
+0x000c2e48  A  CALG_SSL3_SHAMD5
+0x000c2e5c  A  CALG_RC5
+0x000c2e68  A  2.5.4.65
+0x000c2e74  A  2.5.4.45
+0x000c2e88  A  2.5.4.5
+0x000c2e90  A  1.2.840.113549.2.5
+0x000c2ea4  A  1.2.840.113549.1.1.5
+0x000c2ebc  A  socks4
+0x000c2ecc  A  CALG_MD4
+0x000c2ed8  A  CALG_RC4
+0x000c2ee4  A  sha384
+0x000c2eec  A  CALG_SHA_384
+0x000c2efc  A  __ptr64
+0x000c2f04  A  base64
+0x000c2f10  A  2.5.4.44
+0x000c2f1c  A  sha224
+0x000c2f24  A  1.2.840.113549.1.1.14
+0x000c2f3c  A  2.5.4.4
+0x000c2f44  A  2.16.840.1.101.3.4.2.4
+0x000c2f5c  A  1.2.840.113549.1.1.4
+0x000c2f7c  A  __swift_3
+0x000c2f88  A  2.5.4.43
+0x000c2f94  A  2.5.4.13
+0x000c2fa0  A  1.2.840.113549.1.1.13
+0x000c2fb8  A  1.2.840.10040.4.3
+0x000c2fcc  A  2.16.840.1.101.3.4.2.3
+0x000c2fec  A  FlsGetValue2
+0x000c3000  A  __swift_2
+0x000c300c  A  CALG_MD2
+0x000c3018  A  CALG_RC2
+0x000c3024  A  CALG_AES_192
+0x000c3034  A  2.5.4.72
+0x000c3040  A  2.5.4.42
+0x000c304c  A  i386-pc-win32
+0x000c3060  A  sha512
+0x000c3068  A  CALG_SHA_512
+0x000c3078  A  CALG_3DES_112
+0x000c3088  A  2.5.4.12
+0x000c3094  A  1.2.840.113549.1.1.12
+0x000c30ac  A  1.2.840.113549.2.2
+0x000c30c0  A  2.16.840.1.101.3.4.2.2
+0x000c30d8  A  1.2.840.113549.1.1.2
+0x000c30f4  A  c2pnb163v1
+0x000c3100  A  dsa-with-sha1
+0x000c3118  A  __swift_1
+0x000c3124  A  CALG_SHA1
+0x000c3130  A  ecdsa-with-SHA1
+0x000c3140  A  2.5.4.41
+0x000c314c  A  2.5.4.11
+0x000c3158  A  1.2.840.113549.1.1.11
+0x000c3170  A  1.2.840.113549.1.9.1
+0x000c3188  A  1.2.840.10045.4.1
+0x000c319c  A  1.2.840.10040.4.1
+0x000c31b0  A  1.2.840.10046.2.1
+0x000c31c4  A  1.2.840.10045.2.1
+0x000c31d8  A  2.16.840.1.101.3.4.2.1
+0x000c31f0  A  http/1.1
+0x000c31fc  A  1.2.840.113549.1.1.1
+0x000c3218  A  1.2.840.10045.3.0.1
+0x000c3238  A  2.5.4.10
+0x000c3244  A  1.2.840.113549.1.1.10
+0x000c3268  A  Chunky upload is not supported by HTTP 1.0
+0x000c329c  A  localhost/
+0x000c32a8  A  multipart/
+0x000c32bc  A  127.0.0.1/
+0x000c32c8  A  ;sha256//
+0x000c32d4  A  sha256//
+0x000c32fc  A  Failed to initialise security context.
+0x000c3324  A  schannel: Null certificate context.
+0x000c3348  A  Unable to negotiate SOCKS5 GSS-API context.
+0x000c3374  A  Failed to send SOCKS5 connect request.
+0x000c339c  A  Failed to send SOCKS4 connect request.
+0x000c33c4  A  Failed to send SSPI encryption request.
+0x000c33ec  A  Failed to send SOCKS5 sub-negotiation request.
+0x000c341c  A  Failed to send SSPI authentication request.
+0x000c3448  A  Unable to send initial SOCKS5 request.
+0x000c3478  A  Failed to resolve "%s" for SOCKS5 connect.
+0x000c34a4  A  Failed to resolve "%s" for SOCKS4 connect.
+0x000c34d0  A  Failed to acquire credentials.
+0x000c34f0  A  Failed to query security context attributes.
+0x000c3520  A  schannel: Not enough memory to list all host names.
+0x000c3554  A  Undocumented SOCKS5 mode attempted to be used by server.
+0x000c3590  A  Malformatted trailing header ! Skipping trailer.
+0x000c35e4  A  schannel: Null certificate info.
+0x000c3608  A  schannel: CertFindExtension() returned no extension.
+0x000c3640  A  Failed to receive SSPI authentication token.
+0x000c3670  A  Failed to send SSPI authentication token.
+0x000c369c  A  Failed to receive SOCKS5 connect request ack.
+0x000c36cc  A  Failed to receive SSPI encryption response.
+0x000c36f8  A  Unable to receive SOCKS5 sub-negotiation response.
+0x000c372c  A  Failed to receive SSPI authentication response.
+0x000c375c  A  Received invalid version in initial SOCKS5 response.
+0x000c3794  A  Unable to receive initial SOCKS5 response.
+0x000c37c0  A  Failed to receive SSPI encryption type.
+0x000c37e8  A  Failed to send SSPI encryption type.
+0x000c3810  A  Failed to determine user name.
+0x000c3830  A  schannel: Empty DNS name.
+0x000c384c  A  No authentication method was acceptable.
+0x000c3878  A  FTP: The server did not accept the PRET command.
+0x000c38ac  A  SOCKS5 GSSAPI per-message authentication is not supported.
+0x000c38e8  A  SOCKS5 GSS-API protection not yet implemented.
+0x000c3918  A  0123456789abcdefABCDEF:.
+0x000c3934  A  SOCKS5 reply has wrong version, version should be 5.
+0x000c3974  A  SOCKS4 reply has wrong version, version should be 0.
+0x000c39bc  A  Invalid SSPI encryption response length (%lu).
+0x000c39ec  A  User was rejected by the SOCKS5 server (%u %u).
+0x000c3a1c  A  Invalid SSPI encryption response type (%u %u).
+0x000c3a4c  A  Invalid SSPI authentication response type (%u %u).
+0x000c3a80  A  User was rejected by the SOCKS5 server (%d %d).
+0x000c3ab4  A  Proxy-
+0x000c3abc  A  __Host-
+0x000c3ac4  A  __Secure-
+0x000c3ad0  A  %I64d-
+0x000c3ae0  A  --:--:--
+0x000c3aec  A  -----BEGIN PUBLIC KEY-----
+0x000c3b09  A  -----END PUBLIC KEY-----
+0x000c3b24  A  -----BEGIN CERTIFICATE-----
+0x000c3b41  A  -----END CERTIFICATE-----
+0x000c3b5c  A  -----END CERTIFICATE-----
+0x000c3b9c  A  dh(pub_key)
+0x000c3ba8  A  dsa(pub_key)
+0x000c3bb8  A  Unknown error %d (%#x)
+0x000c3bd0  A  Failed writing body (%zu != %zu)
+0x000c3bf4  A  dsa(q)
+0x000c3c04  A  dsa(p)
+0x000c3c0c  A  nan(snan)
+0x000c3c18  A  rsa(n)
+0x000c3c20  A  (null)
+0x000c3c30  A  dsa(g)
+0x000c3c38  A  Upload failed (at start/before it took off)
+0x000c3c64  A  rsa(e)
+0x000c3c6c  A  schannel: timed out sending data (bytes sent: %zd)
+0x000c3ca0  A  nan(ind)
+0x000c3cac  A  Can't complete SOCKS5 connection to %s. (%d)
+0x000c3cdc  A  Server returned nothing (no headers, no data)
+0x000c3d0c  A  Unknown error %u (0x%08X)
+0x000c3d28  A  %s (0x%08X)
+0x000c3d34  A  NAN(SNAN)
+0x000c3d40  A  NAN(IND)
+0x000c3d4c  A  Failed to load CRL file (path? access rights?, format?)
+0x000c3d84  A  Problem with the SSL CA cert (path? access rights?)
+0x000c3dc0  A  restrict(
+0x000c3dcc  A  __based(
+0x000c3dd8  A   Base Class Descriptor at (
+0x000c3df8  A   Base Class Array'
+0x000c3e0c  A  Couldn't resolve proxy '%s'
+0x000c3e28  A  Couldn't resolve host '%s'
+0x000c3e44  A  Unsupported proxy scheme for '%s'
+0x000c3e68  A  Couldn't bind to '%s'
+0x000c3e80  A  Unsupported proxy syntax in '%s'
+0x000c3ea4  A  Couldn't bind to interface '%s'
+0x000c3ec4  A  Unix socket path too long: '%s'
+0x000c3ee4  A   Class Hierarchy Descriptor'
+0x000c3f04  A   Type Descriptor'
+0x000c3f18  A  `vector deleting destructor'
+0x000c3f38  A  `scalar deleting destructor'
+0x000c3f58  A  `vbase destructor'
+0x000c3f6c  A  `vector copy constructor iterator'
+0x000c3f90  A  `eh vector copy constructor iterator'
+0x000c3fb8  A  `managed vector copy constructor iterator'
+0x000c3fe4  A  `vector vbase copy constructor iterator'
+0x000c4010  A  `eh vector vbase copy constructor iterator'
+0x000c403c  A  `vector constructor iterator'
+0x000c405c  A  `eh vector constructor iterator'
+0x000c4080  A  `managed vector constructor iterator'
+0x000c40a8  A  `vector vbase constructor iterator'
+0x000c40cc  A  `eh vector vbase constructor iterator'
+0x000c40f4  A  `vector destructor iterator'
+0x000c4114  A  `eh vector destructor iterator'
+0x000c4134  A  `managed vector destructor iterator'
+0x000c415c  A   Complete Object Locator'
+0x000c4178  A  `virtual displacement map'
+0x000c4194  A  `vcall'
+0x000c419c  A  `string'
+0x000c41a8  A  `udt returning'
+0x000c41b8  A  `omni callsig'
+0x000c41c8  A  `typeof'
+0x000c41d4  A  `copy constructor closure'
+0x000c41f0  A  `default constructor closure'
+0x000c4210  A  `local vftable constructor closure'
+0x000c4234  A  `placement delete closure'
+0x000c4250  A  `placement delete[] closure'
+0x000c4270  A  `vftable'
+0x000c427c  A  `local vftable'
+0x000c428c  A  `vbtable'
+0x000c4298  A  `anonymous namespace'
+0x000c42b0  A  `local static thread guard'
+0x000c42cc  A  `local static guard'
+0x000c42e4  A  `dynamic atexit destructor for '
+0x000c4308  A  `dynamic initializer for '
+0x000c4334  A  ; filename="
+0x000c4344  A  ; name="
+0x000c4354  A  SSL: public key does not match pinned public key!
+0x000c4390  A  Can't add itself as a subpart!
+0x000c43b0  A  No URL set!
+0x000c43bc  A  Failed to alloc scratch buffer!
+0x000c43dc  A  Failed to alloc memory for big header!
+0x000c4408  A  CONNECT response too large!
+0x000c4424  A  Write callback asked for PAUSE when not supported!
+0x000c4458  A  Read callback asked for PAUSE when not supported!
+0x000c448c  A  Rejected %zu bytes header (max is %d)!
+0x000c44b4  A  Unable to allocate trailing headers buffer !
+0x000c44f0  A  Cookie: 
+0x000c44fc  A  DOH AAAA: 
+0x000c450c  A  operator "" 
+0x000c4520  A  Ignore %I64d bytes of response-body
+0x000c4548  A  Ignoring the response-body
+0x000c4564  A  Ignore chunked response-body
+0x000c4584  A  HTTP 1.0, assume close after body
+0x000c45a8  A  digest_sspi: MakeSignature failed, error 0x%08lx
+0x000c45dc  A  NTLM handshake failure (type-3 message): Status=%x
+0x000c4610  A  No more connections allowed to host %s: %zu
+0x000c4640  A  warning: unsupported value passed to CURLOPT_SOCKS5_AUTH: %lu
+0x000c4680  A  schannel: shutting down SSL/TLS connection with %s port %hu
+0x000c46c0  A  Local port: %hu
+0x000c46d4  A  DOH A: %u.%u.%u.%u
+0x000c46e8  A  Bind to local port %hu failed, trying next
+0x000c4714  A  Proxy replied %d to CONNECT request
+0x000c473c  A  getaddrinfo() thread failed to start
+0x000c4764  A  Server doesn't support multiplex yet, wait
+0x000c4790  A  Too old connection (%ld seconds), disconnect it
+0x000c47c4  A  Found pending candidate for reuse and CURLOPT_PIPEWAIT is set
+0x000c4804  A  Connection died, retrying a fresh connect
+0x000c4830  A  REFUSED_STREAM, retrying a fresh connect
+0x000c485c  A  Invalid IPv6 address format
+0x000c487c  A  Couldn't find host %s in the .netrc file; using defaults
+0x000c48b8  A  IDN support not present, can't parse Unicode domains
+0x000c48f0  A  RESOLVE %s:%d is wildcard, enabling wildcard checks
+0x000c4928  A  Leftovers after chunking: %zu bytes
+0x000c4950  A  oversized cookie dropped, name/val %zu + %zu bytes
+0x000c4984  A  NTLM send, close instead of sending %I64d bytes
+0x000c49b8  A  NEGOTIATE send, close instead of sending %I64d bytes
+0x000c49f0  A  upload completely sent off: %I64d out of %I64d bytes
+0x000c4a28  A  TTL: %u seconds
+0x000c4a3c  A  schannel: ALPN, server accepted to use %.*s
+0x000c4a6d  A   public key hash: sha256//%s
+0x000c4a8c  A  DOH request %s
+0x000c4a9c  A  Re-using existing connection! (#%ld) with %s %s
+0x000c4ad0  A  ignoring failed cookie_init for %s
+0x000c4af4  A  DOH: %s type %s for %s
+0x000c4b0c  A  WARNING: failed to save cookies in %s
+0x000c4b34  A  Disables POST, goes with %s
+0x000c4b54  A  schannel: ALPN, offering %s
+0x000c4b74  A  SOCKS4 non-blocking resolve of %s
+0x000c4b98  A  Invalid zoneid: %s; %s
+0x000c4bb0  A  %2d Subject: %s
+0x000c4bc4  A  Immediate connect fail for %s: %s
+0x000c4be8  A     %s: %s
+0x000c4bf4  A  schannel: failed to read data from server: %s
+0x000c4c24  A     Issuer: %s
+0x000c4c34  A     Serial Number: %s
+0x000c4c4c  A  skipped cookie with bad tailmatch domain: %s
+0x000c4c7c  A     Public Key Algorithm: %s
+0x000c4c9c  A     Signature Algorithm: %s
+0x000c4cb8  A     Start Date: %s
+0x000c4ccc  A     Expire Date: %s
+0x000c4ce0  A     Signature: %s
+0x000c4cf4  A  Connecting to hostname: %s
+0x000c4d10  A  DOH Host name: %s
+0x000c4d24  A  connect to %s port %ld failed: %s
+0x000c4d48  A  Could not set TCP_NODELAY: %s
+0x000c4d68  A  CNAME: %s
+0x000c4d7a  A  # Fatal libcurl error
+0x000c4d94  A  Transfer was pending, now try another
+0x000c4dbc  A  a DOH request is completed, %u to go
+0x000c4de4  A  schannel: server closed the connection
+0x000c4e0c  A  schannel: renegotiating SSL/TLS connection
+0x000c4e38  A  schannel: remote party requests renegotiation
+0x000c4e68  A  ALPN, server did not agree to a protocol
+0x000c4e94  A  schannel: server indicated shutdown in a prior call
+0x000c4ecc  A  schannel: an unrecoverable error occurred in a prior call
+0x000c4f08  A  Local Interface %s is ip %s using address family %i
+0x000c4f40  A  Name '%s' family %i resolved to '%s' family %i
+0x000c4f70  A  The requested document is not new enough
+0x000c4f9c  A  The requested document is not old enough
+0x000c4fc8  A  HTTP error before end of send, stop sending
+0x000c4ff8  A  HTTP error before end of send, keep sending
+0x000c5028  A  schannel: can't renogotiate, an error is pending
+0x000c505c  A  Done waiting for 100-continue
+0x000c507c  A  Mark bundle as not supporting multiuse
+0x000c50a4  A  Connection #%ld isn't open enough, can't reuse
+0x000c50d4  A  Connection #%ld is still name resolving, can't reuse
+0x000c510c  A  Ignoring Content-Length in CONNECT %03d response
+0x000c5140  A  Ignoring Transfer-Encoding in CONNECT %03d response
+0x000c5178  A  Connect me again please
+0x000c5194  A  We are completely uploaded and fine
+0x000c51bc  A  schannel: enough decrypted data is already available
+0x000c51f4  A  schannel: can't renogotiate, encrypted data available
+0x000c522c  A  No connections available in cache
+0x000c5250  A  Added %s:%d:%s to DNS cache
+0x000c5270  A  Hostname %s was found in DNS cache
+0x000c5294  A  Hostname '%s' was found in DNS cache
+0x000c52bc  A  Hostname '%s' was found
+0x000c52d8  A  SOCKS5: hostname '%s' found
+0x000c52f8  A  Rewind stream after send
+0x000c5314  A  we are done reading and this is set to close, stop send
+0x000c5350  A  no chunk, no close, no size. Assume close to signal end
+0x000c538c  A  Closing connection %ld
+0x000c53a4  A  Received HTTP/0.9 when not allowed
+0x000c53c8  A  SOCKS5 connection to %s not supported
+0x000c53f0  A  SOCKS4 connection to %s not supported
+0x000c5418  A  Negotiate auth restarted
+0x000c5434  A  NTLM auth restarted
+0x000c544c  A  NTLM handshake rejected
+0x000c5468  A  schannel: SSL/TLS connection renegotiated
+0x000c5494  A  Proxy CONNECT connection closed
+0x000c54b8  A  Hostname in DNS cache was stale, zapped
+0x000c54e4  A  Connection failed
+0x000c54f8  A  schannel: renegotiation failed
+0x000c5518  A  CONNECT responded chunked
+0x000c5534  A  WARNING: Using weak random seed
+0x000c5558  A  ** Resuming transfer from byte position %I64d
+0x000c5588  A  %s cookie %s="%s" for domain %s, path %s, expire %I64d
+0x000c55c0  A  SOCKS4 communication to %s:%d
+0x000c55e0  A  Establish HTTP proxy tunnel to %s:%d
+0x000c5608  A  SOCKS4%s: connecting to HTTP proxy %s port %d
+0x000c5638  A  SOCKS5: connecting to HTTP proxy %s port %d
+0x000c5668  A  schannel: Curl_read_plain returned error %d
+0x000c5698  A  Failed to set SO_KEEPALIVE on fd %d
+0x000c56c0  A  the ioctl callback returned %d
+0x000c56e0  A  Internal error removing splay node = %d
+0x000c570c  A  Internal error clearing splay node = %d
+0x000c5738  A  Connecting to port: %d
+0x000c5750  A  Failed to set SIO_KEEPALIVE_VALS on fd %d: %d
+0x000c5780  A  schannel: failed to decrypt data, need more data
+0x000c57b4  A  Found bundle for host %s: %p [%s]
+0x000c57d8  A  Failed to encode DOH packet [%d]
+0x000c57fc  A  Switch from POST to GET
+0x000c5818  A  schannel: Curl_read_plain returned CURLE_RECV_ERROR
+0x000c5850  A  chunk reading DONE
+0x000c5864  A  Lying server, not serving HTTP/2
+0x000c5888  A  Received 101
+0x000c5898  A  Got 417 while waiting for a 100
+0x000c58bc  A  Signaling end of chunked upload after trailers.
+0x000c58f0  A  Authentication problem. Ignoring this.
+0x000c5918  A  Ignoring duplicate digest auth header.
+0x000c5940  A  SOCKS5 server supports GSS-API %s data protection.
+0x000c5974  A  Signaling end of chunked upload via terminating chunk.
+0x000c59ac  A  Moving trailers state machine from initialized to sending.
+0x000c59e8  A  Connection cache is full, closing the oldest one.
+0x000c5a1c  A  No connections available.
+0x000c5a38  A  SOCKS4%s request granted.
+0x000c5a54  A  SOCKS5 request granted.
+0x000c5a70  A  SOCKS5 access with%s protection granted.
+0x000c5a9c  A  schannel: using IP address, SNI is not supported by OS.
+0x000c5ad8  A  SOCKS5 server authencticated user %s with GSS-API.
+0x000c5b0c  A  Please URL encode %% as %%25, see RFC 6874.
+0x000c5b3c  A    Trying %s:%ld...
+0x000c5b58  A  schannel: server closed abruptly (missing close_notify)
+0x000c5b94  A  Excess found: excess = %zd url = %s (zero-length body)
+0x000c5bcc  A     Version: %lu (0x%lx)
+0x000c5be8  A  Server doesn't support multiplex (yet)
+0x000c5c10  A     RSA Public Key (%lu bits)
+0x000c5c30  A  No valid port number in connect to host string (%s)
+0x000c5c68  A  NTLM handshake failure (internal error)
+0x000c5c94  A  SPNEGO handshake failure (empty challenge message)
+0x000c5cc8  A  NTLM handshake failure (empty type-2 message)
+0x000c5cf8  A  schannel: failed to send close msg: %s (bytes written: %zd)
+0x000c5d38  A  Connected to %s (%s) port %ld (#%ld)
+0x000c5d60  A  SOCKS5 connect to IPv6 %s (locally resolved)
+0x000c5d90  A  SOCKS5 connect to IPv4 %s (locally resolved)
+0x000c5dc0  A  SOCKS4 connect to IPv4 %s (locally resolved)
+0x000c5df0  A  SOCKS5 connect to %s:%d (remotely resolved)
+0x000c5e20  A  Connection closure while negotiating auth (HTTP 1.0?)
+0x000c5e58  A  %s auth using %s with user '%s'
+0x000c5e7c  A  schannel: did not add any certificates from CA file '%s'
+0x000c5eb8  A  schannel: added %d certificate(s) from CA file '%s'
+0x000c5ef0  A  Uses proxy env variable %s == '%s'
+0x000c5f14  A  Issue another request to this URL: '%s'
+0x000c5f40  A  Keep sending data to get tossed away!
+0x000c5f68  A  In state %d with no conn, bail out!
+0x000c5f90  A  allocate connect buffer!
+0x000c5fac  A  Can not multiplex, even if we wanted to!
+0x000c5fd8  A  Could multiplex, but not asked to!
+0x000c5ffc  A  After %I64dms connect time, move on!
+0x000c6024  A  Resolve address '%s' found illegal!
+0x000c604c  A  HTTP/1.0 proxy connection set to keep alive!
+0x000c607c  A  HTTP/1.0 connection set to keep alive!
+0x000c60a4  A  Overflow Content-Length: value!
+0x000c60c8  A  Too long SOCKS proxy name, can't use!
+0x000c60f0  A  HTTP/1.1 proxy connection set close!
+0x000c6118  A  Simulate a HTTP 304 response!
+0x000c6138  A  Multiplexed connection found!
+0x000c6158  A  CONNECT phase completed!
+0x000c6174  A  NTLM-proxy picked AND auth done set, clear picked!
+0x000c61a8  A  NTLM picked AND auth done set, clear picked!
+0x000c61d8  A  RESOLVE %s:%d is - old addresses discarded!
+0x000c6208  A  Connection %ld seems to be dead!
+0x000c622c  A  Couldn't parse CURLOPT_RESOLVE removal entry '%s'!
+0x000c6260  A  Couldn't parse CURLOPT_RESOLVE entry '%s'!
+0x000c6294  A  Host: %s%s%s
+0x000c62a4  A  Range: bytes=%s
+0x000c62b8  A  Host:%s
+0x000c62c4  A  %sAuthorization: Digest %s
+0x000c62e4  A  Authorization: Bearer %s
+0x000c6300  A  %sAuthorization: Negotiate %s
+0x000c6320  A  %sAuthorization: Basic %s
+0x000c633c  A  %sAuthorization: NTLM %s
+0x000c6358  A  Host: %s
+0x000c6364  A  User-Agent: %s
+0x000c6378  A  Referer: %s
+0x000c6388  A  Accept-Encoding: %s
+0x000c63a8  A  PROXY %s %s %s %li %li
+0x000c63c4  A  Proxy-Connection: Keep-Alive
+0x000c63e4  A  Expect: 100-continue
+0x000c63fc  A  Transfer-Encoding: chunked
+0x000c641c  A  Content-Type: application/x-www-form-urlencoded
+0x000c6450  A  Content-Range: bytes %s/%I64d
+0x000c6470  A  Content-Range: bytes %s%I64d/%I64d
+0x000c6498  A  Content-Range: bytes 0-%I64d/%I64d
+0x000c64c0  A  Content-Length: %I64d
+0x000c64d8  A  Host: %s%s%s:%d
+0x000c64ec  A  %s: %s, %02d %s %4d %02d:%02d:%02d GMT
+0x000c6518  A  Successfully compiled trailers.
+0x000c6544  A  Accept: */*
+0x000c6554  A  Content-Length: 0
+0x000c89d8  A  :Sun:Sunday:Mon:Monday:Tue:Tuesday:Wed:Wednesday:Thu:Thursday:Fri:Friday:Sat:Saturday
+0x000c8a30  A  +v$x+v$xv$+xv+$xv$+x+$vx+$vx$v+x+$vx$+vx+v $+v $v $+v +$v $++$ v+$ v$ v++$ v$+ v+xv$+ v$v$ +v+ $v$ ++x$v+ $v$v ++ $v$ +v
+0x000c8ab0  A  Curl_output_negotiate, no persistent authentication: cleanup existing context
+0x000c8b00  A  schannel: failed to send next handshake data: sent %zd of %lu bytes
+0x000c8b48  A  schannel: failed to send initial handshake data: sent %zd of %lu bytes
+0x000c8b90  A  schannel: CertGetNameString() failed to match connection hostname (%s) against server certificate names
+0x000c8bf8  A  Operation too slow. Less than %ld bytes/sec transferred the last %ld seconds
+0x000c8c48  A  schannel: failed to add certificate from CA file '%s' to certificate store: %s
+0x000c8c98  A  :Jan:January:Feb:February:Mar:March:Apr:April:May:May:Jun:June:Jul:July:Aug:August:Sep:September:Oct:October:Nov:November:Dec:December
+0x000c8d20  A  schannel: CertGetNameString() returned no certificate name information
+0x000c8d68  A  schannel: CertGetNameString() returned certificate name information of unexpected size
+0x000c8dc0  A  Operation timed out after %I64d milliseconds with %I64d bytes received
+0x000c8e08  A  Operation timed out after %I64d milliseconds with %I64d out of %I64d bytes received
+0x000c8e60  A  schannel: failed to receive handshake, SSL/TLS connection failed
+0x000c8ea8  A  schannel: CertGetCertificateChain trust error CERT_TRUST_IS_UNTRUSTED_ROOT
+0x000c8ef8  A  schannel: CertGetCertificateChain trust error CERT_TRUST_REVOCATION_STATUS_UNKNOWN
+0x000c8f50  A  schannel: CertGetCertificateChain trust error CERT_TRUST_IS_PARTIAL_CHAIN
+0x000c8fa0  A  schannel: CertGetCertificateChain trust error CERT_TRUST_IS_NOT_TIME_VALID
+0x000c8ff0  A  schannel: CertGetCertificateChain trust error CERT_TRUST_IS_REVOKED
+0x000c9038  A  Unsupported proxy '%s', libcurl is built without the HTTPS-proxy support.
+0x000c9088  A  Can't complete SOCKS4 connection to %d.%d.%d.%d:%d. (%d), request rejected because SOCKS server cannot connect to identd on the client.
+0x000c9110  A  Unrecognized content encoding type. libcurl understands %s content encodings.
+0x000c9160  A  Can't complete SOCKS4 connection to %d.%d.%d.%d:%d. (%d), request rejected because the client program and identd report different user-ids.
+0x000c91f0  A  Visual C++ CRT: Not enough memory to complete call to strerror.
+0x000c9230  A  Can't complete SOCKS4 connection to %d.%d.%d.%d:%d. (%d), Unknown.
+0x000c9278  A  schannel: CryptDecodeObjectEx() returned no alternate name information.
+0x000c92c0  A  A requested feature, protocol or option was not found built-in in this libcurl due to a build-time decision.
+0x000c9330  A  SEC_E_ILLEGAL_MESSAGE (0x%08X) - This error usually occurs when a fatal SSL/TLS alert is received (e.g. handshake failed). More detail may be available in the Windows System event log.
+0x000c93f0  A  HTTP server doesn't seem to support byte ranges. Cannot resume.
+0x000c9430  A  schannel: this version of Windows is too old to support certificate verification via CA bundle file.
+0x000c9498  A  Can't complete SOCKS4 connection to %d.%d.%d.%d:%d. (%d), request rejected or failed.
+0x000c94f0  A  schannel: unexpected content type '%d' when extracting certificate from CA file '%s'
+0x000c9548  A    %% Total    %% Received %% Xferd  Average Speed   Time    Time     Time  Current
+0x000c959b  A                                   Dload  Upload   Total   Spent    Left  Speed
+0x000c95f0  A  Excess found in a read: excess = %zu, size = %I64d, maxdownload = %I64d, bytecount = %I64d
+0x000c9650  A  SOCKS5: server resolving disabled for hostnames of length > 255 [actual len=%zu]
+0x000c96a8  A  schannel: Windows version is old and may not be able to connect to some servers due to lack of SNI, algorithms, etc.
+0x000c9720  A  schannel: connection hostname (%s) did not match against certificate name (%s)
+0x000c9770  A  schannel: connection hostname (%s) validated against certificate name (%s)
+0x000c97c0  A  # Netscape HTTP Cookie File
+0x000c97dc  A  # https://curl.haxx.se/docs/http-cookies.html
+0x000c980a  A  # This file was generated by libcurl! Edit at your own risk.
+0x000c9e80  A  LLD PDB.
+0x000c9e8c  A  EasyAntiCheat_EOS_Setup.pdb
+0x000cb726  A  AcquireSRWLockExclusive
+0x000cb740  A  CloseHandle
+0x000cb74e  A  CompareStringEx
+0x000cb760  A  CompareStringW
+0x000cb772  A  CreateDirectoryW
+0x000cb786  A  CreateEventW
+0x000cb796  A  CreateFileMappingW
+0x000cb7ac  A  CreateFileW
+0x000cb7ba  A  CreateThread
+0x000cb7ca  A  DecodePointer
+0x000cb7da  A  DeleteCriticalSection
+0x000cb7f2  A  DeleteFileW
+0x000cb800  A  DuplicateHandle
+0x000cb812  A  EncodePointer
+0x000cb822  A  EnterCriticalSection
+0x000cb83a  A  EnumSystemLocalesW
+0x000cb850  A  ExitProcess
+0x000cb85e  A  ExitThread
+0x000cb86c  A  ExpandEnvironmentStringsW
+0x000cb888  A  FileTimeToSystemTime
+0x000cb8a0  A  FindClose
+0x000cb8ac  A  FindFirstFileExW
+0x000cb8c0  A  FindFirstFileW
+0x000cb8d2  A  FindNextFileW
+0x000cb8e2  A  FlsAlloc
+0x000cb8ee  A  FlsFree
+0x000cb8f8  A  FlsGetValue
+0x000cb906  A  FlsSetValue
+0x000cb914  A  FlushFileBuffers
+0x000cb928  A  FormatMessageA
+0x000cb93a  A  FreeEnvironmentStringsW
+0x000cb954  A  FreeLibrary
+0x000cb962  A  FreeLibraryAndExitThread
+0x000cb97e  A  GetACP
+0x000cb988  A  GetCPInfo
+0x000cb994  A  GetCommandLineA
+0x000cb9a6  A  GetCommandLineW
+0x000cb9b8  A  GetConsoleMode
+0x000cb9ca  A  GetConsoleOutputCP
+0x000cb9e0  A  GetCurrentDirectoryW
+0x000cb9f8  A  GetCurrentProcess
+0x000cba0c  A  GetCurrentProcessId
+0x000cba22  A  GetCurrentThreadId
+0x000cba38  A  GetDateFormatW
+0x000cba4a  A  GetDriveTypeW
+0x000cba5a  A  GetEnvironmentStringsW
+0x000cba74  A  GetEnvironmentVariableA
+0x000cba8e  A  GetExitCodeProcess
+0x000cbaa4  A  GetFileAttributesExW
+0x000cbabc  A  GetFileAttributesW
+0x000cbad2  A  GetFileInformationByHandle
+0x000cbaf0  A  GetFileSizeEx
+0x000cbb00  A  GetFileTime
+0x000cbb0e  A  GetFileType
+0x000cbb1c  A  GetFullPathNameW
+0x000cbb30  A  GetLastError
+0x000cbb40  A  GetLocaleInfoEx
+0x000cbb52  A  GetLocaleInfoW
+0x000cbb64  A  GetModuleFileNameW
+0x000cbb7a  A  GetModuleHandleA
+0x000cbb8e  A  GetModuleHandleExW
+0x000cbba4  A  GetModuleHandleW
+0x000cbbb8  A  GetOEMCP
+0x000cbbc4  A  GetProcAddress
+0x000cbbd6  A  GetProcessHeap
+0x000cbbe8  A  GetStartupInfoW
+0x000cbbfa  A  GetStdHandle
+0x000cbc0a  A  GetStringTypeW
+0x000cbc1c  A  GetSystemDirectoryW
+0x000cbc32  A  GetSystemTime
+0x000cbc42  A  GetSystemTimeAsFileTime
+0x000cbc5c  A  GetTempPathW
+0x000cbc6c  A  GetTickCount
+0x000cbc7c  A  GetTimeFormatW
+0x000cbc8e  A  GetTimeZoneInformation
+0x000cbca8  A  GetUserDefaultLCID
+0x000cbcbe  A  GlobalFree
+0x000cbccc  A  HeapAlloc
+0x000cbcd8  A  HeapFree
+0x000cbce4  A  HeapReAlloc
+0x000cbcf2  A  HeapSize
+0x000cbcfe  A  InitializeCriticalSection
+0x000cbd1a  A  InitializeCriticalSectionAndSpinCount
+0x000cbd42  A  InitializeCriticalSectionEx
+0x000cbd60  A  InitializeSListHead
+0x000cbd76  A  IsDebuggerPresent
+0x000cbd8a  A  IsProcessorFeaturePresent
+0x000cbda6  A  IsValidCodePage
+0x000cbdb8  A  IsValidLocale
+0x000cbdc8  A  IsWow64Process2
+0x000cbdda  A  IsWow64Process
+0x000cbdec  A  K32EnumProcesses
+0x000cbe00  A  K32GetModuleFileNameExW
+0x000cbe1a  A  K32GetProcessImageFileNameW
+0x000cbe38  A  LCMapStringEx
+0x000cbe48  A  LCMapStringW
+0x000cbe58  A  LeaveCriticalSection
+0x000cbe70  A  LoadLibraryA
+0x000cbe80  A  LoadLibraryExW
+0x000cbe92  A  LoadLibraryW
+0x000cbea2  A  LocalAlloc
+0x000cbeb0  A  LocalFree
+0x000cbebc  A  MapViewOfFile
+0x000cbecc  A  MoveFileExA
+0x000cbeda  A  MoveFileExW
+0x000cbee8  A  MoveFileW
+0x000cbef4  A  MultiByteToWideChar
+0x000cbf0a  A  OpenProcess
+0x000cbf18  A  PeekNamedPipe
+0x000cbf28  A  QueryDosDeviceW
+0x000cbf3a  A  QueryPerformanceCounter
+0x000cbf54  A  QueryPerformanceFrequency
+0x000cbf70  A  RaiseException
+0x000cbf82  A  ReadConsoleW
+0x000cbf92  A  ReadFile
+0x000cbf9e  A  ReleaseSRWLockExclusive
+0x000cbfb8  A  RemoveDirectoryW
+0x000cbfcc  A  ResetEvent
+0x000cbfda  A  RtlUnwind
+0x000cbfe6  A  SetEndOfFile
+0x000cbff6  A  SetEnvironmentVariableW
+0x000cc010  A  SetEvent
+0x000cc01c  A  SetFileAttributesW
+0x000cc032  A  SetFilePointerEx
+0x000cc046  A  SetLastError
+0x000cc056  A  SetStdHandle
+0x000cc066  A  SetUnhandledExceptionFilter
+0x000cc08c  A  SleepConditionVariableSRW
+0x000cc0a8  A  SleepEx
+0x000cc0b2  A  SystemTimeToTzSpecificLocalTime
+0x000cc0d4  A  TerminateProcess
+0x000cc0e8  A  TerminateThread
+0x000cc0fa  A  TlsAlloc
+0x000cc106  A  TlsFree
+0x000cc110  A  TlsGetValue
+0x000cc11e  A  TlsSetValue
+0x000cc12c  A  UnhandledExceptionFilter
+0x000cc148  A  UnmapViewOfFile
+0x000cc15a  A  VerSetConditionMask
+0x000cc170  A  VerifyVersionInfoW
+0x000cc186  A  VirtualProtect
+0x000cc198  A  WaitForMultipleObjects
+0x000cc1b2  A  WaitForSingleObject
+0x000cc1c8  A  WaitForSingleObjectEx
+0x000cc1e0  A  WakeAllConditionVariable
+0x000cc1fc  A  WideCharToMultiByte
+0x000cc212  A  WriteConsoleW
+0x000cc222  A  WriteFile
+0x000cc22e  A  SHFileOperationW
+0x000cc242  A  SHGetFolderPathW
+0x000cc256  A  SHGetKnownFolderPath
+0x000cc26e  A  ShellExecuteExW
+0x000cc280  A  BuildExplicitAccessWithNameW
+0x000cc2a0  A  ChangeServiceConfig2W
+0x000cc2b8  A  CloseServiceHandle
+0x000cc2ce  A  ControlService
+0x000cc2e0  A  ConvertStringSecurityDescriptorToSecurityDescriptorW
+0x000cc318  A  ConvertStringSidToSidW
+0x000cc332  A  CreateServiceW
+0x000cc344  A  CryptAcquireContextW
+0x000cc35c  A  CryptCreateHash
+0x000cc36e  A  CryptDestroyHash
+0x000cc382  A  CryptGenRandom
+0x000cc394  A  CryptGetHashParam
+0x000cc3a8  A  CryptHashData
+0x000cc3b8  A  CryptReleaseContext
+0x000cc3ce  A  DeleteService
+0x000cc3de  A  GetSecurityDescriptorDacl
+0x000cc3fa  A  GetTokenInformation
+0x000cc410  A  InitializeSecurityDescriptor
+0x000cc430  A  LookupAccountSidW
+0x000cc444  A  OpenProcessToken
+0x000cc458  A  OpenSCManagerW
+0x000cc46a  A  OpenServiceW
+0x000cc47a  A  QueryServiceObjectSecurity
+0x000cc498  A  QueryServiceStatus
+0x000cc4ae  A  RegCloseKey
+0x000cc4bc  A  RegCreateKeyExW
+0x000cc4ce  A  RegDeleteKeyW
+0x000cc4de  A  RegDeleteValueW
+0x000cc4f0  A  RegGetValueW
+0x000cc500  A  RegOpenKeyExW
+0x000cc510  A  RegQueryValueExW
+0x000cc524  A  RegSetValueExW
+0x000cc536  A  RegisterServiceCtrlHandlerExW
+0x000cc556  A  SetEntriesInAclW
+0x000cc56a  A  SetSecurityDescriptorDacl
+0x000cc586  A  SetServiceObjectSecurity
+0x000cc5a2  A  SetServiceStatus
+0x000cc5b6  A  StartServiceCtrlDispatcherW
+0x000cc5d4  A  StartServiceW
+0x000cc5e4  A  NCryptExportKey
+0x000cc5f6  A  NCryptFreeObject
+0x000cc60a  A  NCryptImportKey
+0x000cc61c  A  NCryptOpenStorageProvider
+0x000cc638  A  GetFileVersionInfoSizeW
+0x000cc652  A  GetFileVersionInfoW
+0x000cc668  A  VerQueryValueW
+0x000cc67a  A  CoTaskMemFree
+0x000cc68a  A  WSAIoctl
+0x000cc696  A  freeaddrinfo
+0x000cc6a6  A  getaddrinfo
+0x000cc6b4  A  CertAddCertificateContextToStore
+0x000cc6d8  A  CertCloseStore
+0x000cc6ea  A  CertCreateCertificateChainEngine
+0x000cc70e  A  CertEnumCertificatesInStore
+0x000cc72c  A  CertFindCertificateInStore
+0x000cc74a  A  CertFindExtension
+0x000cc75e  A  CertFreeCertificateChain
+0x000cc77a  A  CertFreeCertificateChainEngine
+0x000cc79c  A  CertFreeCertificateContext
+0x000cc7ba  A  CertGetCertificateChain
+0x000cc7d4  A  CertGetNameStringW
+0x000cc7ea  A  CertOpenStore
+0x000cc7fa  A  CryptDecodeObjectEx
+0x000cc810  A  CryptQueryObject
+0x000cc824  A  CryptStringToBinaryW
+0x000cc83c  A  Tbsi_Context_Create
+0x000cc852  A  Tbsi_GetDeviceInfo
+0x000cc868  A  Tbsip_Cancel_Commands
+0x000cc880  A  Tbsip_Context_Close
+0x000cc896  A  Tbsip_Submit_Command
+0x000cc8ac  A  KERNEL32.dll
+0x000cc8b9  A  SHELL32.dll
+0x000cc8c5  A  ADVAPI32.dll
+0x000cc8d2  A  ncrypt.dll
+0x000cc8dd  A  VERSION.dll
+0x000cc8e9  A  ole32.dll
+0x000cc8f3  A  WS2_32.dll
+0x000cc8fe  A  CRYPT32.dll
+0x000cc90a  A  tbs.dll
+0x000d0608  A  .?AVbad_array_new_length@std@@
+0x000d0638  A  .?AVbad_alloc@std@@
+0x000d0658  A  .?AVexception@std@@
+0x000d06d8  A  .?AV<lambda_11>@?0??LogEventsAsync@Analytics@@SAXAAVcBackgroundWorker@easyanticheat@@W4Destinations@2@ABV?$vector@UEventDescriptor@Analytics@@V?$allocator@UEventDescriptor@Analytics@@@std@@@std@@@Z@
+0x000d07c8  A  .?AVbad_cast@std@@
+0x000d07e8  A  .?AVfailure@ios_base@std@@
+0x000d0818  A  .?AVsystem_error@std@@
+0x000d0838  A  .?AV_System_error@std@@
+0x000d0858  A  .?AVruntime_error@std@@
+0x000d0878  A  .?AVrange_error@std@@
+0x000d0faa  A                            
+0x000d108a  A  abcdefghijklmnopqrstuvwxyz
+0x000d10aa  A  ABCDEFGHIJKLMNOPQRSTUVWXYZ
+0x000d11b2  A                            
+0x000d1299  A  abcdefghijklmnopqrstuvwxyz
+0x000d12b9  A  ABCDEFGHIJKLMNOPQRSTUVWXYZ
+0x000d1488  A  .?AVlogic_error@std@@
+0x000d14a8  A  .?AVlength_error@std@@
+0x000d14c8  A  .?AVout_of_range@std@@
+0x000d14e8  A  .?AVbad_exception@std@@
+0x000d1508  A  .?AVtype_info@@
+0x000d1520  A  .?AV_Facet_base@std@@
+0x000d1540  A  .?AVfacet@locale@std@@
+0x000d1560  A  .?AU_Crt_new_delete@std@@
+0x000d1584  A  .?AV_Locimp@locale@std@@
+0x000d15a8  A  .?AVcodecvt_base@std@@
+0x000d15c8  A  .?AUctype_base@std@@
+0x000d15e8  A  .?AV?$ctype@D@std@@
+0x000d1608  A  .?AV?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@
+0x000d1660  A  .?AV?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@
+0x000d16b4  A  .?AV?$numpunct@D@std@@
+0x000d16d4  A  .?AV?$codecvt@DDU_Mbstatet@@@std@@
+0x000d1700  A  .?AVios_base@std@@
+0x000d171c  A  .?AV?$_Iosb@H@std@@
+0x000d1738  A  .?AV?$basic_ios@DU?$char_traits@D@std@@@std@@
+0x000d1770  A  .?AV?$basic_streambuf@DU?$char_traits@D@std@@@std@@
+0x000d17ac  A  .?AV?$basic_ostream@DU?$char_traits@D@std@@@std@@
+0x000d17e8  A  .?AV?$basic_filebuf@DU?$char_traits@D@std@@@std@@
+0x000d1824  A  .?AVerror_category@std@@
+0x000d1848  A  .?AV_Iostream_error_category2@std@@
+0x000d1874  A  .?AV?$codecvt@_WDU_Mbstatet@@@std@@
+0x000d18a0  A  .?AV?$codecvt@GDU_Mbstatet@@@std@@
+0x000d18cc  A  .?AV?$ctype@_W@std@@
+0x000d18ec  A  .?AV?$ctype@G@std@@
+0x000d1908  A  .?AUmessages_base@std@@
+0x000d1928  A  .?AUmoney_base@std@@
+0x000d1948  A  .?AUtime_base@std@@
+0x000d1968  A  .?AV?$num_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@
+0x000d19c0  A  .?AV?$num_put@_WV?$ostreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@
+0x000d1a18  A  .?AV?$numpunct@_W@std@@
+0x000d1a38  A  .?AV?$collate@_W@std@@
+0x000d1a58  A  .?AV?$messages@_W@std@@
+0x000d1a78  A  .?AV?$money_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@
+0x000d1ad0  A  .?AV?$money_put@_WV?$ostreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@
+0x000d1b28  A  .?AV?$moneypunct@_W$0A@@std@@
+0x000d1b50  A  .?AV?$_Mpunct@_W@std@@
+0x000d1b70  A  .?AV?$moneypunct@_W$00@std@@
+0x000d1b98  A  .?AV?$time_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@
+0x000d1bf0  A  .?AV?$time_put@_WV?$ostreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@
+0x000d1c48  A  .?AV?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@
+0x000d1ca0  A  .?AV?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@
+0x000d1cf4  A  .?AV?$numpunct@G@std@@
+0x000d1d14  A  .?AV?$collate@G@std@@
+0x000d1d34  A  .?AV?$messages@G@std@@
+0x000d1d58  A  .?AV?$money_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@
+0x000d1db0  A  .?AV?$money_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@
+0x000d1e04  A  .?AV?$moneypunct@G$0A@@std@@
+0x000d1e2c  A  .?AV?$_Mpunct@G@std@@
+0x000d1e4c  A  .?AV?$moneypunct@G$00@std@@
+0x000d1e70  A  .?AV?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@
+0x000d1ec8  A  .?AV?$time_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@
+0x000d1f1c  A  .?AV?$collate@D@std@@
+0x000d1f3c  A  .?AV?$messages@D@std@@
+0x000d1f60  A  .?AV?$money_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@
+0x000d1fb8  A  .?AV?$money_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@
+0x000d200c  A  .?AV?$moneypunct@D$0A@@std@@
+0x000d2034  A  .?AV?$_Mpunct@D@std@@
+0x000d2054  A  .?AV?$moneypunct@D$00@std@@
+0x000d2078  A  .?AV?$time_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@
+0x000d20d0  A  .?AV?$time_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@
+0x000d2bf9  A  W]={zM
+0x000d2fbc  A  |*xfR3
+0x000d3628  A  6Col@Y
+0x000d3674  A  /PLW`Ex
+0x000d368a  A  J[b228
+0x000d3bd6  A  tKV_j/N
+0x000d4569  A  AcbE__%
+0x000d4902  A  M;3QX\
+0x000d493b  A  mvd\s+l
+0x000d4ba6  A  :_}?Nek/
+0x000d4da6  A  {p(Y|kg
+0x000d51ce  A  [0oD}X
+0x000d52ac  A  b|zyS$
+0x000d5387  A  T\"U'u
+0x000d5429  A  [-x`xSL
+0x000d5ad2  A  ?Pr?pL
+0x000f2720  A  xma;g@
+0x000f28a0  A  yna<`:
+0x000f2b9e  A  q}vma1T0
+0x000f35a8  A  VLD;zQ
+0x000f36c8  A  wbH{[6
+0x000f3728  A  s`Hv[5
+0x000f3785  A  lSyCBA
+0x000f3ccc  A  E=3/K=,^a<
+0x000f3d0c  A  XI5aoS1
+0x000f3d50  A  =4*1X4
+0x000f41eb  A  <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+0x000f4224  A  <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0"><trustInfo><security><requestedPrivileges><requestedExecutionLevel level="asInvoker" uiAccess="false"></requestedExecutionLevel></requestedPrivileges></security></trustInfo><application xmlns="urn:schemas-microsoft-com:asm.v3"><windowsSettings><dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">True/PM</dpiAware></windowsSettings></application><ms_compatibility:compatibility xmlns:ms_compatibility="urn:schemas-microsoft-com:compatibility.v1" xmlns="urn:schemas-microsoft-com:compatibility.v1"><ms_compatibility:application xmlns:ms_compatibility="urn:schemas-microsoft-com:compatibility.v1"><ms_compatibility:supportedOS xmlns:ms_compatibility="urn:schemas-microsoft-com:compatibility.v1" Id="{1f676c76-80e1-4239-95bb-83d0f6d0da78}"></ms_compatibility:supportedOS><ms_compatibility:supportedOS xmlns:ms_compatibility="urn:schemas-microsoft-com:compatibility.v1" Id="{4a2f28e3-53b9-4441-ba9c-d69d4a4a6e38}"></ms_compatibility:supportedOS><ms_compatibility:supportedOS xmlns:ms_compatibility="urn:schemas-microsoft-com:compatibility.v1" Id="{35138b9a-5d96-4fbd-8e2d-a2440225f93a}"></ms_compatibility:supportedOS><ms_compatibility:supportedOS xmlns:ms_compatibility="urn:schemas-microsoft-com:compatibility.v1" Id="{e2011457-1546-43c5-a5fe-008deee3d3f0}"></ms_compatibility:supportedOS></ms_compatibility:application></ms_compatibility:compatibility></assembly>
+0x000f4833  A  899r9z9
+0x000f483f  A  ='=7=<=
+0x000f485f  A  ?!?1?6?
+0x000f4875  A  0 0i0s0
+0x000f48a5  A  2<3F3V3[3N4X4r4~4
+0x000f48d9  A  6?7I7c7o7
+0x000f48e9  A  8V8`8z8
+0x000f48ff  A  :&:A:u:
+0x000f491d  A  2&2.262X2v2
+0x000f4971  A  0T4G5Z5a5i5
+0x000f49ac  A  T1a1q1
+0x000f49df  A  859;9I9
+0x000f4a2b  A  :!;_;3=
+0x000f4a5b  A  474Z4}4
+0x000f4a73  A  637]7j8
+0x000f4a7b  A  8'9-989?9K9Q9]9d9p9y9
+0x000f4ae1  A  7L9f9l9v9
+0x000f4b29  A  6%646t6
+0x000f4b75  A  :);e;m;u;
+0x000f4bbf  A  8!818O8
+0x000f4be9  A  >(>X>c>
+0x000f4bfd  A  ?(?X?c?
+0x000f4c19  A  0'000;0A0Y0k0
+0x000f4c3d  A  1.1L1g1s1~1
+0x000f4c55  A  9Y;_;g;m;&<)>/>7>=>
+0x000f4ce7  A  5&5W5c5n5
+0x000f4cfb  A  6.696E6P6\6g6{6
+0x000f4d23  A  7'727I7T7]7h7q7|7
+0x000f4d5b  A  ='=G=W=g=z=
+0x000f4ddd  A  292V2w2
+0x000f4e03  A  :":':4:::@:R:X:`:h:p:{:
+0x000f4e3d  A  ;";-;2;?;E;K;];c;k;s;{;
+0x000f4e9f  A  1#1J1O1]1q1w1
+0x000f4ebb  A  1'222=2H2V2[2f2
+0x000f4edb  A  3"3-3<3A3S3Y3^3i3
+0x000f4eed  A  374=4F4
+0x000f4f09  A  5$5M5Z5s5}5
+0x000f4f2d  A  6#6(656<6A6N6U6Z6g6n6s6
+0x000f4f6f  A  7"7'71797D7}7
+0x000f4f83  A  8+8;8D8r8{8
+0x000f4f99  A  8,9A9G9Y9_9m9
+0x000f4fad  A  9":C:d:
+0x000f5015  A  ;!;8;r;
+0x000f502f  A  =M>\>j>x>
+0x000f5044  A  ^1l1z1
+0x000f5081  A  >@?L?g?r?
+0x000f509d  A  4(4S4n4
+0x000f50bb  A  6!6,606<6
+0x000f50c5  A  6K7a7s7
+0x000f50e1  A  9H9S9[9i9r9z9
+0x000f50fd  A  9!:*;:;Z;B<
+0x000f5137  A  4(4M4r4j5s5l6q6
+0x000f5179  A  3b588J8W8p8
+0x000f518b  A  9i9C:s:
+0x000f5195  A  :%;E;U;d;z;
+0x000f5217  A  4'4:4H4M4
+0x000f5249  A  8n9{9c:
+0x000f529f  A  4$434?4g4x4
+0x000f52b1  A  6?6L6X6d6
+0x000f52c5  A  :-;O;e;
+0x000f534b  A  1,2c2N3
+0x000f5387  A  =#>(>2>C>W>
+0x000f539b  A  > ?2?L?p?
+0x000f53d1  A  6,656S6[6a6f6t6
+0x000f5457  A  3$4C4H4R4c4w4
+0x000f5465  A  4P5V5|5
+0x000f5485  A  7!717A7Q7a7q7
+0x000f54a5  A  8!818A8Q8a8q8
+0x000f54c5  A  9!919A9i9
+0x000f54d5  A  <*<6<A<L<W<b<m<
+0x000f54f9  A  >,>7>B>M>X>c>n>
+0x000f550f  A  ?"?-?8?
+0x000f5529  A  020E0k0v0
+0x000f5549  A  2&242B2P2^2l2
+0x000f5599  A  929=9j9v9
+0x000f55a3  A  9I:_:}:
+0x000f55b1  A  :E;c;k;
+0x000f55ed  A  2J2U2`2k2y2
+0x000f565d  A  4%5=5E5K5`5n5
+0x000f5689  A  989W9m9
+0x000f5699  A  :B;M;X;c;n;y;
+0x000f56cb  A  5+5M5}5o;C<
+0x000f56e4  A  ,0A0^0i0
+0x000f56f7  A  1!111A1Q1a1q1
+0x000f576f  A  4&5N5l6
+0x000f5791  A  7*747>7H7R7[7a7g7l7v7
+0x000f57b9  A  8"8(828<8E8K8Q8m8w8
+0x000f57db  A  1B4L4V4`4i4r4w4|4
+0x000f57ff  A  6U7j7w7
+0x000f5813  A  9^;g;z;
+0x000f5845  A  6)6P6s6|6
+0x000f5857  A  8*8/8:8H8Q8Y8b8<9
+0x000f5871  A  ;K=g=l=s=
+0x000f587f  A  =">;>S>
+0x000f588f  A  ?:?P?j?
+0x000f58a9  A  2 2,2J2`2z2
+0x000f58bd  A  535I5~5
+0x000f58e1  A  0'0,060I0W0\0
+0x000f592d  A  ;!;1;A;Q;a;q;
+0x000f5945  A  ;Q<:=e=r=
+0x000f594f  A  >3?O?l?
+0x000f5964  A  !0,0I0\0e0N1
+0x000f5989  A  4/454T4]4
+0x000f5997  A  4$5/5L5U5
+0x000f59b5  A  6H7Q7T8t8}8
+0x000f59c9  A  9*9G9W9a9j9r9{9
+0x000f59e9  A  :=:v:#;[;
+0x000f5a09  A  =0=<=H=}=
+0x000f5a31  A  0'0,060
+0x000f5a3b  A  3H4V4v4
+0x000f5a47  A  515E5u5
+0x000f5a73  A  :/:E:c:
+0x000f5a83  A  ;';4;=;G;o;z;
+0x000f5ae7  A  6)61696A6I6b6j6r6z6
+0x000f5b15  A  7!7)7z7
+0x000f5b41  A  3p4\6@718;8Q8a8q8{8
+0x000f5b67  A  9!999A9i9q9
+0x000f5ba9  A  >,>5>c>l>
+0x000f5c03  A  7P7R9Y9=;k;
+0x000f5c6d  A  1 1$1(1,1014181<1@1D1H1L1P1T1X1\1`1d1h1l1p1t1x1|1
+0x000f5cf3  A  2L3P3T3X3\3`3d3h3l3p3t3x3|3
+0x000f5d5d  A  4 4$4(4,4044484
+0x000f5d6d  A  5 5$5(5,5054585<5@5D5H5L5P5T5X5\5`5d5h5l5p5t5x5|5
+0x000f5dd7  A  8"8,8E8M8
+0x000f5e0d  A  9!9(9/969=9D9K9R9Y9`9g9n9u9|9
+0x000f5e57  A  :$:+:2:9:@:G:N:U:\:c:j:q:x:
+0x000f5ea9  A  ; ;$;(;,;0;4;8;<;@;D;H;L;P;T;X;\;`;d;h;l;p;t;x;|;
+0x000f5f29  A  < <$<(<,<0<4<8<<<@<D<H<L<P<T<X<\<`<d<h<l<p<
+0x000f5f57  A  <U=c=y=
+0x000f5f65  A  >!>v>{>
+0x000f5f85  A  ?'?1?;?E?O?Y?c?m?w?
+0x000f5fc1  A  0!0+050?0I0S0]0g0q0{0
+0x000f5ff5  A  1%1/191C1M1W1a1y1
+0x000f601f  A  2G2X2p2t2x2|2
+0x000f607b  A  3 3$3(3,3034383<3@3D3H3L3P3T3X3\3`3d3h3l3p3t3x3|3
+0x000f6113  A  5)535=5G5Q5[5e5o5y5
+0x000f6149  A  6"6)60676>6E6L6d6k6r6
+0x000f61a3  A  7 7$7(7,7074787<7@7D7H7L7
+0x000f61bd  A  738=8F8J8S8[8f8
+0x000f61e9  A  2f3u3N4Z4
+0x000f6213  A  <!<4<9<><
+0x000f6243  A  14282<2@2D2H2L2P2T2X2j2
+0x000f62c9  A  9-:Z;z;
+0x000f6307  A  0)151>1e1
+0x000f6317  A  1.252;2Q2`2i2
+0x000f6329  A  3"3>3\3e3
+0x000f6341  A  5@6H6P6^6f6t6|6
+0x000f6365  A  7\7`7d7h7l7p7t7`8s8
+0x000f6387  A  ;:;I;c;i;w;
+0x000f6397  A  <!<2<;<
+0x000f63ad  A  >#>1>9>G>O>]>e>s>{>
+0x000f63e1  A  0_0h0v1
+0x000f63f3  A  1&242<2J2
+0x000f63fd  A  374D4c4l4
+0x000f6417  A  5&5?5H5a5j5
+0x000f642d  A  6#6=6I6S6w6
+0x000f6439  A  657_7{7
+0x000f6447  A  8%8-8C8L8
+0x000f6461  A  9c;o;M=
+0x000f649c  A  >0F0\0
+0x000f64a9  A  1;1E1_1m1y1
+0x000f64c3  A  4)4>4H4
+0x000f64d5  A  567@7X7
+0x000f64f7  A  9(919g9o9
+0x000f6507  A  9>:E:L:g:
+0x000f6513  A  :$;.;5;x;
+0x000f6521  A  <?=G=Y=d=v=
+0x000f652f  A  >'>/>9>
+0x000f6539  A  >'?W?x?
+0x000f6553  A  0)010a0l0{0
+0x000f657d  A  2"3O3v3
+0x000f659b  A  4Y5d5:6B6^6j6r6
+0x000f65c7  A  <d=h=l=p=t=x=|=
+0x000f65ff  A  8$8\8d8O9z:
+0x000f661f  A  ;$;*;3;8;M;X;o;u;};
+0x000f6637  A  <!<I<[<
+0x000f6645  A  <"=4=U=
+0x000f6655  A  ?+?4?[?d?
+0x000f6675  A  0$0V0e0w0
+0x000f66b1  A  3$3:3r3}3
+0x000f66c7  A  4'4d4v4
+0x000f66df  A  5*636E9S9t9|9
+0x000f66fb  A  :!;,;K;X;i;t;
+0x000f670b  A  ;E<[<k<u<
+0x000f6721  A  =/=7=a=
+0x000f672d  A  > >5>R>
+0x000f6737  A  >V?^?f?t?
+0x000f6748  A  10=0Q0]0u0y0
+0x000f676f  A  2@2\2k2
+0x000f677d  A  334@4\4i4
+0x000f67a9  A  929@9X9i9
+0x000f67c1  A  :.:?:T:b:
+0x000f67e5  A  >1?=?\?f?
+0x000f6805  A  090C0r0|0
+0x000f6821  A  2+292N2\2q2
+0x000f683d  A  3 3.3C3Q3f3t3
+0x000f685b  A  4#484F4[4i4~4
+0x000f6879  A  5-5;5a5r5
+0x000f688d  A  5-646X7\7`7d7h7l7
+0x000f68a9  A  8#818F8T8i8w8
+0x000f68cd  A  =Q>V>c>
+0x000f6901  A  8&818:8
+0x000f6913  A  9N:V:l:
+0x000f692d  A  <R=Y=e=
+0x000f6951  A  0Y0a0j0
+0x000f696d  A  202B2e2v2
+0x000f697d  A  32393?3
+0x000f699b  A  6!6>6E6Y6`6x6
+0x000f69b7  A  7B7K7p7y7
+0x000f69d3  A  9(9G9o9
+0x000f69dd  A  :.:7:b:l:t:
+0x000f69fb  A  ;]<d<}<
+0x000f6a13  A  =N>h>p>
+0x000f6a27  A  ? ?W?g?
+0x000f6a81  A  5,6:6O6]6r6
+0x000f6a9d  A  7!7/7O7`7
+0x000f6ab7  A  <"<*<6<y<
+0x000f6adf  A  0g1n1v1(2,2024282<2@2D2H2L2
+0x000f6b29  A  5 5$5X5\5`5d5h5
+0x000f6b3b  A  5t7x7|7
+0x000f6b91  A  :);1;j;u;
+0x000f6bff  A  ='>Y>g>
+0x000f6c0b  A  > ?*?E?
+0x000f6c25  A  2M2z2$3N3z4
+0x000f6c71  A  >->N>s>
+0x000f6c8f  A  0*1U1k1w1 2
+0x000f6c9f  A  2O3`3h3
+0x000f6cd7  A  6+6<6p6t6x6|6
+0x000f6cf9  A  717V7k7
+0x000f6d17  A  ;)<5<=<h<p<
+0x000f6d2d  A  <M=T=Z=z=
+0x000f6d54  A  0070=0V0^0
+0x000f6d7b  A  3 3X4_4
+0x000f6da1  A  8 8$8(8,8084888<8@8D8H8L8P8T8X8
+0x000f6e55  A  8'8,828
+0x000f6e75  A  ;@;O;f;l;r;x;~;
+0x000f6e89  A  ;"<8<@<P<b<j<z<
+0x000f6ea1  A  < =<=J=
+0x000f6ead  A  >6>D>^>v>
+0x000f6ed0  A   0:0i0|0
+0x000f6edb  A  051K1g1
+0x000f6f01  A  2E3d3j3
+0x000f6f1f  A  8!9B9f9
+0x000f6f39  A  ;H=W=q=
+0x000f6f5f  A  3c4C5&6
+0x000f6f67  A  7c8L9f9{9
+0x000f6fb9  A  6$898>8
+0x000f6fd9  A  ;1;F;K;
+0x000f6fef  A  =#=S=q=
+0x000f7043  A  6!6A6a6
+0x000f7059  A  8F8P8U8t8
+0x000f7077  A  :/;J;Y;
+0x000f70b1  A  859:9@9V9\9
+0x000f7149  A  94;9;>;
+0x000f716d  A  2>2T2:3B3
+0x000f71c7  A  > >A>I>`>
+0x000f71f7  A  1V1^1v1
+0x000f7205  A  2%2:2N2W2
+0x000f7223  A  6O6h6p6}6
+0x000f724d  A  859R9_9i9
+0x000f7289  A  >,>>>C>
+0x000f72ef  A  9^9f9z9
+0x000f7303  A  9]:e:N<
+0x000f730d  A  <F=M=T=l=u=
+0x000f7331  A  0:0N0b0
+0x000f733d  A  0)121^1t1$2z2
+0x000f735d  A  5$6,6A6O6
+0x000f736b  A  7%8D8l8
+0x000f7379  A  ;4;b;m;
+0x000f738d  A  <6<;<Z<m<r<
+0x000f73b5  A  0#0\0}0
+0x000f73f1  A  :0;8;F;K;T;j;r;
+0x000f7435  A  080=0F0
+0x000f7441  A  2%2*2G2
+0x000f74c3  A  1/1S1w1
+0x000f74dd  A  3&414O4
+0x000f74e9  A  6/6A6O6
+0x000f74f5  A  7C7i7q7
+0x000f7539  A  9h:l:p:t:x:|:
+0x000f7573  A  2P3c3h7
+0x000f757f  A  ;f=3>?>
+0x000f75a3  A  2$303A3k3
+0x000f75bf  A  404G4^4m4r4w4
+0x000f75e1  A  8(8J8m8
+0x000f75f5  A  9<9A9c9
+0x000f7619  A  =0=a=c>j>|>
+0x000f762b  A  ?)?0?W?l?
+0x000f766b  A  4 44484<4@4Z4R5h5
+0x000f76b9  A  0,0004080<0@0D0H0L0P0T0X0\0`0d0h0
+0x000f7701  A  1%1/1B1G1m1{1
+0x000f7737  A  2&262F2O2b2k2v2}2
+0x000f7763  A  <Z=q>Z?
+0x000f7779  A  000L0c0z0
+0x000f7789  A  1E1M1U1c1r1z1
+0x000f77a9  A  3%313>3O3y3
+0x000f77c9  A  4'515E5M5n5v5
+0x000f77ef  A  797A7I7U7
+0x000f77ff  A  :#:,:J:
+0x000f7815  A  ;9<S<}<
+0x000f783d  A  >0?H?^?
+0x000f785f  A  2)3R3m3
+0x000f7871  A  4:5J5x5
+0x000f791b  A  9!9V9_9
+0x000f7923  A  9a:x:}:
+0x000f7943  A  >$>,>S>[>
+0x000f7987  A  2 2.2O2Z2
+0x000f79b1  A  4:5E5x5
+0x000f79bb  A  5]6r6j7x7
+0x000f79eb  A  ="=<=v=
+0x000f79fb  A  > ?+?O?
+0x000f7a29  A  3(3C3a3i3~3
+0x000f7a3d  A  3c4o445=5u5
+0x000f7a53  A  6&616F6U6g6p6
+0x000f7a8d  A  ;7;?;W;d;
+0x000f7aa7  A  <"<?<H<a<j<
+0x000f7abf  A  =2>9>?>
+0x000f7acd  A  >F?Z?g?s?
+0x000f7afb  A  1=1K1Y1l1
+0x000f7b0d  A  1(2,2024282<2@2D2H2L2P2
+0x000f7b39  A  5J5S5c5l5^6o6
+0x000f7b4d  A  657=7W7a7
+0x000f7b59  A  8)818Y8a8
+0x000f7ba1  A  :$:2:::H:P:^:f:t:|:
+0x000f7bc5  A  <)=8=P=~>
+0x000f7bed  A  0'0B0k0
+0x000f7c0f  A  4?4F4S4
+0x000f7c47  A  9$959?9P9Z9g9n9w9
+0x000f7c61  A  9.:N:n:
+0x000f7c71  A  ;2;M;S;
+0x000f7cb8  A  @0I0~0
+0x000f7ceb  A  5W6b6s6
+0x000f7cfd  A  7"7-7U7]7
+0x000f7d1b  A  9!9)999G:o:
+0x000f7d29  A  <[=`=k=y=
+0x000f7d3b  A  ?M?R?`?
+0x000f7d83  A  3&3=3F3N3\3z3
+0x000f7da5  A  5%5_5j5z5
+0x000f7dbd  A  6'6\6d6
+0x000f7df5  A  9 9.959Q9\9b9l9
+0x000f7e1d  A  ;0;8;I;T;f;q;
+0x000f7e58  A  D0H0L0P0T0X0\0`0
+0x000f7e69  A  1,161B1
+0x000f7e8b  A  3"3+363>3H3S3\3b3
+0x000f7eb7  A  4#40464E4O4\4
+0x000f7ecf  A  5!6>6t6
+0x000f7f25  A  141T1x1
+0x000f7f43  A  4*4L4p4
+0x000f7f9b  A  2)2c2v2A3
+0x000f800d  A  :-<B<G<
+0x000f8045  A  0U1j1o1
+0x000f8077  A  ;T;#<q<
+0x000f80af  A  3F4K4S4'5
+0x000f80bf  A  6,7?;T;Y;
+0x000f80e9  A  >)?3?P?
+0x000f8121  A  5]5)6z6
+0x000f8167  A  010F0K0
+0x000f817f  A  4s5S637
+0x000f8189  A  9S:&;;;@;
+0x000f8207  A  ;5<J<O<
+0x000f8215  A  =Y=n=s=
+0x000f8221  A  =9>c>#?
+0x000f8247  A  6A7~7O8
+0x000f8255  A  ;K<`<e<
+0x000f829f  A  7]8z8X9g9
+0x000f82fb  A  6<7Y7c7n7
+0x000f830b  A  8H9W9q9
+0x000f8327  A  :6;@;];r;w;
+0x000f8335  A  ;!<P=}=L>
+0x000f8367  A  6S97;l;s;~;
+0x000f841f  A  =c>1?n?
+0x000f843d  A  366K6P6
+0x000f844b  A  7C7p7|7
+0x000f8463  A  9m:J;h;
+0x000f847d  A  0(121O1u1
+0x000f8517  A  ;5;\;z=
+0x000f8565  A  8=9H9[9r9z9
+0x000f8593  A  5*5`5f5o5
+0x000f85cb  A  ;K;P;[;i;w;
+0x000f85e3  A  ;8<D<^<s<{<
+0x000f85f3  A  =)=_=m=
+0x000f8623  A  0'020K0V0{0
+0x000f8637  A  0e1j1u1
+0x000f8645  A  1%212N2c2k2~2
+0x000f8659  A  354L4]4e4
+0x000f867d  A  6*656G6R6
+0x000f8697  A  7_8f8y8
+0x000f86a5  A  8'929@9K9]9h9}9
+0x000f86c7  A  ;*;8;J;U;d;o;z;
+0x000f86ed  A  <1<=<K<d<v<~<
+0x000f870f  A  =%=,=P=[=o=
+0x000f872b  A  >)>:>K>b>u>
+0x000f874d  A  ?%?0?7?T?`?q?
+0x000f877d  A  061V1m1s1
+0x000f878d  A  262A2b2x2
+0x000f87a9  A  3!3B3M3`3s3
+0x000f87e3  A  6P7f7r7
+0x000f880d  A  :!:D:Z:g:
+0x000f8827  A  <*<<<f<x<
+0x000f883b  A  =%=1=9=A=R=
+0x000f8851  A  ><>G>P>
+0x000f887d  A  1)151R1]1e1
+0x000f889f  A  424<4T5i5y5
+0x000f88b5  A  6(696A6W6
+0x000f88cd  A  7A7U7e7m7
+0x000f88e1  A  8)818]8q8
+0x000f88f7  A  9L9h9p9
+0x000f8909  A  :8;?;D;P;};
+0x000f8917  A  ;1<7<@<
+0x000f8963  A  2H2O2U2
+0x000f8981  A  3(414s4|4
+0x000f898d  A  4Q6a6i6
+0x000f8995  A  6,7D7X7i7q7
+0x000f89a7  A  7,8V8f8|8
+0x000f89b7  A  9(9<9E9V9_9}9
+0x000f8a05  A  1(1W1<2
+0x000f8a29  A  7#7(757o7L8
+0x000f8a43  A  869?9E9M9R9e9
+0x000f8ae7  A  9+:0:4:8:<:
+0x000f8b37  A  <3>e>j?
+0x000f8b67  A  7G:Q:[:
+0x000f8ba5  A  = =.=>=S=j=
+0x000f8bc9  A  >V>k>p>
+0x000f8c37  A  8$:(:,:0:4:8:<:@:P<_<
+0x000f8c71  A  4=6A6E6I6M6Q6U6Y6x6
+0x000f8cb8  A  X5[7c7
+0x000f8cf7  A  3034383<3@3~3R5
+0x000f8d0f  A  51=r=v=z=~=
+0x000f8d51  A  < <$<(<,<0<4<8<
+0x000f8d6f  A  2v2~2n3v3
+0x000f8d9f  A  7.7<7J7c7k7t7}7
+0x000f8dcd  A  9(9@9E9Q9V9j9
+0x000f8e11  A  5^6d6v6
+0x000f8e2d  A  <*<4<C<K<S<L=
+0x000f8e51  A  1F2!3+31373E3
+0x000f8e8b  A  =#=;=C=L=g=q=
+0x000f8ecb  A  9#969A9L9e9
+0x000f8edf  A  :(:A:s;
+0x000f8eef  A  >!?(?:?
+0x000f8f00  A  (020?0p0
+0x000f8f3b  A  5;5S5x5
+0x000f8f4b  A  6,6v637
+0x000f8f6f  A  ;1;?;J;
+0x000f8fdd  A  =1>[>m>w>
+0x000f9030  A  a1l1l2
+0x000f9047  A  767^7U8'9
+0x000f905f  A  <T<&=E=n=@>
+0x000f908d  A  90;/<c<
+0x000f90b9  A  :p:A<n<L?]?x?
+0x000f90df  A  9N:V:F;N;
+0x000f9119  A  6@:G:Q:_:z:
+0x000f9131  A  ;.;9;G;M;^;{;
+0x000f9163  A  71959_9{9
+0x000f9173  A  9f:k:}:
+0x000f917f  A  :5;A;Z<a<
+0x000f919d  A  ?1?B?[?i?
+0x000f91c7  A  1G2O2a2
+0x000f920b  A  7"7,7]7
+0x000f921b  A  8)8;8R8n8
+0x000f922b  A  9E9c9q9v9{9
+0x000f924b  A  :9:G:L:Q:n:
+0x000f9263  A  ;0;L;l;
+0x000f9277  A  <$<5<:<?<N<_<d<i<y<
+0x000f92a7  A  =%=6=;=@=P=a=f=k={=
+0x000f92d3  A  >%>I>P>V>^>
+0x000f92e9  A  >'?2?B?N?X?b?f?l?p?x?
+0x000f9310  A  /0;1F1M1S1b1m1s1y1
+0x000f9331  A  5*575C5
+0x000f933b  A  5>6C6I6W6`6j6t6
+0x000f935b  A  7*737<7K7\7c7m7w7
+0x000f9387  A  80969\9
+0x000f9395  A  </=!?2?9?R?a?s?
+0x000f93b1  A  0@0H0t0
+0x000f93bf  A  1<1b1r1{1
+0x000f9407  A  6,737:7A7S7{7
+0x000f9425  A  :7;@;X;
+0x000f942f  A  ;0<7<><E<R<v<
+0x000f9449  A  >&>->D>Z>g>l>z>
+0x000f9460  A  T1t1Q2x;
+0x000f9495  A  8+8=8O8a8s8
+0x000f94b9  A  ;0;B;T;f;
+0x000f94d5  A  3$4N4s4
+0x000f94f7  A  =6=G=X=
+0x000f954f  A  <)<2<L<
+0x000f9575  A  5-6w7{8
+0x000f9587  A  >">M>]>
+0x000f95ad  A  5/6M6k6
+0x000f95c1  A  8 868@8
+0x000f9607  A  ?6?>?g?n?
+0x000f9624  A  $0b2l2
+0x000f9661  A  <%<3=B=
+0x000f969f  A  :!:<:F:R:W:\:z:
+0x000f96c1  A  ;);Q;e;w;
+0x000f96fb  A  :l=N>V>
+0x000f971b  A  9!:g:g;m;
+0x000f972b  A  <:?E?X?b?
+0x000f974f  A  1%1K1]1
+0x000f977d  A  < <&<+<1<B<P<
+0x000f9797  A  >)?5?I?U?a?
+0x000f97b9  A  0"1J1c1
+0x000f97cd  A  5$5*535V5^5l5x5
+0x000f97f7  A  6,7074787<7@7D7H7L7P7T7X7\7`7d7
+0x000f9819  A  878D8t8
+0x000f9831  A  :!:):G:O:
+0x000f9883  A  2-252E2V2
+0x000f98ef  A  =)=F=c=
+0x000f996b  A  < ===Z=q=
+0x000f9993  A  >">(>.>4>:>@>F>L>R>X>
+0x000f99b0  A  P6T6X6\6
+0x000f99cf  A  7 =$=(=,=0=4=p=t=x=|=
+0x000f9a33  A  > >$>(>,>0>4>8><>@>D>H>L>P>T>X>\>`>d>h>l>p>t>x>|>
+0x000f9ab3  A  ? ?$?(?,?0?4?8?<?@?D?H?L?P?T?X?\?`?d?h?l?p?t?x?|?
+0x000f9b3b  A  0 0$0(0,0004080<0@0D0H0L0P0T0X0\0`0d0h0l0p0t0x0|0
+0x000f9bbb  A  1 1$1(1,1014181<1@1D1H1L1P1T1X1\1`1d1h1l1
+0x000f9beb  A  3054585<5
+0x000f9c0d  A  7 7$7(7074787<7@7D7H7L7P7T7X7\7`7d7h7l7p7t7`9p9t9x9|9
+0x000f9c99  A  < <$<(<,<0<4<8<<<@<D<H<L<P<T<X<\<`<d<h<l<p<t<x<|<
+0x000f9cdb  A  <$>0>4>8><>@>D>H>L>P>T>X>\>`>d>h>l>p>t>x>
+0x000f9d15  A  ?(?,?0?@?D?H?
+0x000f9d5b  A  0 0$0(0,00040<0@0D0H0L0P0T0X0\0`0d0h0l0p0t0x0|0
+0x000f9dd9  A  1 1$1(1,1014181<1@1D1H1L1P1T1T4\4d4l4t4|4
+0x000f9e29  A  5$5,545<5D5L5T5\5d5l5t5|5
+0x000f9e69  A  6$6,646<6D6L6T6\6d6l6t6|6
+0x000f9ebf  A  7 7$7(7,7074787<7@7D7H7L7X7\7`7d7h7l7p7t7x7|7
+0x000f9f2b  A  2 3$3(3,34383@3D3p3t3
+0x000f9ff9  A  : :$:(:,:0:4:8:<:@:D:H:L:P:T:X:\:`:d:h:l:p:t:x:|:
+0x000fa079  A  ; ;$;(;,;0;4;8;<;@;D;H;L;P;T;X;\;`;d;h;l;p;t;x;|;
+0x000fa0f9  A  < <$<(<,<0<4<8<<<@<D<H<L<P<T<X<\<`<d<h<l<p<t<x<|<
+0x000fa179  A  = =$=(=,=0=4=8=<=@=D=H=L=P=T=X=\=`=d=h=l=p=t=x=|=
+0x000fa219  A  ? ?$?(?,?0?4?8?<?@?D?H?L?P?T?X?\?`?d?h?l?p?t?x?|?
+0x000fa2b5  A  2 2@2D2H2L2P2T2X2\2`2d2h2l2p2t2x2|2
+0x000fa327  A  3 3$3(3,3034383<3@3D3H3L3P3T3X3\3`3d3h3l3p3t3x3|3
+0x000fa3ff  A  : :$:(:,:0:4:8:<:@:D:H:L:P:T:X:\:`:d:h:l:p:t:x:|:
+0x000fa463  A  :p;x;|;
+0x000fa485  A  ;$=,=4=<=D=L=T=\=d=l=t=|=
+0x000fa4c7  A  ? ?(?0?8?@?H?P?X?`?h?p?x?
+0x000fa50f  A  0 0(00080@0H0P0X0`0h0p0x0
+0x000fa54f  A  1 1(10181@1H1P1X1`1h1p1x1
+0x000fa58f  A  2 2(20282@2H2P2X2`2h2p2x2
+0x000fa5ef  A  3 3$3(3,3034383<3@3D3H3T3X3\3`3d3h3l3p3t3x3|3
+0x000fa669  A  4 4$4(4,4044484<4@4D4H4L4P4T4X4\4`4
+0x000fa6b3  A  5 5,585D5P5\5h5t5
+0x000fa6df  A  6(646@6L6X6d6p6|6
+0x000fa709  A  7$707<7H7T7`7l7x7
+0x000fa733  A  8 808<8H8T8`8l8x8
+0x000fa75d  A  9 9,9890:4:8:l:t:|:
+0x000fa797  A  ;$;,;4;<;D;L;T;\;d;l;t;|;
+0x000fa7d7  A  <$<,<4<<<D<L<T<\<d<l<t<|<
+0x000fa817  A  =$=,=4=<=D=L=T=\=d=l=t=|=
+0x000fa857  A  >$>,>4><>D>L>T>\>d>l>t>|>
+0x000fa897  A  ?$?,?4?<?D?L?T?\?d?l?t?|?
+0x000fa8df  A  0$0,040<0D0L0T0\0d0l0t0|0
+0x000fa91f  A  1$1,141<1D1L1T1\1d1l1t1|1
+0x000fa95f  A  2 2(20282@2H2P2X2`2h2p2x2
+0x000fa99f  A  3 3(30383@3H3P3X3`3h3p3x3
+0x000fa9df  A  4 4(40484@4H4P4X4`4h4p4x4
+0x000faa1f  A  5 5(50585@5H5P5X5`5h5p5x5
+0x000faa5f  A  6 6(60686@6H6P6X6`6h6p6x6
+0x000faa9f  A  7 7(70787@7H7P7X7`7h7p7x7
+0x000faadf  A  8 8(80888@8H8P8X8`8h8p8x8
+0x000fab13  A  3 4$4(4,4D4H4X4\4d4|4
+0x000fab43  A  5,50585P5`5d5t5x5|5
+0x000fab75  A  6$6<6@6X6h6l6p6
+0x000faba3  A  7$7(7,70747<7T7d7h7x7|7
+0x000fabdb  A  8$8(8,80848<8T8d8h8x8|8
+0x000fac13  A  9$9(9,949L9\9`9p9t9x9|9
+0x000fac47  A  : :8:H:L:\:`:d:l:
+0x000fac73  A  ;$;4;8;H;L;T;l;p;
+0x000fac9f  A  <$<(<8<<<@<H<`<p<t<|<
+0x000facd3  A  = =8=H=L=\=`=d=l=
+0x000fad0b  A  >4>D>H>X>\>`>d>h>l>t>
+0x000fad45  A  ?$?<?L?P?T?X?\?d?|?
+0x000fad7f  A  0 0$0(0,00080P0`0d0t0x0|0
+0x000fadb7  A  1 1$1(1,141L1\1`1p1t1x1|1
+0x000fadef  A  2 2$2(2,242L2\2`2p2t2x2|2
+0x000fae2d  A  3 3$3(303H3X3\3l3p3t3x3|3
+0x000fae65  A  4,4044484<4D4\4l4p4
+0x000fae9b  A  5(5,5054585@5X5h5l5|5
+0x000faed3  A  6(6,6064686@6X6h6l6|6
+0x000faf0d  A  7 7$7(7,70747<7T7d7h7x7|7
+0x000faf47  A  8$8(888<8@8D8H8P8h8x8|8
+0x000faf7f  A  9$9(989<9@9D9H9P9h9x9|9
+0x000fafbb  A  :,:0:4:8:<:@:D:L:d:t:x:
+0x000faff3  A  ; ;$;4;8;H;L;P;X;p;
+0x000fb02d  A  :$:(:,:0:4:8:<:@:T:X:\:
+0x000fb04c  A  45H5T5h5t5
+0x000fb06f  A  6<6H6h6p6x6
+0x000fb09b  A  7$707P7\7|7
+0x000fb0b7  A  8 8,8L8X8x8
+0x000fb0d5  A  9$9,949@9`9h9p9x9
+0x000fb0ff  A  :$:D:P:p:|:
+0x000fb11d  A  ;(;H;P;\;|;
+0x000fb139  A  <<<D<L<X<x<
+0x000fb165  A  =$=,=4=<=D=L=T=\=d=l=t=|=
+0x000fb19d  A  ><>D>L>T>\>d>p>
+0x000fb1bb  A  ?$?,?8?X?`?h?t?
+0x000fb1e1  A  0(040T0\0d0l0t0|0
+0x000fb203  A  1 1(10181@1H1P1X1`1h1p1x1
+0x000fb231  A  2(242H2T2h2t2x2|2
+0x000fb255  A  3 3,3L3X3x3
+0x000fb279  A  4 4,4L4T4\4d4p4
+0x000fb29d  A  5 5(50585@5H5T5\5t5|5
+0x000fb2c1  A  6$6,6D6L6T6x6
+0x000fb2dd  A  7 7@7L7l7x7
+0x000fb2f5  A  8(8H8P8X8d8
+0x000fb30f  A  949<9H9h9t9
+0x000fb329  A  :(:4:T:`:h:
+0x000fb347  A  ;@;P;\;d;|;
+0x000fb361  A  <$<8<@<D<H<P<X<d<
+0x000fb381  A  =4=<=D=L=T=\=h=
+0x000fb3a7  A  > >(>0>8>@>H>P>X>`>h>p>x>
+0x000fb3e7  A  ?<?H?h?p?x?
+0x000fb40b  A  00080@0H0P0X0`0h0t0
+0x000fb433  A  1$101P1\1|1
+0x000fb44f  A  2$2D2P2p2|2
+0x000fb467  A  3(343<3T3\3d3
+0x000fb483  A  4$4,484X4d4
+0x000fb4a1  A  5 5(545T5`5
+0x000fb4b7  A  546D6P6p6x6
+0x000fb4d5  A  7(7H7T7t7
+0x000fb4ed  A  8,888X8`8h8p8|8
+0x000fb50b  A  90989@9H9T9t9|9
+0x000fb52b  A  : :(:,:4:H:P:X:`:d:h:p:
+0x000fb561  A  ;<;H;h;t;
+0x000fb583  A  =(=4=X=x=
+0x000fb5a5  A  >$>D>L>T>`>
+0x000fb5bd  A  ?(?0?8?@?H?P?X?`?h?p?x?
+0x000fb5f1  A  0$0,040<0D0L0X0x0
+0x000fb615  A  1(1H1T1t1
+0x000fb631  A  2 2,2L2T2\2d2p2
+0x000fb655  A  3 3(30383@3H3P3\3|3
+0x000fb67f  A  4 4@4H4P4\4|4
+0x000fb69f  A  5(50585@5L5p5
+0x000fb6b5  A  6<6H6h6t6
+0x000fb6d9  A  7 7(747T7\7h7
+0x000fb6f9  A  8 8<8@8\8`8|8
+0x000fb70f  A  9 9@9`9
+0x000fb723  A  90:P:p:
+0x000fb733  A  ;0;P;p;
+0x000fb743  A  <0<P<l<p<
+0x000fb761  A  =0=8=<=L=p=|=
+0x000fb77d  A  >0>P>p>
+0x000fb78d  A  ?0?P?p?
+0x000fb7a9  A  000P0p0
+0x000fb7d3  A  202P2p2
+0x000fb80f  A  6 6$6(6,686<6@6D6H6L6P6T6X6
+0x000fb839  A  7 7$7@7D7
+0x000fb855  A  ?8?X?|?
+0x000fb88d  A  3 3@3`3
+0x000fb897  A  404P4p4
+0x000fb89f  A  4 5H5h5
+0x000fb8b9  A  7$8D8h8
+0x000fb8cb  A  :,:L:p:
+0x000fbadd  A  DigiCert Inc1
+0x000fbaf4  A  www.digicert.com1!0
+0x000fbb0f  A  DigiCert Trusted Root G40
+0x000fbb2b  A  210429000000Z
+0x000fbb3a  A  360428235959Z0i1
+0x000fbb61  A  DigiCert, Inc.1A0?
+0x000fbb79  A  8DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA10
+0x000fbd6a  A  [K]taM?
+0x000fbdbf  A  SA|X=G
+0x000fbe77  A  http://ocsp.digicert.com0A
+0x000fbe9c  A  5http://cacerts.digicert.com/DigiCertTrustedRootG4.crt0C
+0x000fbee4  A  2http://crl3.digicert.com/DigiCertTrustedRootG4.crl0
+0x000fc0fb  A  jj@0HK4
+0x000fc191  A  DigiCert, Inc.1A0?
+0x000fc1a9  A  8DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA10
+0x000fc1e6  A  260202000000Z
+0x000fc1f5  A  290201235959Z0
+0x000fc22d  A  Maryland1
+0x000fc240  A  Private Organization1
+0x000fc25f  A  D037527631
+0x000fc280  A  North Carolina1
+0x000fc2a8  A  Epic Games Inc.1
+0x000fc2c2  A  Epic Games Inc.0
+0x000fc563  A  http://www.digicert.com/CPS0
+0x000fc5b8  A  Mhttp://crl3.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0S
+0x000fc60d  A  Mhttp://crl4.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crl0
+0x000fc67c  A  http://ocsp.digicert.com0\
+0x000fc6a1  A  Phttp://cacerts.digicert.com/DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1.crt0
+0x000fc7c7  A  &5l7V9v!
+0x000fc806  A  @4Jqp4
+0x000fc938  A  DigiCert, Inc.1A0?
+0x000fc950  A  8DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1
+0x000fcb2b  A  sRJrX2
+0x000fcc26  A  A+15\!'
+0x000fcce9  A  20260909142059Z
+0x000fcd44  A  DigiCert, Inc.1A0?
+0x000fcd5c  A  8DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA10
+0x000fcd99  A  260805000000Z
+0x000fcda8  A  371104235959Z0c1
+0x000fcdcf  A  DigiCert, Inc.1;09
+0x000fcde7  A  2DigiCert SHA256 RSA4096 Timestamp Responder 2026 10
+0x000fd034  A  @!z\0%=
+0x000fd0df  A  http://ocsp.digicert.com0]
+0x000fd104  A  Qhttp://cacerts.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crt0_
+0x000fd168  A  Nhttp://crl3.digicert.com/DigiCertTrustedG4TimeStampingRSA4096SHA2562025CA1.crl0 
+0x000fd23d  A  kxXgMt
+0x000fd435  A  DigiCert Inc1
+0x000fd44c  A  www.digicert.com1!0
+0x000fd467  A  DigiCert Trusted Root G40
+0x000fd483  A  250507000000Z
+0x000fd492  A  380114235959Z0i1
+0x000fd4b9  A  DigiCert, Inc.1A0?
+0x000fd4d1  A  8DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA10
+0x000fd7cf  A  http://ocsp.digicert.com0A
+0x000fd7f4  A  5http://cacerts.digicert.com/DigiCertTrustedRootG4.crt0C
+0x000fd83c  A  2http://crl3.digicert.com/DigiCertTrustedRootG4.crl0 
+0x000fd9d0  A  :U|r*C
+0x000fdaed  A  DigiCert Inc1
+0x000fdb04  A  www.digicert.com1$0"
+0x000fdb1f  A  DigiCert Assured ID Root CA0
+0x000fdb3e  A  220801000000Z
+0x000fdb4d  A  311109235959Z0b1
+0x000fdb74  A  DigiCert Inc1
+0x000fdb8b  A  www.digicert.com1!0
+0x000fdba6  A  DigiCert Trusted Root G40
+0x000fdbe7  A  ]J<0"0i3
+0x000fdd09  A  v=Y]Bv
+0x000fde6b  A  http://ocsp.digicert.com0C
+0x000fde90  A  7http://cacerts.digicert.com/DigiCertAssuredIDRootCA.crt0E
+0x000fdeda  A  4http://crl3.digicert.com/DigiCertAssuredIDRootCA.crl0
+0x000fe00d  A  ~qj#k"
+0x000fe05d  A  DigiCert, Inc.1A0?
+0x000fe075  A  8DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1
+0x000fe0ff  A  260909142059Z0+
+0x000fe178  A  /1(0&0$0"
+0x000fe1bc  A  Qv[RD?
+0x000fe248  A  r'D=15
+0x000fe2f2  A  9h?Opl3
+
+# WIDE strings (len>=6): 375
+0x000afa78  W  Wkernel32.dll
+0x000afa94  W  \Device\
+0x000afd94  W  SOFTWARE\Microsoft\Windows NT\CurrentVersion
+0x000b056e  W  K{%08X-%04X-%04X-%02X%02X-%02X%02X%02X%02X%02X%02X}
+0x000b068a  W  Wadvapi32.dll
+0x000b0740  W  Wevtapi.dll
+0x000b0758  W  <QueryList><Query Path='{{0}}'><Select>{{1}}</Select></Query></QueryList>
+0x000b07ec  W  Event/System/TimeCreated[timediff(@SystemTime) &lt;= 
+0x000b0858  W   and Event/System/Provider[@Name='
+0x000b089e  W   and Event/System/Provider[@EventSourceName='
+0x000b08fa  W   and Event/System/EventID=
+0x000b0958  W  dProvides security for online multiplayer games.
+0x000b09ba  W  Easy Anti-Cheat (Epic Online Services)
+0x000b0a08  W  SYSTEM\CurrentControlSet\Services\Tpm\PlatformQuoteKeys
+0x000b0a78  W  EacQuoteKey
+0x000b0a90  W  Easy Anti-Cheat Service 
+0x000b0b90  W  rtbs.dll
+0x000b0bb6  W  TpmCoreProvisioning.dll
+0x000b0c00  W  SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS\Attestation
+0x000b0c80  W  SYSTEM\CurrentControlSet\Services\Tpm\PlatformQuoteKeys
+0x000b0cf0  W  EacQuoteKey
+0x000b0e50  W  ProductsInstalled
+0x000b0ef2  W  SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS\Attestation
+0x000b0f72  W  AttestationKey
+0x000b5a08  W           (((((                  H
+0x000b5f0a  W           (((((                  H
+0x000b6008  W        (                          
+0x000b7da8  W  UTF-16LEUNICODE
+0x000bc572  W  EasyAntiCheat Oy
+0x000bc594  W  %02u:%02u:%02u:%03u
+0x000bc5bc  W  EAC unload timeout
+0x000bc5e2  W  qa-factory-reset
+0x000bc604  W  EasyAntiCheat
+0x000bc620  W  EasyAntiCheat_EOS.sys
+0x000bc64c  W  EasyAntiCheat_EOSSys
+0x000bc676  W  QuoteKeyStatus
+0x000bc694  W  ErrRpt_GameCrashExitStatus
+0x000bc6ca  W  Invalid parameters
+0x000bc6f0  W  Failed to allocate %i bytes
+0x000bc73e  W  install %s
+0x000bc754  W  repair
+0x000bc762  W  Global\EasyAntiCheat_EOSEventDriver
+0x000bc7aa  W  Microsoft Platform Crypto Provider
+0x000bc7f0  W  EasyAntiCheat_Setup.exe.tmp
+0x000bc828  W  \*.dmp
+0x000bc836  W  --help
+0x000bc858  W  ErrRpt_LastUnloadDuration
+0x000bc88c  W  verify-installation
+0x000bc8b4  W  --version
+0x000bc8c8  W  Global\EasyAntiCheat_EOSBin
+0x000bc900  W  System
+0x000bc90e  W  wintrust.dll
+0x000bc928  W  ntdll.dll
+0x000bc93c  W  dbgeng.dll
+0x000bc952  W  crypt32.dll
+0x000bc96a  W  ole32.dll
+0x000bc97e  W  uninstall
+0x000bc992  W  verify-and-install
+0x000bc9c2  W  QueryServiceObjectSecurity failed with %i
+0x000bca16  W  SetServiceObjectSecurity failed with %i
+0x000bca66  W  RegOpenKeyEx failed with %i
+0x000bca9e  W  RegCreateKeyEx failed with %i
+0x000bcada  W  RegQueryValueEx failed with %i
+0x000bcb18  W  RegSetValueEx failed with %i
+0x000bcb52  W  InitializeSecurityDescriptor failed with %i
+0x000bcbaa  W  OpenSCManager failed with %i
+0x000bcbe4  W  SetSecurityDescriptorDacl failed with %i
+0x000bcc36  W  GetSecurityDescriptorDacl failed with %i
+0x000bcc88  W  SetEntriesInAcl failed with %i
+0x000bccc6  W  GetServiceImagePathByType failed with %i
+0x000bcd18  W  GetModuleFileName failed with %i
+0x000bcd5a  W  DeleteFile failed with %i
+0x000bcd8e  W  OpenService failed with %i
+0x000bcdc4  W  DeleteService failed with %i
+0x000bcdfe  W  CreateService failed with %i
+0x000bce38  W  LookupAccountSid failed with %i
+0x000bce78  W  ConvertStringSidToSid failed with %i
+0x000bcec2  W  HeapAlloc failed with %i
+0x000bcef4  W  CopyFileData failed with %i
+0x000bcf2c  W  RegDeleteKeyW failed with %i
+0x000bcf66  W  VS_FIXEDFILEINFO invalid. ValueLen: %i
+0x000bcfb4  W  Empty service executable image path
+0x000bcffc  W  service.log
+0x000bd014  W  Microsoft-Windows-WER-SystemErrorReporting
+0x000bd06a  W  '%s' (pid: %i) is preventing EAC from starting
+0x000bd0ce  W  EasyAntiCheat_EOS.exe
+0x000bd104  W  ErrRpt_GameState
+0x000bd126  W  ErrRpt_ServiceState
+0x000bd15a  W  ErrRpt_GameCrashExitTime
+0x000bd18c  W  ErrRpt_LastInitTime
+0x000bd1b4  W  ErrRpt_GameCrashCreateTime
+0x000bd1ea  W  \StringFileInfo\040904b0\InternalName
+0x000bd236  W  Global\EasyAntiCheat_EOSEventGame
+0x000bd27a  W  Global\EasyAntiCheat_EOSEventModule
+0x000bd2c2  W  QuoteKeyStatusCode
+0x000bd2e8  W   --elevated
+0x000bd300  W  ErrRpt_LastInitSandboxId
+0x000bd332  W  ErrRpt_LastInitDeploymentId
+0x000bd36a  W  ErrRpt_LastProductId
+0x000bd394  W  ErrRpt_LastInitProductId
+0x000bd3c6  W  ErrRpt_GameCrashProductId
+0x000bd3fa  W  Invalid ProductId
+0x000bd41e  W  ErrRpt_LastInitBuildId
+0x000bd44c  W  Epic Games Inc
+0x000bd46a  W  Epic Games, Inc
+0x000bd494  W  PcpTpmPersistentKeyBlob
+0x000bd4c4  W  OpaqueKeyBlob
+0x000bd4e6  W  EasyAntiCheat\Localization\
+0x000bd51e  W  [EAC Setup] [
+0x000bd53a  W  Software\EasyAntiCheat_EOS
+0x000bd570  W  U82W_ERROR
+0x000bd586  W  ErrRpt_GameCrashPID
+0x000bd5ae  W  <invalid>
+0x000bd5c2  W  ErrRpt_GameCrashInfo09
+0x000bd5f0  W  ErrRpt_GameCrashInfo08
+0x000bd61e  W  ErrRpt_GameCrashInfo07
+0x000bd64c  W  ErrRpt_GameCrashInfo14
+0x000bd67a  W  ErrRpt_GameCrashInfo13
+0x000bd6a8  W  ErrRpt_LastInitInfo2
+0x000bd6d2  W  ErrRpt_GameCrashInfo12
+0x000bd700  W  ErrRpt_LastInitInfo1
+0x000bd72a  W  ErrRpt_GameCrashInfo11
+0x000bd758  W  ErrRpt_GameCrashInfo01
+0x000bd790  W  ErrRpt_GameCrashInfo10
+0x000bd7be  W  00:00:00:000
+0x000bd7d8  W  S-1-1-0
+0x000bd7e8  W  Operation %u completed successfully.
+0x000bd832  W  Argument handling done, requested action: %u.
+0x000bd88e  W  Operation requires admin elevation, attempting relaunch with admin privileges.
+0x000bd92c  W  Process started, running as admin: %s.
+0x000bd97a  W  Operation %u failed with %i.
+0x000bd9b4  W  Elevated process failed with %i.
+0x000bd9f6  W  OpenSCManager failed with %i.
+0x000bda32  W  GetServicePath failed with %i.
+0x000bda70  W  WriteFile failed with %i.
+0x000bdaa4  W  CreateFile failed with %i.
+0x000bdada  W  StartService failed with %i.
+0x000bdb14  W  CreateService failed with %i.
+0x000bdb50  W  CreateFile for read failed with %i.
+0x000bdb98  W  SetupAction already specified. New OptionId: %i; Existing SetupAction: %i.
+0x000bdc2e  W  Failed to delete the directory '%s' with: %i.
+0x000bdc8a  W  Invalid file attributes %X for QueryFileVersionInfo. LastErrorCode: %i.
+0x000bdd1a  W  GetFileVersionInfoSizeW returned %i. LastErrorCode: %i.
+0x000bdd8a  W  GetFileVersionInfoW failed. LastErrorCode: %i.
+0x000bdde8  W  VerQueryValueW failed. LastErrorCode: %i.
+0x000bde3c  W  Elevated process still lacks admin privileges, terminating.
+0x000bdeb4  W  No setup action was requested, terminating.
+0x000bdf0c  W  Invalid binary size.
+0x000bdf36  W  Error validating the driver code signing certificate.
+0x000bdfa2  W  Error reading the driver code signing certificate.
+0x000be008  W  Unsupported OS. 64-bit (x86-64) version of Windows is required.
+0x000be088  W  ProductId already not installed, no action needed.
+0x000be0ee  W  ProductId already marked as installed, no action needed.
+0x000be160  W  Invalid arguments, missing the operation with a valid ProductId.
+0x000be1e2  W  Epic Games Inc.
+0x000be202  W  Epic Games, Inc.
+0x000be224  W  Started with '%s'.
+0x000be24a  W  Unknown driver certificate publisher: '%s'.
+0x000be2a2  W  Easy Anti-Cheat Service (EOS)
+0x000be2de  W  D:(A;OICI;GA;;;BG)(A;OICI;GA;;;AN)(A;OICI;GRGWGX;;;AU)(A;OICI;GA;;;BA)
+0x000be36c  W  Code signing certificate validation timed out (2/2)
+0x000be3d4  W  Code signing certificate validation timed out (1/2)
+0x000be446  W  Unrecognized command-line parameters!
+0x000be49c  W  Malformed command-line parameters (%i)!
+0x000c65a4  W  english-nz
+0x000c65f4  W  dddd, MMMM dd, yyyy
+0x000c661c  W  MM/dd/yy
+0x000c663c  W  syr-sy
+0x000c6658  W  February
+0x000c666c  W  January
+0x000c66bc  W  CurrentUserGroupPolicy
+0x000c66ec  W  LocalMachineGroupPolicy
+0x000c6728  W  spanish-uruguay
+0x000c6748  W  spanish-paraguay
+0x000c676c  W  Thursday
+0x000c6780  W  Tuesday
+0x000c6790  W  Wednesday
+0x000c67a4  W  Saturday
+0x000c67b8  W  Sunday
+0x000c67c8  W  Monday
+0x000c67d8  W  Friday
+0x000c6868  W  div-mv
+0x000c6894  W  spanish-peru
+0x000c6934  W  August
+0x000c6944  W  WDigest
+0x000c699c  W  zh-cht
+0x000c69e8  W  english-aus
+0x000c6a0c  W  english-us
+0x000c6a24  W  german-swiss
+0x000c6a40  W  italian-swiss
+0x000c6a5c  W  french-swiss
+0x000c6a84  W  HH:mm:ss
+0x000c6aa4  W  Kerberos
+0x000c6ad4  W  zh-chs
+0x000c6ae4  W  united-states
+0x000c6b00  W  Services
+0x000c6b54  W  spanish-honduras
+0x000c6bb8  W  spanish-el salvador
+0x000c6be0  W  spanish-ecuador
+0x000c6c54  W  CurrentUser
+0x000c6c6c  W  October
+0x000c6c7c  W  November
+0x000c6c90  W  September
+0x000c6ca4  W  December
+0x000c6d40  W  smj-no
+0x000c6d68  W  sma-no
+0x000c6d98  W  english-trinidad y tobago
+0x000c6dcc  W  trinidad & tobago
+0x000c6e10  W  puerto-rico
+0x000c6e28  W  spanish-puerto rico
+0x000c6e5c  W  quz-bo
+0x000c6e94  W  uz-uz-latn
+0x000c6eac  W  az-az-latn
+0x000c6ec4  W  sr-sp-latn
+0x000c6edc  W  bs-ba-latn
+0x000c6ef4  W  sr-ba-latn
+0x000c6f0c  W  uz-UZ-Latn
+0x000c6f24  W  az-AZ-Latn
+0x000c6f3c  W  sr-SP-Latn
+0x000c6f54  W  bs-BA-Latn
+0x000c6f6c  W  sr-BA-Latn
+0x000c6f90  W  spanish-modern
+0x000c6fd4  W  german-lichtenstein
+0x000c6ffc  W  great britain
+0x000c7054  W  kok-in
+0x000c70cc  W  german-austrian
+0x000c70ec  W  portuguese-brazilian
+0x000c7118  W  australian
+0x000c7130  W  dutch-belgian
+0x000c714c  W  french-belgian
+0x000c716c  W  belgian
+0x000c717c  W  norwegian
+0x000c7190  W  french-canadian
+0x000c71b0  W  canadian
+0x000c71c4  W  english-caribbean
+0x000c71e8  W  spanish-mexican
+0x000c7208  W  english-american
+0x000c722c  W  english-can
+0x000c724c  W  :AM:am:PM:pm
+0x000c7274  W  united-kingdom
+0x000c72d4  W  uz-uz-cyrl
+0x000c72ec  W  az-az-cyrl
+0x000c7304  W  sr-sp-cyrl
+0x000c731c  W  sr-ba-cyrl
+0x000c7334  W  uz-UZ-Cyrl
+0x000c734c  W  az-AZ-Cyrl
+0x000c7364  W  sr-SP-Cyrl
+0x000c737c  W  sr-BA-Cyrl
+0x000c73c8  W  security.dll
+0x000c73e4  W  iphlpapi.dll
+0x000c7400  W  mscoree.dll
+0x000c7418  W  secur32.dll
+0x000c7430  W  kernel32.dll
+0x000c7480  W  chinese-traditional
+0x000c74a8  W  norwegian-bokmal
+0x000c74d8  W  english-uk
+0x000c74f0  W  norwegian-nynorsk
+0x000c7570  W  slovak
+0x000c75d0  W  sms-fi
+0x000c75e0  W  smn-fi
+0x000c7624  W  american-english
+0x000c7648  W  irish-english
+0x000c7664  W  american english
+0x000c76f8  W  german-luxembourg
+0x000c771c  W  french-luxembourg
+0x000c7740  W  chinese-hongkong
+0x000c7764  W  hong-kong
+0x000c77ac  W  english-belize
+0x000c77f8  W  Negotiate
+0x000c7814  W  LocalMachineEnterprise
+0x000c7844  W  chinese
+0x000c7854  W  kernelbase
+0x000c7878  W  smj-se
+0x000c7894  W  sma-se
+0x000c78a4  W  chinese-singapore
+0x000c78c8  W  english-ire
+0x000c78e0  W  quz-pe
+0x000c7908  W  LocalMachine
+0x000c7924  W  spanish-chile
+0x000c7940  W  !_is_double
+0x000c7958  W  _is_double
+0x000c79bc  W  CurrentService
+0x000c7a08  W  swedish-finland
+0x000c7a28  W  holland
+0x000c7a38  W  england
+0x000c7a48  W  new-zealand
+0x000c7a80  W  chinese-simplified
+0x000c7abc  W  spanish-dominican republic
+0x000c7afc  W  quz-ec
+0x000c7bc8  W  spanish-nicaragua
+0x000c7c00  W  english-usa
+0x000c7c4c  W  spanish-argentina
+0x000c7c70  W  pr-china
+0x000c7c84  W  pr china
+0x000c7ca4  W  spanish-panama
+0x000c7cd0  W  spanish-venezuela
+0x000c7cf4  W  spanish-guatemala
+0x000c7d28  W  spanish-bolivia
+0x000c7d48  W  spanish-colombia
+0x000c7d74  W  south-korea
+0x000c7d8c  W  south korea
+0x000c7dac  W  south-africa
+0x000c7dc8  W  english-south africa
+0x000c7df4  W  america
+0x000c7e04  W  spanish-costa rica
+0x000c7e2c  W  english-jamaica
+0x000c7ee0  W  syr-SY
+0x000c7efc  W  LC_MONETARY
+0x000c7f80  W  div-MV
+0x000c8020  W  zh-CHT
+0x000c8060  W  zh-CHS
+0x000c8158  W  smj-NO
+0x000c8180  W  sma-NO
+0x000c81cc  W  quz-BO
+0x000c8248  W  kok-IN
+0x000c8310  W  LC_ALL
+0x000c83b0  W  sms-FI
+0x000c83c0  W  smn-FI
+0x000c8478  W  LC_COLLATE
+0x000c849c  W  smj-SE
+0x000c84b8  W  sma-SE
+0x000c84c8  W  LC_CTYPE
+0x000c84dc  W  quz-PE
+0x000c84f8  W  LC_TIME
+0x000c8580  W  LC_NUMERIC
+0x000c8598  W  quz-EC
+0x000c86b8  W  api-ms-win-core-file-l1-2-4
+0x000c86f0  W  api-ms-win-core-file-l2-1-4
+0x000c8728  W  user32
+0x000c8738  W  kernel32
+0x000c874c  W  advapi32
+0x000c8760  W  api-ms-win-core-file-l1-2-2
+0x000c8798  W  api-ms-win-core-fibers-l1-1-2
+0x000c87d4  W  api-ms-win-core-sysinfo-l1-2-1
+0x000c8814  W  api-ms-win-core-fibers-l1-1-1
+0x000c8850  W  api-ms-win-core-synch-l1-2-0
+0x000c888c  W  api-ms-win-core-xstate-l2-1-0
+0x000c88c8  W  api-ms-win-core-winrt-l1-1-0
+0x000c8904  W  api-ms-win-core-string-l1-1-0
+0x000c8954  W  ext-ms-
+0x000c8964  W  api-ms-
+0x000c8998  W  (null)
+0x000c89ac  W  CONOUT$
+0x000c9850  W  :Sun:Sunday:Mon:Monday:Tue:Tuesday:Wed:Wednesday:Thu:Thursday:Fri:Friday:Sat:Saturday
+0x000c9900  W  __crt_strtox::floating_point_value::as_float
+0x000c9960  W  Microsoft Unified Security Protocol Provider
+0x000c99c0  W  :Jan:January:Feb:February:Mar:March:Apr:April:May:May:Jun:June:Jul:July:Aug:August:Sep:September:Oct:October:Nov:November:Dec:December
+0x000c9ad0  W  minkernel\crts\ucrt\inc\corecrt_internal_strtox.h
+0x000c9b38  W  __crt_strtox::floating_point_value::as_double
+0x000c9b98  W  api-ms-win-core-processthreads-l1-1-2
+0x000c9be8  W  api-ms-win-appmodel-runtime-l1-1-2
+0x000c9c30  W  api-ms-win-core-localization-l1-2-1
+0x000c9c78  W  api-ms-win-core-datetime-l1-1-1
+0x000c9cb8  W  api-ms-win-core-localization-obsolete-l1-2-0
+0x000c9d18  W  ext-ms-win-ntuser-dialogbox-l1-1-0
+0x000c9d60  W  api-ms-win-rtcore-ntuser-window-l1-1-0
+0x000c9db0  W  api-ms-win-security-systemfunctions-l1-1-0
+0x000c9e08  W  ext-ms-win-ntuser-windowstation-l1-1-0
+0x000d2852  W  APP_ICON
+0x000f3efe  W  VS_VERSION_INFO
+0x000f3f5a  W  StringFileInfo
+0x000f3f7e  W  040904b0
+0x000f3f96  W  CompanyName
+0x000f3fb0  W  Epic Games, Inc.
+0x000f3fda  W  LegalCopyright
+0x000f3ff8  W  Copyright Epic Games, Inc. All Rights Reserved.
+0x000f405e  W  ProductName
+0x000f4078  W  Easy Anti-Cheat Service (EOS)
+0x000f40ba  W  ProductVersion
+0x000f40ea  W  FileDescription
+0x000f410c  W  Easy Anti-Cheat Service (EOS)
+0x000f414e  W  InternalName
+0x000f4168  W  Easy Anti-Cheat Service (EOS)
+0x000f41aa  W  VarFileInfo
+0x000f41ca  W  Translation

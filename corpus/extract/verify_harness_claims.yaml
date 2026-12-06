@@ -1,0 +1,382 @@
+# verify_harness_claims.yaml -- META12 re-verification index.
+#
+# One YAML file, one source of truth. verify_harness.py reads this, runs each
+# claim against the live binaries in the repo, and emits a JSON+MD report.
+#
+# Hashing of a dossier claim against raw PE bytes (`kind: byte`) is the
+# cheapest and strongest form of verification; it does not run user code.
+# Script re-execution (`kind: script`) re-runs one of the extract/*.py
+# producers and probes its output. Hash-only (`kind: hash`) verifies the
+# pinned SHA-256 of a binary against its on-disk bytes.
+#
+# Known-good binary hashes, byte offsets, and expected bytes below were all
+# recorded from the on-disk corpus on 2026-12-05. The harness fails loud if
+# anything drifts; it never silently "re-pins" a new value.
+
+schema_version: 1
+
+# ---------------------------------------------------------------------------
+# Binary table. Every `script` claim checks that its `required_binaries`
+# all match these SHA-256s before invoking the script; a mismatch marks the
+# claim STALE_INPUT instead of PASS/FAIL so a version bump doesn't wrongly
+# fail claims that are still internally consistent.
+# ---------------------------------------------------------------------------
+binaries:
+  driver:
+    path: "C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
+    sha256: "3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b"
+    size: 46171808
+    note: "VMProtect-virtualized kernel minifilter."
+  bdll:
+    path: "C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.dll"
+    sha256: "c4d06ee450c2770588416228a5692265c68e9ae7cb199b19c19c8af8784b5dc0"
+    size: 24245760
+    note: "Manual-mapped agent DLL (bdll), unsigned."
+  adll:
+    path: "C:/Users/user/Downloads/eac/EasyAntiCheat.packed (1).dll"
+    sha256: "28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7"
+    size: 36403128
+    note: "Packed pre-flight loader (adll). .data is ciphertext H~=8.0."
+  svc:
+    path: "C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.exe"
+    sha256: "0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9"
+    size: 1041336
+    note: "User-mode service EXE (svc)."
+  eossdk:
+    path: "C:/Users/user/Downloads/eac/binaries/EOSSDK-Win64-Shipping.dll"
+    sha256: "7c3310271c39c19b140554f7263813853ce3c116636f7cb1c85ba35c056811e2"
+    size: 47839632
+    note: "Pinned EOS SDK (Fortnite-side half of the IPC contract)."
+  launcher:
+    path: "C:/Users/user/Downloads/eac/binaries/FortniteClient-Win64-Shipping_EAC_EOS.exe"
+    sha256: "ece78de48adf5793902f312ea520822530120c2ab240e016531daab21024283b"
+    size: 5210040
+    note: "Pinned EAC-EOS bootstrap launcher."
+  stub:
+    path: "C:/Users/user/Downloads/eac/binaries/eac_usermode_stub.dll"
+    sha256: "052c169c1f7384e119a75ca02e12e808237647076ac2522d0487e0a0fc527112"
+    size: 21432
+    note: "Preserved rotating usermode stub (G001). 8 NtVirtualMemory hooks."
+
+# ---------------------------------------------------------------------------
+# Claims. Each has a stable id, a gap it backs, severity, and a kind.
+#   kind: hash   - verify binary SHA-256 == binaries[<binary>].sha256
+#   kind: byte   - open binary at `offset`, compare `len(expected_hex)/2`
+#                  bytes against `expected_hex`
+#   kind: entropy- compute Shannon entropy over [offset, offset+size) of
+#                  binary and require it be within [min, max]
+#   kind: script - run `script` (relative to extract/) with the current
+#                  python; wait at most `timeout_s`; then run `probes`
+#                  against the declared `output` (`stdout` or a file path).
+# A `probe` is:
+#   - {kind: substring, needle: "..."}        case-sensitive contains
+#   - {kind: regex, pattern: "...", flags: 0} python re.search match
+#   - {kind: output_exists}                   output file must exist, size>0
+#   - {kind: min_size, bytes: N}              output file size >= N
+#   - {kind: sha256_contains, prefix: "..."}  substring-match of an SHA-256
+#                                             prefix anywhere in the output
+# ---------------------------------------------------------------------------
+claims:
+
+  # ---- Tier 1: file-identity. These gate everything downstream. --------
+  - id: HASH_DRIVER
+    kind: hash
+    gap: G003
+    severity: high
+    binary: driver
+    summary: "driver file SHA-256 == pinned value (dossier drift sentinel)."
+
+  - id: HASH_BDLL
+    kind: hash
+    gap: G003
+    severity: high
+    binary: bdll
+    summary: "bdll (EasyAntiCheat_EOS.dll) SHA-256 matches pinned."
+
+  - id: HASH_ADLL
+    kind: hash
+    gap: G003
+    severity: high
+    binary: adll
+    summary: "adll (EasyAntiCheat.packed (1).dll) SHA-256 matches pinned."
+
+  - id: HASH_SVC
+    kind: hash
+    gap: G003
+    severity: high
+    binary: svc
+    summary: "svc (EasyAntiCheat_EOS.exe) SHA-256 matches pinned."
+
+  - id: HASH_EOSSDK
+    kind: hash
+    gap: G003
+    severity: high
+    binary: eossdk
+    summary: "EOSSDK-Win64-Shipping.dll SHA-256 matches pinned."
+
+  - id: HASH_LAUNCHER
+    kind: hash
+    gap: G003
+    severity: high
+    binary: launcher
+    summary: "FortniteClient launcher SHA-256 matches pinned."
+
+  - id: HASH_STUB
+    kind: hash
+    gap: G001
+    severity: critical
+    binary: stub
+    summary: "Preserved rotating usermode stub SHA-256 matches pinned."
+
+  # ---- Tier 2: byte-anchored claims against specific dossier offsets. ---
+
+  - id: BYTE_MZ_DRIVER
+    kind: byte
+    gap: G003
+    severity: low
+    binary: driver
+    offset: 0x0
+    expected_hex: "4d5a"
+    summary: "Driver has MZ header at file offset 0 (PE sanity)."
+
+  - id: BYTE_MZ_BDLL
+    kind: byte
+    gap: G003
+    severity: low
+    binary: bdll
+    offset: 0x0
+    expected_hex: "4d5a"
+    summary: "bdll has MZ header at file offset 0 (PE sanity)."
+
+  - id: BYTE_DRIVER_SIG_DB_FIRST_RULE
+    kind: byte
+    gap: G004
+    severity: high
+    binary: driver
+    offset: 0x2dd020
+    expected_hex: "38ddf35aac26fbc18787e2d5409d396c"
+    summary: >-
+      Driver .rdata @ foff 0x2dd020 starts with outer parent record #1
+      sig-hash '38ddf35a...396c'. Anchors the 41-pattern signature DB
+      (DRIVER_24_RULE_SIG_DB.md, G004).
+
+  - id: BYTE_ADLL_DATA_CIPHERTEXT_HEAD
+    kind: byte
+    gap: G014
+    severity: medium
+    binary: adll
+    offset: 0x101200
+    expected_hex: "2649c8979e16081cb29b5fb7cbf9a22e"
+    summary: >-
+      adll .data @ foff 0x101200 (VA 0x180103000) begins the encrypted
+      primary blob ('ADLL_DATA_ENTROPY_ANALYSIS.md', G014). Byte head
+      pinned so a different packing shows up immediately.
+
+  - id: ENTROPY_ADLL_DATA_CIPHERTEXT
+    kind: entropy
+    gap: G014
+    severity: medium
+    binary: adll
+    offset: 0x101200
+    size: 0x10000
+    min: 7.95
+    max: 8.00
+    summary: >-
+      Shannon entropy of first 64 KiB of adll .data must be ~8.0 bits/byte
+      (ciphertext class). Catches the day the packer is removed or swapped
+      to a lower-entropy compressor.
+
+  - id: BYTE_STUB_IPC_DISPATCHER_PROLOGUE
+    kind: byte
+    gap: G010
+    severity: high
+    binary: stub
+    offset: 0x1D02
+    expected_hex: "41574156565755534881eca8000000"
+    summary: >-
+      Usermode stub VA 0x180002902 (raw foff 0x1D02) is the IPC dispatcher
+      called by all 8 NtVirtualMemory trampolines. 14-byte prologue
+      'push r15; push r14; push rsi; push rdi; push rbp; push rbx;
+      sub rsp,0xA8' pinned (REX+81 /5 imm32 = 7 bytes for the sub).
+      ('EAC_USERMODE_STUB_IPC_DISPATCHER.md', G010).
+
+  - id: BYTE_STUB_TRAMPOLINE_1_PROLOGUE
+    kind: byte
+    gap: G031
+    severity: low
+    binary: stub
+    offset: 0x1AE3
+    expected_hex: "55534883ec"
+    summary: >-
+      Usermode stub VA 0x1800020E3 (raw foff 0x1AE3) = NtAllocateVirtualMemory
+      trampoline. Prologue 'push rbp; push rbx; sub rsp,...' pinned.
+      Covers the 8-trampoline uniformity claim (G031).
+
+  - id: BYTE_LAUNCHER_DIGICERT_PEM
+    kind: byte
+    gap: G003
+    severity: high
+    binary: launcher
+    offset: 0x35e42c
+    expected_hex: "2d2d2d2d2d424547494e2043455254494649434154452d2d2d2d2d"
+    summary: >-
+      Launcher @ file offset 0x35e42c holds the '-----BEGIN CERTIFICATE-----'
+      PEM prelude of the DigiCert G4 pin material referenced by
+      AUDIT_2026-12-05_MASTER_GAP_REPORT.md L41.
+
+  # ---- Tier 3: script-execution claims. Re-run the producer and probe
+  # its output file for the load-bearing receipts.
+  # ----------------------------------------------------------------------
+
+  - id: SCRIPT_SECTION_HASHES
+    kind: script
+    gap: G003
+    severity: high
+    script: "section_hashes.py"
+    required_binaries: [driver, bdll, adll]
+    output: "../SECTION_HASHES.md"
+    timeout_s: 120
+    # A dossier-wide primitive: every PE's every section hashed. Three
+    # byte-exact SHA-256s must appear in the output for the driver + bdll
+    # + adll files we hashed above. (eossdk/launcher/svc use canonical
+    # install paths that may not resolve in every environment, so we only
+    # probe repo-pinned binaries here.)
+    probes:
+      - kind: sha256_contains
+        prefix: "3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b"
+      - kind: sha256_contains
+        prefix: "c4d06ee450c2770588416228a5692265c68e9ae7cb199b19c19c8af8784b5dc0"
+      - kind: sha256_contains
+        prefix: "28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7"
+      - kind: min_size
+        bytes: 2048
+    summary: >-
+      Re-runs extract/section_hashes.py; the output file must reproduce the
+      three repo-pinned top-level file SHA-256s.
+
+  - id: SCRIPT_AUTHENTICODE
+    kind: script
+    gap: G019
+    severity: medium
+    script: "authenticode.py"
+    required_binaries: [driver]
+    output: "../AUTHENTICODE.md"
+    timeout_s: 180
+    probes:
+      - kind: substring
+        needle: "PKCS#7"
+      - kind: substring
+        needle: "driver"
+      - kind: min_size
+        bytes: 1024
+    summary: >-
+      Re-runs authenticode.py; driver row must appear and WIN_CERTIFICATE
+      PKCS#7 blob must be reported.
+
+  - id: SCRIPT_DOS_STUB
+    kind: script
+    gap: G003
+    severity: low
+    script: "dos_stub.py"
+    required_binaries: [driver, bdll, adll]
+    output: "../DOS_STUB.md"
+    timeout_s: 60
+    probes:
+      - kind: substring
+        needle: "This program cannot be run in DOS mode"
+      - kind: substring
+        needle: "SHA-256 prefix"
+    summary: >-
+      Re-runs dos_stub.py; classic DOS stub string must appear.
+
+  - id: SCRIPT_PE_HEADER_FULL
+    kind: script
+    gap: G003
+    severity: low
+    script: "pe_header_full.py"
+    required_binaries: [driver, bdll]
+    output: "../PE_HEADER_FULL.md"
+    timeout_s: 120
+    probes:
+      - kind: substring
+        needle: "AMD64 (x64)"
+      - kind: substring
+        needle: "Subsystem"
+      - kind: min_size
+        bytes: 2048
+    summary: >-
+      Re-runs pe_header_full.py; AMD64 machine + Subsystem field survive.
+
+  - id: SCRIPT_DEBUG_DIR
+    kind: script
+    gap: G003
+    severity: low
+    script: "debug_dir.py"
+    required_binaries: [driver, bdll, adll]
+    output: "../DEBUG_DIR.md"
+    timeout_s: 60
+    probes:
+      - kind: output_exists
+      - kind: min_size
+        bytes: 256
+    summary: >-
+      Re-runs debug_dir.py; output file must exist and be non-trivial.
+
+  - id: SCRIPT_RICH_HEADER
+    kind: script
+    gap: G003
+    severity: low
+    script: "rich_header.py"
+    required_binaries: [bdll]
+    output: "../RICH_HEADER.md"
+    timeout_s: 60
+    probes:
+      - kind: output_exists
+      - kind: min_size
+        bytes: 256
+    summary: >-
+      Re-runs rich_header.py; output produced.
+
+  - id: SCRIPT_RUNTIME_FUNCTIONS
+    kind: script
+    gap: G029
+    severity: low
+    script: "runtime_functions.py"
+    required_binaries: [driver]
+    output: "../RUNTIME_FUNCTIONS.md"
+    timeout_s: 120
+    probes:
+      - kind: output_exists
+      - kind: substring
+        needle: "RUNTIME_FUNCTION"
+    summary: >-
+      Re-runs runtime_functions.py; .pdata RUNTIME_FUNCTION records survive.
+
+  - id: SCRIPT_STUB_DISASM_TRAMPOLINES
+    kind: script
+    gap: G031
+    severity: low
+    script: "eac_usermode/disasm_8_trampolines.py"
+    required_binaries: [stub]
+    output: "stdout"
+    timeout_s: 60
+    probes:
+      - kind: substring
+        needle: "NtAllocateVirtualMemory  trampoline"
+      - kind: substring
+        needle: "NtReadVirtualMemory  trampoline"
+      - kind: substring
+        needle: "NtWriteVirtualMemory  trampoline"
+      - kind: substring
+        needle: "NtProtectVirtualMemory  trampoline"
+      - kind: substring
+        needle: "NtQueryVirtualMemory  trampoline"
+      - kind: substring
+        needle: "NtFreeVirtualMemory  trampoline"
+      - kind: substring
+        needle: "NtFlushVirtualMemory  trampoline"
+      - kind: substring
+        needle: "NtSetInformationVirtualMemory  trampoline"
+    summary: >-
+      Re-runs extract/eac_usermode/disasm_8_trampolines.py; all 8 Nt*VirtualMemory
+      trampolines must still disassemble out of the preserved stub.

@@ -1,0 +1,8 @@
+; vip trace
+; seed=none
+; steps=1
+
+VOP_0:
+  handler  0x1400caec2
+  ; stall
+

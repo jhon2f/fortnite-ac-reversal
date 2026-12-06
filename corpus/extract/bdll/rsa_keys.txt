@@ -1,0 +1,12 @@
+# RSA SPKI OID occurrences: 1
+0x002f482d  RSA_SPKI_OID
+  SPKI SEQ starts @ 0x002f4829, len=546
+  SPKI head hex: 30820222300d06092a864886f70d01010105000382020f003082020a0282020100a3b41a47b38df8c5dc79f08e856d18dbb3daf6eb23bca2bfbf641cc102a485
+
+# ecPublicKey OID occurrences: 0
+
+# secp256r1 OID: 0
+
+# secp384r1 OID: 0
+
+# secp521r1 OID: 0

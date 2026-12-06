@@ -1,0 +1,6 @@
+zstd  28B52FFD  count=2  first=@0x00233b87  last=0x002385fd
+gzip  1F8B  count=135  first=@0x000a2d50  last=0x01651f4f
+lzma  5D000000  count=8  first=@0x00294450  last=0x011404a9
+zlib  789C  count=48  first=@0x00002512  last=0x016f4f7b
+zlib  7801  count=4589  first=@0x000040ef  last=0x0171f0a2
+zlib  78DA  count=42  first=@0x001e4e40  last=0x015cd7b8

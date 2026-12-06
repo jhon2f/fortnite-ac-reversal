@@ -1,0 +1,7 @@
+gzip  1F8B  count=535  first=@0x00038208  last=0x021eb73b
+lzma  5D000000  count=3  first=@0x000d3cd4  last=0x000febb8
+bzip2 425A68  count=1  first=@0x016a6dbc  last=0x016a6dbc
+Oodle LZNA  count=1  first=@0x000ff06c  last=0x000ff06c
+zlib  789C  count=508  first=@0x000f358e  last=0x021c55d5
+zlib  7801  count=870  first=@0x000031bc  last=0x02299a47
+zlib  78DA  count=485  first=@0x000f4080  last=0x02231273

@@ -1,0 +1,7 @@
+TPM2_CC_FirstCreate (0x00000131)  count=1  first=@0x000ecf76  hex=00000131
+TPM2_CC_CreatePrimary (0x00000131)  count=1  first=@0x000ecf76  hex=00000131
+TPM2_CC_StartAuthSession (0x00000176)  count=1  first=@0x017dc10c  hex=00000176
+TPM2_CC_Certify (0x00000148)  count=6  first=@0x0007ea3e  hex=00000148
+TPM2_CC_CertifyCreation (0x0000014A)  count=1  first=@0x000ebcf2  hex=0000014a
+TPM2_CC_GetRandom (0x0000017B)  count=1  first=@0x02150168  hex=0000017b
+TPM2_CC_GetCapability (0x0000017A)  count=1  first=@0x000eac4a  hex=0000017a

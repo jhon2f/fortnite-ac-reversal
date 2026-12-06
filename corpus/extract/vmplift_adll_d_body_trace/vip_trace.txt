@@ -1,0 +1,8 @@
+; vip trace
+; seed=movabs movabs=0x94d049bb133111eb
+; steps=1
+
+VOP_0:
+  handler  0x18002ddb4
+  ; stall
+

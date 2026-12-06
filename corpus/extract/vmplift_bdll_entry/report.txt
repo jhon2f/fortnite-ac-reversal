@@ -1,0 +1,39 @@
+vmp-lift report
+==============
+binary:      EasyAntiCheat_EOS.dll
+image base:  0x180000000
+version:     VMProtect 3.0-3.4 (conf 30)
+version why: ep=other push+call=0 chain=0 mixer=0 merged=0 hins=0 vip+=0 ent=6.766
+mode:        chain
+vmp sections:  
+
+VMENTER candidates (129, top 25):
+  0x1803c73f0 rva=0x3c73f0 conf=69 src=:push+fq
+  0x180013840 rva=0x13840 conf=68 src=.text:push_imm
+  0x1803b9ae0 rva=0x3b9ae0 conf=68 src=:push+fq
+  0x1803b93b0 rva=0x3b93b0 conf=67 src=:push_imm
+  0x1803c1230 rva=0x3c1230 conf=67 src=
+  0x1803ce840 rva=0x3ce840 conf=67 src=
+  0x1803d8770 rva=0x3d8770 conf=67 src=
+  0x1803d9420 rva=0x3d9420 conf=67 src=:push_imm
+  0x180004550 rva=0x4550 conf=66 src=.text:push_imm
+  0x1800045a0 rva=0x45a0 conf=66 src=.text:push_imm
+  0x18039b460 rva=0x39b460 conf=66 src=:push_imm target=0x18039b442
+  0x1803b2a40 rva=0x3b2a40 conf=66 src=:push_imm
+  0x1803b9520 rva=0x3b9520 conf=66 src=:push_imm
+  0x1803bce30 rva=0x3bce30 conf=66 src=:push_imm target=0x1801bc4fc
+  0x1804045c0 rva=0x4045c0 conf=66 src=:push_imm target=0x1804045a4
+  0x180005440 rva=0x5440 conf=65 src=.text:push_imm target=0x18000544d
+  0x180007e90 rva=0x7e90 conf=65 src=.text
+  0x180391900 rva=0x391900 conf=65 src=:push_imm target=0x18010f6c3
+  0x180399400 rva=0x399400 conf=65 src=:push_imm
+  0x1803995e0 rva=0x3995e0 conf=65 src=:push_imm target=0x1811d9b0a
+  0x1803a56a0 rva=0x3a56a0 conf=65 src=:push_imm target=0x1801bc297
+  0x1803a6590 rva=0x3a6590 conf=65 src=:push_imm target=0x181017d03
+  0x1803bbe70 rva=0x3bbe70 conf=65 src=:push_imm target=0x180db155d
+  0x1803bd000 rva=0x3bd000 conf=65 src=:push_imm target=0x180d13922
+  0x1803c03c0 rva=0x3c03c0 conf=65 src=:push_imm target=0x180e17c4f
+  ... 104 more
+
+Handlers lifted (1 blocks):
+  [0] 0x18000a9ee insns=2 (exit) {ret}

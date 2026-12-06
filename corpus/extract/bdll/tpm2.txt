@@ -1,0 +1,3 @@
+TPM2_CC_Load (0x00000157)  count=3  first=@0x002d2470  hex=00000157
+TPM2_CC_Certify (0x00000148)  count=38  first=@0x0006eda2  hex=00000148
+TPM2_CC_FlushContext (0x00000165)  count=1  first=@0x00305bf2  hex=00000165

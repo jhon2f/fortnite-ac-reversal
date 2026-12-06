@@ -1,0 +1,2 @@
+# IMAGE_DIRECTORY_ENTRY_SECURITY  VA=0x0  Size=0x0
+No security directory (unsigned binary)

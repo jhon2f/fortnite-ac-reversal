@@ -1,0 +1,5 @@
+# High-entropy large section candidates (possible VM bytecode or encrypted payload):
+  .data             VA=0x00103000  size=0x2110ec0  entropy=7.997  exec=False
+
+# VM-entry call sites (CALLs from .text into high-entropy exec regions):
+  total vm-entry call/jmp sites: 0

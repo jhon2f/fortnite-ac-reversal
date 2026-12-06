@@ -1,0 +1,253 @@
+﻿=== sc.exe query state= all (easyanticheat) ===
+
+SERVICE_NAME: EasyAntiCheat_EOS
+
+
+
+=== sc.exe query state= all type= driver (easyanticheat) ===
+
+
+######## EasyAntiCheat_EOS ########
+
+--- sc.exe sdshow EasyAntiCheat_EOS ---
+
+D:(A;;RPWPRC;;;WD)(A;;CCLCSWRPWPDTLOCRRC;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCSWLOCRRC;;;IU)(A;;CCLCSWLOCRRC;;;SU)
+
+--- sc.exe qc EasyAntiCheat_EOS ---
+[SC] QueryServiceConfig SUCCESS
+
+SERVICE_NAME: EasyAntiCheat_EOS
+        TYPE               : 10  WIN32_OWN_PROCESS 
+        START_TYPE         : 3   DEMAND_START
+        ERROR_CONTROL      : 1   NORMAL
+        BINARY_PATH_NAME   : "C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe"
+        LOAD_ORDER_GROUP   : 
+        TAG                : 0
+        DISPLAY_NAME       : Easy Anti-Cheat (Epic Online Services)
+        DEPENDENCIES       : 
+        SERVICE_START_NAME : LocalSystem
+
+--- sc.exe qc EasyAntiCheat_EOS 8192 ---
+[SC] QueryServiceConfig SUCCESS
+
+SERVICE_NAME: EasyAntiCheat_EOS
+        TYPE               : 10  WIN32_OWN_PROCESS 
+        START_TYPE         : 3   DEMAND_START
+        ERROR_CONTROL      : 1   NORMAL
+        BINARY_PATH_NAME   : "C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe"
+        LOAD_ORDER_GROUP   : 
+        TAG                : 0
+        DISPLAY_NAME       : Easy Anti-Cheat (Epic Online Services)
+        DEPENDENCIES       : 
+        SERVICE_START_NAME : LocalSystem
+
+--- sc.exe query EasyAntiCheat_EOS ---
+
+SERVICE_NAME: EasyAntiCheat_EOS 
+        TYPE               : 10  WIN32_OWN_PROCESS  
+        STATE              : 1  STOPPED 
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+
+--- sc.exe qfailure EasyAntiCheat_EOS ---
+[SC] QueryServiceConfig2 SUCCESS
+
+SERVICE_NAME: EasyAntiCheat_EOS
+        RESET_PERIOD (in seconds)    : 0
+        REBOOT_MESSAGE               : 
+        COMMAND_LINE                 : 
+
+
+--- sc.exe qtriggerinfo EasyAntiCheat_EOS ---
+[SC] QueryServiceConfig2 SUCCESS
+
+    The service EasyAntiCheat_EOS has not registered for any start or stop triggers.
+
+--- sc.exe qprotection EasyAntiCheat_EOS ---
+[SC] QueryServiceConfig2 SUCCESS
+SERVICE EasyAntiCheat_EOS PROTECTION LEVEL: NONE.
+
+--- sc.exe qsidtype EasyAntiCheat_EOS ---
+[SC] QueryServiceConfig2 SUCCESS
+
+SERVICE_NAME: EasyAntiCheat_EOS
+SERVICE_SID_TYPE:  NONE
+
+
+######## EasyAntiCheat_EOSSys ########
+
+--- sc.exe sdshow EasyAntiCheat_EOSSys ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qc EasyAntiCheat_EOSSys ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qc EasyAntiCheat_EOSSys 8192 ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe query EasyAntiCheat_EOSSys ---
+[SC] EnumQueryServicesStatus:OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qfailure EasyAntiCheat_EOSSys ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qtriggerinfo EasyAntiCheat_EOSSys ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qprotection EasyAntiCheat_EOSSys ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qsidtype EasyAntiCheat_EOSSys ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+
+######## EasyAntiCheat ########
+
+--- sc.exe sdshow EasyAntiCheat ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qc EasyAntiCheat ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qc EasyAntiCheat 8192 ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe query EasyAntiCheat ---
+[SC] EnumQueryServicesStatus:OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qfailure EasyAntiCheat ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qtriggerinfo EasyAntiCheat ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qprotection EasyAntiCheat ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qsidtype EasyAntiCheat ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+
+######## EasyAntiCheat_EOSNet ########
+
+--- sc.exe sdshow EasyAntiCheat_EOSNet ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qc EasyAntiCheat_EOSNet ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qc EasyAntiCheat_EOSNet 8192 ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe query EasyAntiCheat_EOSNet ---
+[SC] EnumQueryServicesStatus:OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qfailure EasyAntiCheat_EOSNet ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qtriggerinfo EasyAntiCheat_EOSNet ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qprotection EasyAntiCheat_EOSNet ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+--- sc.exe qsidtype EasyAntiCheat_EOSNet ---
+[SC] OpenService FAILED 1060:
+
+The specified service does not exist as an installed service.
+
+
+
+=== Get-Service EasyAnti* (format-list) ===
+
+
+Name                : EasyAntiCheat_EOS
+RequiredServices    : {}
+CanPauseAndContinue : False
+CanShutdown         : False
+CanStop             : False
+DisplayName         : Easy Anti-Cheat (Epic Online Services)
+DependentServices   : {}
+MachineName         : .
+ServiceName         : EasyAntiCheat_EOS
+ServicesDependedOn  : {}
+ServiceHandle       : 
+Status              : Stopped
+ServiceType         : Win32OwnProcess
+StartType           : Manual
+Site                : 
+Container           : 
+
+
+

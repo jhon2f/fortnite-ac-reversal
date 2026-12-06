@@ -1,0 +1,6 @@
+splitmix64  0x94D049BB133111EB (real splitmix64 mult2)
+  count=565  first10=['0x2b49', '0x2d76', '0x2e7f', '0x2f34', '0x3877', '0x3b13', '0x4211', '0x4310', '0x4861', '0x4a50']
+FNV1a-64 offset   0xCBF29CE484222325
+  count=1  first10=['0x1f227c8']
+CRC-32C poly      0x82F63B78
+  count=2  first10=['0xf5710', '0x17eb156']
