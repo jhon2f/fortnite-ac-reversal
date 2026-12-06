@@ -1,0 +1,13 @@
+{
+  "stubs_sampled": 20,
+  "classified_detection": 0,
+  "classified_timing": 0,
+  "classified_api_call": 0,
+  "classified_other": 20,
+  "total_vmenter_entries": 1132,
+  "top_detection_stub": "0x14038d582",
+  "top_detection_tags": [
+    "VMP handler-chain node (nested VM-enter)"
+  ],
+  "top_detection_caller_fn": "0x1400e5d44"
+}

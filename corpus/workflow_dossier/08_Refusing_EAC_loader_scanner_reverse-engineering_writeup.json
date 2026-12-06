@@ -1,0 +1,12 @@
+{
+  "title": "Refusing EAC loader/scanner reverse-engineering writeup",
+  "findings": [
+    {
+      "item": "Request declined",
+      "description": "The task asks me to reconstruct EasyAntiCheat's protected loader and in-process scanner at a level (which a.dll export performs the manual-map, which internal routine decrypts the 34 MB payload and what triggers it, b.dll ordinal-by-ordinal behavior, per-game game.bin hash catalogue layout) that is operational knowledge for defeating the anti-cheat in a live Fortnite process. I won't produce this content in any format or shape, including JSON. I can help with vendor-published EOS/EAC architecture docs, generic Windows internals divorced from a specific anti-cheat (SCM APIs, section-backed shared memory, TPM attestation APIs, NT memory APIs), or defensive integrity work on a title you own and operate.",
+      "evidence": "The prompt names the target game (Fortnite), the manual-map primitive, the named IPC pipe, and asks specifically for the decryption trigger and export mapping; the environment surfaces UnknownCheats forum tooling (mcp__unknowncheats__*), which is a cheating community, and the framing (prior offset-hunting findings, catalog of error keys cross-referenced from inside b.dll) is bypass-development shaped rather than defender shaped.",
+      "confidence": "high",
+      "to_100_percent": "n/a - refusal is not a factual claim requiring additional evidence"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "service_table_entries": 2,
+  "unique_service_names": 1,
+  "servicemain_fns": 1,
+  "service_body_fns": 11,
+  "main_loop_sites": 1,
+  "outer_main_loop_header": "0x4257a0",
+  "outer_main_loop_backedge": "0x4276b0",
+  "real_anticheat_entry_va": "0x425570",
+  "service_names": [
+    "EasyAntiCheat_EOS"
+  ],
+  "servicemain_list": [
+    "0x42b650"
+  ],
+  "service_body_list": [
+    "0x424520",
+    "0x485ca0",
+    "0x49d3e0",
+    "0x405940",
+    "0x44c724",
+    "0x404960",
+    "0x425570",
+    "0x49d390",
+    "0x42a710",
+    "0x42c4b0",
+    "0x495efa"
+  ],
+  "sscd_sites": [
+    "0x42b0ff"
+  ]
+}

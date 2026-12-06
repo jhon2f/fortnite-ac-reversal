@@ -1,0 +1,13 @@
+{
+  "total_call_jmp_sites": 1564,
+  "unique_entries": 1564,
+  "vmenter_entries": 1132,
+  "alt_dispatcher_entries": 6,
+  "handler_entries": 382,
+  "indirect_sites": 0,
+  "data_ptrs_to_vmp": 4,
+  "most_called_entry_fanout": 1,
+  "most_called_entry_va": "0x140460537",
+  "verified_calls": 172,
+  "verified_jmps": 1392
+}

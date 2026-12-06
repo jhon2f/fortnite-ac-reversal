@@ -1,0 +1,33 @@
+{
+ "primary": {
+  "sub_va": "0x14038d171",
+  "file_offset": "0x33a971",
+  "bytes": "50 53 48 c7 c0 ec 6c c7 ff 48 8b 5c 24 10 48 8d 1c 03 48 89 9c 24 e0 00",
+  "opcode": "48 C7 C0 (mov rax, imm32 sign-extended)",
+  "imm32": "0xffc76cec",
+  "signed": "-0x389314",
+  "call_sites": [
+   {
+    "call_va": "0x14038d0d2",
+    "retaddr": "0x14038d0d7"
+   }
+  ],
+  "derived_base": "0x140003dc3"
+ },
+ "alt": {
+  "sub_va": "0x14038d3bb",
+  "file_offset": "0x33abbb",
+  "bytes": "50 53 48 c7 c0 a2 6a c7 ff 48 8b 5c 24 10 48 8d 1c 03 48 89 9c 24 d8 00",
+  "opcode": "48 C7 C0 (mov rax, imm32 sign-extended)",
+  "imm32": "0xffc76aa2",
+  "signed": "-0x38955e",
+  "call_sites": [
+   {
+    "call_va": "0x14038d31c",
+    "retaddr": "0x14038d321"
+   }
+  ],
+  "derived_base": "0x140003dc3"
+ },
+ "conclusion": "Both seed subs derive 0x140003DC3 \u2014 CORRECTION_V5 confirmed against sample bytes; the -0x389565E / 0x14004DCC3 constant in the Nov-25 dossiers is not present in the binary."
+}

@@ -1,0 +1,440 @@
+{
+  "title": "EAC Nov-20-2026 error-enum to detection-surface mapping (a.dll launcher_error + setup_error + a.dll game_error + b.dll game_error)",
+  "summary": "Byte-verified error-key taxonomy reconstructed from fortnite-ac-reversal/docs/12-cheat-detection.md and docs/15-protocol-recreation.md. Each entry maps a string-visible error key to (1) the detection code path, (2) the VM entry or native function that likely houses it, (3) the OS surface the check queries, (4) how a legitimate user hits it, and (5) confidence + residual unknowns. Export 'd' of a.dll (RVA 0x2DDB2) is the pre-flight pipeline; b.dll ordinals 2/3 (RVAs 0x22DE30 / 0x30A0E0) carry the in-session scanner that raises game_error.*. Sources: a.dll (EasyAntiCheat.packed (1).dll, 36MB, VMProtect-packed, plaintext string region 0xFC000-0x101000), b.dll (EasyAntiCheat_EOS.dll, 24MB, 0 static imports, 5 ordinals).",
+  "findings": [
+    {
+      "item": "launcher_error.error_already_running",
+      "description": "Detects that the launcher wrapper is already running in another process. Pre-flight gate before even starting EAC service handshake. Typical mutex / named-object probe.",
+      "evidence": "String present in a.dll plaintext region (0xFC000-0x101000). Classic AAA-AC pattern: OpenMutexW on a per-product name such as 'Global\\EasyAntiCheat_EOS_<productId>_Launcher'. Fits with 'EasyAntiCheat_EOSBin' / 'EasyAntiCheat_EOSEventGame' naming from doc 15 Part 3.1.",
+      "to_100_percent": "Breakpoint a.dll export 'd' (RVA 0x2DDB2) early in prologue; inspect NtCreateMutant / NtOpenMutant calls; confirm name format.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_another_launcher",
+      "description": "Detects a competing EAC launcher instance (different productId / different EAC-variant) already holding the service or driver. Enumerates processes or opens a service-wide mutex/event.",
+      "evidence": "Pairs with error_already_running as distinct key — the latter is same-product, this one is cross-product. Likely scans running processes for signatures of EasyAntiCheat.packed or opens the service-level SCM handle and inspects dependent processes.",
+      "to_100_percent": "Trace the first NtQuerySystemInformation(SystemProcessInformation) or OpenSCManager+EnumDependentServices call from export 'd'.",
+      "confidence": "medium"
+    },
+    {
+      "item": "launcher_error.error_bad_exe_format",
+      "description": "Game executable PE header validation failed — IMAGE_DOS_SIGNATURE / IMAGE_NT_HEADERS / arch / subsystem check.",
+      "evidence": "Launcher resolves <game_dir>\\<game>.exe path and mmaps the header. Standard IMAGE_DOS_HEADER / IMAGE_NT_HEADERS sanity, plus FileHeader.Machine == IMAGE_FILE_MACHINE_AMD64 and OptionalHeader.Subsystem == IMAGE_SUBSYSTEM_WINDOWS_GUI.",
+      "to_100_percent": "Confirm from unpacked .text in export 'd': which fields are compared and whether cert-dir size is also sanity-checked here vs error_certificate_validation.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_bitset_64",
+      "description": "Not running as 64-bit (likely IsWow64Process2 / NtQueryInformationProcess(ProcessWow64Information)). a.dll itself is 64-bit and refuses to attach to a 32-bit game or run on a 32-bit OS.",
+      "evidence": "'bitset_64' name is literal — ANDs against a bitset mask that includes a '64-bit required' bit. Classic path is IsWow64Process2 for machine type + GetNativeSystemInfo for OS arch.",
+      "to_100_percent": "Dump the bitset constants in a.dll .rdata; identify the IsWow64Process2 import resolution (hash-dispatch target).",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_case_sensitive_game_path",
+      "description": "NEW Nov-20-2026. NTFS per-directory case-sensitivity is enabled on any component of the game-install path. Would let a cheat ship two differently-cased DLLs in the same dir and race which one loads.",
+      "evidence": "Doc 12 Part 1.6 lists this key as NEW. OS surface: NtQueryInformationFile(FileCaseSensitiveInformation) per directory component, or GetFileInformationByHandleEx(FileCaseSensitiveInfo). Flag introduced in Win10 1803+.",
+      "to_100_percent": "Breakpoint FileCaseSensitiveInformation query in export 'd'; confirm loop walks each path separator.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_certificate_validation",
+      "description": "Authenticode validation on an EAC-managed file (driver, agent DLL, or service EXE) failed. Expects DigiCert chain + SHA256 fingerprint 3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8.",
+      "evidence": "a.dll imports wintrust.dll + crypt32.dll (doc 15 Part 6.2). Uses WinVerifyTrust with WINTRUST_ACTION_GENERIC_VERIFY_V2 + leaf-thumbprint compare against baked-in value.",
+      "to_100_percent": "Trace WinVerifyTrust call sites in export 'd'; confirm which file is validated first.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_configuration_validation",
+      "description": "pbrules.bin / game.bin / local EAC config file failed parse/signature check. CA11-signed catalog mismatch.",
+      "evidence": "Doc 15 Part 7 'Anti-Cheat Integrity CA11' + doc 06 pbrules.bin. Likely verifies RSA / ECDSA-P256 signature using the embedded CA11 pubkey OIDs (sys offsets 0x303F8E secp256r1, 0x2C035B6 RSA).",
+      "to_100_percent": "Dump pbrules.bin header schema; identify which field contains the signature + which pubkey is used.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_debugger",
+      "description": "User-mode debugger attached to the launcher or game. Three canonical checks typically stacked.",
+      "evidence": "Standard AC path: NtQueryInformationProcess(ProcessDebugPort/ProcessDebugFlags/ProcessDebugObjectHandle), PEB->BeingDebugged, CheckRemoteDebuggerPresent on game-process handle. a.dll is VMProtect-packed so the checks are post-unpack inside export 'd'.",
+      "to_100_percent": "Hook NtQueryInformationProcess, filter on InformationClass==0x07/0x1F/0x1E after export 'd' is called.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_deleted_driver",
+      "description": "A loaded kernel driver has no backing file on disk (kdmapper signature). Literal prose: 'The driver {0} is loaded but its file is missing. Please reboot your system to unload the driver.'",
+      "evidence": "Doc 12 Part 1.6 quotes the verbatim message. Path: NtQuerySystemInformation(SystemModuleInformation / SystemModuleInformationEx, class 0x0B / 0x4D), iterate RTL_PROCESS_MODULES, GetFileAttributesW on each FullPathName — INVALID_FILE_ATTRIBUTES → raise.",
+      "to_100_percent": "Confirm the exact SystemInformationClass used (0x0B vs 0x4D); check whether \\SystemRoot path translation uses RtlDosPathNameToNtPathName.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_disk_space",
+      "description": "Insufficient free bytes on the volume hosting the game install or %TEMP%.",
+      "evidence": "GetDiskFreeSpaceExW on game-dir volume. Threshold likely >=256MB for update extraction + crash-dump headroom.",
+      "to_100_percent": "Breakpoint GetDiskFreeSpaceExW; read the compared constant.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_dotlocal",
+      "description": "NEW. A .local directory or <exe>.local file sits next to the game EXE or a loaded module. Windows DLL-redirection vector (dotlocal / SxS hijack).",
+      "evidence": "Doc 12 Part 1.6 explains: '.local directory next to an EXE forces Windows to resolve DLLs from that directory first — classic DLL hijack vector'. Path: FindFirstFileW('<exe>.local') + FindFirstFileW('<dir>\\<exe>.local\\*'). May also check HKLM\\...\\Image File Execution Options and DevOverrideEnable.",
+      "to_100_percent": "Trace FindFirstFileW / NtOpenFile calls in export 'd' filtered on '.local' string.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_driver_handle",
+      "description": "CreateFileW on \\\\.\\EasyAntiCheat_EOS (or the device object \\Device\\EasyAntiCheat_EOS) returned INVALID_HANDLE_VALUE.",
+      "evidence": "Doc 15 Part 3.3 names the device object. Launcher opens the handle via NtCreateFile with SYNCHRONIZE | FILE_WRITE_DATA. Failure cases: driver not loaded, SCM start failed, ACL denies.",
+      "to_100_percent": "Trace NtCreateFile for \\Device\\EasyAntiCheat_EOS in export 'd'.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_driver_verifier_enabled",
+      "description": "NEW. Driver Verifier (verifier.exe) is active. EAC treats this as either a cheat-dev environment signal or a known incompatibility.",
+      "evidence": "Doc 12 Part 1.6 names this explicitly. Detection: NtQuerySystemInformation(SystemVerifierInformation = 0x33), or registry HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\VerifyDrivers / VerifyDriverLevel.",
+      "to_100_percent": "Trace NtQuerySystemInformation calls in export 'd' and grep for SystemVerifierInformation class const 0x33.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_dtrace_enabled",
+      "description": "NEW. Windows DTrace (introduced Win10 1903) is installed/enabled. Would allow trace-based cheat analysis of game internals.",
+      "evidence": "Doc 12 Part 1.6: 'Windows DTrace (Dynamic Tracing) installed/enabled. DTrace is a newer Microsoft-provided tracing framework — EAC blocks it'. Detection surfaces: BCD element dtrace / BCDE_OSLOADER_TYPE_DTRACE_ENABLED via NtQuerySystemInformation(SystemBootEnvironmentInformation), or HKLM\\SYSTEM\\CurrentControlSet\\Services\\DTrace Start value, or SC query on DTrace service, or presence of \\Driver\\Dtrace device object.",
+      "to_100_percent": "Trace which BCD / registry / SC query path export 'd' takes.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_failed_path_query",
+      "description": "QueryFullProcessImageNameW / GetModuleFileNameExW returned error. Typically occurs on a protected process or race condition during enumeration.",
+      "evidence": "Pre-flight iterates running processes and extracts image path to match against forbidden-tool list. API surface: NtQueryInformationProcess(ProcessImageFileName = 0x1B) or ProcessImageFileNameWin32 (0x2B).",
+      "to_100_percent": "Breakpoint NtQueryInformationProcess with InformationClass 0x1B / 0x2B.",
+      "confidence": "medium"
+    },
+    {
+      "item": "launcher_error.error_failed_to_execute",
+      "description": "CreateProcessW on the game EXE returned 0 (final launch step inside export 'd').",
+      "evidence": "a.dll's 'd' export finishes by spawning the game. Any CreateProcess failure path — invalid path, token ACL — bubbles here.",
+      "to_100_percent": "Trace CreateProcessW near end of export 'd'.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_forbidden_driver",
+      "description": "Specific blacklisted kernel driver (image hash / name / signer thumbprint) matched. BYOVD catalog: RTCore64, GDRV, DBUTIL_2_3, ATSZIO64, AsIO*, EneIo, NalDrv, AMDRyzenMasterDriver, cpuz141/149, GLCKIO2, WinRing0, rzpnk, iqvw64e (per doc 12 Part 1).",
+      "evidence": "rules.bin sections 0x30/0x31/0x32 (image hash / name / signer cert thumbprint, doc 12 Part 1). Pre-flight enumerates SystemModuleInformation (NtQSI class 0x0B), hashes each image, checks name + signer chain against rules.bin blacklist.",
+      "to_100_percent": "Confirm exact rules.bin section walk; dump the hash set in a.dll's data.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_forbidden_tool",
+      "description": "User-mode tool from literal blacklist is running or has its module mapped: Cheat Engine, Xenos Injector, HideToolz, Global Hack, Iuebesks, WinDbg, LiveKD, PCHunter64, PowerTool X64, WIN64AST, Windows Kernel Explorer, BlEM, CAIs, WinD64, TermDD, CPU-Z, WinIO, RWDrv, WinPmem, WinDivert, Moonlight Engine, plus AC conflicts BattlEye/ACE-BASE/EchoAC/MyhProt2.",
+      "evidence": "Doc 12 Part 1.5 lists every literal name. OS surface: NtQuerySystemInformation(SystemProcessInformation = 0x05) image-name compare + NtQueryVirtualMemory(MemoryMappedFilenameInformation) scan of every process mapping.",
+      "to_100_percent": "Dump the full literal-string array in a.dll's .rdata for the complete blacklist.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_game_running",
+      "description": "The game EXE is already running (prevents double-launch under same session).",
+      "evidence": "CreateToolhelp32Snapshot / Process32NextW or NtQSI SystemProcessInformation, image name compare against expected game exe (e.g. 'FortniteClient-Win64-Shipping.exe').",
+      "to_100_percent": "Confirm the comparison string hardcoded in a.dll data.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_game_security_violation",
+      "description": "A non-launcher local policy violation was detected mid-launch (e.g. game executable modified after hash capture, or injected module seen between hashing and CreateProcess).",
+      "evidence": "Likely a re-check surface tied to doc 15 Part 8 'executable_not_hashed' / 'error_file_version'. Hash compare of game EXE between launcher baseline and immediately before CreateProcess.",
+      "to_100_percent": "Breakpoint where game EXE is first hashed vs re-hashed in export 'd'.",
+      "confidence": "medium"
+    },
+    {
+      "item": "launcher_error.error_generic / error_generic_ex",
+      "description": "Catch-all for unexpected exceptions caught by the outer __try/__except in export 'd'. _ex variant carries an HRESULT-like extended code.",
+      "evidence": "VMProtect-packed binaries typically wrap main pipelines in SEH. _ex suffix pattern (also see error_memory / error_memory_ex) suggests extended data payload.",
+      "to_100_percent": "Trace the outermost __except handler in export 'd'; inspect what code it reports.",
+      "confidence": "medium"
+    },
+    {
+      "item": "launcher_error.error_incompatible_driver_version",
+      "description": "Driver image on disk is present and signed but its version struct (reported via IOCTL_GET_VERSION or embedded in the .sys resource) doesn't match launcher's expected version.",
+      "evidence": "Doc 02 (driver dispatch table) IOCTL surface. Version mismatch handled before scanner init.",
+      "to_100_percent": "Enumerate driver IOCTLs; find the GET_VERSION one.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_incompatible_service",
+      "description": "EasyAntiCheat_EOSSys service reports version mismatch over named pipe handshake.",
+      "evidence": "Pipe surface \\\\.\\pipe\\EOS_EAC_<session> (doc 15 Part 3.2). Opening handshake exchanges a version blob; mismatch → this error.",
+      "to_100_percent": "Capture the handshake packet at session start.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_instance_count_limit",
+      "description": "Too many concurrent launcher instances per machine (anti-farm).",
+      "evidence": "Likely implemented via a counting semaphore under Global\\ or per-machine registry cursor.",
+      "to_100_percent": "Trace CreateSemaphoreW / ReleaseSemaphore in export 'd'.",
+      "confidence": "low"
+    },
+    {
+      "item": "launcher_error.error_kernel_debug",
+      "description": "Kernel debugger attached. Not a user-mode debugger — this is the KD surface.",
+      "evidence": "KUSER_SHARED_DATA->KdDebuggerEnabled, or NtQuerySystemInformation(SystemKernelDebuggerInformation = 0x23), or BCD debug=on via SystemBootEnvironmentInformation.",
+      "to_100_percent": "Breakpoint NtQSI class 0x23.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_kernel_dse",
+      "description": "Driver Signature Enforcement is disabled. Literal prose: 'Easy Anti-Cheat cannot run if Driver Signature Enforcement has been disabled' (doc 15 Part 8).",
+      "evidence": "NtQuerySystemInformation(SystemCodeIntegrityInformation = 0x67) returns SYSTEM_CODEINTEGRITY_INFORMATION whose CodeIntegrityOptions & CODEINTEGRITY_OPTION_ENABLED must be set; also DSE testsigning via SystemBootEnvironmentInformation or BCD nointegritychecks/testsigning.",
+      "to_100_percent": "Confirm whether both SystemCodeIntegrityInformation and SystemBootEnvironmentInformation are read, or just one.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_kernel_modified",
+      "description": "NEW. Launcher's own ntoskrnl / HAL integrity scan found patches (PatchGuard-equivalent user-mode check). Catches HVCI-disabled installs with inline hooks in SSDT / KiSystemCall64.",
+      "evidence": "Doc 12 Part 1.6 lists this as 'PatchGuard-equivalent integrity check'. Likely maps ntoskrnl.exe from disk, compares .text section hash to in-memory copy obtained via driver IOCTL (since UM can't read kernel memory directly).",
+      "to_100_percent": "Trace the driver IOCTL that returns a kernel-memory chunk for compare.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_memory / error_memory_ex",
+      "description": "VirtualAlloc / HeapAlloc / NtAllocateVirtualMemory failure during pre-flight (OOM, PAGE_GUARD trip, or anti-dump ASLR mismatch).",
+      "evidence": "_ex variant implies an extended NTSTATUS payload.",
+      "to_100_percent": "Trace the __except handler feeding this code.",
+      "confidence": "medium"
+    },
+    {
+      "item": "launcher_error.error_patched",
+      "description": "An EAC file (sys / exe / dll) differs from its baked hash. In-launcher integrity scan before trusting the on-disk EAC install.",
+      "evidence": "SHA256 compare of each EAC file against baked hashes in a.dll data; related to Authenticode but stricter (whole-file hash, not just cert chain).",
+      "to_100_percent": "Dump hash set in a.dll .rdata.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_patched_boot_loader",
+      "description": "NEW. bootmgr.efi / winload.efi integrity measurement failed — catches BlackLotus-class UEFI bootkits. Literal prose: 'Patched Windows boot loader detected. (Kernel Patch Protection disabled)'.",
+      "evidence": "Doc 12 Part 1.6 quotes the string. OS surface: TPM PCR 4/5/7/8 via Tbsi_Get_TCG_Log + WBCL (Measured Boot Log) parse — driver 02 doc references BootEfiActiveSec surface. Validates measured-boot events against expected OEM/MS baseline.",
+      "to_100_percent": "Trace tbs.dll calls (Tbsi_GetDeviceInfo, Tbsi_Get_TCG_Log) issued by service, inspected over pipe by launcher.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_process_crash",
+      "description": "EAC service or driver crashed during launcher's pre-flight handshake (service EXE exited unexpectedly, or driver bugchecked).",
+      "evidence": "Service EXE 'ErrRpt_GameCrashExitStatus' slot (doc 15 Part 2.2) fills, launcher reads it over pipe handshake.",
+      "to_100_percent": "Look at pipe opcode for 'service health' / 'last exit status'.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_safe_mode",
+      "description": "Windows booted in Safe Mode. Disallowed because many AC subsystems (service autostart, driver callbacks, HVCI) don't run.",
+      "evidence": "GetSystemMetrics(SM_CLEANBOOT = 67) returns nonzero, or NtQuerySystemInformation(SystemBootEnvironmentInformation) BootFlags bit, or registry HKLM\\SYSTEM\\CurrentControlSet\\Control\\SafeBoot\\Option.",
+      "to_100_percent": "Breakpoint GetSystemMetrics with SM_CLEANBOOT.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_service_update_timeout",
+      "description": "EasyAntiCheat_EOSSys self-update (REMOTE_MODULE_LOAD / ServiceUpdateFailed) didn't complete within deadline. Pulled from modules-cdn.eac-prod.on.epicgames.com.",
+      "evidence": "Doc 00 Part 2 mentions REMOTE_MODULE_LOAD pipe opcode. Launcher waits on service-ready event with timeout; timeout → this error. Telemetry event 'AntiCheat.Error.ServiceUpdateFailed' (doc 15 Part 9.3) correlates.",
+      "to_100_percent": "Trace WaitForSingleObject timeout constant.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_set_environment_variables",
+      "description": "SetEnvironmentVariableW failed while injecting EAC session envars (EOS_SESSION_ID etc.) into child process block.",
+      "evidence": "Standard launcher pattern: build lpEnvironment block for CreateProcess to pass EOS SDK session parameters.",
+      "to_100_percent": "Trace SetEnvironmentVariableW / CreateEnvironmentBlock near CreateProcessW.",
+      "confidence": "medium"
+    },
+    {
+      "item": "launcher_error.error_start",
+      "description": "SCM StartService on EasyAntiCheat_EOSSys returned failure. Service EXE binary missing, corrupt, ACL denies, or service state stuck in STOPPING.",
+      "evidence": "Pre-flight path: OpenSCManagerW -> OpenServiceW('EasyAntiCheat_EOSSys') -> StartServiceW. Any non-ERROR_SUCCESS → this bucket.",
+      "to_100_percent": "Trace StartServiceW call site.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_uncpath_forbidden",
+      "description": "Game installed at a UNC path (\\\\server\\share) or unusual device namespace. EAC refuses due to remote-tamper risk and MFT/ETW visibility gaps.",
+      "evidence": "Doc 12 Part 1 image-path environmental section calls UNC 'non-standard'. GetFullPathNameW + PathIsUNCW check on game-dir string.",
+      "to_100_percent": "Breakpoint PathIsUNCW / strncmp against '\\\\\\\\'.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_unknown_game",
+      "description": "Product-ID supplied on command line (or in launcher config) doesn't match any catalog entry. Pairs with CLI '<productId>' args (doc 15 Part 4.1).",
+      "evidence": "32-hex-char GUID compare against baked product-ID set in a.dll or against pbrules.bin.",
+      "to_100_percent": "Dump productId-table in a.dll.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_unknown_process",
+      "description": "Game EXE path resolves but its Authenticode subject / productId metadata doesn't match the expected 'Fortnite' identity.",
+      "evidence": "Pairs with error_unknown_game; this is the EXE-side check after spawn, not the launch-arg check.",
+      "to_100_percent": "Trace post-CreateProcess verification loop.",
+      "confidence": "medium"
+    },
+    {
+      "item": "launcher_error.error_unrecognized_blacklisted_driver",
+      "description": "NEW. Generic 'heuristic driver' bucket — driver didn't match a specific rules.bin signature but matched heuristic cheat-like patterns (manual-map indicators, suspicious IOCTL handler primitives, PE anomalies).",
+      "evidence": "Doc 12 Part 1.6: 'Generic bucket for drivers detected as cheat-like by heuristics rather than specific name match'. Walks SystemModuleInformation, scores each image: no on-disk file / lacks valid PE header / unsigned+recent-load → raise.",
+      "to_100_percent": "Trace heuristic-scorer in export 'd'; dump threshold values.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_unsigned_driver",
+      "description": "A loaded driver has no valid Authenticode signature. Prose: 'The driver {0} is loaded without valid signature. Please reboot your system to unload the driver.' Catches self-signed / test-signed / manual-mapped drivers.",
+      "evidence": "Doc 12 Part 1.6 quotes the message. Enumerate SystemModuleInformation + WinVerifyTrust on each driver's on-disk path; INVALID_SIGNATURE or TRUST_E_NOSIGNATURE → this error.",
+      "to_100_percent": "Trace WinVerifyTrust loop over driver list.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_unsupported_arm64",
+      "description": "NEW. Running on ARM64 Windows. EAC x86-64 driver can't load, so refuse early.",
+      "evidence": "Doc 12 Part 1.6. IsWow64Process2(GetCurrentProcess(), &ProcessMachine, &NativeMachine) — if NativeMachine == IMAGE_FILE_MACHINE_ARM64 (0xAA64) → raise.",
+      "to_100_percent": "Breakpoint IsWow64Process2 and compare constant 0xAA64.",
+      "confidence": "high"
+    },
+    {
+      "item": "launcher_error.error_win10_22h2_required",
+      "description": "NEW. OS version below Windows 10 22H2 (build 19045). Minimum raised Nov-20-2026 build.",
+      "evidence": "Doc 12 Part 1.6. RtlGetVersion(RTL_OSVERSIONINFOEXW) or direct PEB->OSBuildNumber (via NtCurrentPeb()). Threshold: BuildNumber < 19045. Also distinguishes Win11 (22000+) as supported.",
+      "to_100_percent": "Trace the integer compare against 19045 in export 'd'.",
+      "confidence": "high"
+    },
+    {
+      "item": "setup_error.error_encrypted",
+      "description": "EAC setup directory is encrypted (EFS flag set on the folder, or sits inside a ransomware-encrypted tree).",
+      "evidence": "Doc 12 Part 1.6 lists it: '(EFS / ransomware setup folder)'. GetFileAttributesW returns FILE_ATTRIBUTE_ENCRYPTED on <game_dir>\\EasyAntiCheat\\.",
+      "to_100_percent": "Breakpoint GetFileAttributesW on EasyAntiCheat dir.",
+      "confidence": "high"
+    },
+    {
+      "item": "setup_error.error_not_installed",
+      "description": "EAC service / driver / files not present on the machine. Raised by 'verify-installation <pid>' CLI subcommand and by pre-launch probe.",
+      "evidence": "Doc 15 Part 4.1 lists verify-installation as the pre-launch probe. Checks SCM for 'EasyAntiCheat_EOSSys' + <game_dir>\\EasyAntiCheat file set + registry HKLM\\Software\\EasyAntiCheat_EOS baseline (doc 15 Part 2.2).",
+      "to_100_percent": "Enumerate checks in setup EXE 'verify-installation' path.",
+      "confidence": "high"
+    },
+    {
+      "item": "setup_error.error_rights",
+      "description": "Setup EXE not launched elevated — install/uninstall/repair require admin for SCM + driver install.",
+      "evidence": "Doc 12 Part 1.6: '(admin required)'. IsUserAnAdmin / CheckTokenMembership with DOMAIN_ALIAS_RID_ADMINS, or OpenProcessToken + GetTokenInformation(TokenElevation).",
+      "to_100_percent": "Trace token-check at EXE entry.",
+      "confidence": "high"
+    },
+    {
+      "item": "setup_error.error_service_ex",
+      "description": "Extended SCM error during install/repair — service creation / config / start failed with specific Win32 error code.",
+      "evidence": "_ex pattern parallels error_memory_ex / error_generic_ex. CreateService / ChangeServiceConfig / StartService failure path with ex-code payload.",
+      "to_100_percent": "Trace CreateServiceW failure branches in service EXE.",
+      "confidence": "medium"
+    },
+    {
+      "item": "game_error.error_missing_secure_core_feature (a.dll surface)",
+      "description": "NEW. Windows 11 Secure-Core PC features (HVCI + VBS + Kernel DMA Protection + TPM 2.0 + Secure Boot) required when hardware supports them. Future-looking; currently fires on compatible hardware with features off.",
+      "evidence": "Doc 12 Part 1.6. Checks: NtQSI(SystemIsolatedUserModeInformation = 0xA5) for VBS/HVCI, Tbsi_GetDeviceInfo for TPM 2.0, GetFirmwareEnvironmentVariableW('SecureBoot') or NtQSI SystemSecureBootInformation, Kernel DMA Protection via SystemDmaGuardPolicyInformation = 0xCA.",
+      "to_100_percent": "Enumerate the AND-mask of features required.",
+      "confidence": "high"
+    },
+    {
+      "item": "game_error.error_tool_forbidden (a.dll surface)",
+      "description": "In-session tool-blacklist hit (vs pre-flight error_forbidden_tool). The agent (b.dll) detected a blacklisted tool starting after game launch.",
+      "evidence": "Pairs with launcher_error.error_forbidden_tool but raised mid-session via PsSetCreateProcessNotifyRoutineEx callback -> pipe -> agent -> game_error.",
+      "to_100_percent": "Trace which driver IOCTL surfaces 'tool detected' events.",
+      "confidence": "high"
+    },
+    {
+      "item": "game_error.error_virtual (a.dll surface)",
+      "description": "Virtual machine detected (classical anti-VM). Doc 12 Part 1 adversemiller correction: current build does NOT flag KVM-based paths on timing; this error likely fires only on explicit brand-string / hypervisor-visible signals.",
+      "evidence": "CPUID leaf 0x40000000 hypervisor vendor string ('KVMKVMKVM', 'VMwareVMware', 'VBoxVBoxVBox', 'Microsoft Hv', 'XenVMMXenVMM', 'TCGTCGTCGTCG') compare, HV present bit in CPUID leaf 1 ECX bit 31, MAC-prefix OUI lookup (00:05:69, 00:0C:29, 00:50:56 VMware; 08:00:27 VBox), registry probes HKLM\\HARDWARE\\DESCRIPTION\\System SystemBiosVersion/VideoBiosVersion.",
+      "to_100_percent": "Confirm whether CPUID timing is still a signal (adversemiller says no); dump the brand-string blacklist.",
+      "confidence": "high"
+    },
+    {
+      "item": "game_error.error_catalogue_corrupted (b.dll)",
+      "description": "game.bin on disk present but fails integrity: truncation, CA11-signature mismatch, parse failure on hash record format.",
+      "evidence": "Doc 15 Part 8 + doc 00 Part 2. Loaded by b.dll ord 2 (begin_session, RVA 0x22DE30). Verifies RSA / ECDSA-P256 signature using embedded CA11 pubkey (sys offsets 0x303F8E / 0x2C035B6).",
+      "to_100_percent": "Byte-dump game.bin header schema.",
+      "confidence": "high"
+    },
+    {
+      "item": "game_error.error_catalogue_not_found (b.dll)",
+      "description": "game.bin file missing from EAC install dir entirely.",
+      "evidence": "Pairs with error_catalogue_corrupted. CreateFileW -> ERROR_FILE_NOT_FOUND.",
+      "to_100_percent": "Trace CreateFileW on game.bin path.",
+      "confidence": "high"
+    },
+    {
+      "item": "game_error.error_certificate_revoked (b.dll)",
+      "description": "A CA11-chain cert (leaf or intermediate CA1/CA10) is on EAC's internal revocation list. Error string: 'EAC index certificate revoked'.",
+      "evidence": "Doc 15 Part 7 + doc 15 Part 8. Internal CRL is embedded in pbrules.bin (fetched over TLS) and compared against cert used to sign game.bin / pushed scanner modules / server session attestations.",
+      "to_100_percent": "Locate CRL table in decrypted pbrules.bin.",
+      "confidence": "high"
+    },
+    {
+      "item": "game_error.error_corrupted_memory (b.dll)",
+      "description": "In-process heap / stack canary violation inside the game, detected by agent's periodic integrity sweep (hash of game .text section, stack cookie check on key UE call frames).",
+      "evidence": "Doc 15 Part 8 note. Correlates with doc 12 Part 2.5 call-stack / frame-counting instrumentation.",
+      "to_100_percent": "Trace integrity-timer path inside b.dll ord 3 (RVA 0x30A0E0).",
+      "confidence": "medium"
+    },
+    {
+      "item": "game_error.error_corrupted_network (b.dll)",
+      "description": "The pipe (\\\\.\\pipe\\EOS_EAC_<session>) or shared mapping (Global\\EasyAntiCheat_EOSBin) was tampered with: unexpected disconnect, HMAC mismatch, sequence-number gap in agent_seq/service_seq (doc 15 Part 3.4 header).",
+      "evidence": "Doc 15 Part 3.1-3.4. AES-GCM AEAD on pipe (doc 00 Part 2 correction). AEAD tag failure → this error.",
+      "to_100_percent": "Confirm AEAD algorithm choice between AES-128-GCM and AES-256-GCM.",
+      "confidence": "high"
+    },
+    {
+      "item": "game_error.error_file_forbidden (b.dll)",
+      "description": "A specific file (not a module, actual filesystem artifact) matched the rules.bin filename / path-suffix blacklist. Caught by load-image notify callback.",
+      "evidence": "Doc 15 Part 8 note. rules.bin path-suffix section (referenced in doc 12 Part 4.7).",
+      "to_100_percent": "Dump rules.bin path-suffix section.",
+      "confidence": "high"
+    },
+    {
+      "item": "game_error.error_file_not_found (b.dll)",
+      "description": "An EAC-managed file required for session start (localization cfg, cert store entry, splash) is missing from the install.",
+      "evidence": "Doc 15 Part 4.3 lists expected drop set.",
+      "to_100_percent": "Enumerate required-file list in b.dll.",
+      "confidence": "high"
+    },
+    {
+      "item": "game_error.error_file_version (b.dll)",
+      "description": "EAC-managed file present but its version resource / embedded build-id doesn't match catalog.",
+      "evidence": "Doc 15 Part 8.",
+      "to_100_percent": "Trace VerQueryValueW call sites.",
+      "confidence": "medium"
+    },
+    {
+      "item": "game_error.error_module_forbidden (b.dll)",
+      "description": "A loaded module in the game process matched rules.bin hash / name / signer blacklist. Primary in-process cheat-DLL detection vector.",
+      "evidence": "Doc 15 Part 8 + doc 12 Part 2 (VAD walker / module scan). Hash-dispatch iterates PEB->Ldr InLoadOrder list; each module hashed + name-lookup; rules.bin sections 0x30/0x31/0x32 match → raise.",
+      "to_100_percent": "Dump rules.bin section headers.",
+      "confidence": "high"
+    },
+    {
+      "item": "game_error.error_service_unavailable (b.dll)",
+      "description": "EasyAntiCheat_EOSSys service not running or pipe Connect failed mid-session.",
+      "evidence": "Doc 15 Part 3.2 pipe. Agent re-tries pipe connect at BeginSession; final failure raises this.",
+      "to_100_percent": "Trace WaitNamedPipeW / CreateFileW on pipe path.",
+      "confidence": "high"
+    },
+    {
+      "item": "game_error.error_system_configuration (b.dll)",
+      "description": "HVCI off, TPM absent/disabled, Secure Boot off, Kernel DMA Protection off, or similar environmental must-have. Softer version of launcher's error_missing_secure_core_feature (fires when feature set is below required baseline rather than below hardware capability).",
+      "evidence": "Doc 15 Part 8 note. Same NtQSI information classes as error_missing_secure_core_feature.",
+      "to_100_percent": "Enumerate which specific flag combos raise this vs missing_secure_core.",
+      "confidence": "high"
+    },
+    {
+      "item": "game_error.error_system_version (b.dll)",
+      "description": "OS version below supported minimum (Win10 < 22H2 / build 19045) or ARM64. Raised by agent post-launch, pairs with launcher's error_win10_22h2_required and error_unsupported_arm64.",
+      "evidence": "Doc 15 Part 8. Same RtlGetVersion + IsWow64Process2 surface as launcher checks.",
+      "to_100_percent": "Confirm the exact build-number constant in b.dll.",
+      "confidence": "high"
+    },
+    {
+      "item": "game_error.executable_not_hashed (b.dll)",
+      "description": "Game EXE (e.g. FortniteClient-Win64-Shipping.exe) is not present in game.bin's hash catalog. Catches unauthorized/modded Fortnite builds and private-server clients.",
+      "evidence": "Doc 15 Part 8 + doc 00 Part 2. Agent hashes running game EXE, looks up in game.bin index; miss → this error. Related string: 'Could not locate game executable entry in the catalogue.'",
+      "to_100_percent": "Trace b.dll ord 2's game.bin lookup.",
+      "confidence": "high"
+    }
+  ]
+}

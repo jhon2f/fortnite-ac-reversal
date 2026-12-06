@@ -1,0 +1,26 @@
+{
+ "ADLL_EVERY_FN_LABELED.csv": {
+  "rows_incl_header": 690,
+  "data_rows": 689
+ },
+ "BDLL_EVERY_FN_LABELED.csv": {
+  "rows_incl_header": 2895,
+  "data_rows": 2894
+ },
+ "DRIVER_EVERY_FN_LABELED.csv": {
+  "rows_incl_header": 5603,
+  "data_rows": 5602
+ },
+ "MASTER_ALL_FUNCTIONS.csv": {
+  "rows_incl_header": 14422,
+  "data_rows": 14421
+ },
+ "NAMED_CLUSTERS.csv": {
+  "rows_incl_header": 78,
+  "data_rows": 77
+ },
+ "SVC_EVERY_FN_LABELED.csv": {
+  "rows_incl_header": 5237,
+  "data_rows": 5236
+ }
+}

@@ -1,0 +1,76 @@
+{
+  "findings": [
+    {
+      "item": "PsSetCreateProcessNotifyRoutineEx",
+      "description": "Registers a single process-create/exit notification routine. On process creation it allows EAC to bind its per-process tracking record to the new PEPROCESS, seeding the game-session context used by every other callback. On process exit (the Create==FALSE path) it serializes a crash dossier by writing eight ErrRpt_GameCrash* values (GameState, GameCrashProductId, GameCrashPID, GameCrashCreateTime, GameCrashExitTime, GameCrashExitStatus, GameCrashInfo01, GameCrashInfo12) so the user-mode service can forensically reconstruct abnormal terminations.",
+      "evidence": "BishopTopG RVA for PsSetCreateProcessNotifyRoutineEx registration + our byte-scan of the exit path finding the 8 literal ErrRpt_GameCrash* UTF-16 strings packed sequentially and cross-referenced by the same writer function.",
+      "confidence": "high",
+      "to_100_percent": "A live memflow capture showing the registry writes being emitted with real values on a forced game crash, confirming the string table is actually consumed rather than dead code."
+    },
+    {
+      "item": "PsSetCreateThreadNotifyRoutine",
+      "description": "A single thread create/exit notifier used to maintain EAC's per-thread shadow table. Each tracked thread gets a 0x78-byte record; the publication slot at offset +0x4e8 is updated via a 'lock cmpxchg' so user-mode pollers and other callbacks can observe thread state without taking a lock. Purpose in the threat model is to detect injected/remote threads, APC abuse, and thread-hijack cheats by correlating thread lineage against known game modules captured by the image-load notifier.",
+      "evidence": "Byte-scan locating the 'lock cmpxchg' at the +0x4e8 record offset inside the thread-notify stub, plus goldzik1 memflow dump showing the record array populated at runtime with live TIDs.",
+      "confidence": "high",
+      "to_100_percent": "A dynamic trace proving a thread-injection attempt (e.g., CreateRemoteThread into the game) is actually surfaced to user-mode via the +0x4e8 publication slot."
+    },
+    {
+      "item": "PsSetLoadImageNotifyRoutine",
+      "description": "Single image-load notifier that inspects every DLL/driver mapped into any process. It parses only the final UTF-16 path component, rejecting names containing ':' or embedded NULs (anti-spoof against path-trickery). It excludes the Windows drivers directory and five specific graphics-stack images (overlay/DXGI/Nvidia/AMD-style modules) to cut false positives, then fingerprints the remainder for cheat-DLL detection. This is EAC's primary module-provenance signal.",
+      "evidence": "Byte-scan of the notifier showing the colon/NUL reject branches, the \\drivers\\ exclusion string, and the five hard-coded graphics image names; BishopTopG RVA table lists it as the only PsSetLoadImageNotifyRoutine registration.",
+      "confidence": "high",
+      "to_100_percent": "Confirm the five excluded graphics images by exact string values and verify the downstream fingerprint consumer actually reports back to user-mode rather than only caching."
+    },
+    {
+      "item": "ObRegisterCallbacks x2 (PsProcessType + PsThreadType)",
+      "description": "Two separate ObRegisterCallbacks registrations under altitude 327530, one on PsProcessType and one on PsThreadType, each hooking handle-create and handle-duplicate on both pre and post. In the captured builds the access-rights transforms are IDENTITY: the callbacks do NOT strip PROCESS_VM_READ/WRITE/CREATE_THREAD or THREAD_* rights as the public reverse-engineering folklore claims. The pre/post pair is instead used for auditing and record-linking (tagging which process obtained a handle to the protected game process/threads) rather than active access reduction.",
+      "evidence": "Our byte-level analysis explicitly confirmed the DesiredAccess/GrantedAccess fields are passed through unchanged on both callback pairs; altitude 327530 matches EAC's published range. BishopTopG RVA map shows exactly two OB_CALLBACK_REGISTRATION structs.",
+      "confidence": "high",
+      "to_100_percent": "Runtime test: open a handle to the game process from a third-party tool with PROCESS_VM_READ and confirm the returned GrantedAccess is unchanged, proving the identity transform in situ."
+    },
+    {
+      "item": "CmRegisterCallbackEx (registry filter, altitude 327530)",
+      "description": "Single registry callback filtering RegNtPreSetValueKey, RegNtPreQueryValueKey, and RegNtPreOpenKeyEx. It dispatches through 11 specialized helper RVAs each guarding a well-known anti-cheat-evasion registry surface: AppCompatFlags, SRP (Safer\\CodeIdentifiers), Session Manager\\AppCompatibility, AppCompat, AeDebug, IFEO, SafeDllSearchMode, RequireSignedAppInit_DLLs, AppInit_DLLs, AutodialDLL, and WinSock2\\Parameters. Purpose is to block or report attempts by cheats/loaders to weaken DLL-loading policy, plant AppInit/IFEO debuggers, or hijack Winsock/Autodial for in-process injection.",
+      "evidence": "BishopTopG RVA list for the 11 helper routines; our byte-scan matched each helper to its literal subkey UTF-16 string and confirmed single CmRegisterCallbackEx entry at altitude 327530.",
+      "confidence": "high",
+      "to_100_percent": "Capture a test writing to e.g. AppInit_DLLs while the driver is loaded and observe the callback's return STATUS to confirm blocking vs. logging behavior."
+    },
+    {
+      "item": "KeRegisterBugCheckReasonCallback #1 (KbCallbackReserved1)",
+      "description": "First bugcheck-reason callback registered with raw Reason=1 (KbCallbackReserved1). This reason fires very early in the bugcheck path and EAC uses it as a last-chance hook to flush in-memory state or neutralize sensitive buffers before any crash artifacts are written. Role in the threat model: prevent cheat developers from inducing a bugcheck specifically to capture EAC runtime state via the resulting dump.",
+      "evidence": "Byte-scan found the KBUGCHECK_REASON_CALLBACK_RECORD with Reason field literal 0x1 and a valid callback routine pointer, paired with the second record in a shared registration function.",
+      "confidence": "high",
+      "to_100_percent": "A live kernel crash with the driver loaded showing this routine is entered before the dump writer is engaged."
+    },
+    {
+      "item": "KeRegisterBugCheckReasonCallback #2 (KbCallbackSecondaryDumpData)",
+      "description": "Second bugcheck-reason callback registered with Reason=2 (KbCallbackSecondaryDumpData). This is EAC's anti-dump: it walks the driver's own image pages (and likely adjacent tracking buffers) and zeroes or elides them from the secondary dump data region so a kernel minidump cannot be used to recover EAC's code or runtime structures. Directly defends against the standard 'force bugcheck -> inspect dump' reverse-engineering workflow.",
+      "evidence": "goldzik1 live-dump finding explicitly describing the module-page scrub; our byte-scan matched the record's Reason==2 and routine body contains the page-walk / memset-style scrub loop.",
+      "confidence": "high",
+      "to_100_percent": "Trigger a bugcheck with the driver resident and diff the resulting dump against the driver's on-disk .text to confirm scrubbed regions are zeroed."
+    },
+    {
+      "item": "Minifilter (FltRegisterFilter) - IRP_MJ_CREATE + IRP_MJ_SET_INFORMATION + AcquireForSectionSynchronization",
+      "description": "Filesystem minifilter registered for file open, metadata/rename operations, and section-synchronization acquisition. On SET_INFORMATION it inspects FileInformationClass values 10, 11, 65, and 72 (rename and link classes including the newer POSIX/Ex variants) to block cheats renaming or hardlinking game files or dropping modules into watched directories. On AcquireForSectionSynchronization (memory-mapped reads of game files) it enforces an 8 MiB file-read cap, runs an internal classifier against a 41-entry file-extension table, and can return STATUS_ACCESS_DENIED to stop asset extraction and tooling that mmaps the game image. Overall purpose: protect game assets/executables from tamper, extraction, and hot-swap.",
+      "evidence": "BishopTopG RVA for FltRegisterFilter plus the operation-registration array; our byte-scan enumerated the 10/11/65/72 switch, the 0x800000 size comparison, the STATUS_ACCESS_DENIED return, and the 41-entry extension table layout.",
+      "confidence": "high",
+      "to_100_percent": "Runtime test attempting a rename with each of the four FileInformationClass values and a >8 MiB mmap read to confirm each path actually denies."
+    },
+    {
+      "item": "DbgPrint callback (DbgSetDebugPrintCallback / DbgSetDebugFilterState path)",
+      "description": "Registered DbgPrint-style callback used as an anti-debug/anti-instrumentation signal. EAC leverages it to observe or suppress kernel debug output related to its own operation and to detect the presence of a kernel debugger or verbose-logging tooling attached to the system (classic indicator of a reverser's environment).",
+      "evidence": "goldzik1 live-dump observation identified the callback registration in the loaded driver image; no corresponding entry in the main RVA export list, consistent with it being registered dynamically at init.",
+      "confidence": "medium",
+      "to_100_percent": "A byte-level match of the exact registration API used (DbgSetDebugPrintCallback vs. a KD-specific routine) and a trace showing the callback firing on an attached WinDbg session."
+    },
+    {
+      "item": "14 private per-thread callback contexts (0x78 bytes each) at private sentinel",
+      "description": "An internal (non-OS-API) table of 14 callback-context records, 0x78 bytes each, keyed off a private sentinel pointer. These are not kernel-registered callbacks; they are EAC's own dispatch slots invoked from the public callbacks above (thread-notify, image-load, Ob pre/post, registry filter, etc.) to run per-thread stateful logic such as stack-walks, syscall heuristics, and correlation against the thread shadow table. Purpose in the threat model is to centralize per-thread detection state so that different OS callbacks contribute observations into one correlated record.",
+      "evidence": "Our byte-scan located the 14-slot array with consistent 0x78 stride and a shared sentinel used as the guard/discriminator; goldzik1 memflow dump showed live population of several slots during gameplay.",
+      "confidence": "medium",
+      "to_100_percent": "Reverse each of the 14 slot vtables to confirm every slot is actually invoked (vs. reserved/unused) and map each to the specific public callback that dispatches into it."
+    }
+  ],
+  "title": "EAC Driver Kernel Callback Inventory - Purpose, Triggers, and Evidence",
+  "summary": "Breakdown of the nine distinct kernel callback surfaces plus the private 14-slot per-thread context table registered by the EAC driver, mapping each to its role in EAC's threat model, the specific events it reacts to, confidence, and the primary evidence source (BishopTopG RVA tables, goldzik1 memflow live-dump findings, or our own byte-level scan). Highlights include confirmation that the Ob callbacks apply IDENTITY access-right transforms (contradicting common folklore of stripping rights), the dual bugcheck-reason callbacks (one scrubs module pages from crash dumps), the registry filter's 11 helper RVAs guarding DLL-injection and AppCompat/IFEO surfaces, and the minifilter's 10/11/65/72 rename-class enforcement with an 8 MiB section-sync cap backed by a 41-entry extension table."
+}

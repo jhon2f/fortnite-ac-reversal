@@ -1,0 +1,114 @@
+# launcher every unique imm64 loaded via movabs (with sample VA + annotation)
+0x0492492492492492  count=24      sample_va=0x14004d115  
+0x0000000100000001  count=19      sample_va=0x14000d120  48-bit
+0xb2f4fc0794908cf3  count=18      sample_va=0x14001fc42  
+0x7fffffffffffffff  count=17      sample_va=0x140001f39  
+0x7ffffffffffffffe  count=11      sample_va=0x1400070fb  
+0x038e38e38e38e38e  count=8       sample_va=0x14000f991  
+0x07ffffffffffffff  count=7       sample_va=0x14000cde8  
+0x0ffffffffffffffe  count=6       sample_va=0x14000ddd3  
+0x7fffffffffffffed  count=6       sample_va=0x140011ebb  
+0x0555555555555555  count=6       sample_va=0x140053d3a  
+0x03ffffffffffffff  count=5       sample_va=0x14000357f  
+0x0fffffffffffffff  count=4       sample_va=0x14000dd84  
+0x00000001fffffff8  count=4       sample_va=0x14001e2eb  48-bit
+0x431bde82d7b634db  count=4       sample_va=0x140020691  
+0x02aaaaaaaaaaaaaa  count=3       sample_va=0x140007e9e  
+0x8e38e38e38e38e39  count=3       sample_va=0x14001b4ac  
+0x6db6db6db6db6db7  count=3       sample_va=0x14001b65f  
+0x6d61472063697045  count=3       sample_va=0x140043116  
+0x00005c0000000000  count=3       sample_va=0x140049c47  48-bit
+0x7ffffffffffffff0  count=2       sample_va=0x140004a4b  
+0x7ffffffffffffffc  count=2       sample_va=0x140004b44  
+0x0000000300000001  count=2       sample_va=0x140005000  48-bit
+0x0000000500000001  count=2       sample_va=0x140008471  48-bit
+0xffffffff00000000  count=2       sample_va=0x1400084f2  kernel-space ptr
+0x006700660063002e  count=2       sample_va=0x140014a13  
+0x0492492492492493  count=2       sample_va=0x14001cffe  
+0xe000000000000000  count=2       sample_va=0x14003af95  
+0xaaaaaaaaaaaaaaab  count=2       sample_va=0x14003b7b7  
+0x1ffffffffffffffc  count=2       sample_va=0x140047075  
+0x0000000100000000  count=2       sample_va=0x14005c1ff  48-bit
+0x0666666666666666  count=1       sample_va=0x140009942  
+0x3fffffffffffffff  count=1       sample_va=0x14000a0d0  
+0x3ffffffffffffff7  count=1       sample_va=0x14000a14d  
+0x2168746170207974  count=1       sample_va=0x14000f273  
+0x346dc5d63886594b  count=1       sample_va=0x140010cfa  
+0x0064006500690066  count=1       sample_va=0x1400143e0  
+0x00660063002e002a  count=1       sample_va=0x1400144f1  
+0x66632e77745f687a  count=1       sample_va=0x140015260  
+0x66632e6b685f687a  count=1       sample_va=0x14001527f  
+0x66632e73655f7565  count=1       sample_va=0x14001529e  
+0x66632e73655f6163  count=1       sample_va=0x1400152bd  
+0x66632e73655f6c67  count=1       sample_va=0x1400152dc  
+0x66632e71675f7365  count=1       sample_va=0x1400152fb  
+0x632e73655f747361  count=1       sample_va=0x1400153ba  
+0x7fffffffffffffec  count=1       sample_va=0x1400161e0  
+0x005c006e006f0069  count=1       sample_va=0x1400179cc  
+0x0072006f00720072  count=1       sample_va=0x140018531  
+0x2720646e756f6620  count=1       sample_va=0x140018ccc  
+0x20746f6e2079654b  count=1       sample_va=0x140018cda  
+0x0333333333333333  count=1       sample_va=0x140018f9f  
+0x73746e657645227b  count=1       sample_va=0x1400197cb  
+0x00223a22656d614e  count=1       sample_va=0x140019850  
+0x4e746e657645227b  count=1       sample_va=0x14001985e  
+0x22656372756f5322  count=1       sample_va=0x140019b17  
+0x00223a22656d6954  count=1       sample_va=0x140019d88  
+0x6954646c69754222  count=1       sample_va=0x140019d96  
+0x00223a2264497463  count=1       sample_va=0x140019ff9  
+0x746375646f725022  count=1       sample_va=0x14001a007  
+0x00223a226449786f  count=1       sample_va=0x14001a2ba  
+0x786f62646e615322  count=1       sample_va=0x14001a2c8  
+0x0073776f646e6957  count=1       sample_va=0x14001a870  
+0x22656d614e534f22  count=1       sample_va=0x14001a889  
+0x0000005200420055  count=1       sample_va=0x14001abf0  48-bit
+0x3a22726556534f22  count=1       sample_va=0x14001ace1  
+0x6449646c69754222  count=1       sample_va=0x14001af49  
+0x00657079542d746e  count=1       sample_va=0x14001c9c1  
+0x2d746e65746e6f43  count=1       sample_va=0x14001c9d2  
+0x00302e302e322f72  count=1       sample_va=0x14001cac7  
+0x6567412d72657355  count=1       sample_va=0x14001cafc  
+0x038e38e38e38e38f  count=1       sample_va=0x14001d5b3  
+0x0186186186186186  count=1       sample_va=0x14001ff27  
+0x61727473746f6f42  count=1       sample_va=0x140021ad9  
+0x005c003f005c005c  count=1       sample_va=0x1400242c6  
+0x0058255f6469705f  count=1       sample_va=0x140028494  
+0x4a90be587de6e565  count=1       sample_va=0x140028f63  
+0x726f727265206d61  count=1       sample_va=0x14002d4dd  
+0x5f343678756e696c  count=1       sample_va=0x140032752  
+0x5f323378756e696c  count=1       sample_va=0x140032773  
+0x69775f3436776f77  count=1       sample_va=0x140032832  
+0x34366e69775f3436  count=1       sample_va=0x14003283f  
+0x6f775f34366e6977  count=1       sample_va=0x140032856  
+0x3436776f775f3436  count=1       sample_va=0x140032863  
+0x785f6d72616e6977  count=1       sample_va=0x1400328b5  
+0x3436785f3436785f  count=1       sample_va=0x1400328c2  
+0x0000000400000100  count=1       sample_va=0x14003693d  48-bit
+0x1600000000001104  count=1       sample_va=0x140039bcd  
+0x0008800180088001  count=1       sample_va=0x140039c0d  
+0x2400400000000000  count=1       sample_va=0x14003a39d  
+0x4800800000000001  count=1       sample_va=0x14003a42b  
+0x0000025800989680  count=1       sample_va=0x14003c152  48-bit
+0x0aaaaaaaaaaaaaaa  count=1       sample_va=0x14003c211  
+0x5555555555555555  count=1       sample_va=0x14003c301  
+0x2e636e492073656d  count=1       sample_va=0x140043124  
+0x636e49202c73656d  count=1       sample_va=0x1400431ce  
+0x636e492073656d61  count=1       sample_va=0x14004331d  
+0x005c003f003f005c  count=1       sample_va=0x14004387c  
+0x1fffffffffffffff  count=1       sample_va=0x140047025  
+0x8000000000000000  count=1       sample_va=0x140047c6e  
+0x6e6f736a2e73676e  count=1       sample_va=0x140049888  
+0x73676e6974746553  count=1       sample_va=0x140049896  
+0xd6bf94d5e57a42bd  count=1       sample_va=0x14004a3ef  
+0x0000500400000001  count=1       sample_va=0x14004a80b  48-bit
+0x03dab2df03fe11ef  count=1       sample_va=0x14004a90d  
+0x2d70756b6361622d  count=1       sample_va=0x14004b315  
+0x0000007b000000fa  count=1       sample_va=0x1400518cf  48-bit
+0xffffe177ffff9b33  count=1       sample_va=0x140052528  
+0x2e656d6974206e65  count=1       sample_va=0x14005c15d  
+0x0000700100000000  count=1       sample_va=0x14005c1ee  48-bit
+0x0000000100000201  count=1       sample_va=0x14005c9e0  48-bit
+0x0000000df8475801  count=1       sample_va=0x1400656a7  48-bit
+0x69746375646f7270  count=1       sample_va=0x140066e00  
+0x69786f62646e6173  count=1       sample_va=0x140066eba  
+0x656d796f6c706564  count=1       sample_va=0x140067066  

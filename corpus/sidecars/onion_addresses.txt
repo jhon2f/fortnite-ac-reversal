@@ -1,0 +1,25 @@
+# v3 onion addresses from Tor crawl (SOCKS5 9150) — 7 live / 21 probed.
+# +0 new addresses discovered in page bodies (not fetched).
+
+# ── Probed (status in onion_crawl.txt) ──
+http://amq7kw7kkh4r6o2gjvnlxmfvc4a3yuzn2cz4ey52jdrvx2lxbtogfjid.onion/
+http://archivebyd3rzt3ehjpm4c3bjkyxv3hjleiytnvxcn7x32psn2kxcuid.onion/
+http://darkfailenbsdla5mal2mxn2uz66od5vtzd5qozslagrfzachha3f3id.onion/
+http://deepsearchpro6lmfxtj4ev4wqcfxpxmnlvyp242jhbxovf5igykh6qd.onion/
+http://dreadohblesmagfagqup24vw7catlvmqhhce5itz7wxr4vffgemjzaad.onion/
+http://dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad.onion/
+http://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion/
+http://exploitivzcm5dawzhe6c32bbylyggbjvh5dyvsvb5lkuz5ptmunkmqd.onion/
+http://haystak5njsmn2hqkewecpaxetahtwhsbsa64jom2k22z5afxhnpxfid.onion/
+http://ibarajztopxnuhabfu7fg6gbudynxofbnmvis3ltj6lfx47b6fhrd5qd.onion/
+http://juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion/
+http://kbhcl3suo7mebwn5iamnncuopqlraqzygsuizubjvmtyiepe7j4xvlad.onion/
+http://nichankqxxljqksu7pavqvss2ktvwdkhdw4awpt5y2kftm4oz5ifjuqd.onion/
+http://paste2vljvhmwq5zy5wbo2ss3bql2e7asg3equtlcxocg3ikcrvroiqd.onion/
+http://protonmailrmez3lotccipshtkleegetolb73fuirgj7r4o4vfu7ozyd.onion/
+http://s7clinmo4cazmhulxwutn3zmgto3nndnvh3myx4ahpc25x2bbrvbvoid.onion/
+http://submarinejl3fn4h7ltoxbaf5pv77ceyn6uazu7uv2ry3pf55jvprdyd.onion/
+http://tornetupfu7fcay5ulcmwmnuue74zpnw3oqtfbhq7akpijgfp35sl2qd.onion/
+http://xmh57jrknzkhv6y3ls3ubitzfqnkrwxhopf5aygthi7d6rplyvk3noyd.onion/
+http://xssforumv3isucukbxhdhwz67hoa5e2voakcfkuieq4ch257vsburuid.onion/
+http://zqktlwiuavvvqqt4ybvgvi7tyo4hjl5xgfuvpdf6otjiycgwqbym2qad.onion/

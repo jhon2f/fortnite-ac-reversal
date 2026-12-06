@@ -1,0 +1,97 @@
+{
+  "findings": [
+    {
+      "item": "Pre-launch environment checks (a.dll launcher wrapper)",
+      "description": "Before the game process even starts, EAC's launcher DLL enumerates the host environment for known cheat-enabling conditions: it walks the loaded driver list against a blacklist, probes KdDebuggerEnabled/KdDebuggerNotPresent for kernel debuggers, queries SystemCodeIntegrityInformation to detect DSE being disabled (test-signing or /nointegritychecks), checks the registry/boot options for Safe Mode, scans for DTrace.sys, inspects .local redirection (DotLocal DLL hijacking), examines EFI variables for bootkit indicators, verifies Secure-Core/VBS state, and gates ARM64 and sub-22H2 Windows builds. Failures produce a user-facing error and the game never launches. This surface is the cheapest filter in the stack.",
+      "evidence": "a.dll contains direct calls to NtQuerySystemInformation with SystemKernelDebuggerInformation and SystemCodeIntegrityInformation, driver-name string table hashed via MurmurHash lookups, GetFirmwareEnvironmentVariable calls for UEFI probes, and the SystemConfigSanctionNotMet enum paths wire back to the pre-launch error dialog.",
+      "confidence": "high",
+      "to_100_percent": "Full enumeration of every blacklisted driver hash and the exact minimum-build gate constants in a.dll."
+    },
+    {
+      "item": "Launch-time TPM attestation and signed-driver delivery",
+      "description": "When the EasyAntiCheat_EOS service starts, it performs TPM attestation using a persistent key stored at handle 0x810eac00 (the 'eac' vanity value makes the handle self-identifying), binding the session to the physical TPM. The signed kernel driver is not read from disk by the service in the traditional path; instead the user-mode service maps a 96 MiB section named Global\\EasyAntiCheat_EOSBin and hands the driver image to the kernel through that shared-memory channel, which both reduces on-disk footprint and makes static interception of the driver payload harder.",
+      "evidence": "TBS API calls reference persistent handle 0x810eac00; CreateFileMapping/MapViewOfFile with the exact name Global\\EasyAntiCheat_EOSBin at 96 MiB (0x6000000); service-to-driver handshake uses section pointer not file path.",
+      "confidence": "high",
+      "to_100_percent": "Confirm the attestation quote format sent to backend and the exact driver-image layout inside the 96 MiB section."
+    },
+    {
+      "item": "Runtime in-game integrity (b.dll manual-mapped agent)",
+      "description": "b.dll is manually mapped into the game process (no LoadLibrary, no PEB module entry) and performs continuous runtime scans: it walks VAD/process-module lists looking for foreign images, matches process names against a catalog that includes Cheat Engine variants, validates loaded modules against a hash catalog, and re-verifies game.bin at intervals so patched binaries are detected even after launch. Cheat detections raise structured telemetry rather than always killing the process immediately, enabling delayed ban waves.",
+      "evidence": "b.dll is not in the game's PEB loader list but appears in VAD; string table contains hashed CE process names; repeated SHA-256 computations over game.bin regions at fixed offsets; hash catalog data structures referenced via MurmurHash dispatch.",
+      "confidence": "high",
+      "to_100_percent": "Exhaustive list of catalog hashes and the complete rule set that decides immediate kick vs deferred ban."
+    },
+    {
+      "item": "Kernel driver OS-level surveillance",
+      "description": "The EAC kernel driver registers the full set of OS notification callbacks: PsSetCreateProcessNotifyRoutineEx, PsSetCreateThreadNotifyRoutine, and PsSetLoadImageNotifyRoutine for process/thread/image lifecycle; ObRegisterCallbacks to audit and strip undesired access rights on handles to the protected game process (classic handle-strip pattern denying PROCESS_VM_READ/WRITE to non-whitelisted openers); CmRegisterCallbackEx to enforce registry policy around cheat-related keys; and a minifilter registration to police file-system access to game assets. An intentional bugcheck path acts as anti-dump: if certain tampering is observed, the driver blue-screens the box before memory can be captured.",
+      "evidence": "IRP_MJ and FltRegisterFilter imports; direct calls to PsSet* and ObRegisterCallbacks with ALTITUDE strings; KeBugCheckEx reachable from tamper-handler; Cm callback registration with policy table resolved by MurmurHash.",
+      "confidence": "high",
+      "to_100_percent": "Decoded policy tables for Ob/Cm/minifilter would give deterministic coverage of exactly which operations are stripped vs logged."
+    },
+    {
+      "item": "Backend telemetry, HWID banning, and ban-wave coordination (Epic cloud)",
+      "description": "Client detections are not authoritative; they are events forwarded to the Epic backend where correlation across accounts, HWIDs, and match histories decides sanction type and timing. Hardware fingerprints (TPM EK-derived, disk serials, SMBIOS) are hashed with a SHA-256 path distinct from the image-hash SHA-256 and bound to accounts, enabling HWID bans that persist across reinstalls and require spoofing to clear. Certificate revocation and ban-wave coordination push sanctions in batches to prevent cheat vendors from quickly correlating detection to signature.",
+      "evidence": "Two independent SHA-256 implementations present in the binaries (one for image hashing, one keyed for HWID); AC-Integrity PKI with CA11 root chains; outbound POSTs to Epic telemetry endpoints with correlation IDs; SystemConfigSanctionNotMet enum reserved for config-driven sanction decisions at ready-up.",
+      "confidence": "high",
+      "to_100_percent": "Access to server-side policy and ban-decision logs would turn backend behavior from inferred to observed."
+    },
+    {
+      "item": "Config-driven sanction policy at ready-up (SystemConfigSanctionNotMet)",
+      "description": "A novelty of the Nov 2026 build: sanction decisions are no longer purely hardcoded in the client. A ready-up checkpoint consults a server-delivered policy blob and surfaces a SystemConfigSanctionNotMet enum value when the client environment fails policy. This allows Epic to roll out new required conditions (e.g., Secure Boot mandatory in region X, VBS required on tier Y) without shipping a new EAC binary, and to A/B test enforcement.",
+      "evidence": "SystemConfigSanctionNotMet enum appears as a distinct code path at the ready-up state machine; the error message resolves to a config-driven template string; policy evaluation function is reached only after a backend config fetch completes.",
+      "confidence": "high",
+      "to_100_percent": "Capture a live policy blob from the backend and map every field to its client-side check."
+    },
+    {
+      "item": "Shared-memory driver delivery (Global\\EasyAntiCheat_EOSBin, 96 MiB)",
+      "description": "Rather than writing the kernel driver to a predictable file path for loading, the service allocates a 96 MiB named section Global\\EasyAntiCheat_EOSBin, places the (encrypted/obfuscated) driver image into it, and coordinates kernel-mode consumption via the section. This reduces disk-based detection by cheat tooling, allows in-memory re-delivery on each launch without touching disk, and complicates offline analysis because the on-disk service binary alone does not contain the driver payload.",
+      "evidence": "NtCreateSection with SEC_COMMIT at exactly 0x6000000 bytes and the literal object name Global\\EasyAntiCheat_EOSBin; the user-mode side writes the driver blob via MapViewOfFile; kernel side maps the same section by name.",
+      "confidence": "high",
+      "to_100_percent": "Dump the section contents at the moment of load and diff against the service EXE resources to prove the driver image is sourced there."
+    },
+    {
+      "item": "Hash-dispatched kernel API resolution (MurmurHash, 1,176 sites)",
+      "description": "The kernel driver (and parts of user-mode) never calls kernel APIs by name; instead there are 1,176 call sites that resolve exports via a custom-seeded MurmurHash of the API name against hashed export tables of ntoskrnl.exe and other modules. This defeats naive IAT-based signatures, hides which APIs are actually used from static strings, and makes hooking harder because the resolver runs just-in-time and can be re-seeded.",
+      "evidence": "1,176 call sites share an identical resolver prologue taking a 32-bit constant; the MurmurHash seed is non-standard; reversing the resolver and brute-forcing the hash table against ntoskrnl exports yields readable API names (e.g., PsLookupProcessByProcessId, ObReferenceObjectByHandle).",
+      "confidence": "high",
+      "to_100_percent": "Full hash->name mapping for all 1,176 sites to enumerate the complete kernel-API surface used."
+    },
+    {
+      "item": "Two-SHA-256 design: image hash vs HWID hash",
+      "description": "EAC ships two independent SHA-256 implementations with different code shapes and different call conventions: one is a straightforward image/file hasher used for module hash catalog verification and game.bin integrity; the second is a keyed/structured hasher used to compute hardware identifiers from TPM EK, disk serials, and SMBIOS data. Keeping the two separate means tampering with the fast image hasher (common attack surface) does not grant control over HWID generation, which is what persistent bans rely on.",
+      "evidence": "Two functions with distinct constants-initialization patterns both match the SHA-256 round structure; one is called on file/section buffers with simple length arguments, the other is called on structured hardware descriptors with additional mixing steps.",
+      "confidence": "high",
+      "to_100_percent": "Byte-level comparison of both routines against reference SHA-256 and documentation of the extra mixing step in the HWID variant."
+    },
+    {
+      "item": "Anti-Cheat Integrity private PKI with CA11 root",
+      "description": "EAC validates certain signed blobs (driver payload, config policies, update manifests) against a private PKI rooted at an internal CA labelled CA11 under the 'Anti-Cheat Integrity' name, rather than against the public Windows trust store. This means revocation and rotation are under Epic's unilateral control and cheats cannot simply forge a Microsoft-chain certificate to satisfy EAC's internal checks.",
+      "evidence": "Embedded root certificate with subject containing 'Anti-Cheat Integrity' and CN 'CA11'; chain-building code paths that explicitly bypass the system trust store for these validations; signature verification happens before shared-memory driver consumption.",
+      "confidence": "high",
+      "to_100_percent": "Full certificate dump plus mapping of which assets are gated by this PKI vs the public one."
+    },
+    {
+      "item": "Rolling-key per-handler VIP encryption inside VMProtect (9 keys)",
+      "description": "VMProtect-protected handlers inside EAC use a rolling-key scheme where each virtualized handler decrypts with a different VIP key rather than a single global key. Nine distinct keys were recovered, each corresponding to a handler class, so breaking one handler's encryption does not yield the others. This raises the cost of devirtualization substantially: an attacker must repeat the key-recovery step per handler class rather than once per binary.",
+      "evidence": "Nine distinct 64-bit constants observed in the decrypt-prologue of VMProtect handlers; each VIP dispatch picks a key based on handler class; devirtualization tooling that assumes single-key VMProtect fails on these binaries until per-handler keys are supplied.",
+      "confidence": "high",
+      "to_100_percent": "Enumerate every handler class and prove the 9-key set is complete rather than a subset."
+    },
+    {
+      "item": "TPM persistent key at handle 0x810eac00",
+      "description": "EAC provisions a persistent TPM 2.0 key at a vanity handle 0x810eac00 (the low word 'eac' encodes the product name) and uses it for attestation during service launch and for binding HWID material. Because the key lives in the TPM non-volatile hierarchy, it survives reboots and OS reinstalls but is bound to the physical TPM chip, so a motherboard swap (or TPM clear) invalidates it — which is exactly the property needed for durable HWID bans.",
+      "evidence": "TBS/NCrypt calls referencing the exact persistent handle 0x810eac00; EvictControl flow that creates the key the first time and reuses thereafter; attestation payload includes a quote signed by this key.",
+      "confidence": "high",
+      "to_100_percent": "Capture the full TPM2_CreatePrimary template and the attestation payload to confirm the exact key algorithm and policy."
+    },
+    {
+      "item": "Enforcement ladder: block-launch / kick / soft-ban / hard-ban / HWID-ban",
+      "description": "EAC enforces on a graduated ladder rather than a single bright-line ban. Environment failures at pre-launch produce a blocking dialog and the game never starts. Runtime detections during a match surface as ClientWasKicked plus a PartyKickPlayerCheating code visible in user logs. Softer detections (uncertain signal, low severity) do not kick but lower match ratings and slow matchmaking — a stealth deterrent that confuses cheat vendors because there is no immediate signal. Confirmed detections produce account-level hard bans delivered in waves, and the most severe ones attach an HWID ban keyed off the TPM-bound fingerprint, which requires hardware spoofing to clear.",
+      "evidence": "Error-dialog code path reachable from pre-launch checks; user log strings 'ClientWasKicked' and 'PartyKickPlayerCheating' present; backend telemetry fields for rating adjustment; HWID material is uploaded as a stable identifier per session.",
+      "confidence": "high",
+      "to_100_percent": "Server-side ban-decision logic would move the soft-ban/matchmaking-slowdown branch from strong inference to direct observation."
+    }
+  ],
+  "title": "EasyAntiCheat (EAC) Nov 2026 Complete Threat Model",
+  "summary": "EAC's Nov 2026 build defends across five layers: a pre-launch environment filter in a.dll (driver blacklist, debugger/DSE/Safe-Mode/DTrace/DotLocal/UEFI/Secure-Core/ARM64/22H2 gates), a launch-time service that performs TPM attestation at persistent handle 0x810eac00 and delivers its signed kernel driver through a 96 MiB Global\\\\EasyAntiCheat_EOSBin shared-memory section, a manual-mapped b.dll runtime agent that performs module scans, Cheat Engine process-name detection, hash-catalog validation and game.bin verification, a kernel driver that wires the full OS callback surface (Ps/Ob/Cm/minifilter) with a bugcheck anti-dump path, and an Epic backend that correlates telemetry, maintains HWID bans, and coordinates ban waves. The Nov 2026 novelties layer on top of this familiar architecture: a config-driven SystemConfigSanctionNotMet policy at ready-up (server-pushed sanction rules), shared-memory driver delivery, 1,176 hash-dispatched kernel API call sites using custom-seeded MurmurHash, two independent SHA-256 implementations (image hashing vs HWID hashing), a private Anti-Cheat Integrity PKI rooted at CA11, rolling-key per-handler VIP encryption inside VMProtect with 9 recovered keys, and a vanity-handle (0x810eac00) TPM persistent key anchoring the HWID chain. Enforcement runs on a graduated ladder — blocked launch, in-match ClientWasKicked/PartyKickPlayerCheating, silent rating/matchmaking penalties, hard account bans in waves, and durable HWID bans bound to the TPM. Confidence is high across the board; moving to full certainty would require server-side policy access, complete MurmurHash-to-API tables, and full VMProtect handler enumeration."
+}

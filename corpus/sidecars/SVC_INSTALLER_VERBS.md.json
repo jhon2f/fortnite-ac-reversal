@@ -1,0 +1,194 @@
+{
+  "option_table_va": "0x4b19ac",
+  "parser_fn_hint": "0x42b0f0",
+  "handler_dispatcher": "0x41aa00",
+  "verbs": [
+    "install",
+    "uninstall",
+    "repair",
+    "qa-factory-reset",
+    "verify-installation",
+    "verify-and-install",
+    "--version",
+    "--help",
+    "--elevated"
+  ],
+  "verb_handlers": [
+    {
+      "setup_action": 1,
+      "verbs": [
+        "install"
+      ],
+      "handler": "0x41ab80",
+      "scm_apis": [
+        "OpenSCManagerW",
+        "CreateServiceW",
+        "ChangeServiceConfig2W"
+      ]
+    },
+    {
+      "setup_action": 2,
+      "verbs": [
+        "uninstall"
+      ],
+      "handler": "0x41acef",
+      "scm_apis": [
+        "OpenSCManagerW",
+        "OpenServiceW",
+        "ControlService",
+        "DeleteService"
+      ]
+    },
+    {
+      "setup_action": 3,
+      "verbs": [
+        "qa-factory-reset"
+      ],
+      "handler": "0x41bb70",
+      "scm_apis": []
+    },
+    {
+      "setup_action": 4,
+      "verbs": [
+        "repair"
+      ],
+      "handler": "0x41ab8f",
+      "scm_apis": [
+        "OpenSCManagerW",
+        "OpenServiceW",
+        "ControlService",
+        "DeleteService",
+        "CreateServiceW",
+        "StartServiceW"
+      ]
+    },
+    {
+      "setup_action": 5,
+      "verbs": [
+        "verify-installation"
+      ],
+      "handler": "0x41acff",
+      "scm_apis": [
+        "OpenSCManagerW",
+        "OpenServiceW",
+        "QueryServiceStatus",
+        "QueryServiceObjectSecurity"
+      ]
+    },
+    {
+      "setup_action": 6,
+      "verbs": [
+        "verify-and-install"
+      ],
+      "handler": "0x41c3b0",
+      "scm_apis": [
+        "OpenSCManagerW",
+        "CreateServiceW",
+        "QueryServiceStatus"
+      ]
+    }
+  ],
+  "flag_handlers": [
+    {
+      "flag": "--version",
+      "handler": "0x41e4f0"
+    },
+    {
+      "flag": "--help",
+      "handler": "0x41e070"
+    },
+    {
+      "flag": "--elevated",
+      "handler": null
+    }
+  ],
+  "scm_sites": {
+    "CreateServiceW": [
+      "0x41eda5",
+      "0x428549"
+    ],
+    "DeleteService": [
+      "0x428799",
+      "0x4311bb"
+    ],
+    "StartServiceW": [
+      "0x42855e"
+    ],
+    "ControlService": [
+      "0x4311b4"
+    ],
+    "QueryServiceStatus": [
+      "0x430d38",
+      "0x430d70"
+    ],
+    "OpenServiceW": [
+      "0x430bf4",
+      "0x430f4d",
+      "0x4313b6"
+    ],
+    "OpenSCManagerW": [
+      "0x41b292",
+      "0x4284f8",
+      "0x430bd8",
+      "0x430f31",
+      "0x431397"
+    ],
+    "CloseServiceHandle": [
+      "0x41b766",
+      "0x41eeae",
+      "0x4242a9",
+      "0x4287a0",
+      "0x4287a9",
+      "0x430c4f",
+      "0x430f6a",
+      "0x43114c",
+      "0x4316b9"
+    ],
+    "ChangeServiceConfig2W": [
+      "0x41eea2"
+    ],
+    "QueryServiceObjectSecurity": [
+      "0x4313d4",
+      "0x4315ff"
+    ],
+    "SetServiceObjectSecurity": [
+      "0x4319c4"
+    ],
+    "GetCommandLineW": [
+      "0x488e0b"
+    ],
+    "CommandLineToArgvW": []
+  },
+  "product_id_hits": [
+    {
+      "va": "0x4bc6ad",
+      "enc": "ASCII",
+      "section": ".rdata"
+    },
+    {
+      "va": "0x4bc911",
+      "enc": "ASCII",
+      "section": ".rdata"
+    },
+    {
+      "va": "0x4bcdb8",
+      "enc": "ASCII",
+      "section": ".rdata"
+    },
+    {
+      "va": "0x4bd0b9",
+      "enc": "ASCII",
+      "section": ".rdata"
+    }
+  ],
+  "counts": {
+    "verbs_found": 6,
+    "verb_handlers": 6,
+    "scm_apis_used": 11,
+    "product_id_refs": 4,
+    "option_table_entries": 9,
+    "parser_dispatch_cases": 9,
+    "scm_call_sites_total": 30,
+    "product_id_text_xrefs": 0
+  }
+}

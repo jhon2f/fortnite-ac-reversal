@@ -1,0 +1,69 @@
+{
+  "title": "b.dll VMProtect entries — scanner agent analysis (9 VM sites)",
+  "summary": "The 9 \"VM entries\" in b.dll are not 9 distinct scanner features — they are 9 VMProtect-mutated call-site stubs. Each one follows the same shape: load a 64-bit rolling constant (movabs), mix it with an invariant register via `imul reg,r13/r12/rax`, compute `real_callee = [rip+K] - mixed`, load Win64 args into rcx/rdx/r8/r9, then `call reg`. The XOR/ADD/SUB/ret_exit labels VMPLift assigned describe the arithmetic that mixes the rolling key, not the scanner's semantics. VMPLift's reports confirm this: every entry has `handlers_lifted` of 1–5 blocks, `vip_steps` ≤ 4, `devirt_classified`=1, i.e. each is a tiny stub, not a devirtualized function body. Two of them (0x180004550, 0x1800045a0) both tail-call into `0x180291f30`, whose body (`cmp r8,0xf; ja ...; r9d = dword[r10+r8*4-0x303420]; r9 += r10`) is the Microsoft-CRT jump-table memcpy/memmove — so those two are protected `memcpy` wrappers. 0x18000a9ee (the DLL entry point) lifts to just `xor eax,eax; ret` — this is the DllMain stub returning TRUE; any real scanner work happens in a TLS callback / ctor / separate init thread, not inside these 9 VM sites. Mapping the prior findings' list (process enum, driver blacklist, hash catalog, module manual-map, telemetry, TPM attest) onto these 9 call-sites cannot be done from VMPLift output alone — the actual scanner behavior is on the callee side of each decrypted call, which VMPLift does not follow.",
+  "findings": [
+    {
+      "item": "0x18000a9ee (entry point, XOR + keychain, key 0xedcba7230a6debc2)",
+      "description": "DllMain stub. Lifter extracts only `eax ^= eax; return;` — this is the standard `xor eax,eax; ret TRUE` DllMain tail. The 'XOR + keychain' classification reflects a 2-step VIP walk that decrypts the next-VIP pointer to 0x180001000 (another protected stub VMPLift did not follow). It is not the scanner body itself; the scanner initialization must run from a TLS callback, from a C++ static-ctor registered in .CRT, or from a thread spawned by whatever loader manual-mapped this module.",
+      "evidence": "vmplift_bdll/18000a9ee/lifted.c:`eax ^= eax; return;`; devirt.vasm shows `calc_jmp -> 0x180001000` then `xor`; summary.json: handlers_lifted=2, total_insns=2, vip_steps=2.",
+      "confidence": "high",
+      "to_100_percent": "Lift 0x180001000 and any TLS callbacks / .CRT ctors in b.dll to see where the scanner actually starts."
+    },
+    {
+      "item": "0x180004550 (XOR, rolling key 0xfedcba987654321)",
+      "description": "VMProtect-mutated wrapper around Microsoft-CRT memcpy/memmove. Tail-calls 0x180291f30, whose first 8 insns are the classic small-size jump-table dispatch (`cmp r8,0xf; ja big_path; r9d = dword[r10+r8*4-0x303420]; r9 += r10`). The entry prepares `rcx = rdi (dst)`, `r8 = rbx (size)`, with `rdx = [r14]` for src — a 3-arg copy. Fits the scanner needing to stage module-image snapshots / hash input buffers.",
+      "evidence": "vmplift_bdll/180004550/lifted.c (handler_0 ends with `call 0x180291f30`, handler_2 has the memcpy jump-table pattern); report.txt handler [0] -> 0x180291f30 {tail_call}.",
+      "confidence": "medium",
+      "to_100_percent": "Confirm 0x180291f30 matches the MSVC `__memcpy`/`__memmove` signature (FFS pattern match against vcruntime140.dll)."
+    },
+    {
+      "item": "0x1800045a0 (ADD)",
+      "description": "Second VMP-mutated memcpy wrapper, same tail target as 0x180004550 (0x180291f30). Shorter preamble (4 insns before the tail call) with `ecx = edi`, `r8 = rbx` set up. Essentially a sibling of 0x180004550 — the ADD label is just the rolling-key mix op, not a different semantic.",
+      "evidence": "vmplift_bdll/1800045a0/lifted.c:`call 0x180291f30`; report.txt: handler [0] -> 0x180291f30 {tail_call}; same callee body as 0x180004550.",
+      "confidence": "medium",
+      "to_100_percent": "Same as 0x180004550 — FFS-confirm 0x180291f30 is MSVC memcpy."
+    },
+    {
+      "item": "0x180005440 (ret_exit)",
+      "description": "Chain of three decrypted indirect calls. After the entry stub jumps to 0x18000544d (`rax = [rip+K] - [rsp+0x98]; call rax`), control falls through 0x1800046be (`rax = K1 * r12; rax ^= r14; rbx = K2 ^ rax; r8 = [rip+K3] - (r12*r9); call r8`) and then 0x180004738 (`rax = [rip+K4] - (rcx*r12); call rax`). Each step rebuilds a constant-encrypted callee from a different invariant register, then dispatches. Pattern of a scanner-stage orchestrator calling three internal helpers in sequence.",
+      "evidence": "vmplift_bdll/180005440/report.txt: 4 handler blocks, chained jmp_reg edges; lifted.c shows three distinct `call rax/r8/rax` sites with different RIP-relative constants.",
+      "confidence": "medium",
+      "to_100_percent": "Resolve the three constant-encrypted callee addresses with Unicorn at those three VIP steps (vip_steps=4) and map them to EAC export symbols."
+    },
+    {
+      "item": "0x180007e90 (ret_exit)",
+      "description": "Larger VMP-protected memcpy wrapper with full non-volatile-register save/restore. Body calls 0x180291f30 (same memcpy as 0x180004550/0x1800045a0), then handler_180007f3f does `rsp += 0x48; restore rbx/rbp/rdi/rsi/r12..r15 from their own storage slots; ret`. Likely a scanner routine that stages a buffer (bulk copy) and returns.",
+      "evidence": "vmplift_bdll/180007e90/lifted.c: `call 0x180291f30` then epilogue restoring 8 non-volatiles and `return`; report.txt shows exit block 0x180007f3f (ret).",
+      "confidence": "medium",
+      "to_100_percent": "Confirm callers and buffer sizes. If callers pass module-base/section-info structures, it is a module-snapshot capture routine."
+    },
+    {
+      "item": "0x1800180a0 (ret_exit)",
+      "description": "9-instruction stub that lifts to mostly nonsensical operations (`pushfq; al &= 0x88; byte_ptr[rax] += al; fmul dword ptr [rcx+0x31]; ror byte ptr [rax-0x48], 0x3d`) followed by a tail jump to 0x1800180e0 which returns. This looks like VMProtect junk / dead-code mutation or a lifter decode on misaligned bytes — not a real scanner routine.",
+      "evidence": "vmplift_bdll/1800180a0/lifted.c: contains x87 FPU + odd memory-ops that do not form a plausible function; lifter still classifies the exit as `ret_exit`; vip_steps=2.",
+      "confidence": "low",
+      "to_100_percent": "Manual IDA/binja disasm of 0x1800180a0 to confirm this is junk vs. a real (mis-decoded) stub."
+    },
+    {
+      "item": "0x180001420 (SUB)",
+      "description": "Object-method dispatch stub. Loads `rdx = [rdi+0x10]` (reads a field from a `this` pointer in rdi), `rcx = [rsp+0x20]` (stack arg), then `call r13` where r13 has been decrypted via two `[rip+K] - (K2*rax)` computations. Classic protected vtable/interface call-site; shape is consistent with the scanner invoking a method on a context object (e.g., a scan-callback or module-record struct).",
+      "evidence": "vmplift_bdll/180001420/lifted.c: `rdx = [rdi+0x10]; rcx = [rsp+0x20]; call r13`; two constant-encrypted computations against rax using key 0x35e8b24e9dcf65b1.",
+      "confidence": "low",
+      "to_100_percent": "Resolve what points to rdi at the call site (callers), and dump the decrypted r13 address to identify the callee."
+    },
+    {
+      "item": "0x18000df30 (SUB, rolling key 0xc579e5efc4fda3f5)",
+      "description": "Two-argument protected indirect call. Computes `rdx = 0xe9701cd39a59b991 ^ rax` (feeds an obfuscated input), sets `rcx = r12`, saves `r12 = r15`, then `rax = [rip+0x2e81c6] - rsi; call rax`. Shape of a 2-arg helper invocation where one argument is key-mixed — consistent with a small decrypt/hash primitive or a scanner routine that takes a context pointer + a masked input.",
+      "evidence": "vmplift_bdll/18000df30/lifted.c: single-block stub with `rdx = v0xe9701cd39a59b991 ^ rax; rax = [rip+K] - rsi; call rax`; summary.json total_insns=9, vip_steps=1.",
+      "confidence": "low",
+      "to_100_percent": "Run Unicorn on this entry with representative caller state to resolve the decrypted call target, then identify it (match against EAC's known hash/catalog or telemetry helpers)."
+    },
+    {
+      "item": "0x180013840 (ret_exit, highest VMPLift confidence 68)",
+      "description": "Four-argument protected call. Arguments set up: `rcx = 0x800fd509248fafa ^ [rsp+0x48] ^ (rax*r13)` (a context-mixed opaque word), `rdx = &[rip+0x2f0a1d]` (RIP-relative data pointer), `r9 = rsp+0x150` (stack buffer), `r8 = rdi` (passthrough), then `r10 = [rip+0x2e2aa3] - (0x3e441d7ec9725fcc * r13); call r10`. Shape fits a telemetry-dispatch / blob-submit style routine with a context cookie, a static data pointer, a stack output buffer and a caller-supplied handle; this is the least speculative scanner-feature candidate but still inferred from the call shape only.",
+      "evidence": "vmplift_bdll/180013840/lifted.c: builds 4 Win64 args and does `call r10` via `[rip+K] - mixed`; report.txt handler [0] -> 0x180012e99 {tail_jmp} with `call r10`.",
+      "confidence": "low",
+      "to_100_percent": "Resolve the decrypted r10 callee and the data pointed to by `[rip+0x2f0a1d]` (looks like a static descriptor / tag). That would confirm whether it is telemetry / catalog-validate / TPM-receive."
+    }
+  ]
+}

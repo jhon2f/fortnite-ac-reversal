@@ -1,0 +1,69 @@
+{
+  "findings": [
+    {
+      "item": "0x14038d063 — Primary VM context prologue",
+      "description": "A 270-byte context-save stub that pushes 15 general-purpose registers plus 16 XMM registers and RFLAGS onto the stack, then sets r12 = rsp+8 so the handler body can index into the saved frame via a stable base pointer. This is the canonical 'enter VM context' trampoline used to normalize register state before a handler runs and to allow handlers to read/mutate guest registers through [r12+offset] slots. The +8 offset accounts for the return address the caller pushed on CALL.",
+      "evidence": "Caller tally of 9,191 handlers is consistent with a universal prologue — close to the total handler population. Standard x64 VM-protector pattern (VMProtect/Themida-style) where a shared context block is laid out as 15 GPR + XMM + flags. r12 being set to rsp+8 is the usual 'skip saved return address' convention.",
+      "confidence": "high",
+      "to_100_percent": "Disassemble the 270-byte body to confirm exact register push order and verify every [r12+N] reference in a sampled handler lines up with the slot layout."
+    },
+    {
+      "item": "0x14038d2b0 — Alternate context save",
+      "description": "A 267-byte near-duplicate of the primary prologue, invoked by a distinct subset of ~2,865 handlers. Differences from 0x14038d063 are almost certainly a different saved-register ordering, a different r12/rbp base offset, or a different RFLAGS placement — enough to confuse static grouping of handlers but functionally equivalent. Likely corresponds to a second VM 'personality' (different entry point or different handler table).",
+      "evidence": "Nearly identical size (267 vs 270 bytes) and caller count split cleanly between two prologues (9,191 vs 2,865, total 12,056) strongly suggests the handler pool is partitioned between two context ABIs. Matches the split seen in the 11 VM entries (9 use dispatcher A, 3 use dispatcher B).",
+      "confidence": "high",
+      "to_100_percent": "Diff the two prologues byte-by-byte and confirm handlers that call 0x14038d2b0 reach the alt dispatcher 0x14038f00f (and vice versa) — that proves the two prologues pair with the two dispatchers."
+    },
+    {
+      "item": "0x14038d3bb — 29-byte pop-return helper",
+      "description": "A tiny stub that uses the classic 'push imm / call next / pop reg' trick to materialize a value (the return address or an embedded constant) into RAX and return it to the caller. Common VM uses: fetching the next bytecode pointer, loading an obfuscated immediate baked into the call site, or implementing a position-independent constant loader. 29 bytes is only large enough for a short setup + ret.",
+      "evidence": "The 'returns RAX after push/call/pop trick' description is the standard GET_PC / constant-fetch idiom used in protectors. Size is consistent with a few instructions plus ret.",
+      "confidence": "medium",
+      "to_100_percent": "Disassemble all 29 bytes and trace a few call sites to see whether the returned RAX is a PC value, a decoded immediate, or a handler-table pointer."
+    },
+    {
+      "item": "0x14038d18e — Saved-RAX accessor",
+      "description": "A 230-byte helper that returns the value stored at [rsp+0xf8], which within the primary prologue's frame layout is the saved RAX slot (0xf8 = 248 bytes = after 15 GPR pushes + 16 XMM saves area). Effectively a 'get guest RAX' accessor used by handlers that need the pre-entry value of RAX rather than whatever the current prologue path left in the physical register. The 230-byte size suggests it is not just a mov/ret — likely does additional work such as fixing up the slot, deobfuscating it, or branching on which prologue was used.",
+      "evidence": "Offset 0xf8 matches the expected RAX slot in a 15-GPR + 16-XMM + RFLAGS save area built by 0x14038d063. 230 bytes is too large for a trivial getter, implying wrapping logic (likely deobfuscation/XOR with a key, or conditional selection between the two prologue layouts).",
+      "confidence": "medium",
+      "to_100_percent": "Disassemble the body to confirm whether it only reads [rsp+0xf8] or additionally decrypts/validates; identify callers to confirm it's used specifically after entry to recover guest RAX."
+    },
+    {
+      "item": "0x14038d576 — Primary dispatcher (jmp rbx)",
+      "description": "The main VM dispatcher: handlers prepare the next handler address in RBX and tail-call here, which does a jmp rbx (plus likely a small amount of indirection/decoding). This is the central hub of the interpreter loop — every handler transition under the main VM goes through it. Used by 9 of the 11 VM entries, meaning these 9 entries share a common handler table / decode pipeline.",
+      "evidence": "Direct statement that it ends in jmp rbx, and the 9/11 entry usage proves it is the shared threaded-dispatch point. The pairing with 9,191 handlers using the primary prologue is consistent.",
+      "confidence": "high",
+      "to_100_percent": "Disassemble the dispatcher to see whether there's pre-jump decoding (rolling XOR of rbx, table lookup) and confirm the handler-fetch pipeline."
+    },
+    {
+      "item": "0x14038f00f — Alternate dispatcher (jmp rbx)",
+      "description": "Second dispatcher, structurally the same shape (also ends in jmp rbx) but services the 3 VM entries not covered by 0x14038d576. Almost certainly paired with 0x14038d2b0 as the 'B' personality of the VM — different handler table, different key, or different bytecode encoding. Having two parallel dispatchers is a common anti-analysis measure to double the reverser's workload and to let the protector mix two encodings in the same binary.",
+      "evidence": "Explicit split: 3 of 11 entries use this dispatcher, aligning with the 2,865 handlers that use the alternate prologue. Classic dual-VM architecture.",
+      "confidence": "high",
+      "to_100_percent": "Confirm each of the 3 entries indeed reaches 0x14038f00f, and that handlers reachable from it all use the 0x14038d2b0 prologue — that cements the A/B partition."
+    },
+    {
+      "item": "0x14038d559 — XMM memcpy loop",
+      "description": "A shared utility that copies memory in 16-byte chunks using XMM loads/stores (movdqu/movaps). Used by handlers that need to move context blocks, large VM operand buffers, or save/restore regions. Not VM-specific logic — it's a performance helper reused across the driver, probably also pulled in by compiler as an intrinsic replacement for memcpy on 16-byte-aligned data.",
+      "evidence": "Description explicitly calls it a memcpy-style XMM loop. XMM-based memcpy is a universally recognizable pattern (16-byte stride, cmp/jne back-edge).",
+      "confidence": "high",
+      "to_100_percent": "Disassemble to verify loop body (movdqu + sub + jnz) and confirm callers pass (dst, src, len) in rcx/rdx/r8."
+    },
+    {
+      "item": "0x14027c375 — rep stosb memset",
+      "description": "A small out-of-line memset implemented with rep stosb (fill RCX bytes at RDI with AL). The 99,611 call count from VM entry 10 alone is extreme and tells us entry 10 is zeroing either a very large buffer or a smaller buffer in a tight loop — plausibly clearing per-instruction scratch state or wiping a decoded-bytecode cache after each step as an anti-dump measure.",
+      "evidence": "99,611 calls from a single entry is far above normal memset use and points at per-instruction scrubbing. Address is in a different code region (0x14027xxxx) than the VM core (0x14038xxxx), suggesting it's a general compiler/runtime helper, not VM-specific — the VM just leans on it heavily.",
+      "confidence": "high",
+      "to_100_percent": "Confirm the body is literally `mov r*,rcx; xor eax,eax; rep stosb; ret` (or the standard CRT variant) and sample entry 10 to see what size/buffer it is wiping each call."
+    },
+    {
+      "item": "Cross-reference — hashed-API 'encoded-pointer primitive' (BishopTopG RVA 0x16a9a0)",
+      "description": "Not a helper in the current sample's list, but the user is signaling that the equivalent helper in this build should exist and be locatable by the same behavioral signature: ~10 call sites from native .text, 8 of which resolve to IoGetCurrentProcess, PsGetCurrentProcess, ExGetPreviousMode, __C_specific_handler, _vsnwprintf, _vsnprintf. Finding it here would give us the kernel surface area the VM uses and the hash/encryption scheme for API resolution.",
+      "evidence": "BishopTopG cross-ref is explicit about call count and resolved exports. Those specific five NT exports are canonical for EAC-style kernel drivers (process context, SEH unwinding, wide/ansi formatted logging), so the signature is highly diagnostic.",
+      "confidence": "medium",
+      "to_100_percent": "Scan this build for a function with ~10 .text xrefs whose resolved targets include those five exports; byte-pattern diff against BishopTopG's 0x16a9a0 to anchor it. Not required to document the listed helpers, but gives the full helper inventory."
+    }
+  ],
+  "title": "EAC VM Helper Function Inventory",
+  "summary": "Nine helper routines underpin the driver's dual-personality VM. Two near-identical context prologues (0x14038d063 and 0x14038d2b0) partition the ~12k handlers into an 'A' set (9,191 handlers, 9 of 11 VM entries, dispatched through 0x14038d576) and a 'B' set (2,865 handlers, 3 entries, dispatched through 0x14038f00f) — a deliberate dual-VM design that doubles reversing cost. Supporting these are small utilities: 0x14038d3bb is a 29-byte push/call/pop constant/PC loader, 0x14038d18e returns the guest RAX saved at [rsp+0xf8] in the primary frame (its 230-byte size hints at decoding, not a trivial mov), 0x14038d559 is an XMM-stride memcpy, and 0x14027c375 is a rep-stosb memset that entry 10 hammers 99,611 times (likely per-step scratch scrubbing). The BishopTopG cross-reference points to an API-resolution primitive equivalent to their RVA 0x16a9a0 that should be locatable in this build by its call-signature to IoGetCurrentProcess, PsGetCurrentProcess, ExGetPreviousMode, __C_specific_handler, _vsnwprintf, _vsnprintf — worth finding to complete the helper inventory."
+}

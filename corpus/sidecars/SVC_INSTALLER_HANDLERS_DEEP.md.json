@@ -1,0 +1,77 @@
+{
+  "handlers": [
+    {
+      "verb": "install",
+      "setup_action": 1,
+      "va": "0x41ab80",
+      "size": 12818,
+      "insn_count": 3635,
+      "iat_calls": 36,
+      "direct_calls": 202,
+      "strings": 27
+    },
+    {
+      "verb": "uninstall",
+      "setup_action": 2,
+      "va": "0x41acef",
+      "size": 12451,
+      "insn_count": 3531,
+      "iat_calls": 35,
+      "direct_calls": 194,
+      "strings": 27
+    },
+    {
+      "verb": "repair",
+      "setup_action": 4,
+      "va": "0x41ab8f",
+      "size": 12803,
+      "insn_count": 3630,
+      "iat_calls": 36,
+      "direct_calls": 201,
+      "strings": 27
+    },
+    {
+      "verb": "verify-installation",
+      "setup_action": 5,
+      "va": "0x41acff",
+      "size": 12435,
+      "insn_count": 3524,
+      "iat_calls": 35,
+      "direct_calls": 193,
+      "strings": 27
+    },
+    {
+      "verb": "verify-and-install",
+      "setup_action": 6,
+      "va": "0x41c3b0",
+      "size": 12805,
+      "insn_count": 3669,
+      "iat_calls": 27,
+      "direct_calls": 168,
+      "strings": 42
+    },
+    {
+      "verb": "qa-factory-reset",
+      "setup_action": 3,
+      "va": "0x41bb70",
+      "size": 12695,
+      "insn_count": 3617,
+      "iat_calls": 27,
+      "direct_calls": 173,
+      "strings": 39
+    }
+  ],
+  "counts": {
+    "handlers_carved": 6,
+    "install_file_drops": 2,
+    "uninstall_file_deletes": 3,
+    "registry_writes_total": 0,
+    "registry_deletes_total": 1,
+    "qafactoryreset_file_deletes": 3
+  },
+  "largest_handler": {
+    "verb": "install",
+    "va": "0x41ab80",
+    "size": 12818
+  }
+}

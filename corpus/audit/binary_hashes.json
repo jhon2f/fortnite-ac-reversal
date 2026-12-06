@@ -1,0 +1,18 @@
+{
+ "EasyAntiCheat_EOS.sys": {
+  "size": 46171808,
+  "sha256": "3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b"
+ },
+ "EasyAntiCheat_EOS.dll": {
+  "size": 24245760,
+  "sha256": "c4d06ee450c2770588416228a5692265c68e9ae7cb199b19c19c8af8784b5dc0"
+ },
+ "EasyAntiCheat.packed (1).dll": {
+  "size": 36403128,
+  "sha256": "28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7"
+ },
+ "EasyAntiCheat_EOS.exe": {
+  "size": 1041336,
+  "sha256": "0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9"
+ }
+}

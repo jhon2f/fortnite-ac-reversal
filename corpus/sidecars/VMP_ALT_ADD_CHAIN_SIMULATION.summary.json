@@ -1,0 +1,15 @@
+{
+  "k_triples": 9566,
+  "bases_tried": 5,
+  "vip_modes_tried": 3,
+  "combos_tried": 15,
+  "ctx_c0_write_sites": 0,
+  "ctx_c0_distinct_leas": 0,
+  "best_base": "NO_TERM_base=0",
+  "best_base_val": "0x0",
+  "best_vip_mode": "vip=0",
+  "best_chains_reaching_long": 0,
+  "best_chains_reaching_long_shallow": 0,
+  "best_max_chain_length": 1,
+  "best_chain_avg_length": 1.0
+}

@@ -1,0 +1,667 @@
+[
+  {
+    "slice": "driver-top-uncovered",
+    "findings": [
+      {
+        "representative_va": "0x140385000",
+        "size_bytes": 31744,
+        "member_count": 1,
+        "semantic_name": "eac_obf_indirect_call_trampoline_block",
+        "what_it_does": "Highly-obfuscated 31 KB block of call-site trampolines used by EAC's control-flow-flattening obfuscator. Each node (1) loads a 64-bit constant with movabs into a scratch register (r9/r14/r12/rbx) that is actually a sign-extended 32-bit RVA delta (e.g. 0xfffffffff4f2db72, 0xfffffffff4c59b87 - 'negative' RVAs pointing back into .text), (2) pushes that value and uses 'xchg qword ptr [rsp+N], reg' to swap it into a stack slot, then (3) executes 'call qword ptr [rsp+N]' or 'jmp [rsp+N]' so the target never appears as a static call-target. Hand-crafted junk bytes (xlatb, in al 3, fistp, lock or dword ptr [rsp],0) desynchronize the disassembler between gadgets; cmov-pair selection ('cmove r9,r14') picks between two encrypted targets based on an opaque predicate. Reached only by rel32 jmp from inside other flattened routines - zero direct callers and zero absolute cross-references.",
+        "evidence": "disasm shows the pattern 'mov ecx,[rip-0x5093b]; lea rcx,[rip-0x2350b9]; xchg [rsp+0x18],rcx; call [rsp+0x18]' at +0x21-0x30, then 'movabs r9,0xfffffffff4f2db72 / movabs r14,0xfffffffff4f32df3 / cmove r9,r14 / jmp 0x140386b21' at +0x53-0x6d; 24 encrypted 64-bit constants (16 sign-extended RVA deltas 0xffffffffXXXXXXXX); top mnemonics {movabs:24, push:20, jmp:11, pop:9, xchg:4}; 4 indirect calls all via 'qword ptr [rsp+N]'; terminal=jmp; 0 direct callers; 0 absolute references to 0x140385000 anywhere in the image.",
+        "failure_scenario": "An analyst who treats this VA as a semantic function and tries to recover its signature or arguments will read tens of thousands of bytes of obfuscator glue. Any auto-renamer/decompiler that follows 'call [rsp+N]' statically will mis-resolve targets, because the stack-slot value is a sign-extended RVA-delta only materialised a few instructions earlier through xchg - so Hex-Rays/IDA will show the slot as uninitialised and the handler graph will collapse to garbage.",
+        "confidence": "high"
+      },
+      {
+        "representative_va": "0x1402058f2",
+        "size_bytes": 19905,
+        "member_count": 1,
+        "semantic_name": "eac_virt_command_dispatcher_large",
+        "what_it_does": "Top-tier virtualized command/RPC handler. Receives a parameter blob on the stack (reads up to [rsp+0x5d8], an 8-arg window) and runs a bespoke fmix64 variant on the first qword (imul by 0xff51afd7ed558ccd, shr by top-4-bits-derived count, xor-fold, re-imul, xor with input) to derive a routing key into rbx. Then 'imul r13d, ebx, 0xcaeb2fc1; xor eax, 0xf3dfe0e4; cmp r14d, eax; ja ...' is a 32-bit selector bound-check against a decrypted ceiling, selecting one of ~121 sub-handlers invoked via 'call qword ptr [rsp+off]' where off indexes an on-stack jump-table materialised earlier. Direct-calls out are dominated by the memset/memcpy/memcmp triad (0x14027c200 / 0x14027bf40 / 0x14027be40 - 49 direct calls total) marshalling input and scratch buffers for each case arm. Terminal=call (tail-call into the chosen sub-handler). Zero direct callers: entered only through an encrypted function pointer at a higher level.",
+        "evidence": "size 19905 B, 3079 insns, 121 indirect calls (all 'qword ptr [rsp+...]'), 49 direct calls to 0x14027c200/0x14027bf40/0x14027be40 (memset/memcpy/memcmp), 336 jmps (flattened CFG), 68 movabs constants starting with 0xff51afd7ed558ccd (MurmurHash3 fmix64 constant) at +0x026, then imul/shr-cl/xor fmix body at +0x030-0x04a, selector check 'imul r13d,ebx,0xcaeb2fc1; xor eax,0xf3dfe0e4; cmp r14d,eax; ja 0x140205986' at +0x05a-0x06c; terminal mnemonic 'call'; top_mnemonics mov:1439 / cmp:168 / je:157 (giant switch-like body); callers_count=0.",
+        "failure_scenario": "Analyst labelling this as a leaf 'scan' routine will miss that it is a demultiplexer: all 121 of its indirect call targets will be mis-attributed to this function's own behaviour. Instrumenting it (hook + log args) would leak dozens of unrelated sub-protocols through a single probe, producing noise-dominated telemetry.",
+        "confidence": "high"
+      },
+      {
+        "representative_va": "0x1401ef684",
+        "size_bytes": 21002,
+        "member_count": 1,
+        "semantic_name": "eac_virt_dispatcher_with_keyed_handlers",
+        "what_it_does": "Second top-tier dispatcher, structurally the sibling of 0x1402058f2 but keyed differently. Prologue stashes three 64-bit decryption keys (0x682382c05e2522c4, 0x147baaf09b4557b9, 0x833701a8477d056) into r14/rdi/r15 and a 48-bit mask 0xffffffffffff into r8 before running the same fmix64-variant hash (imul 0xff51afd7ed558ccd, variable-shift-by-top-nibble, xor-fold, xor with original) on rcx to produce an indexing hash in rbp. The 310 movabs constants are per-case decryption/compare keys applied after the hash; 142 calls split between the memset/memcpy/memcmp triad and 108 indirect '[rsp+N]/r10/rax' jump-table dispatches. Terminal 'mov' (tail into a successor via a materialised target) and 196 jmps implement CFG flattening across the handler body.",
+        "evidence": "size 21002 B, 3015 insns; prologue at +0x00 pushes 8 regs then 'sub rsp,0x858' and immediately loads 4 keys ('movabs r14,0x682382c05e2522c4', 'movabs rdi,0x147baaf09b4557b9', 'movabs r15,0x833701a8477d056', 'movabs r8,0xffffffffffff'); fmix64 constant 0xff51afd7ed558ccd at +0x3e with imul/shr/shr-cl/xor/imul/xor body at +0x48-0x6b; 310 movabs constants, 108 indirect calls, 34 direct calls all into the same 3 helpers (0x14027be40, 0x14027bf40, 0x14027c200); 196 jmps; callers_count=0.",
+        "failure_scenario": "Treating the 108 indirect call sites as 'callbacks owned by this function' will miscount EAC's handler surface by an order of magnitude; building the call-graph without recognising this as a demultiplexer will collapse dozens of distinct scan procedures into a single super-node, breaking cluster coverage attribution for downstream tooling.",
+        "confidence": "high"
+      },
+      {
+        "representative_va": "0x14011d6a8",
+        "size_bytes": 10632,
+        "member_count": 1,
+        "semantic_name": "eac_scan_handler_structured_writeback",
+        "what_it_does": "Mid-tier handler reached through a dispatcher. Four register args (rcx=context, rdx=output-record pointer, r8=input, r9=sub-arg); it runs the fmix64 variant on r8 into rbp, immediately copies a status byte from [rcx+0x190] into [rdx+0xb8] (classic context->result-record field copy), then uses 'imul r9d,ebp,-0x2f' and 'xor r9b,0x63' to turn the hash into two small selector bytes stored at [rsp+0x5c] and [rsp+0x34]. The handler body (830 movs, 79 calls, 38 indirect) marshals a 0x5b8-byte local scratch buffer through 41 memset/memcpy/memcmp helper calls and 38 indirect sub-calls. Terminal=ret, i.e. it returns a structured result to its dispatcher.",
+        "evidence": "size 10632 B, 1934 insns; disasm shows push x8/sub rsp,0x5b8/'movabs r9,0xff51afd7ed558ccd' at +0x16; then 'imul r10,r9/shr r10,0x20/shr rcx,0x3c/shr r10,cl/xor rbp,r10/imul rbp,r9/xor rbp,r8' at +0x1b-0x3f (fmix variant); 'mov cl,[rax+0x190] / mov [rdx+0xb8],cl' at +0x42-0x4b shows byte-field copy from context to output record; 'imul r9d,ebp,-0x2f' and 'xor r9b,0x63' store two derived selector bytes at [rsp+0x5c]/[rsp+0x34]; 41 direct calls into memset/memcpy/memcmp helpers; 38 indirect '[rsp+...]' calls; terminal=ret; callers_count=0 (dispatcher-entered).",
+        "failure_scenario": "Ignoring the fixed field offsets 0x190 (context status) and 0xb8 (output record status) will hide the shape of the context/result structs; an analyst renaming it as a generic 'crypto helper' will be unable to reconstruct the EAC telemetry record layout, blocking further handler clustering.",
+        "confidence": "medium"
+      },
+      {
+        "representative_va": "0x140140bf5",
+        "size_bytes": 5342,
+        "member_count": 1,
+        "semantic_name": "eac_scan_handler_global_state_offset",
+        "what_it_does": "Mid-size scan handler. After the standard fmix64 variant on rcx into rax, it multiplies by a per-handler key (movabs rcx,0xebcab2f421780696; imul rcx,rax) and subtracts the result from a global pointer at 'rip+0x1d9e93' (an address inside the driver's .data/.rdata), producing a decrypted global-state pointer in rdx that is used throughout the body. 82 movabs constants + 59 imul + 49 call pattern matches the obfuscated-scan family. The 120 nops are compiler/obfuscator alignment fills - evidence this is a flattened branch of a larger scan graph. Terminal=ret; 42 indirect calls dispatch stepwise through local handler tables.",
+        "evidence": "disasm at +0x5e 'mov rdx,[rip+0x1d9e93] / sub rdx,rcx' - decrypted global pointer; movabs per-handler key 0xebcab2f421780696 at +0x50; fmix constant at +0x24; top_mnemonics {mov:438, nop:120, xor:85, movabs:82, imul:59, call:49}; 7 direct helper calls + 42 indirect; terminal=ret.",
+        "failure_scenario": "Renaming it without decoding the 'global - keyed-hash' pattern leaves the referenced global at rip+0x1d9e93 unlabelled; that global is almost certainly a shared EAC state table used by the sibling handlers, so missing it breaks cross-handler data-flow analysis.",
+        "confidence": "medium"
+      },
+      {
+        "representative_va": "0x1400f6ebe",
+        "size_bytes": 4387,
+        "member_count": 1,
+        "semantic_name": "eac_scan_handler_table_walker",
+        "what_it_does": "Scan handler that iterates an in-memory descriptor table. After the fmix64 variant on rcx into rbp, it builds a table base rbx = ([rsp+0x280] | (([rsp+0x290]) << 0x1b)) - this is a split 64-bit pointer reassembled from two 32-bit halves passed on the stack, a classic pointer-splitting obfuscation. It then loads rax=[rbx], ecx=[rbx+8] and null-checks both, confirming an entry/count table layout (pointer + length) before entering the iteration body (297 movs, 86 cmps, 49 imul, 25 jne branches). 18 indirect '[rsp+...]' and r10 dispatch calls; terminal=ret.",
+        "evidence": "disasm at +0x46 'shl rbx,0x1b; or rbx,[rsp+0x280]' reassembles split pointer; '[rbx]/[rbx+8]' at +0x52-0x59 then 'test rax,rax; je ...; test ecx,ecx; je ...' confirms (pointer,length) struct walk; fmix constant at +0x24; 60 movabs, 49 imul, 38 je, 25 jne; 18 indirect calls, 6 direct calls to memset/memcpy helpers; callers_count=0.",
+        "failure_scenario": "Missing the 'shl 0x1b | low' pointer-split means the resulting pseudocode shows a garbage address and the decompiler marks the table as inaccessible, hiding what entity (loaded modules, drivers, threads, ...) this handler is enumerating.",
+        "confidence": "medium"
+      },
+      {
+        "representative_va": "0x1401f650c",
+        "size_bytes": 4356,
+        "member_count": 1,
+        "semantic_name": "eac_scan_handler_sse_scratch",
+        "what_it_does": "Scan handler that saves 6 non-volatile XMM registers (xmm6-xmm11) in its 0x1a8 B frame before running the fmix64 variant - a signal the handler uses SIMD comparisons/hashes in its body (probably a memory-region scan or SSE memcmp-equivalent). All 5 non-helper indirect calls go through the same stack slot [rsp+0xc0], meaning a single resolved callback is re-invoked repeatedly (a scan-callback pattern: 'for each region do cb(region)'). 31 movabs per-step keys, 100 jmps (flattened CFG), terminal=ret.",
+        "evidence": "disasm shows 'movdqa [rsp+0x190],xmm11 ... [rsp+0x140],xmm6' at +0x13-0x44 preserving xmm6-xmm11; stash of r8,rcx at [rsp+0xc8],[rsp+0xc0]; fmix constant at +0x65; indirect_calls_out all share operand 'qword ptr [rsp+0xc0]' (5 of the 6 shown); 1 direct call to 0x14027bf40 (memcpy); top_mnemonics {mov:326, xor:87, and:60, imul:51, shr:40}; terminal=ret.",
+        "failure_scenario": "An analyst who does not notice all 5 indirect calls target the same stack slot will reconstruct a fan-out of 5 distinct callbacks and over-count the handler's API surface; missing the xmm6-xmm11 save makes the handler look like a leaf when it actually hosts a loop body with SSE-aware callees.",
+        "confidence": "medium"
+      },
+      {
+        "representative_va": "0x1401f820e",
+        "size_bytes": 3982,
+        "member_count": 1,
+        "semantic_name": "eac_scan_handler_marshal_heavy",
+        "what_it_does": "Scan handler dominated by marshalling: 10 direct calls all to 0x14027bf40 (memcpy) - no calls to memset or memcmp - meaning the handler's job is to assemble a result payload out of multiple input slices. 70 leas (pointer-arithmetic to field offsets in the output buffer), 41 further calls, 31 indirect dispatches through various registers (r10, rax, r8, rbx, rsi). fmix64 variant on rcx into r12 at entry. Terminal=ret. Likely an 'encode/serialize EAC report record' handler.",
+        "evidence": "direct_calls_out list is 10 unique call-sites all targeting 0x14027bf40 (the memcpy helper - size 682B, 1300 callers, movups/movaps body); top_mnemonics {mov:313, xor:71, lea:70, call:41, imul:39, movabs:35, test:34, sub:32}; fmix constant at +0x19; 31 indirect calls to varied registers (not stack slots) indicating non-tabular callees; constants list shows repeated pairs (0xdb61fc12215a47a4,0x982c152972d01458,0x3d8a82fd070f1ab4 appear at +0x3ba and again at +0x546) - two structurally identical sub-steps, i.e. unrolled serialization of two fields; terminal=ret.",
+        "failure_scenario": "A reviewer who stops at 'uses memcpy' misses that the ten memcpy sites together draft a full EAC telemetry packet; without naming it as a serializer, downstream work on the EAC report-format (needed by network-layer reverse engineering) has to re-derive it from scratch.",
+        "confidence": "medium"
+      },
+      {
+        "representative_va": "0x14012d294",
+        "size_bytes": 3916,
+        "member_count": 1,
+        "semantic_name": "eac_scan_handler_memcpy_fanout",
+        "what_it_does": "Scan handler whose 10 direct call-sites all target 0x14027bf40 (memcpy) - the same shape as 0x1401f820e but smaller and with a tail-call ('jmp') terminal, suggesting it is itself a sub-step invoked by one of the top-tier dispatchers: it hashes rcx with the fmix64 variant into r13, stages several scratch buffers via memcpy, dispatches 24 indirect '[rsp+N]' sub-handlers, and tail-calls into a successor. Structural-constant repetition (0x465473061533c249 appears at +0x190 and +0x205) again indicates two unrolled identical sub-steps.",
+        "evidence": "size 3916 B, 772 insns; all 10 direct_calls_out resolve to 0x14027bf40 (memcpy helper); fmix constant at +0x1c; prologue pushes 8 regs and 'sub rsp,0x298'; constants show 0x465473061533c249 duplicated at +0x190/+0x205; top_mnemonics {mov:343, xor:63, lea:63, call:34, test:32, je:32, movabs:30}; terminal=jmp (tail-call).",
+        "failure_scenario": "The jmp terminal means IDA/Ghidra may inline this function's successor into its decompilation, blending two logically separate handlers into one; renaming without recording the tail-call target obscures the real end of the handler.",
+        "confidence": "medium"
+      },
+      {
+        "representative_va": "0x1400f59a7",
+        "size_bytes": 3890,
+        "member_count": 1,
+        "semantic_name": "eac_scan_handler_imul_mba_tail",
+        "what_it_does": "Scan handler using mixed-boolean-arithmetic (MBA) obfuscation more aggressively than its siblings: 55 imul + 25 movzx + 22 call dominate the body (vs. the family's typical 30-40 imul). After the fmix64 variant on an 8-byte stack-arg into rax, every derived value is passed through a chain of imul-by-key / xor-by-key / add-by-const steps - the hallmark of EAC's opaque-predicate MBA. 68 movabs constants is high for its size (= ~1 constant per 11 instructions). Terminal=jmp (tail-call) with 4 direct helper calls (memset+memcpy) and 18 indirect '[rax]'/r10 dispatches.",
+        "evidence": "size 3890 B, 746 insns, 68 movabs (vs ~30 typical in siblings of same size), top_mnemonics {mov:272, xor:72, movabs:68, imul:55, nop:37, movzx:25, call:22}; disasm shows canonical fmix64 at +0x3a-0x5f ('movabs rdx,0xff51afd7ed558ccd / mov r8,r9 / imul r8,rdx / shr rax,0x20 / shr rcx,0x3c / shr rax,cl / xor rax,r8 / imul rax,rdx / xor rax,r9') then immediate secondary imul with per-handler key 0xafb9a501dd8da3db; terminal=jmp; callers_count=0.",
+        "failure_scenario": "Running a symbolic executor without MBA-simplification will blow up on this function's constant chains; marking it as 'crypto' and skipping instead of applying MBA deobfuscation hides the fact that the heavy arithmetic is only opaque-predicate dressing over a small set of real branches.",
+        "confidence": "medium"
+      }
+    ],
+    "verify": [
+      {
+        "representative_va": "0x140385000",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "eac_obf_indirect_call_trampoline_block",
+        "reasoning": "Byte-level disasm matches exactly: xchg [rsp+N]/call [rsp+N] pattern at +0x1c-0x30, movabs r9/r14 with sign-extended negative RVA deltas (0xfffffffff4f2db72, 0xfffffffff4f32df3), cmove r9,r14; jmp 0x140386b21 at +0x69-0x6d, xlatb/push-pop junk desync bytes, 0 direct callers, terminal=jmp. All claimed structure present."
+      },
+      {
+        "representative_va": "0x1402058f2",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "eac_virt_command_dispatcher_fmix_demux",
+        "reasoning": "Prologue (8 pushes + sub rsp,0x568) confirmed; fmix64 const 0xff51afd7ed558ccd at +0x26 with full variable-shift body; selector bound-check `imul r13d,ebx,0xcaeb2fc1; xor eax,0xf3dfe0e4; cmp r14d,eax; ja` at +0x5a-0x6c; 121 indirect calls via qword ptr [rsp+off] (jump-table slots materialized earlier). Verified 0x14027be40=memcmp, 0x14027bf40=memcpy, 0x14027c200=memset by independent disasm. Minor nit: terminal=call in JSON reflects truncated analysis boundary, not a confirmed tail-call."
+      },
+      {
+        "representative_va": "0x1401ef684",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "eac_virt_dispatcher_with_keyed_handlers",
+        "reasoning": "Prologue + 4 movabs (0x682382c05e2522c4, 0x147baaf09b4557b9, 0x833701a8477d056, 0xffffffffffff mask) + fmix64 on rcx into rbp all present at +0xa-0x6b. Subsequent `imul rcx,rbp; neg rcx; mov [rdx+rcx], ...` pattern (indexed decrypt against rip-relative globals at [rip+0x12c55b], [rip+0x12c548]) confirms per-case keyed decryption. 108 indirect calls + 310 movabs consistent with sibling-of-F2 demultiplexer role."
+      },
+      {
+        "representative_va": "0x14011d6a8",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "eac_scan_handler_structured_writeback",
+        "reasoning": "fmix64 on r8 into rbp confirmed at +0x16-0x3f. Field copy `mov cl,[rax+0x190]; mov [rdx+0xb8],cl` present at +0x42-0x4b, confirming context->result-record byte copy. `imul r9d,ebp,-0x2f; xor r9b,0x63` with stores at [rsp+0x5c]/[rsp+0x34] confirmed (stores are 32-bit dword, not byte \u2014 minor description inaccuracy). Terminal=ret, 41/38 helper/indirect split confirmed."
+      },
+      {
+        "representative_va": "0x140140bf5",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "eac_scan_handler_decrypted_pointer_table_materialization",
+        "reasoning": "fmix64 on rcx into rax, per-handler key 0xebcab2f421780696 multiplied with hash, `mov rdx,[rip+0x1d9e93]; sub rdx,rcx` confirmed \u2014 BUT the pattern repeats many times in sequence (0xbbdc2b77f11252a0 at +0x7a, 0x64fb0ec8e9eb30d0 at +0x99, 0x37277323ef1ebd27 at +0xb8\u2026), each writing into successive slots [rbp+0x260], [rbp+0x268], [rbp+0x270]. Correct interpretation: it materializes a *local decrypted pointer table* on the stack (not a single global-state pointer), then the 42 indirect `call rax` sites load from that table. Core 'global - keyed_hash' pattern and terminal=ret confirmed; semantic name should emphasize table construction. Byte offsets in finding (+0x5e, +0x50, +0x24) are off by a few bytes but patterns match."
+      }
+    ]
+  },
+  {
+    "slice": "bdll-top-uncovered",
+    "findings": [
+      {
+        "representative_va": "0x18017cb02",
+        "semantic_name": "bdll_obf_toplevel_request_orchestrator_large",
+        "what_it_does": "Largest obfuscated top-level request/pipeline handler in bdll (16.8 KB, 3307 insns). Prologue derives a per-call seed from rcx via the canonical EAC mixer (imul rcx, 0x94d049bb133111eb; shr/rot; xor rcx; imul; xor rdi), then runs a very long linear-with-forward-jumps body (298 jmps, 44 indirect calls through RIP-relative function-pointer slots descrambled with `sub <ptr>, imul(seed, const)`) interleaved with 10 memcpy calls to 0x180291f30 and 7 memset calls to 0x1802925d0. Builds/initialises multiple on-stack structures in a 0x538-byte frame (saves xmm6..xmm12), copies caller params into locals at [rsp+0x238]/[rsp+0xa8]/[rsp+0x70], and then dispatches through the scrambled call table while mutating result buffers. Shape matches a request/pipeline orchestrator that fans out to many sub-stages.",
+        "confidence": "medium",
+        "size_bytes": 16819,
+        "member_count": 1,
+        "evidence": "size=16819, insn_count=3307, jmp_count=298, indirect_calls=44 (all through descrambled RIP slots), direct_calls=17 split between memcpy 0x180291f30 (10x) and memset 0x1802925d0 (7x), 138 obfuscation movabs constants, 0 strings, 0 IAT refs. Classic mixer at 0x18017cb67: `movabs rax, 0x94d049bb133111eb; imul rdx,rax; shr rdi,0x20; mov cl,...; shr rdi,cl; xor rdi,rdx; imul rdi,rax; xor rdi,r8`. Stack frame 0x538 and xmm6..xmm12 preservation confirms a large multi-stage pipeline body.",
+        "failure_scenario": "Mislabeling this as a leaf utility: if a caller tried to inline/inline-replace it as a small helper based on cluster bucketing, it would silently miss ~44 scrambled dispatch sites and 17 mem helper calls, breaking any cross-ref graph that expects an orchestrator-shaped node here."
+      },
+      {
+        "representative_va": "0x18013206c",
+        "semantic_name": "bdll_obf_validated_indirect_dispatch_runner",
+        "what_it_does": "9.6 KB obfuscated runner that first performs an indirect-dispatch validation call then branches to one of many descrambled handlers. After the canonical mixer (seed in r13), it computes a destination with `imul r15,r13; mov rax,[rip+0x1c8991]; sub rax,r15; call rax`, stores a scrambled magic (`imul ecx,r13d,0xf6cf5599; xor ecx,0x7115ff24`) as a status/correlation id, and if eax==0 falls through the main body (140 jmps, 100 indirect calls, terminal jmp). Only one direct callee: memset 0x1802925d0 (17x). Pattern (one up-front descrambled call that gates a dense indirect-call cloud) matches a validated/authenticated dispatch runner.",
+        "confidence": "medium",
+        "size_bytes": 9645,
+        "member_count": 1,
+        "evidence": "size=9645, insn_count=1811, jmp_count=140, indirect_calls=100 (highest in this batch), direct_calls=17 all to memset 0x1802925d0, 149 movabs constants, terminal=jmp. Prologue mixer at 0x18013209f; validator pattern at 0x180132134: `imul r15,r13; mov rax,qword ptr [rip+0x1c8991]; sub rax,r15; mov rdx,rbp; call rax; ...; test eax,eax; je success; mov edi,ecx; jmp fail`. Status constant from scrambled 32-bit imul/xor pair.",
+        "failure_scenario": "A static call-graph that resolves only direct edges would see only 17 memset edges here and miss all 100 indirect dispatches, making this function look like a thin wrapper when it is actually the entry point to a large virtualized switch."
+      },
+      {
+        "representative_va": "0x180126f55",
+        "semantic_name": "bdll_obf_vtable_or_service_struct_builder",
+        "what_it_does": "8 KB obfuscated interface/vtable constructor. After the canonical mixer (seed in rax), the prologue stores a dense stream of descrambled function pointers at consecutive stack-struct fields (e.g. [rbp+0x1e0], [rbp+0x1e8], [rbp+0x330], [rbp+0x1f0], [rbp+0x1f8], ...) using the `imul rcx,seed,<const>; mov rdx,[rip+<global>]; sub rdx,rcx; mov [rbp+field],rdx` idiom. Each slot pulls from a different global pointer (an encrypted function-pointer table living in .rdata/.data) and installs a descrambled callable into the struct. 61 indirect calls, only 8 direct (memcpy/memset). Pattern matches building a vtable / service-interface struct that the rest of the function then consumes.",
+        "confidence": "medium",
+        "size_bytes": 8008,
+        "member_count": 1,
+        "evidence": "size=8008, insns=1554, indirect_calls=61, direct_calls=8 (5 memcpy, 2 memset, 1 strlen 0x180292970), 120 movabs constants, terminal=jmp. Prologue at 0x180126fa8-0x180127043 shows at least 6 consecutive descrambled pointers written into [rbp+0x1e0..0x1f8] and [rbp+0x330]; each uses a different mix constant and loads from a different `[rip+X]` encrypted table slot. 0x578-byte stack frame holds the interface struct.",
+        "failure_scenario": "Treating the function as its own leaf behavior rather than an interface builder would hide the fact that the ~10+ pointers it writes into the local struct are the real callees - downstream analysis would miss edges from this function to the encrypted-pointer-table targets in .rdata."
+      },
+      {
+        "representative_va": "0x180135891",
+        "semantic_name": "bdll_obf_multi_buffer_zero_and_fill_pipeline",
+        "what_it_does": "6 KB obfuscated pipeline that zero-initialises several parallel output buffers with the same size (rbx), tags each with the same 32-bit scrambled correlation id (r12d = `imul ebp,0xfb17a2db xor 0x93e8c826`), then runs a 71-indirect-call body that populates them. Prologue issues four `call 0x1802925d0` memsets to [rsp+0x128-8], [rsp+0x60], [rsp+0x98], [rsp+0x108] with identical size rbx and edx=0, each preceded by storing r12d at offset -8 (a size/magic header). Matches a result-aggregation pipeline that writes into multiple small typed buffers.",
+        "confidence": "medium",
+        "size_bytes": 6085,
+        "member_count": 1,
+        "evidence": "size=6085, insns=1194, indirect_calls=71, direct_calls=7 all to memset 0x1802925d0, 94 movabs constants, terminal=jmp. Observed sequence 0x180135903-0x18013597b: four `mov dword ptr [rcx-8], r12d; xor edx,edx; mov r8,rbx; call 0x1802925d0` blocks with four distinct rcx = [rsp+0x128]/[rsp+0x68]/[rsp+0xa0]/[rsp+0x110]; r12d is derived once from seed via `imul r12d,ebp,0xfb17a2db; xor r12d,0x93e8c826` and reused.",
+        "failure_scenario": "A memset-dedup pass that collapsed the four identical prologue memsets would corrupt the multi-buffer layout and drop the per-buffer correlation header, so any consumer walking the buffers would read into neighbouring stack data."
+      },
+      {
+        "representative_va": "0x180137c3f",
+        "semantic_name": "bdll_obf_pipeline_with_validator_front",
+        "what_it_does": "5.5 KB obfuscated sibling of 0x180135891: same descrambled-pointer/scrambled-magic shape, but the body is gated by a validator call before entering the main loop. Prologue mixes the seed into r14 from r13 (second arg), stores a scrambled correlation id r12d = `imul r14d,0x90e88956 xor 0x62526a1` into a descriptor header, then performs `imul r15,r14; mov rax,[rip+0x1c2fc4]; sub rax,r15; call rax; test eax,eax; je error` before continuing. 60 indirect calls, 13 memsets, 94 jmps.",
+        "confidence": "medium",
+        "size_bytes": 5542,
+        "member_count": 1,
+        "evidence": "size=5542, insns=1128, indirect_calls=60, direct_calls=13 all to memset 0x1802925d0, 67 movabs constants, terminal=jmp. Prologue validator at 0x180137d11: `imul r15,r14; mov rax,qword ptr [rip+0x1c2fc4]; sub rax,r15; call rax; test eax,eax; je 0x180137e04`. Descriptor packing at 0x180137cc5: `mov dword ptr [r8],r12d; ... mov qword ptr [r8+8],rdx; mov qword ptr [r8+0x10],rbp`.",
+        "failure_scenario": "Skipping the up-front validator call (e.g. patching `je 0x180137e04` to a jump-always) would make the function run its heavy indirect-dispatch body against an unvalidated input and dereference descrambled pointers whose preconditions were never checked, risking faults inside the scrambled call cloud."
+      },
+      {
+        "representative_va": "0x18020b772",
+        "semantic_name": "bdll_obf_vtable_prefill_handler",
+        "what_it_does": "5.5 KB obfuscated handler that, like 0x180126f55, front-loads a struct with a sequence of descrambled function pointers before use. After the mixer (seed in rax), it writes five consecutive scrambled vtable slots at [rbp+0x258], [rbp+0x260], [rbp+0x268], [rbp+0x270], [rbp+0x278], each produced by `movabs rcx,<const>; imul rcx,seed; mov r8,[rip+<global>]; sub r8,rcx; mov [rbp+slot],r8`. 39 indirect calls, mix of memcpy/memset helpers (10 direct across 4 unique callees), terminal=ret (not jmp, so this is a fully-contained callee rather than a tail-dispatch).",
+        "confidence": "medium",
+        "size_bytes": 5527,
+        "member_count": 1,
+        "evidence": "size=5527, insns=1115, indirect_calls=39, direct_calls=10 across {0x180292970 strlen (3x), 0x180291e30 (3x), 0x1802925d0 memset (2x), 0x180291f30 memcpy (2x)}, 82 movabs constants, terminal=ret. Prologue 0x18020b7d1-0x18020b865 writes five descrambled pointers to contiguous struct slots at [rbp+0x258..0x278] using five distinct movabs mix constants and five distinct `[rip+X]` global table entries.",
+        "failure_scenario": "If a deobfuscator resolved the five descrambled slot writes but mis-numbered their offsets (e.g. collapsed the stride), the subsequent body's indirect calls through [rbp+slot] would dispatch to the wrong vtable member, mis-routing requests to an unrelated handler."
+      },
+      {
+        "representative_va": "0x1801ce236",
+        "semantic_name": "bdll_obf_two_stage_producer_consumer",
+        "what_it_does": "4.5 KB obfuscated two-stage runner. Prologue mixes r9 into seed rbp, memsets a 24-byte header at [rsp+0xe0..0xf8] (filling three qwords with constant 0xc2fdbcd9d03ca810 before issuing memset), then calls a first descrambled function with (rsi+0x24a8, [rsp+0xe0], rbx) - a producer that fills the output struct at r15. Immediately follows with a second descrambled call at 0x1801ce354 taking r14=[rsi+0x24a8] and r15=[rsp+0xe0] - the consumer that processes the producer's result. Loads output count from [r15+0x18] and validates against a scrambled bound. 21 indirect calls, 17 memsets.",
+        "confidence": "medium",
+        "size_bytes": 4528,
+        "member_count": 1,
+        "evidence": "size=4528, insns=938, indirect_calls=21, direct_calls=17 all to memset 0x1802925d0, 118 movabs constants, terminal=jmp. Three pre-memset qword stores of 0xc2fdbcd9d03ca810 header at 0x1801ce291-0x1801ce2ab; producer indirect call at 0x1801ce315 (`call r9` where r9 was `[rip+0x12f634] - mix(seed,0x74f859bc41920d85)`); consumer indirect call at 0x1801ce354 using a different descrambled pointer; count/bound check at 0x1801ce35b using scrambled rcx.",
+        "failure_scenario": "Swapping the order of the producer and consumer calls (e.g. a reorder-safe optimisation on the descrambled IR) would feed the consumer a zero-initialised but unpopulated 24-byte header, causing the `[r15+0x18]` length to read as 0 and silently skipping all downstream work on the response."
+      },
+      {
+        "representative_va": "0x1801c8eea",
+        "semantic_name": "bdll_obf_state_flag_gated_handler",
+        "what_it_does": "3.8 KB obfuscated handler gated by a global state-flag check before performing its work. Prologue mixes rcx into seed rbp, then calls a first descrambled function `call r9` (where r9 = `[rip+0x134842] - mix(seed, 0xd1df123f93b2ab33)`) to populate a 0x30-byte on-stack descriptor at [rsp+0x80]. It then loads a global flag pointer from `[rip+0x13935a]`, computes a per-call byte offset via scrambled rdx = `imul rbp, 0x5a748b68b335d0cd; neg rdx`, and does `test byte ptr [rcx+rdx], 1; jne skip` - i.e. consults a bitmap keyed by the per-call seed and aborts if the bit is set. Rest of body (20 indirect calls, 9 memsets) runs only when the flag is clear. Terminal=ret.",
+        "confidence": "medium",
+        "size_bytes": 3847,
+        "member_count": 1,
+        "evidence": "size=3847, insns=777, indirect_calls=20, direct_calls=13 split between memset 0x1802925d0 (9x), memcpy 0x180291f30 (2x), and 0x18022df30 (2x), 117 movabs constants, terminal=ret. Flag gate at 0x1801c8ffc: `movabs rdx, 0x5a748b68b335d0cd; imul rdx, rbp; neg rdx; test byte ptr [rcx + rdx], 1; jne skip` where rcx came from `qword ptr [rip + 0x13935a]`. Descriptor-populating producer call at 0x1801c8f7f.",
+        "failure_scenario": "If the scrambled byte offset `imul(seed,0x5a748b68b335d0cd); neg` is mis-reconstructed by a deobfuscator (e.g. dropping the `neg`), the test will consult an unrelated byte of the global bitmap and either always-skip or never-skip, inverting the gating logic for every call."
+      },
+      {
+        "representative_va": "0x1801231ef",
+        "semantic_name": "bdll_obf_vswprintf_wide_format_writer",
+        "what_it_does": "Obfuscated wide-character vsnprintf/vswprintf implementation. Decrypts/unwraps its internal state via `movabs rcx, 0x5f80d093cf5c1307; call 0x180185a90` then runs a full printf-style format state machine over a wchar input, matching on `%` (0x25), `#` alternate flag (0x23), `0` zero-pad (0x30), `.` precision (0x2e), `*` variable-width (0x2a), digit range 0-9 via `cmp ax, 9; add r10d,r10d; lea ecx,[r10+r10*4]; add eax,ecx` (classic \u00d710). All reads/writes use `word ptr` (2-byte stride). 24 direct calls to a family of scrambled-crypto conversion helpers (0x18022518d, 0x180225688, 0x180224c89, 0x180225417, 0x180224ef2, 0x180185c19, 0x180225e89) that each share the 0x94d049bb133111eb scrambler and perform specifier-specific formatting (int/float/string/etc.). Terminal=ret.",
+        "confidence": "high",
+        "size_bytes": 5019,
+        "member_count": 1,
+        "evidence": "size=5019, insns=1222, indirect_calls=0, direct_calls=24 to 10 unique scrambled helpers, terminal=ret, top mnemonics dominated by cmp(125)/add(96)/movzx(71) and 2-byte strides. Observed state machine at 0x180123272-0x18012340: key-load `movabs rcx, 0x5f80d093cf5c1307; call 0x180185a90`; `%` check `cmp ax, 0x25`; `#` flag `cmp dx, 0x23`; `0` pad `cmp r8w, 0x30`; `.` precision `cmp r8w, 0x2e`; `*` width `cmp r8w, 0x2a`; digit test `cmp ax, 9`; \u00d710 accumulator `add r10d,r10d; lea ecx,[r10+r10*4]; add eax,ecx`.",
+        "failure_scenario": "Passing a non-wchar (narrow) format string into this function would cause the `word ptr [rbx]` reads to combine adjacent ASCII bytes into bogus 16-bit values, corrupting all format-specifier recognition and emitting garbage into the destination wchar buffer."
+      },
+      {
+        "representative_va": "0x180121dd1",
+        "semantic_name": "bdll_obf_vsnprintf_narrow_format_writer",
+        "what_it_does": "Obfuscated narrow-character vsnprintf implementation and sibling of 0x1801231ef. Same key-unwrap prelude `movabs rcx, 0x5f80d093cf5c1307; call 0x180185a90`, then a byte-stride format state machine: `%` (0x25), `#` (0x23), `0` pad, `.` precision, `*` variable-width, digit \u00d710 accumulator identical to the wide version but on `byte ptr`/single-byte registers; additionally recognises C-style size modifiers `l` (0x6c), `ll` (checks `[rbx+1]==0x6c`), `t` (0x74), `z` (0x7a). 26 direct calls to a sibling family of scrambled conversion helpers (0x180223bf1, 0x1802241ae, 0x18022365e, 0x180223ee7, 0x18022392f, 0x180185c19, 0x1802249b0) - note helper set differs from the wide version, confirming they are separate code paths for narrow vs wide.",
+        "confidence": "high",
+        "size_bytes": 4739,
+        "member_count": 1,
+        "evidence": "size=4739, insns=1220, indirect_calls=0, direct_calls=26 to 11 unique helpers, terminal=jmp, hot constant 0x5f80d093cf5c1307 shared with 0x1801231ef. Observed at 0x180121e3e-0x180121fcb: `mov byte ptr [rcx], 0; movabs rcx, 0x5f80d093cf5c1307; call 0x180185a90`; byte-stride specifier chain `cmp al, 0x25` \u2192 `cmp cl, 0x23` \u2192 `cmp al, 0x30` (zero-pad) \u2192 `cmp al, 0x2a` (`*`) \u2192 `cmp al, 0x2e` (precision) \u2192 size-modifier dispatch `cmp ecx, 0x6b/0x7a/0x74/0x6c` (k/z/t/l) with `cmp al, 0x6c` recheck for `ll`.",
+        "failure_scenario": "Passing a wchar format string to this narrow routine makes `mov al, byte ptr [rbx]` read only the low byte of each UTF-16 code unit, producing spurious apparent `\\0` terminators every other byte and truncating the output after the first ASCII character."
+      }
+    ],
+    "verify": [
+      {
+        "representative_va": "0x18017cb02",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "bdll_obf_toplevel_request_orchestrator_large",
+        "reasoning": "All numeric claims match deep JSON exactly (size=16819, insn=3307, jmp=298, ind=44, dir=17). Direct calls partition 10x memcpy(0x180291f30) + 7x memset(0x1802925d0) confirmed by VA-by-VA inspection. Capstone disasm of prologue at 0x18017cb02 confirms the canonical mixer movabs rax,0x94d049bb133111eb; imul rdx,rax; shr; xor rdi; imul; xor rdi,r8 literally present at 0x18017cb67. Stack frame 0x538 and xmm6..xmm12 preservation verified. Caller param storage at [rsp+0x238] and [rsp+0xa8] verified. Orchestrator shape (high indirect-call count via RIP-descrambled slots interleaved with memcpy/memset) is accurate."
+      },
+      {
+        "representative_va": "0x18013206c",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "bdll_obf_validated_indirect_dispatch_runner",
+        "reasoning": "Counts match exactly (size=9645, insn=1811, jmp=140, ind=100, dir=17 all memset). Validator pattern byte-exact at 0x180132134: imul r15,r13; mov rax,[rip+0x1c8991]; sub rax,r15; call rax; test eax,eax; je 0x18013215f; mov edi,ecx; jmp 0x180132f69. Scrambled status id imul ecx,r13d,0xf6cf5599; xor ecx,0x7115ff24 confirmed at 0x180132147. Mixer with 0x94d049bb133111eb confirmed at 0x18013209f. Note: finding text says 'if eax==0 falls through the main body' which matches the actual je-to-success semantics (0x18013215f is the main body continuation while eax!=0 takes the jmp-to-fail branch)."
+      },
+      {
+        "representative_va": "0x180126f55",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "bdll_obf_vtable_or_service_struct_builder",
+        "reasoning": "Counts match (size=8008, insn=1554, ind=61, dir=8). Direct-call composition 5xmemcpy + 2xmemset + 1x0x180292970 confirmed. Capstone disasm confirms 8 consecutive descrambled function-pointer writes in prologue at [rbp+0x1e0], [rbp+0x1e8], [rbp+0x330], [rbp+0x1f0], [rbp+0x1f8], [rbp+0x338], [rbp+0x200], [rbp+0x208] - each using imul rcx,seed,const / mov rdx,[rip+X] / sub rdx,rcx / mov [rbp+slot],rdx idiom with a distinct global and constant. 0x578 frame and 8-register push prologue confirmed. Shape is a vtable/service-struct builder as claimed."
+      },
+      {
+        "representative_va": "0x180135891",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "bdll_obf_multi_buffer_zero_and_fill_pipeline",
+        "reasoning": "Counts match exactly (size=6085, insn=1194, ind=71, dir=7 all memset 0x1802925d0). Correlation id derivation imul r12d,ebp,0xfb17a2db; xor r12d,0x93e8c826 confirmed at 0x1801358f5. Four prologue memsets at rcx={0x128,0x68,0xa0,0x110} each preceded by mov dword [rcx-8],r12d with identical r8=rbx (descrambled count from imul rax,rbp,0x9cde7529df0c1e98; xor rbx,0xf118d67deb1d7fe8). Minor: 'what' text restates offsets slightly loosely (0x128-8,0x60,0x98,0x108) vs raw rcx bases (0x128,0x68,0xa0,0x110), but evidence block is accurate and core pipeline shape is confirmed."
+      },
+      {
+        "representative_va": "0x180137c3f",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "bdll_obf_pipeline_with_validator_front",
+        "reasoning": "Counts match (size=5542, insn=1128, ind=60, dir=13 all memset). Validator at 0x180137d11 byte-exact: imul r15,r14; mov rax,[rip+0x1c2fc4]; sub rax,r15; call rax; test eax,eax; je 0x180137e04. Correlation id imul r12d,r14d,0x90e88956; xor r12d,0x62526a1 confirmed at 0x180137caf. Descriptor pack at 0x180137cc5: mov [r8],r12d; mov [r8+8],rdx(scrambled); mov [r8+0x10],rbp verified. Shape as sibling of 0x180135891 with validator gate is accurate. Minor caveat: the exact success vs fail polarity of je 0x180137e04 is secondary semantic detail not fully resolved from prologue alone, but the validator-front structural claim is confirmed."
+      }
+    ]
+  },
+  {
+    "slice": "adll-top-uncovered",
+    "findings": [
+      {
+        "representative_va": "0x1800c4b00",
+        "semantic_name": "adll_build_http_request_obfuscated",
+        "what_it_does": "VM-obfuscated builder for an outbound HTTP request descriptor. Derives a per-call mixing key from argument r8 using the EAC canonical hash (movabs 0x94d049bb133111eb; imul; shr 0x20; shr cl; xor; imul; xor rsi,r8), zero-fills a 0x108-byte on-stack request struct via memset helper 0x1800e88a0, runs init-helper 0x1800e87c0 on r9, then decrypts dozens of 64-bit string/constant fields (XOR of a key-multiplied constant against an obfuscated literal) into that struct - including the plaintext method token 'A:GET ' referenced from 0x1800ff6b4. memcpy helper 0x1800e8c60 splices decoded header/URL fragments into the buffer.",
+        "evidence": "deep: size=2813 insns=590 string_refs=[['0x1800c507a','0x1800ff6b4','A:GET ']]; constants include VM key 0x94d049bb133111eb at 0x1800c4b23 plus 25+ other movabs XOR masks; direct_calls hit memset 0x1800e88a0 and memcpy 0x1800e8c60 multiple times plus 0x1800e87c0 at +0x84. Disasm: movabs rax,0x94d049bb133111eb; imul rdx,rax; shr rsi,0x20; shr rsi,cl; xor rsi,rdx; imul rsi,rax; xor rsi,r8 then lea r12,[rsp+0x108]; mov rcx,r12; xor edx,edx; call 0x1800e88a0 (buffer zero) followed by call 0x1800e87c0 and XOR-decoded movabs streams.",
+        "failure_scenario": "Caller passing stale/zero r8 collapses derived rsi to 0; every XOR-decrypted constant yields its raw ciphertext bytes, so the 'A:GET ' token and header strings become garbage - downstream HTTP send either rejects the malformed request or leaks unreadable protocol constants over the wire.",
+        "confidence": "high",
+        "size_bytes": 2813,
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x1800cca80",
+        "semantic_name": "adll_dispatch_message_variant_A",
+        "what_it_does": "Range-checking message/block parser dispatched by variant index in ecx. Bounds-checks the discriminant (cmp ecx,1; jg fallthrough), loads a callback pointer from a .data jump table via lea rdx,[rip+0x2103bd7]; mov r8,[rdx+r8*8] and tail-calls leaf dispatcher 0x1800cc300. Then performs an in-range test (lea rax,[r10+r9]; cmp rbx,rax; ja; cmp r10,rsi; ja; sete r15b) to flag whether sub-range [r10,r10+r9) sits inside [rbx,rsi), writes two pointers (r10,r14) into the output at [r12], and continues decoding variant payloads (0xD/0xA sentinel-length checks).",
+        "evidence": "deep: size=1991 insns=507 callers=1; direct_calls include 0x1800cc300 (jump-table leaf), 0x1800cc900 x2 (variant handlers), 0x1800dfa40 x4 (emitter), 0x1800e1740, 0x1800cad00/0x1800cad20 pair-writer. Top mnemonics mov/cmp/lea/movzx/jne - no VM constants, so this is above the obfuscation shell. Disasm verifies [rip+0x2103bd7] table at RVA 0x21d0691 (.data) indexed by r8=movsxd ecx, ja/sete inclusion check, and two-slot store mov [r12],r10; mov [r12+8],r14.",
+        "failure_scenario": "Discriminant ecx>1 skips to the tail, but a crafted negative/large ecx that survives the signed jg is still used via movsxd r8,ecx to index arbitrary memory at [rdx+r8*8]; a malformed message with ecx=-N returns a bogus callback and the subsequent call 0x1800cc300 through it either faults or diverts control.",
+        "confidence": "high",
+        "size_bytes": 1991,
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x1800da1c0",
+        "semantic_name": "adll_dispatch_message_variant_B",
+        "what_it_does": "Sibling of 0x1800cca80 - same jump-table parser for a second message family. Reads a callback pointer from a different .data table (lea rdx,[rip+0x20f649a]) via [rdx+r8*8], calls leaf dispatcher 0x1800cc300, performs the inclusion test on [r10,r10+r12) vs [rbx,rdi), stores the 1-bit result at [rbp+0x47], then branches into per-variant decoders (0x1800e3940, 0x1800d5240 x2, 0x1800e1740-family). Uses 0xA minimum-bytes gate (cmp rax,0xa; jl exit) and probes nullable field [rbp+0x6f] before continuing.",
+        "evidence": "deep: size=1746 insns=454 callers=1; direct_calls: 0x1800cc300, 0x1800cc900 x2, 0x1800dfa40, 0x1800e3940, 0x1800e8c60 x2 (memcpy), 0x1800d5240 x2, 0x1800cad00/0x1800cad20. Zero VM constants. Disasm confirms cmp ecx,1; jg; mov r12,[rbp+0x67]; lea rdx,[rip+0x20f649a]; movsxd r8,ecx; mov r8,[rdx+r8*8]; call 0x1800cc300 then mov sil,1 / xor sil,sil and mov byte ptr [rbp+0x47],sil.",
+        "failure_scenario": "If [rbp+0x6f] carries a stale value from an un-cleared stack slot, a message hitting the minimum-bytes path cmp rax,0xa; jl exit then falling into the pointer check uses whatever garbage lived in that slot and dereferences a garbage pointer.",
+        "confidence": "high",
+        "size_bytes": 1746,
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x1800e5b00",
+        "semantic_name": "adll_reader_decode_varint_stream",
+        "what_it_does": "Streaming bitstream / varint decoder on a reader context in rcx. Loads pos ([rcx+0x18]->r15), end ([rcx+0x20]->r8), limit ([rcx+0x10]->r12), base ([rcx+8]->rbx), buffer ([rcx]->r9), plus 32-bit state counters at [rcx+0x28..0x48] mirrored to the stack. Core loop requires end-pos>=0xA (sub rax,r15; cmp rax,0xa; jge decode_fast), then builds output words via repeated movzx/shr/or/add byte merges - classic varint / 7-bit-group or UTF-8-style multi-byte decode. Writes decoded tokens via pair-writers 0x1800cad00/0x1800cad20 and memcpy 0x1800e8c60.",
+        "evidence": "deep: size=1240 insns=326 callers=1 top mnemonics mov=112, movzx=30, sub=26, shr=20, add=17, or=16, cmp=15; direct_calls=[0x1800e8c60 x2, 0x1800cad00, 0x1800cad20]. Zero VM constants, zero string refs. Disasm confirms reader-field loads at [rcx+0]..[rcx+0x48], cmp r8,r15; jb bail end-check, and sub rax,r15; cmp rax,0xa; jge 10-byte prefetch window typical of LEB128-style decoders.",
+        "failure_scenario": "Truncated input where end-pos>=0xA but the backing buffer was already shrunk (reader state out of sync with underlying storage) sends the decoder into the fast path which reads 10 bytes without re-checking [rcx+0x20]; the trailing bytes are adjacent heap memory and the decoded word discloses a slice of neighbouring state.",
+        "confidence": "medium",
+        "size_bytes": 1240,
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x1800ab6f8",
+        "semantic_name": "adll_tagged_value_equals_obfuscated",
+        "what_it_does": "Tagged/variant equality operator inside the EAC VM-obfuscation shell. After the canonical key-derivation prelude from rdx, reads the type tag from [rcx+0xc] and dispatches on three ranges: tag in {9,10} (lea r8d,[rcx-9]; cmp r8d,2; jb) and tag==1 are primitive fast paths that cmp qword [rax],rdi; sete dil and return bool; tag==0x15 falls into the long body that decrypts and compares per-tag payloads via the inline-encrypted constant stream; all other tags tail-return 0.",
+        "evidence": "deep: size=1675 insns=392 top mnemonics mov=91, movabs=52, xor=51, imul=38, cmp=32; constants[0]=0x94d049bb133111eb at 0x1800ab711 plus 29 further XOR masks (notable 0x1fffffffff 33-bit mask at 0x1800ab7c0, 0x3b1740828ccd626 at 0x1800ab7db). Only 4 direct calls (0x1800e88a0 memset, 0x1800c9920 sub-comparator, 0x1800e87c0). Disasm: mov ecx,[rax+0xc]; lea r8d,[rcx-9]; cmp r8d,2; jb primitive_path; cmp ecx,1; je primitive_path; cmp ecx,0x15; jne reject then cmp qword [rax],rdi; sete dil.",
+        "failure_scenario": "A forged value object whose tag at [rax+0xc] is outside {1,9,10,0x15} is rejected as 'not equal' even when the underlying payload is semantically identical - a legitimate custom-tagged variant after a protocol upgrade silently compares non-equal; on tag 0x15 [rax] is blindly dereferenced without re-checking pointer validity.",
+        "confidence": "medium",
+        "size_bytes": 1675,
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x1800b4580",
+        "semantic_name": "adll_build_module_descriptor_obfuscated",
+        "what_it_does": "VM-obfuscated builder that walks a chained context object (likely a module/process descriptor list) and emits an encrypted descriptor record. Canonical key-derivation prelude from rdx, then validates r12 and r9 non-NULL (test r12,r12; sete al; test r9,r9; sete cl; or cl,al; jne bail), inspects [r12+0x30] count, and walks a linked list via rbx=[rbx+0x220] with repeated [rbx+0x30] checks - head-of-list/next-pointer traversal at offset 0x220. Per-node decrypts further 64-bit field constants and populates an on-stack record, then tail-jumps.",
+        "evidence": "deep: size=3384 insns=703 top mnemonics mov=180, xor=79, movabs=75, imul=73, lea=47; 30+ constants dominated by VM key 0x94d049bb133111eb at 0x1800b4599 and dense unique XOR masks; direct_calls=[0x1800e88a0 x4 memset, 0x1800e8c60 memcpy, 0x1800e9380 x2]; terminal=jmp. Disasm confirms test r12,r12; sete al; test r9,r9; sete cl; or cl,al; jne bail, the 0x30/0x220 offset accesses, and walker mov rbx,[rbx+0x220]; test rbx,rbx; je; cmp dword [rbx+0x30],0.",
+        "failure_scenario": "r12's [r12+0x220] is loaded before any null check on that field (the je fires AFTER the load), so a partially-initialized context where +0x220 straddles unmapped memory (truncated during teardown) faults inside the walker before the null compare.",
+        "confidence": "medium",
+        "size_bytes": 3384,
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x18000c512",
+        "semantic_name": "adll_build_multipart_record_obfuscated",
+        "what_it_does": "Large VM-obfuscated record assembler composing several sub-structs at distinct stack offsets. Key derivation from r9, then four separate on-stack buffers at [rsp+0x118], [rsp+0xd8], [rsp+0xb0], ... each zero-filled by 0x1800e88a0 and populated via XOR-decoded 64-bit field constants. Interleaves shl r15,5; or r15,rdx to pack a 5-bit tag into a value word, uses memcpy 0x1800e8c60 to splice decoded blobs, threads keyed state rbx through every constant (imul rbx,rax; xor <masked_const>,rbx). Emits a single composite output descriptor.",
+        "evidence": "deep: size=3366 insns=722 top mnemonics mov=258, movabs=89, xor=65, imul=58, cmp=38, call=36; direct_calls include 0x1800e88a0 x8+ (multi-buffer memset) and 0x1800e8c60 x7+ (memcpy); constants include VM key plus repeated master mask 0xa1ecff3a123f6181 across 4+ sites (0x18000c7c4,0x18000c7f3,0x18000c80d). Disasm shows canonical prelude on r9, shl r15,5; or r15,rdx tag-packing, and successive lea r14,[rsp+0x118]; call 0x1800e88a0; movabs; imul; xor; mov [r14+off],... per sub-struct.",
+        "failure_scenario": "shl r15,5; or r15,rdx packs a 5-bit field into the low bits of r15 - a caller supplying tag rdx >= 0x20 silently overflows those bits into the upper tag region, corrupting the packed descriptor so consumers mis-classify the record kind.",
+        "confidence": "medium",
+        "size_bytes": 3366,
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x18002d090",
+        "semantic_name": "adll_dynamic_dispatch_obfuscated",
+        "what_it_does": "VM-obfuscated dispatcher that resolves a function pointer at runtime by XOR-masking against an .rdata/.data base. Canonical key-derivation from r8, then r9=[rip+0xcd3b8] - decrypted_offset (subtrahend is imul rax,rsi of XOR'd constant 0x37bdabc9f7703dcc) followed by call r9 - indirect call whose target is reconstructed from a VM-encrypted displacement. Also extracts rbx & 7 and rbx >> 3 as (bit-index, byte-index) pair, suggesting per-bit lookup into a packed function-pointer table. Terminal jmp.",
+        "evidence": "deep: size=3361 insns=660 top mnemonics mov=202, xor=79, movabs=75, imul=72, lea=37, call=27; 30+ constants dominated by unique XOR masks seeded on VM key at 0x18002d0cf. Disasm: mov r9,qword ptr [rip+0xcd3b8]; sub r9,rax; call r9 at 0x18002d13f+, after mov ecx,r8d; and ecx,7; shr r8,3 bit-partitioning.",
+        "failure_scenario": "Target pointer at [rip+0xcd3b8] is written at runtime (likely by loader/unpacker); reaching the dispatcher before that initializer runs (race on module unload or early-attach) makes the subtraction become 0 - decrypted_offset, yielding a kernel-range pointer so call r9 faults inside the obfuscated frame with no diagnostic.",
+        "confidence": "medium",
+        "size_bytes": 3361,
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x18005fbe5",
+        "semantic_name": "adll_build_fingerprint_struct_obfuscated",
+        "what_it_does": "VM-obfuscated builder composing a compact system-fingerprint / integrity-sample struct. Prelude derives key from rcx; output pointer r13=r8 with add r8,0x30 - function writes into a sub-region 0x30 bytes into the caller's target. Decrypts a dword tag (imul ebp,r15d,0xdef335f9; xor ebp,0x71b6ba39) and a 64-bit field r12 placed at [rsp+0xc0]/[rsp+0xd8], then walks a chain of indirect call rax sites (0x18005fcb1, 0x18005fd74, 0x18005fdb0, 0x18005fdd6, 0x18005fe00) each masked by 0x3fffffffffffffff (62-bit) and 0x1fffffffffffff (53-bit, IEEE-double mantissa). Terminal jmp.",
+        "evidence": "deep: size=2375 insns=488 top mnemonics mov=171, movabs=55, xor=36, imul=33, lea=29, call=26, shr=19; constants include VM key plus standout masks 0x3fffffffffffffff at 0x18005ff76 and 0x18006000e, 0x1ffffffffffffff at 0x1800600e8, 0x1fffffffffffff at 0x180060101; terminal=jmp. Disasm confirms add r8,0x30, the 32-bit tag imul/xor pair, composite layout mov [rsp+0xd8],ebp; mov [rsp+0xd8+8],r12; mov [rsp+0xd8+0x10],rsi.",
+        "failure_scenario": "Caller must supply r8 sized to cover +0x30; a caller that only allocated the base struct (struct-size mismatch between client/driver versions) has add r8,0x30; ...; mov [r8+off],... land in adjacent heap bytes, silently corrupting neighbouring heap state.",
+        "confidence": "medium",
+        "size_bytes": 2375,
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x1800c2dbe",
+        "semantic_name": "adll_decode_packed_bitstream_block",
+        "what_it_does": "Standalone pure-arithmetic decoder/mixer - 1067 instructions with zero calls, zero IAT refs, zero string refs, zero known callers (reached via computed jump or exception handler). Opens with the canonical EAC hash (movabs rax,0x94d049bb133111eb; imul rax,rdx; shr/xor/imul 0x133111eb; xor edx,eax) to seed state from rdx, then walks the byte array in rcx at offsets +2,+3,+6,+7,+0xA,... applying movzx; shl cl with variable shift counts derived from imul eax,edx,-0x66; xor al,0x5a and lea ecx,[rdx+rdx*4]; lea r10d,[rdx+rcx*4]; add r10d,edx; xor r10b,0xfe. Bit-packed field extractor / small cipher-round / schedule expander for a compact protocol frame.",
+        "evidence": "deep: size=3818 insns=1067 (largest in batch) top mnemonics mov=262, add=262, xor=210, imul=68, rol=64, movzx=48, or=48, shl=34; direct_calls=[] indirect_calls=[] iat_refs=[] string_refs=[] callers_count=0; constants=[['0x1800c2dd4','0x94d049bb133111eb']]; terminal=ret. Disasm shows signature hash prelude and stride-specific reads movzx edi,byte [r9+2]; movzx ebp,byte [r9+3]; movzx r15d,byte [r9+6]; movzx r11d,byte [r9+7]; movzx r14d,byte [r9+0xA] each followed by shl ...,cl with distinct keyed shift counts.",
+        "failure_scenario": "Decoder reads offsets 0..0xA of the input without any length check; a buffer shorter than 0xB bytes (or stopping one byte before a page boundary) walks off the end and faults inside the mix, so a caller passing a short attacker-controlled frame triggers an access violation deep inside the obfuscated frame with no guard.",
+        "confidence": "medium",
+        "size_bytes": 3818,
+        "member_count": 1
+      }
+    ],
+    "verify": [
+      {
+        "representative_va": "0x1800c4b00",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "adll_build_http_request_obfuscated",
+        "reasoning": "Byte-level disasm confirms the VM key-derivation prelude (movabs 0x94d049bb133111eb; imul rdx,rax; shr rsi,0x20; shr rsi,cl; xor rsi,rdx; imul rsi,rax; xor rsi,r8), the buffer stage at lea r12,[rsp+0x108] followed by call 0x1800e88a0 (memset), the init call to 0x1800e87c0, repeated memset/memcpy helpers for sub-buffers, dozens of key-multiplied xor-decoded movabs streams decrypting struct fields, and the string ref at 0x1800ff6b4 whose actual bytes are 'GET \\0' (the 'A:' prefix in the deep JSON is a scanner artifact from the preceding 'ST \\0' bytes - the 'GET' token itself is genuine). Only correction: '0x108-byte' is the STACK OFFSET of the request buffer (lea r12,[rsp+0x108]), not its size; the memset size operand is itself a key-derived encrypted constant (r8 = 0x29dcf5659cec2fc XOR (0xeff58a00760472a2 * rsi)) so the actual decrypted struct size depends on caller-supplied r8. Overall request-descriptor-builder semantics stand. Refute path (stale r8 collapsing rsi) is sound because every subsequent decryption is of the form K_cipher XOR (K_mul * rsi_derived)."
+      },
+      {
+        "representative_va": "0x1800cca80",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "adll_dispatch_message_variant_A",
+        "reasoning": "All structural claims match byte for byte: cmp ecx,1; jg 0x1800cd21f at 0x1800ccad, lea rdx,[rip+0x2103bd7] at 0x1800ccaba, movsxd r8,ecx; mov r8,qword ptr [rdx+r8*8], call 0x1800cc300 at 0x1800ccad9, inclusion test lea rax,[r10+r9]; cmp rbx,rax; ja; cmp r10,rsi; ja; mov r15b,1 / xor r15b,r15b, two-slot store mov [r12],r10; mov [r12+8],r14, and 0xd length gate cmp rax,0xd; jl. Direct_calls in deep JSON (0x1800cc300 leaf, 0x1800cc900 x2 handlers, 0x1800dfa40 x4 emitter, 0x1800cad00/0x1800cad20 pair writers) all confirmed. Refute path is valid: jg is signed-greater, so a negative ecx bypasses the bound, movsxd sign-extends to a negative r8, and [rdx + negative*8] indexes out of the jump table yielding an attacker-influenced callback pointer; whether the discriminant is reachable from an attacker depends on the sole internal caller (callers_count=1), so the vulnerability is upstream-gated but the primitive is real."
+      },
+      {
+        "representative_va": "0x1800da1c0",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "adll_dispatch_message_variant_B",
+        "reasoning": "Confirmed sibling of 0x1800cca80. Disasm matches: cmp ecx,1; jg 0x1800da870, mov r12,[rbp+0x67], lea rdx,[rip+0x20f649a] at 0x1800da1f7 (distinct table from variant A), movsxd r8,ecx; mov r8,[rdx+r8*8]; call 0x1800cc300 at 0x1800da219, inclusion test with lea rax,[r10+r12]; cmp rbx,rax; ja; cmp r10,rdi; ja; mov sil,1 then mov byte ptr [rbp+0x47], sil, min-bytes gate cmp rax,0xa; jl 0x1800da866, nullable probe cmp qword ptr [rbp+0x6f],0; jne, and the per-variant decoders (0x1800cc900, 0x1800dfa40, 0x1800e3940, 0x1800d5240 x2) all land in direct_calls. The refute path (stale [rbp+0x6f] driving deref) is sound because the jne-skip path falls through to code that dereferences [rbp+0x6f]-derived pointers without re-initializing the slot."
+      },
+      {
+        "representative_va": "0x1800e5b00",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "adll_reader_decode_varint_stream",
+        "reasoning": "All reader-field loads verified: mov eax,[rcx+0x28], r15=[rcx+0x18] (pos), r8=[rcx+0x20] (end), edi/esi=[rcx+0x30/0x34], mov eax,[rcx+0x2c] with mirrors to stack [rsp+0xc0] etc; rbx=[rcx+8] (base), r12=[rcx+0x10] (limit), r9=[rcx] (buffer), r13d/edx/r10d/ebp/r14d = [rcx+0x38/0x40/0x48/0x3c/0x44] state counters. End-check cmp r8,r15; jb bail confirmed. Fast-path window sub rax,r15; cmp rax,0xa; jge 0x1800e5c10 confirmed. Bit-merge decode confirmed: shr rax,3; shl r10d,cl; or r10d,[rsp+0xc0] - this is a 7-bit-group bitstream decode consistent with a varint/LEB128-style packer. memcpy 0x1800e8c60 x2 and pair-writers 0x1800cad00/0x1800cad20 confirmed. Refute path plausible: the 10-byte prefetch window only consults the cached r8 (end) at prelude time; if the enclosing reader re-aliased buffer storage without updating [rcx+0x20] the fast loop reads adjacent memory via the cached r9+offset."
+      },
+      {
+        "representative_va": "0x1800ab6f8",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "adll_tagged_value_equals_obfuscated",
+        "reasoning": "Verified byte-for-byte. Prelude key derivation (movabs 0x94d049bb133111eb; imul rbp,rdx; shr r9,0x20; shr r9,cl) at 0x1800ab711 confirmed. Tag dispatch is exactly: mov ecx,[rax+0xc]; lea r8d,[rcx-9]; cmp r8d,2; jb primitive (handles tags 9 and 10), cmp ecx,1; je primitive (tag 1), cmp ecx,0x15; jne 0x1800ab93e (reject), fallthrough to long body. Primitive path cmp qword [rax],rdi; sete dil; jmp epilogue confirmed. Long body at tag 0x15 immediately executes mov r14,[rax] (unchecked deref of the value pointer), then xor rbp,r9; imul rbp,rdx; xor rbp,r15 to finish the key, then issues memset 0x1800e88a0 against a local buffer at [rsp+0x98] whose size is itself an xor-encrypted constant (0xaa0b61e3fb9f795b XOR 0xd95b96a3dbe876e3 * rbp), calls sub-comparator 0x1800c9920 on r14, splits a 33-bit field via and rcx,0x1fffffffff / shr r9,0x25 and a mod-64 bit index via and edx,0x3f; shr r14,6. The 33-bit mask, 0x3b1740828ccd626 constant, and the four-call shape (0x1800e88a0, 0x1800c9920, 0x1800e88a0, 0x1800e87c0) all match. Refute path is valid: forged tag outside {1,9,10,0x15} silently returns non-equal (no error signalled to caller), and on tag 0x15 the first instruction after the dispatch dereferences [rax] without a null-check."
+      }
+    ]
+  },
+  {
+    "slice": "svc-top-uncovered-1 (I386)",
+    "findings": [
+      {
+        "representative_va": "0x48e551",
+        "semantic_name": "msvc_dtoa_bignum_float_formatter_x86",
+        "confidence": "high",
+        "size_bytes": 7248,
+        "what_it_does": "Big-number double-to-decimal string formatter. Converts an IEEE-754 double into a decimal ASCII string using multi-precision base-10^9 arithmetic (classic MSVC/dtoa technique). Dispatches on a 'case tag' (sees byte [ecx+4]==0 to pick 0x19 vs 0x36 as a case count), initializes a 0x1D0-byte bignum workspace on the stack, then repeatedly performs `mul 0x3b9aca00` (=10^9) and propagates the carry across up to ~0x73 limbs. Uses three leaf helpers identified as memmove/memset/memcmp-style primitives (0x48d908, 0x485ca0, 0x485720).",
+        "evidence": "Stack carve `sub esp, 0xCF8`; __security_cookie xor at ebp-4 from 0x4d2340; dispatch byte at [ecx+4] picks between 0x19/0x36 (`cmovne eax,edx` with constants 0x19,0x36); core loop at 0x48e5fc-0x48e61f: `mov ebx, 0x3b9aca00 ; mov eax,[ebp+edi*4-0x1d0] ; mul ebx ; add eax,esi ; mov [...],eax ; adc edx,0 ; inc edi ; cmp edi,ecx ; jne ...` \u2014 textbook base-10^9 bignum multiply. Limb cap check `cmp eax,0x73 ; jae` for the 0x1D0/4=116-limb buffer. 0 strings, 0 IAT, 26 calls into three recurring internal helpers (memmove/memset/memcmp shape).",
+        "failure_scenario": "Caller passes an unterminated bignum where the live-limb index exceeds 0x73 \u2192 the overflow branch at 0x48e634 (`cmp eax,0x73 ; jae`) kicks in and the function zeroes the live-limb count, silently truncating the result and emitting a wrong decimal string (precision loss) instead of returning an error.",
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x4ae6e1",
+        "semantic_name": "msvc_fp_mxcsr_to_ntstatus_translator_x86",
+        "confidence": "high",
+        "size_bytes": 5897,
+        "what_it_does": "CRT floating-point exception translator (SSE/MXCSR \u2192 NTSTATUS). Given an incoming exception code (0xC00002B4 STATUS_FLOAT_MULTIPLE_FAULTS / 0xC00002B5 STATUS_FLOAT_MULTIPLE_TRAPS, checked when global flag at 0x4d4f64 \u2265 1), it reads MXCSR via `stmxcsr [ebp-4]`, inverts the mask bits with `xor eax, 0x3F` and prioritizes exception flags to return the canonical NT status: 0xC000008E (DIVIDE_BY_ZERO), 0xC0000091 (UNDERFLOW), 0xC0000093 (INEXACT_RESULT), 0xC000008F (OVERFLOW), and default 0xC0000090 (INVALID_OPERATION). The remaining ~5500 bytes of the cluster rep are a block of aligned C++-EH catch/unwind-funclet thunks (107 calls to __security_check_cookie at 0x44c771, int3-padded) that MSVC emits adjacent to it.",
+        "evidence": "At 0x4ae701 `stmxcsr [ebp-4]`; at 0x4ae708 `xor eax, 0x3f` (mask flip of MXCSR exception-mask bits 0\u20135); explicit NTSTATUS constants loaded into eax: `0xC000008E` (0x4ae716), `0xC0000091` (0x4ae72B), `0xC0000093` (0x4ae739), `0xC000008F` (0x4ae745), `0xC0000090` (0x4ae751). Pre-check at 0x4ae6f1-0x4ae6ff tests ecx against `0xC00002B4` and `0xC00002B5`. Trailing region matches MSVC C++-EH funclet thunk pattern (`mov edx,[esp+8]; lea eax,[edx+0xC]; mov ecx,[edx-X]; xor ecx,eax; call __security_check_cookie; mov eax,<handler>; jmp __CxxFrameHandler`-style) repeated ~100 times with int3 padding.",
+        "failure_scenario": "Exception code mismatch for a legacy x87 fault (e.g. 0xC0000086 STATUS_FLOAT_STACK_CHECK) \u2014 the dispatcher only recognizes 0xC00002B4/0xC00002B5, so any other FP status falls through to `mov eax,ecx ; ret` and is re-raised unchanged, bypassing MXCSR-based refinement and leaving the user handler with a non-specific status.",
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x484356",
+        "semantic_name": "mode_dispatched_unrolled_byte_lex_compare_leaf_x86",
+        "confidence": "high",
+        "size_bytes": 5066,
+        "what_it_does": "Leaf (no CALL) byte-comparison routine dispatched by a 6-way mode selector. On entry it consumes `eax` as a mode code and uses MSVC's `sub eax, N / je` cascade to pick 1 of 6 variants of byte-stream comparison (equal / less / greater / case variants). Each variant then runs a massively unrolled 32-byte-at-a-time lexicographic byte-by-byte compare using the `movzx cx,[esi+i] ; movzx ax,[edx+i] ; sub cx,ax ; je next ; test cx,cx ; cmov{g,l} eax, (edi=-1 | ebx=+1) ; mov ecx,eax` idiom, bailing out on the first mismatch. Blocks smaller than 32 bytes go to a tail scalar loop at 0x48478A.",
+        "evidence": "Entry dispatcher 0x484356-0x48437F: `sub eax,0 ; je ; sub eax,1 ; je ; sub eax,1 ; je ; sub eax,1 ; je ; sub eax,1 ; je` (six cases). Unrolled compare template at 0x48439A-0x484405 repeated for offsets +0..+3 and then onward \u2014 `movzx` 258\u00d7, `cmovg` 128\u00d7, `je`/`jne` 167/128\u00d7 in top mnemonics; 0 CALLs, callers_count=0 (invoked only indirectly). Uses `edi=-1`, `ebx=+1` as sign selectors with `cmovg`/`cmovl`.",
+        "failure_scenario": "Caller passes mode code 6 or higher: none of the five `sub eax,1 / je` tests match, control falls into the mode-0 body expecting valid pointers in [ebp+8]/[ebp+C] with length in ecx, so a stray mode value produces a comparison against wrong operands and returns a bogus ordering (-1/0/+1) with no error signal \u2014 a silent correctness regression in any sort/search that selects comparator by mode.",
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x4aa768",
+        "semantic_name": "msvc_dtoa_bignum_shift_normalize_helper_x86",
+        "confidence": "high",
+        "size_bytes": 3656,
+        "what_it_does": "Sister bignum helper used alongside 0x48e551 for IEEE double \u2194 decimal conversion. Performs multi-precision left-shift / normalization on the same 0x1D0-byte (~116-limb) stack bignum: uses `bsr eax, edi` to find the top bit of the current limb, computes a shift count, then slides limbs with the classic `shr edx, 0x1e ; shl eax, 2 ; or edx, eax` cross-limb 2-bit shift and writes the 0x435-aligned bit offset back. Shares the same three memmove/memset/memcmp helpers (0x48d908, 0x485ca0, 0x485720) as 0x48e551. Reserves overflow (bit index \u2265 0x73 limbs) by calling the memmove helper to spill the whole buffer.",
+        "evidence": "Normalization at 0x4aa791-0x4aa7AC: `bsr eax,edi ; je .+5 ; inc eax ; jmp ; mov eax,ecx ; sub esi,eax ; cmp esi,2 ; sbb esi,esi ; neg esi ; add esi,edx`. Overflow guard `cmp esi,0x73 ; jbe` matches 116-limb buffer. Bignum shift loop at 0x4aa7F9-0x4aa824: `cmp ebx,edx ; mov edx,[ebp+edi*4-0x1d4] ; shr edx,0x1e ; shl eax,2 ; or edx,eax ; dec ecx ; dec ebx ; mov [ebp+edi*4-0x1d0],edx`. Bit-position accumulator `mov ebx, 0x435` (=1077, near IEEE-754 double exponent bias+mantissa span) at 0x4aa82C. Calls 0x48d908 / 0x485ca0 / 0x485720 identically to 0x48e551.",
+        "failure_scenario": "A caller invokes with an empty bignum (edi=0) \u2192 `bsr` leaves eax undefined and the `je .+5 ; inc eax` path takes the non-zero branch on garbage, resulting in a wrong normalization shift and a mis-rounded decimal. Because there is no further sanity check, the printed float is off by a factor of 2^k for arbitrary k.",
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x455ed9",
+        "semantic_name": "libcurl_curl_http_request_header_builder_x86",
+        "confidence": "high",
+        "size_bytes": 3571,
+        "what_it_does": "libcurl's `Curl_http()` \u2014 assembles the outbound HTTP request: detects multipart/form-data vs chunked transfer encoding, builds Host/Accept/Cookie/Range/Content-Range/Proxy-Connection headers, handles FTP-through-HTTP proxy URLs, computes resume offsets for partial uploads, and refuses chunked uploads against HTTP/1.0. Dispatches into helpers at 0x47e840 (header lookup), 0x45a6e0 (strcasecompare), 0x43ec10/0x43ee60/0x43f2a0/0x43f1e0 (upload stream seek/size), 0x457690 (Curl_compareheader) and 0x44afd0 (aprintf) to splice header lines.",
+        "evidence": "String refs include essentially every libcurl HTTP-send header literal in order: `Content-Type`, `multipart/form-data`, `Transfer-Encoding`, `chunked`, `Transfer-Encoding:`, `Chunky upload is not supported by HTTP 1.0`, `Host`, `Host:`, `http`, `;type=`, `;type=%c`, `Accept`, `Could not seek stream`, `File already completely uploaded`, `Could only read %I64d bytes from the input`, `Range`, `Content-Range`, `ftp://%s:%s@%s`, `Proxy-Connection`, `Cookie:`. Advances pointer by 0xD (strlen(\"Content-Type: \")) after locating header, strips SPs with `cmp byte ptr [esi],0x20 ; je skip ; inc esi` loop at 0x455F18-0x455F26 \u2014 identical to libcurl `http.c` header-value trim. Sets `or [ecx+0x48], 2` to flag the HTTP conn structure.",
+        "failure_scenario": "A caller supplies a malformed `Content-Type:` with no body (header present but value byte at +0xD is 0): the SP-skip loop at 0x455F20 keeps incrementing esi past the NUL into adjacent memory until it finds a non-0x20 byte, reading unmapped memory and crashing, or reading into the next header value and treating it as the MIME type.",
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x462a30",
+        "semantic_name": "wincrypt_calg_name_string_to_id_lookup_x86",
+        "confidence": "high",
+        "size_bytes": 3440,
+        "what_it_does": "String-to-CALG converter: given a name like `\"CALG_MD5\"` / `\"CALG_SHA1\"` / `\"CALG_3DES\"` it returns the matching Wincrypt ALG_ID (0x8001 for CALG_MD2, 0x8003 for CALG_MD5, 0x8004 for CALG_SHA, 0x8004 for CALG_SHA1, 0x6603 for CALG_3DES, etc.). Copies the input (up to :char or NUL, bounded at 0x1F bytes) into a stack buffer via helper 0x49c120 (bounded strncpy), then compares the buffer against a long chain of inline-unrolled strcmp templates. Supports the full Wincrypt algorithm name set (MD2/MD4/MD5/SHA/SHA1/MAC/RSA_SIGN/DSS_SIGN/NO_SIGN/RSA_KEYX/DES/3DES_112/3DES/DESX/RC2/RC4/SEAL/DH_SF/DH_EPHEM/AGREEDKEY_ANY and more).",
+        "evidence": "Input delimiter scan `push 0x3a ; push edi ; call 0x485e00` \u2014 looks up `:` (0x3A) with a strchr helper; bound-length check `cmp esi, 0x1f ; jae mov esi,0x1f`. Byte-compare template at 0x462AC4-0x462AE9: `mov dl,[eax] ; cmp dl,[ecx] ; jne ; test dl,dl ; je ... ; add eax,2 ; add ecx,2`. First match loads literal `mov eax, 0x8001` (CALG_MD2) at 0x462AED \u2014 the ALG_ID for MD2 \u2014 then `__security_check_cookie` prologue exit. String list in order matches Wincrypt wincrypt.h: CALG_MD2, CALG_MD4, CALG_MD5, CALG_SHA, CALG_SHA1, CALG_MAC, CALG_RSA_SIGN, CALG_DSS_SIGN, CALG_NO_SIGN, CALG_RSA_KEYX, CALG_DES, CALG_3DES_112, CALG_3DES, CALG_DESX, CALG_RC2, CALG_RC4, CALG_SEAL, CALG_DH_SF, CALG_DH_EPHEM, CALG_AGREEDKEY_ANY (\u2026).",
+        "failure_scenario": "Input name of exactly 31+ characters without a ':' \u2014 the `cmp esi,0x1f ; jae mov esi,0x1f` clamp truncates silently to 31 bytes, so e.g. `CALG_SOMETHING_WITH_LONG_SUFFIX_123` and a different 31-prefix string both collapse to the same truncated key, either returning a false positive CALG_ID or failing to match a legitimately longer vendor-extended name.",
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x44b8dd",
+        "semantic_name": "msvc_crt_output_printf_worker_x86",
+        "confidence": "high",
+        "size_bytes": 3120,
+        "what_it_does": "The CRT `_output()` / `_output_l()` printf core: scans a format string, dispatches on conversion specifiers, and emits the output character stream. Uses the two 36-character digit alphabets (`0123456789abcdef\u2026z` lowercase and uppercase) for %x/%X/%o/%d/%u/%ld radix conversion, emits the literal `(nil)` for %p of NULL pointers, and handles locale-dependent `.%ld` decimal separators. Calls a radix helper (0x44b230), a long-long helper (0x44b110) for 64-bit integer stringify, 0x46a070 (likely `_fassign`/double stringify), and 0x44af50 (write-character sink) twice for double-slash/percent emission.",
+        "evidence": "Both digit maps appear verbatim in .rdata and are referenced twice (once per signedness): `0123456789abcdefghijklmnopqrstuvwxyz` at 0x4b1F50 referenced at 0x44BC6A and 0x44BEED; `0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ` at 0x4b1F78 referenced at 0x44BC79 and 0x44BEFC. `(nil)` literal at 0x4b1FA0 referenced at 0x44BD2A \u2014 the canonical MSVC printf %p-null sentinel. `.%ld` format literal at 0x4c2024 referenced at 0x44C4B6. Double-precision workspace load `movsd xmm0, qword [0x4b1fb0]` at 0x44B957 \u2014 a float constant used for %g/%f printing. Large stack carve (`[ebp-0xFCC]`-sized workspace) matches MSVC's `_output_s_l` locals.",
+        "failure_scenario": "Caller passes a format string containing a valid specifier followed by truncated data (e.g. `%ld` with insufficient varargs on the stack) \u2014 the worker still dereferences via the stack walker and will emit arbitrary bytes from caller-local memory (classic %ld-with-missing-arg leak), leaking stack contents into the output buffer.",
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x45f453",
+        "semantic_name": "libcurl_socks5_proxy_connect_negotiator_x86",
+        "confidence": "high",
+        "size_bytes": 3101,
+        "what_it_does": "libcurl's `Curl_SOCKS5()` \u2014 drives the SOCKS5 proxy handshake. Sends the method-selection request, interprets the method byte (0x00 none / 0x01 GSSAPI / 0x02 user+password / 0xFF no-acceptable), negotiates sub-authentication (username/password or GSSAPI), resolves the target host locally or via SOCKS5 DNS, and emits the final SOCKS5 CONNECT request. Fills in the local `\"unknown\"` placeholder string used when the remote hostname is missing.",
+        "evidence": "Every SOCKS5-specific string from libcurl's `socks.c` is present: `Unable to receive initial SOCKS5 response.`, `Unable to send initial SOCKS5 request.`, `Received invalid version in initial SOCKS5 response.`, `Unable to negotiate SOCKS5 GSS-API context.`, `SOCKS5 GSSAPI per-message authentication is not supported.`, `No authentication method was acceptable.`, `Excessive user name length for proxy auth`, `Failed to send SOCKS5 sub-negotiation request.`, `User was rejected by the SOCKS5 server (%d %d).`, `Failed to resolve \"%s\" for SOCKS5 connect.`, `SOCKS5 reply has wrong version, version should be 5.`, `Can't complete SOCKS5 connection to %s. (%d)`. Builds the ASCII literal `unknown\\0` inline on the stack: `mov [ebp-0x104], 0x6e6b6e75 ; mov [ebp-0x100], 0x6e776f` (= \"unkn\" || \"own\\0\") at 0x45F4A7-0x45F4B1. `cmp eax,5 ; sete byte [ebp-0x10a]` \u2014 flags protocol version == 5.",
+        "failure_scenario": "A proxy returns method byte 0x03 (reserved) in its selection response: the dispatcher has explicit branches only for 0x00, 0x01, 0x02 and 0xFF, so a reserved value falls through to the `Undocumented SOCKS5 mode attempted to be used by server.` error path at 0x45F8C0 \u2014 safe in itself, but the reserved-byte check happens *after* the method-selection buffer is consumed, so the TCP stream is left mid-handshake and closing the socket is the only recovery.",
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x458ce5",
+        "semantic_name": "libcurl_http_response_header_parser_x86",
+        "confidence": "high",
+        "size_bytes": 2923,
+        "what_it_does": "libcurl's HTTP response-header dispatcher (part of `Curl_http_readwrite_headers`). Checks each inbound header line (case-insensitive compare at 0x44a840) against the known HTTP response fields and invokes the appropriate handler: Retry-After (0x460790), Content-Range (0x460310), Set-Cookie (0x467a40), Last-Modified, WWW-Authenticate / Proxy-authenticate (0x44aea0 \u2014 the auth-pick helper), Persistent-Auth (sets a flag), Location (redirect capture, 0x44aac0), and generates the user-visible `The requested URL returned error: %d`, `Maximum file size exceeded`, `Invalid Content-Length:`, `Unsupported HTTP version in response` error paths.",
+        "evidence": "Known libcurl header-dispatch literals: `Retry-After:`, `Content-Range:`, `Set-Cookie:`, `Last-Modified:`, `WWW-Authenticate:`, `Proxy-authenticate:`, `Persistent-Auth`, `false`, `Negotiate: noauthpersist -> %d, header part: %s`, `Location:`, `Unsupported HTTP version in response`, `Maximum file size exceeded`, `Invalid Content-Length: value`, `The requested URL returned error: %d`. First instruction `test` + `je` is a NULL-pointer guard on the header-list head pointer at the entry \u2014 characteristic of the function's internal reentry in Curl_http_readwrite_headers. Dispatch body is a long run of `push <literal> ; push ebx ; call 0x44a840 ; test eax,eax ; je next` strcasecompare branches.",
+        "failure_scenario": "A server returns `Content-Length:` with a value whose textual length exceeds 20 characters (e.g. padded with zeros) \u2014 the `Invalid Content-Length: value` branch triggers and the response is aborted mid-stream, even though RFC 9112 permits leading digits; legitimate huge file downloads from non-conformant servers fail with the libcurl error even when the byte count is representable.",
+        "member_count": 1
+      },
+      {
+        "representative_va": "0x40b936",
+        "semantic_name": "eac_registry_hwid_probe_with_xor_decoded_paths_x86",
+        "confidence": "high",
+        "size_bytes": 2910,
+        "what_it_does": "A large initialization / probe routine that reads an XOR-encrypted Unicode blob from .rdata (starts at 0x4b0542) into a stack buffer by applying a unique 32-bit XOR key per word. Decodes `SYSTEM\\CurrentCo...`-style HKLM registry paths used by EasyAntiCheat to fingerprint the host: it zero-inits six MSVC small-string-optimization `std::string`/`std::wstring` locals (each ends with the signature SSO capacity marker `_Res=7` at +0x14), then populates them from the decrypted blob. Writes several outputs to .data globals at 0x4D4438/0x4D4448/0x4D4450/0x4D4460 (persistent cached buffers). Installs an FS:[0] SEH frame with handler 0x40D5D0 to protect the setup. Calls go only to std::string constructors (0x4170c0/0x417140/0x417100), the string-interning helper 0x40B310, further init 0x40C9D0, and the __security_check_cookie epilogue 0x44C724.",
+        "evidence": "XOR-decoded first 32 bytes of blob at 0x4b0542 (key stream embedded inline in the function body): 0xB078EEB1,0x8B75F1AA,0x5B360370,0x5E81B6B5,0x241A4F83,0xC7019877,0xCDBFB4EE,0x1499F0C8 \u2192 UTF-16LE plaintext `S Y S T E M \\ C u r r e n t C o\u2026`. Six locations store `0x7` as a small-string capacity marker (at ebp-0xE4, -0xCC, -0x104, -0x11C, +0x4d44 4C, +0x4D4464), matching MSVC std::basic_string<char,\u2026>::_Mysize/_Myres SSO layout. FS:[0] install `mov eax, fs:[0] ; mov [ebp-0x18], ecx ; mov fs:[0], eax` with handler constant 0x40D5D0. 453 `mov` instructions and 18 `movups` dominate \u2014 pure data moves, 10 CALLs.",
+        "failure_scenario": "The .rdata blob at 0x4b0542 is relocated or stripped (image rebase / binary patcher strips 0x4b0000 .rdata tail): the XOR decode operates on wrong bytes, the decoded 'string' is garbage, and the subsequent std::string ctor consumes a Unicode blob of unbounded length (no explicit length pre-check before the std::string::assign-style helper), leading to either a huge allocation request or a heap OOB read \u2014 i.e. binary integrity is a hard precondition.",
+        "member_count": 1
+      }
+    ],
+    "verify": [
+      {
+        "representative_va": "0x48e551",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "msvc_dtoa_bignum_mul10e9_decimal_formatter_x86",
+        "reasoning": "Byte-level disasm at 0x48e551 confirms: prologue `sub esp,0xCF8`; __security_cookie at 0x4D2340 xor'd with ebp into [ebp-4]; dispatch `cmp byte ptr [ecx+4],0` + `push 0x19/pop eax ; push 0x36/pop edx ; cmovne eax,edx` is exact. Core loop at 0x48e5fc exactly matches: `xor esi,esi ; mov ebx,0x3B9ACA00 ; xor edi,edi ; mov eax,[ebp+edi*4-0x1D0] ; mul ebx ; add eax,esi ; mov [ebp+edi*4-0x1D0],eax ; adc edx,0 ; inc edi ; mov esi,edx ; cmp edi,ecx ; jne .-...` \u2014 textbook base-10^9 bignum multiply over a 0x1D0/4=116-limb buffer. Overflow guard at 0x48e631 `cmp eax,0x73 ; jae 0x48e64c` confirmed; the jae target at 0x48e64c does `xor eax,eax ; push eax ; mov [ebp-0x914],eax ; mov [ebp-0x1D4],eax` \u2014 zeroes live-limb count, so the refute path (limb-count>=0x73 silently clobbers state) is accurate. Three leaf helpers at 0x48D908/0x485CA0/0x485720 match the memmove/memset/memcmp shape. 0 strings, 0 IAT, callers_count=0 (invoked only indirectly / via sibling bignum fns)."
+      },
+      {
+        "representative_va": "0x4ae6e1",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "msvc_crt_fp_mxcsr_to_ntstatus_translator_x86_with_adjacent_ehfunclets",
+        "reasoning": "Disasm matches the finding exactly. At 0x4AE6E5 `cmp dword ptr [0x4D4F64],1 ; jl 0x4AE74D` gates on the global; at 0x4AE6F1/0x4AE6F9 `cmp ecx,0xC00002B4` and `cmp ecx,0xC00002B5` with jne fallthrough confirmed. `stmxcsr [ebp-4]` at 0x4AE701, `xor eax,0x3F` at 0x4AE708 (flip mask bits 0-5). NTSTATUS constants observed in-order: 0xC000008E@0x4AE716 (DIVIDE_BY_ZERO), 0xC0000091@0x4AE72B (UNDERFLOW), 0xC0000093@0x4AE739 (INEXACT), 0xC000008F@0x4AE745 (OVERFLOW via cmove), 0xC0000090@0x4AE751 (INVALID). Fallthrough path `mov eax,ecx ; leave ; ret` at 0x4AE74D confirms the refute path: non-0xC00002B4/B5 codes (e.g. x87 STATUS_FLOAT_STACK_CHECK 0xC0000086) are passed through unchanged. Trailing region at 0x4AE75A onward: `mov edx,[esp+8] ; lea eax,[edx+0xC] ; mov ecx,[edx-0xC] ; xor ecx,eax ; call __security_check_cookie(0x44c771) ; mov eax,0x4CF4CC` \u2014 canonical MSVC C++-EH catch-funclet thunk, matching the 107-call int3-padded block. Nit: direct_calls_out shows two callees (0x44c771 __security_check_cookie and 0x44c724, likely the EH frame handler pair), not 107x one target as the finding phrases."
+      },
+      {
+        "representative_va": "0x484356",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "mode_dispatched_unrolled_32byte_lex_compare_leaf_x86_6way",
+        "reasoning": "Core claim 100% confirmed. Dispatcher at 0x484358-0x48437F: `sub eax,0 ; je 0x485687 ; sub eax,1 ; je 0x485661 ; sub eax,1 ; je 0x485631 ; sub eax,1 ; je 0x4855EB ; sub eax,1 ; je 0x48557C` \u2014 exactly a 5-way subtraction cascade with a 6th fallthrough body (so 6 distinct code paths). Fallthrough body at 0x484385: `mov edx,[ebp+0xC] ; xor ebx,ebx ; mov esi,[ebp+8] ; or edi,-1 ; inc ebx ; cmp ecx,0x20 ; jb 0x48478A` \u2014 ebx=+1, edi=-1 sign selectors + 32-byte block gate confirmed. Unrolled template at 0x48439A-0x484408 exactly as claimed: per-offset (+0,+1,+2,+3,...) `movzx ecx,byte ptr [esi+N] ; movzx eax,byte ptr [edx+N] ; sub ecx,eax ; je next ; test ecx,ecx ; mov eax,edi ; cmovg eax,ebx ; mov ecx,eax ; test ecx,ecx ; jne exit`. Zero direct_calls, confirming leaf. Refute-path nit: finding says mode>=6 falls into 'the mode-0 body', but mode-0 actually branches to 0x485687 \u2014 the fallthrough at 0x484385 is a separate variant (mode-5 / default). The spirit of the refute (no mode-range check \u2192 mode>=6 silently handled as the default variant) still holds."
+      },
+      {
+        "representative_va": "0x4aa768",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "msvc_dtoa_bignum_bitshift_normalize_helper_x86",
+        "reasoning": "Semantic label confirmed. Normalization pattern at 0x4AA791-0x4AA7AC is EXACT: `xor ecx,ecx ; bsr eax,edi ; mov [ebp-0x76C],ecx ; je 0x4AA7A1 ; inc eax ; jmp 0x4AA7A3 ; mov eax,ecx ; sub esi,eax ; cmp esi,2 ; sbb esi,esi ; neg esi ; add esi,edx`. 116-limb guard `cmp esi,0x73 ; jbe 0x4AA7DD` confirmed. Cross-limb 2-bit shift loop at 0x4AA7F9: `cmp ebx,edx ; mov edx,[ebp+edi*4-0x1D4] ; shr edx,0x1E ; shl eax,2 ; or edx,eax ; dec ecx ; dec ebx ; mov [ebp+edi*4-0x1D0],edx` \u2014 classic shift-right-30, shift-left-2, or carry \u2014 confirmed. `mov ebx,0x435` (=1077) at 0x4AA82C confirmed (near IEEE-754 double max biased exponent 2046-1023+52=1075; 1077 is dtoa's standard upper-bit-count for doubles). Three memmove/memset/memcmp helpers 0x48D908/0x485CA0/0x485720 shared with 0x48E551 confirmed. REFUTE-PATH IS FACTUALLY WRONG byte-wise: the finding claims `bsr` on edi=0 leaves eax undefined and the code uses garbage. Actual asm: `xor ecx,ecx` BEFORE the bsr seeds ecx=0, and the `je 0x4AA7A1` target is literally `mov eax,ecx`, so on edi=0 the function deterministically sets eax=0 (which is dtoa's correct behavior for a zero-bignum). The zero-handling path is safe; a valid failure-scenario would instead be the overflow spill at `jnbe 0x4AA7B1` where cross-limb accumulation drives the bit index above 0x73 and the helper memmove-spills into a secondary 0x570-sized stack buffer."
+      },
+      {
+        "representative_va": "0x455ed9",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "libcurl_Curl_http_request_builder_x86",
+        "reasoning": "Semantic label confirmed with overwhelming evidence. String refs read exactly like libcurl's http.c Curl_http() header-emit sequence: `Content-Type`, `multipart/form-data`, `Transfer-Encoding`, `chunked`, `Transfer-Encoding:`, `Chunky upload is not supported by HTTP 1.0`, `Host`/`Host:`, `http`, `;type=`/`;type=%c`, `Accept`, `Could not seek stream`, `File already completely uploaded`, `Could only read %I64d bytes from the input`, `Range`, `Content-Range`, `ftp://%s:%s@%s`, `Proxy-Connection`, `Cookie: `. Entry calls Curl_checkheaders-shaped lookup at 0x47E840, then strcasecompare at 0x45A6E0 with ebx+'Content-Type'; sets `or [ecx+0x48],2` (conn->bits.upload_chunky-ish flag) at 0x455F0D; `add esi, 0xD` (strlen('Content-Type:')=13 \u2014 NOTE finding says 'Content-Type: ' with trailing space (14), it's actually 'Content-Type:' (13) and the following loop then skips spaces separately) then the SP-skip loop. REFUTE-PATH IS BYTE-WISE WRONG: on a malformed `Content-Type:` with NUL immediately after the colon, `cmp byte ptr [esi],0x20 ; jne 0x455F26` exits the loop immediately (NUL != 0x20), so NO out-of-bounds read occurs. A real failure scenario would instead be a header value of all-spaces (no terminator before mapped boundary) \u2014 the inner `inc esi ; cmp byte ptr [esi],0x20 ; je 0x455F20` walks until it finds any non-0x20, which a page of 0x20s could extend past the backing buffer. Or, strings-to-aprintf dispatch (0x44AFD0) with malformed Host when `http` prefix check at 0x4562E4 misparses an IDN host."
+      }
+    ]
+  },
+  {
+    "slice": "svc-top-uncovered-2 (I386)",
+    "findings": [
+      {
+        "representative_va": "0x42f11a",
+        "semantic_name": "cxx_iostream_setstate_eof_seh_x86",
+        "confidence": "medium",
+        "what_it_does": "Mid-body of an MSVC STL iostream primitive at 0x42f100 that installs an SEH frame (scope table 0x430b90, fs:[0] link at [ebp-0x18], trylevel=-1 at [ebp-0x10]), then performs the classic basic_ios<>::setstate / sentry fail-path. It reads the vtable adjustor (ecx = [[esi]+4]), fetches the iostate at [esi+ecx+0xc], computes '(state & 0x15) | eofbit(2) | ((end_ptr@+0x38 == NULL) ? failbit(4) : 0)', writes it back, then AND-masks with the exception mask at [esi+ecx+0x10] to trigger an exception throw for any state bit that is in the exception set. This is the signature inner-loop of istream peek/underflow/_Ipfx EOF handling.",
+        "evidence": "insn pattern at 0x42f11a..0x42f170: mov [ebp-0x14], 0x430b90; mov ecx, fs:[0]; mov [ebp-0x18], ecx; mov fs:[0], eax; mov eax, [esi]; mov ecx, [eax+4]; mov eax, [esi+ecx+0xc]; cmp [esi+ecx+0x38], 0; sete dl; shl edx, 2; and eax, 0x15; or eax, edx; or eax, 2; mov [esi+ecx+0xc], eax; mov ecx, [esi+ecx+0x10]; and eax, ecx. 0x15 is MSVC iostate mask (eofbit|failbit|badbit), +0xc is iostate, +0x10 is exception mask.",
+        "failure_scenario": "A mislabel here would make it look like a generic flag-munging helper; it actually mutates an iostream object state and can THROW via the following ios_base::failure path \u2014 code that calls it must be prepared for stack-unwinding, which a wrong label would hide."
+      },
+      {
+        "representative_va": "0x43a9a0",
+        "semantic_name": "curl_easy_phase_timeout_formatter_x86",
+        "confidence": "high",
+        "what_it_does": "libcurl phase-timeout error formatter / dispatcher on a Curl_easy handle. Validates [esi+0x1108] == 0xC0DEDBAD (libcurl's easy-handle magic); on mismatch returns 2 (CURLE_FAILED_INIT). Otherwise it reads the current operation phase from [esi+0x24] (values 2..0xE map to NAMELOOKUP/CONNECT/APPCONNECT/PRETRANSFER/STARTTRANSFER/...), measures elapsed time vs the per-phase timeout stored at [esi+0xbc8], and on expiry formats one of two sprintf templates \u2014 'Resolving timed out after %I64d milliseconds' (0x4bfe6c) for the DNS phase, 'Connection timed out after %I64d milliseconds' (0x4bfe3c) for the connect phase \u2014 through helper 0x447c70 (Curl_failf). The function is a few-dozen-insn dispatcher, not the 2-insn stub the deep-JSON header suggests.",
+        "evidence": "0x43a9d6 cmp [esi+0x1108], 0xc0dedbad \u2014 the libcurl Curl_easy magic constant. Two format strings 'Resolving timed out after %I64d milliseconds' at 0x4bfe6c and 'Connection timed out after %I64d milliseconds' at 0x4bfe3c, both referenced inside the dispatch. switch arms test [esi+0x24] against 2,8,0xe,3,4 and feed the per-phase timeout from [esi+0xbc8] through a 64-bit divider at 0x454040 and Curl_failf at 0x447c70.",
+        "failure_scenario": "Misidentifying this as a generic sprintf wrapper would hide the 0xC0DEDBAD magic check and the mapping from operation-phase enum to error class \u2014 any transport hook / instrumentation overlay that fakes a Curl_easy would skip this guard and crash the timeout path when offset 0xbc8 is unpopulated."
+      },
+      {
+        "representative_va": "0x440b40",
+        "semantic_name": "loaded_module_name_list_builder_x86",
+        "confidence": "medium",
+        "what_it_does": "Mid-body of fn 0x440a9e \u2014 a loaded-module path/name concatenator. The outer function writes a current-token pointer to global 0x4d4800, resets a 0x4d4808 byte, and iterates pointers from table 0x4d2304[ebx] (an array of entries). For each entry it formats four fields with sprintf template '%s%s%s%s' (0x4bff8c) via helper 0x44c771, then at 0x440b40 calls 0x44af50 (length/advance helper), advances an accumulator edi, writes the running total to 0x4d4804, and loops. Terminates with an int3-padded pop sequence returning 0 via 'xor eax, eax; pop...'.",
+        "evidence": "bytes at 0x440b40: e8 0b a4 00 00 = call 0x44af50; followed by '03 f8' add edi,eax, then 'mov eax, [ebx*4+0x4d2304]; inc ebx; test eax,eax; je 0x440b61; mov ecx, [0x4d4800]; jmp 0x440ad4'. Outer fn uses global cursor 0x4d4800 and growable buffer 0x4d4808..0x4d4804. String 0x4bff8c='%s%s%s%s'.",
+        "failure_scenario": "If this is misread as a scratch strcat loop, any caller that corrupts the 0x4d4800/0x4d4804/0x4d4808 globals (which this function treats as a tiny singleton text-buffer) would silently produce a truncated or doubled module-path list in any later report that reads 0x4d4808."
+      },
+      {
+        "representative_va": "0x443910",
+        "semantic_name": "indexed_cxx_slot_release_and_zero_x86",
+        "confidence": "high",
+        "what_it_does": "Body of fn 0x4438f0 \u2014 releases the (idx+0x44)-th 16-byte slot of an array of C++ owning handles and zeroes it in place. Prologue: 'edi = ([ebp+0xc] + 0x44) << 4; edi += [ebp+8]; if ([edi] == 0) return;'. Then at 0x443910 it dispatches through vtable slot [0x4cb9d8] with the owning object's 'this' pointer in esi = [0x4d2298] (the global default allocator/destructor), followed by 'call esi' for the actual free. Finally writes four zero dwords to [edi], [edi+4], [edi+8], [edi+0xc] and returns. Pure 16-byte-slot resource release with vtable-driven deallocation.",
+        "evidence": "0x443900: mov eax,[edi]; test eax,eax; je .return \u2014 null-guarded free. 0x443910: ff 15 d8 b9 4c 00 = call dword ptr [0x4cb9d8]; then 'call esi' with esi = [0x4d2298]; then four 'mov dword ptr [edi+N], 0' for N=0,4,8,0xc. [0x4cb9d8] is the same vtable-indirect dispatch slot used by 0x4504fa in the scanf/parse function \u2014 the global 'vtable base' of the CRT-owned object the allocator uses.",
+        "failure_scenario": "A caller that supplies an out-of-range idx will compute '(idx+0x44)<<4' and happily free an arbitrary 16-byte slice of adjacent memory \u2014 no bounds check \u2014 then zero the four dwords. A fuzz input driving idx through a signed attacker-controlled path turns this into an arbitrary double-free + zero primitive."
+      },
+      {
+        "representative_va": "0x4504bb",
+        "semantic_name": "crt_scanf_hex_pointer_float_parser_x86",
+        "confidence": "high",
+        "what_it_does": "MSVC CRT scanf/vsscanf inner handler for the %i / %x / %X / %p / %a (hex-float) conversions. Starts with the classic MSVC SEH prologue ('push 0x7c; mov eax, 0x4ae8a0; call 0x46a7a4' \u2014 __EH_prolog3 with scope table), four separate references to the character class 'A:0123456789ABCDEFabcdef-+XxPp' at 0x4b2174 (that exact string is the match-set for scanf %x / %p / %a including the 'P' hex-float exponent), 73 direct calls into a tight family of buffer helpers (0x44e9fb/0x44ea35/0x44ea59 = getc/ungetc/peek on the FILE*-like stream, 0x44f8f5/0x44d601/0x44d6c4/0x44dd6e = locale/multibyte/width helpers, 0x451044 = conversion shared by %p and %x paths). 2252 bytes / 799 insns \u2014 the canonical shape of __stdio_common_vsscanf_s's numeric-conversion state machine.",
+        "evidence": "string 0x4b2174 referenced at 0x4504f0,0x4507b4,0x4507e8,0x450a30 = '0123456789ABCDEFabcdef-+XxPp' (exact MSVC scanf hex/pointer/float match-set, the 'P' is for %a exponent, 'Xx' for 0x prefix, '-+' for sign). Prologue mov eax,0x4ae8a0;call 0x46a7a4 is __EH_prolog3 with a 0x7c-byte stack frame. Top mnemonics (mov 246 / cmp 91 / call 77 / jne 57 / je 35 / inc 27) is the bytewise-DFA signature of a scanf numeric converter.",
+        "failure_scenario": "If renamed as a URL/hex decoder, any analysis looking for CRT scanf exposure would miss that attacker-controlled scanf-ed strings reach EAC through this routine \u2014 the function uses -1 width sentinel at [ebp-0x10] and will loop up to INT_MAX on inputs without an explicit width specifier."
+      },
+      {
+        "representative_va": "0x465d27",
+        "semantic_name": "curl_url_get_early_bad_handle_return_x86",
+        "confidence": "high",
+        "what_it_does": "Mid-body of libcurl's curl_url_get at 0x465ce3. At 0x465d27 is the second early-exit path: when the caller passed a non-NULL CURLU but a NULL output-pointer argument, the function restores callee-saves and returns CURLUE_BAD_PARTPOINTER (eax = [esi+2] with esi=0 => 2) through the __security_check_cookie epilogue at 0x44c771. The outer function dispatches CURLUPart (0..0xa) through 'jmp [edx*4 + 0x466228]' into per-part extractors for SCHEME/USER/PASSWORD/OPTIONS/HOST/PORT/PATH/QUERY/FRAGMENT/URL/ZONEID, assembling the final URL with format string '%s://%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s' (0x4bff08), and special-casing 'file' (0x4c1ac0), 'file://%s%s%s' (0x4bff98), 'https' (0x4bfccc).",
+        "evidence": "0x465d27 sits in a 'lea eax,[esi+2]; pop...; call __security_check_cookie' tail that returns CURLUE_BAD_PARTPOINTER=2. Outer jump table at 0x466228 with 0xb entries, format strings 'file', 'https', 'file://%s%s%s', '%s://%s%s%s...%s' (16 %s) \u2014 the exact string set of lib/urlapi.c:curl_url_get in libcurl 7.6x+.",
+        "failure_scenario": "If the outer function is mislabeled or this early-exit is folded into the main path, any instrumentation that passes NULL for the 'part' out-parameter would be classified as a panic instead of the normal CURLUE_BAD_PARTPOINTER return \u2014 breaking a shim that probes handle validity by sending (handle, PART, NULL)."
+      },
+      {
+        "representative_va": "0x46e528",
+        "semantic_name": "iso8601_date_parser_variant_a_x86",
+        "confidence": "medium",
+        "what_it_does": "Large DFA-style date/time string parser with the signed-integer character set 'A:0123456789-' (0x4b5e9c) referenced four times. 854 insns / 3152 bytes, SEH frame (scope table 0x4af339, __EH_prolog3 at 0x46a7a4) with 0x11c-byte locals, 102 call sites into a small family of char-advance helpers (0x46cf7b/0x46cfb5/0x46cfde = read-digit/skip-separator/peek, 0x476299 = range-check, 0x44d601/0x44d6c4 = locale digit, 0x44f8dd/0x44f8f5 = multiplier). Caller struct field [ecx+0x30] is loaded first \u2014 the destination tm/time64 output. Shape and charset match an ISO-8601 / RFC-3339 'YYYY-MM-DDTHH:MM:SS' parser. One of two near-identical sibling implementations (the other is 0x472ff8).",
+        "evidence": "string 0x4b5e9c='0123456789-' referenced at 0x46e693/0x46e7f4/0x46e984/0x46ea48 \u2014 the '-' separator plus digits is the character class of ISO-8601 date components. Prologue 'push 0x11c; mov eax, 0x4af339; call 0x46a7a4' is MSVC __EH_prolog3. 854 insns with mnemonic mix (mov 281 / call 102 / cmp 74 / lea 66) is a 'read digit, advance, validate range, assemble field' DFA repeated for Y/M/D/H/M/S.",
+        "failure_scenario": "A caller supplying a short string without a terminating separator will read past the end \u2014 the function dispatches on byte class without a length check at every digit site, and the helpers at 0x46cf7b read directly from the cursor pointer passed in ebp+8."
+      },
+      {
+        "representative_va": "0x472ff8",
+        "semantic_name": "iso8601_date_parser_variant_b_x86",
+        "confidence": "medium",
+        "what_it_does": "Sibling of 0x46e528 \u2014 same 3152-byte / 854-insn shape, same prologue (__EH_prolog3 with 0x11c-byte frame, scope table 0x4af200), identical mnemonic histogram. It calls a parallel set of initial helpers 0x474b03 and 0x4749f5 (vs 0x46ffc3/0x46feb5 in 0x46e528), suggesting it operates on a different input source (e.g. ASN.1 time blob vs HTTP date string) or a different output struct. Also references 0x4b5e90 (another copy of '0123456789-' 12 bytes earlier in the string pool) in addition to 0x4b5e9c. Terminal 0x476299 range-checker and 0x46cf7b/0x46cfde/0x46cfb5 char helpers are shared with 0x46e528 \u2014 these are the common digit/separator routines.",
+        "evidence": "Prologue byte-for-byte isomorphic to 0x46e528 except for the immediate constants (0x4af200 scope table, 0x4af339 for sibling; different initial helper VAs 0x474b03 vs 0x46ffc3). Both reference '0123456789-' character classes. Shared call tree (0x44da78, 0x46bdb3, 0x46cf7b, 0x46cfb5, 0x46cfde, 0x476299, 0x44d601, 0x44d6c4, 0x44f8dd, 0x44f8f5) confirms clone relationship.",
+        "failure_scenario": "Mislabeling as the same function as 0x46e528 would obscure that this one calls 0x474b03/0x4749f5 \u2014 a different first-stage normalizer. Fuzz inputs that trigger divergent behavior (e.g., fractional seconds or TZ suffixes) will be routed through only one of the two parsers, so collapsing them hides path coverage."
+      },
+      {
+        "representative_va": "0x47b5bd",
+        "semantic_name": "cxx_tracked_resource_ctor_funclet_x86",
+        "confidence": "medium",
+        "what_it_does": "C++ constructor funclet with __CxxFrameHandler3-style SEH (push 4; mov eax, 0x4af3ce; call 0x46a73b = __EH_prolog3_catch). It zeroes fields +8, +0xc, +0x10 of the object pointed to by ecx (stored in esi and backed to [ebp-0x10] for the EH frame), passes [ebp+8] and 0 to helper 0x47c937 (likely the field-8 vector init), calls 0x482dd7 which returns an opaque handle stored at [esi+0x14], runs __EH_epilog3 at 0x46a7da, and returns with 'ret 4'. After an int3 pad the parent region at 0x47b600 holds another sibling constructor with a larger 0x8-byte SEH frame and scope table 0x4aedad \u2014 the deep-JSON merged them into one 1523-byte 'function'. The exact object is likely an EAC/libcurl session or crypto context; the three zeroed fields and single stored handle is the classic 'auto_handle<T>' pattern.",
+        "evidence": "First 17 insns: 'push 4; mov eax,0x4af3ce; call 0x46a73b' = MSVC x86 __EH_prolog3_catch. 'mov esi,ecx; mov [ebp-0x10],esi; mov [esi+8],0; mov [esi+0xc],0; mov [esi+0x10],0; push [ebp+8]; push 0; call 0x47c937; call 0x482dd7; mov [esi+0x14],eax; call 0x46a7da; ret 4'. 'ret 4' = stdcall with 1 arg, consistent with a thiscall ctor that takes one further argument on the stack. The int3-pad + sibling funclet at 0x47b600 shares the __EH_prolog3 pattern with a different scope table.",
+        "failure_scenario": "Because 0x46a73b is the shared __EH_prolog3_catch, labeling it as a plain helper would misattribute every SEH-protected ctor funclet in the binary \u2014 tracing hooks that intercept the 'constructor' would miss the EH frame installation and leak the session on a thrown allocator failure inside 0x47c937 or 0x482dd7."
+      },
+      {
+        "representative_va": "0x4ac550",
+        "semantic_name": "crt_read_pipe_or_device_slow_path_x86",
+        "confidence": "high",
+        "what_it_does": "Pipe/device slow path inside a CRT lowio read routine (fn starts 0x4ac520). Outer prologue decodes fd into __pioinfo[]: 'edx = fd>>6; eax = fd&0x3f; ecx = (fd&0x3f) * 0x38; table = [edx*4 + 0x4d5660]; osfile = table[ecx+0x28]; if (!(osfile & 0x48)) jmp fast_path_end'. Mask 0x48 = FDEV(0x40) | FPIPE(0x08) \u2014 so this branch is 'fd is a pipe or a character device'. At 0x4ac550 it pushes the fd and calls 0x4a6c36 (the 64-bit _get_osfhandle equivalent, returning EDX:EAX), checks whether both halves are -1 ('and ecx, ebx; cmp ecx, -1') meaning INVALID_HANDLE_VALUE; on invalid handle it loads errno (call 0x4949b1 = _errno; cmp [eax], 0x83 = EBADF) and returns the appropriate error. On valid handle it zero-fills a 2-byte local, pushes 1-byte count, the local address, and the handle for a ReadFile-style call. This is the one-byte peek/read used by _read_nolock / _getch when the fd is a console or pipe.",
+        "evidence": "Pre-target instructions: 'sar edx, 6; and eax, 0x3f; imul ecx, eax, 0x38; mov eax, [edx*4+0x4d5660]; mov al, [eax+ecx+0x28]; test al, 0x48' \u2014 exact MSVC CRT __pioinfo decode with ioinfo size 0x38 and osfile offset 0x28; 0x48 = FDEV|FPIPE. At 0x4ac550: 'push esi; call 0x4a6c36' then 'and ecx, ebx; cmp ecx, -1' = 64-bit INVALID_HANDLE_VALUE check. 'call 0x4949b1; cmp [eax], 0x83' \u2014 0x83 is _doserrno-relative, consistent with the _errno\u2192EBADF test used by _read_nolock. Subsequent 'push 1; push eax; push esi' sets up a ReadFile(h, &byte, 1, ...).",
+        "failure_scenario": "A game injecting input via a pipe redirected to EAC's stdin would hit this slow path; if the helper at 0x4a6c36 is instrumented and returns a spoofed handle whose low/high 32-bits AND to -1 by coincidence (e.g., both halves 0xFFFF0000 are 0, not -1; attacker arranges both halves exactly -1), the function returns the _errno path, while any other (handle_low, handle_high) pair proceeds to ReadFile \u2014 a mis-renaming would hide this handle-smuggling surface."
+      }
+    ],
+    "verify": [
+      {
+        "representative_va": "0x42f11a",
+        "verdict": "uncertain",
+        "corrected_semantic_name": "cxx_iostream_setstate_failbit_seh_x86",
+        "reasoning": "Byte-level disasm at 0x42f118..0x42f159 confirms the SEH prologue (scope 0x430b90 stored at [ebp-0x14], fs:[0] saved at [ebp-0x18], trylevel [ebp-0x10]=-1) and the iostream state-mutation body with mask 0x15, pointer-NULL conditional via `sete; shl 2`, unconditional `or 2`, write-back at [esi+ecx+0xc], then AND with exception mask at [esi+ecx+0x10]. Semantic class (iostream setstate fail path with throw-on-masked-state) is confirmed. However the orchestrator's bit labels are inverted vs MSVC iostate (eof=1, fail=2, bad=4): the unconditional `or eax, 2` sets FAILBIT, and the conditional `shl edx, 2` sets BADBIT. The function is therefore a setstate_fail path (always setting failbit, badbit if the +0x38 pointer is NULL), not an eof setter. The name 'eof' is misleading."
+      },
+      {
+        "representative_va": "0x43a9a0",
+        "verdict": "confirmed",
+        "corrected_semantic_name": "curl_easy_phase_timeout_formatter_x86",
+        "reasoning": "Disasm at 0x43a9d6 confirms `cmp dword ptr [esi+0x1108], 0xC0DEDBAD` (libcurl Curl_easy magic), with early-return `mov eax, 2` (CURLE_FAILED_INIT) on mismatch. Phase dispatch on [esi+0x24] against 2..0xE and [esi+0xbc8] timeout timestamps is present. Format strings at 0x4bfe6c = 'Resolving timed out after %I64d milliseconds', 0x4bfe3c = 'Connection timed out after %I64d milliseconds', 0x4c9a08/0x4c99c0 = additional operation timeout variants \u2014 all read directly from the .rdata section. Helpers 0x454040 (64-bit elapsed-ms divider) and 0x447c70 (Curl_failf) are called in each arm. The 'few-insn stub' impression from the deep JSON is a disassembly recovery artifact; the real function is ~500+ bytes."
+      },
+      {
+        "representative_va": "0x440b40",
+        "verdict": "uncertain",
+        "corrected_semantic_name": "generic_object_list_sprintf_accumulator_x86",
+        "reasoning": "Structure is confirmed: outer fn 0x440a9e uses globals 0x4d4800 (head cursor), 0x4d4804 (length), 0x4d4808 (0xC8-byte singleton buffer ending at 0x4d48d0), iterates entries from table 0x4d2304[ebx*4], invokes an entry virtual (`[esi+0x18]` with CFG check at [0x4cb9d8]) to produce a 0xC8-byte name into [ebp-0xcc], then calls 0x44af50 (sprintf_s-shaped: 7 stack args match add esp,0x1c) with fmt '%s%s%s%s' at 0x4bff8c. The four surrounding tokens cmove'd into the format slots are: '' (0x4bd14f), '(' (0x4c49f4), ' ' (0x4c511c), ')' (0x4c49bc) \u2014 producing output like 'name (name)' or ' name' per entry. That SHAPE ('<prefix>name<open><alt><close>') is generic object-list pretty-printing \u2014 it could equally be loaded modules, allocator pools, telemetry sources, or named registry entries. There is no byte-level evidence tying the table at 0x4d2304 specifically to loaded modules; the 'module path' identity is speculation beyond what the disasm shows."
+      },
+      {
+        "representative_va": "0x443910",
+        "verdict": "uncertain",
+        "corrected_semantic_name": "indexed_16byte_slot_cfg_protected_free_and_zero_x86",
+        "reasoning": "Behavior confirmed: fn 0x4438f0 computes edi = base + ((idx+0x44) << 4), null-checks [edi], then releases and zeros 16 bytes ([edi], [edi+4], [edi+8], [edi+0xc] = 0). The failure scenario (no bounds check on idx; attacker-controlled index yields an arbitrary 16-byte free + zero primitive) is real. HOWEVER the orchestrator's dispatch description is wrong: `call dword ptr [0x4cb9d8]` with `mov ecx, esi` immediately followed by `call esi` is the MSVC Control Flow Guard pattern (0x4cb9d8 = __guard_check_icall_fptr), not a C++ vtable slot. The actual deallocator function pointer is esi = [0x4d2298] (a global function pointer, likely operator delete/free or a type-specific destructor), called with the released block pushed as its sole stack argument. The identical [0x4cb9d8] CFG pattern recurs at 0x42f1a5, 0x440aee, 0x44391, 0x4504fa, 0x450530 across this binary, confirming its role as the CFG check. The 'global vtable base' framing is incorrect."
+      },
+      {
+        "representative_va": "0x4504bb",
+        "verdict": "uncertain",
+        "corrected_semantic_name": "cxx_num_get_hex_pointer_float_parser_x86",
+        "reasoning": "Numeric-parsing identity is confirmed: match set '0123456789ABCDEFabcdef-+XxPp' at 0x4b2174 referenced 4 times, MSVC __EH_prolog3 (0x46a7a4, with __security_cookie xor at 0x4d2340, 0x7c-byte frame), bytewise-DFA mnemonic shape, 73 direct calls into a tight stdio-adjacent helper family. HOWEVER the layer is more likely C++ std::num_get facet dispatch than CRT scanf: at 0x4504ee..0x450502 the code does `mov ecx, [edi]; mov esi, [ecx+0x1c]; <CFG check>; call esi` \u2014 a virtual facet method call through a locale facet vtable (slot 0x1c/4 = index 7, matching std::num_get::do_get for long/integer types). The surrounding push pattern `push &buf; push 0x4b2191 (\"\"); push 0x4b2174 (atoms)` is the num_get::_Getifld / _Getffld argument shape, not scanf. 0x44dd6e / 0x44fb2e are locale/facet lookups, not FILE* buffer ops. Still a numeric input parser for hex/pointer/float; attacker-controlled numeric strings reaching this path is a real exposure, but it is reached from `operator>>` on a std::istream, not from scanf-family entry points."
+      }
+    ]
+  }
+]

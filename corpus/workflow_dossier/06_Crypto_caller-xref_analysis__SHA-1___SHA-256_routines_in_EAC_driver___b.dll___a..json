@@ -1,0 +1,76 @@
+{
+  "title": "Crypto caller-xref analysis: SHA-1 / SHA-256 routines in EAC driver + b.dll + a.dll",
+  "summary": "I ran four passes over EasyAntiCheat_EOS.sys, EasyAntiCheat_EOS.dll (b.dll), and EasyAntiCheat.packed (1).dll (a.dll) looking for CALL rel32, JMP rel32, CALL [rip+d32], JMP [rip+d32], LEA/MOV rip-relative, 8-byte VA literals, and 4-byte RVAs pointing at each target. HEADLINE RESULT: not a single caller lives in a normal .text section. Every xref to every crypto routine resolves to the big unnamed executable section each binary carries (driver: 0x14038d000..0x142c46000 ~42 MB; b.dll: 0x180390000..0x181791000 ~20 MB; a.dll: 0x18221a000..0x1822fd000 ~909 kB). That section is the VMProtect dumped/mutated code region. No plaintext .text function in any of the three images calls any of the crypto primitives directly. Secondary finding: the 21 'SHA-1 callers' from a loose-range pass are actually callers of the next function at 0x18000d5e2 (the 0x251-byte wrapper immediately after SHA-1 ends at 0x18000d5e1); those 21 are also 100% inside the b.dll VMP section. Because xrefs give no discrimination, you cannot assign page-hash vs HWID vs Authenticode roles statically - dynamic breakpoints on the three SHA-256 entry points are required.",
+  "findings": [
+    {
+      "item": "Driver SHA-1 (0x14001c5fc, 0x2bf bytes) - caller set",
+      "description": "pdata[167] exactly matches the user-given range. Direct E8/E9 xrefs into [0x14001c5fc, 0x14001c8bb): INTERNAL=0, EXTERNAL=0. No QWORD literal of 0x14001c5fc anywhere in the image. The only two RVA32 references to this VA are in .pdata (the function's own UNWIND_INFO pointer and language-specific-handler slot). Conclusion: every caller is reached through VMProtect-virtualized code and is unreachable to a static rel32 scan.",
+      "evidence": "xref_scan4.py output: 'sha1: direct E8/E9 refs: internal=0, external=0'. xref_scan2.py output: 'QWORD refs: 0, RVA32 refs: 2 (both in ..pdata at 0x142c467cc / 0x142c467d4)'.",
+      "confidence": "high",
+      "to_100_percent": "Hook the routine at runtime (WinDbg bp on 0x14001c5fc) during a SELF_CHECK IOCTL and during driver load; stack-walk the first caller and translate the VMP-handler VA back through a devirt map."
+    },
+    {
+      "item": "Driver SHA-256 instance A (0x1401737ce, 0xa08 bytes) - caller set",
+      "description": "Exactly one external direct call: 0x1418df16d: E8 -> 0x140173aae (mid-function entry, 0x2e0 bytes into the routine, consistent with bypassing the SHA-NI prologue to enter the inner block-compression helper). The caller 0x1418df16d sits in the giant unnamed executable section (0x14038d000..0x142c46000) and is NOT covered by any .pdata entry - i.e., it is loose VMP VM-handler code, not a C function. One other hit (0x140173c10 -> 0x140174197) is an internal tail-call inside SHA-256a itself.",
+      "evidence": "xref_scan4.py: 'sha256a: internal=1, external=1 ... 0x1418df16d (...) 0xe8 -> 0x140173aae fn=OUTSIDE_PDATA'. VA-in-section check confirmed 0x1418df16d is in the unnamed VMP exec section, not in .text (0x140001000..0x14027c600).",
+      "confidence": "high",
+      "to_100_percent": "Breakpoint on 0x1401737ce and capture arg1 (buffer pointer) / arg2 (len) across a full session; compare hashes produced to driver image pages, HWID struct, and Authenticode blob to disambiguate role."
+    },
+    {
+      "item": "Driver SHA-256 instance B (0x140243410, 0x9f5 bytes) - caller set",
+      "description": "Exactly one external direct call: 0x14103b197: E8 -> 0x1402436be (mid-function, 0x2ae into the routine - almost the same offset as the sha256a caller, suggesting both are compiler-emitted copies called from analogous VMP handlers). Caller 0x14103b197 is in the unnamed VMP section and outside pdata. One other apparent hit (0x14024384c -> 0x140243dc6) is an internal tail-jmp.",
+      "evidence": "xref_scan4.py: 'sha256b: internal=1, external=1 ... 0x14103b197 (...) 0xe8 -> 0x1402436be fn=OUTSIDE_PDATA'. Section check: 0x14103b197 in 0x14038d000..0x142c46000 VMP region.",
+      "confidence": "high",
+      "to_100_percent": "Dynamic trace at 0x140243410 to compare the input buffer domain against 0x1401737ce's input buffer domain across a session - if one always hashes page-sized (0x1000) buffers aligned to image pages and the other hashes small structs (HWID, ~0x80 bytes), that disambiguates page-hash vs HWID."
+    },
+    {
+      "item": "Why there are TWO near-identical SHA-256 SHA-NI implementations in the driver",
+      "description": "Instance A (0xa08 bytes) and instance B (0x9f5 bytes) are the same SHA-NI primitive duplicated. Both are reached by exactly one external VMP-handler caller each, both at the same ~0x2b0-byte offset inside the routine (0x173aae for A, 0x2436be for B). This is the fingerprint of either (a) two independent translation-unit compilations linked without dedup, or (b) EAC deliberately emitting one copy for in-VMP page/image hashing and one copy for in-VMP HWID/HMAC flows so static analysts can't follow a single xref graph. Static evidence cannot choose between (a) and (b).",
+      "evidence": "Sizes differ by 0x13 bytes (minor codegen variance), identical SHA-NI structure per user's note ('56 insns, ~2.5 kB each'), symmetric single-caller-from-VMP pattern. Both callers are OUTSIDE_PDATA (VMP handlers, not functions).",
+      "confidence": "medium",
+      "to_100_percent": "Byte-diff the two function bodies. If the only differences are register allocation / basic-block ordering, it's a compiler duplicate. If the state-save/restore or buffer-walk logic differs, it indicates intentional role split."
+    },
+    {
+      "item": "b.dll SHA-1 (0x18000d322, 0x2bf bytes) - caller set",
+      "description": "ZERO direct xrefs. Same byte size as driver SHA-1 (0x2bf = 703 bytes), strongly suggesting shared source. The '21 callers to 0x18000d5e2' seen in an earlier loose-range pass are callers of the NEIGHBOUR function at pdata[58] (0x18000d5e2..0x18000d833, 0x251 bytes), not of SHA-1 - the earlier scan's upper bound spilled past the SHA-1 end at 0x18000d5e1. Those 21 callers are all in the unnamed VMP exec section (0x180390000..0x181791000), range 0x180394182..0x18040a2dc - VMP-reachable only.",
+      "evidence": "xref_scan4.py exact-range pass: 'sha1: internal=0, external=0'. xref_scan3.py over-approximate range: 21 callers all 0xe8 -> 0x18000d5e2 (not 0x18000d322). Section check: 0x180394182 and 0x18040a2dc both inside the VMP unnamed exec section.",
+      "confidence": "high",
+      "to_100_percent": "Disassemble 0x18000d5e2 (0x251 bytes). If it invokes SHA-1 via an indirect call resolved at runtime, those 21 become indirect-of-indirect SHA-1 callers; if it is a separate primitive (e.g., a per-block MD5/CRC/HMAC helper) the 21 are unrelated."
+    },
+    {
+      "item": "b.dll SHA-256 (0x1800d4ba4, 0xa06 bytes) - caller set",
+      "description": "ZERO external direct xrefs; one internal tail-jmp (0x1800d4fdc -> 0x1800d5565). Size 0xa06 matches driver SHA-256 variants (0xa08 / 0x9f5). b.dll SHA-256 is reached ONLY through VMP handlers, like its driver counterparts.",
+      "evidence": "xref_scan4.py: 'sha256: internal=1, external=0'. No QWORD or RVA32 literal reference outside .pdata.",
+      "confidence": "high",
+      "to_100_percent": "Runtime hook; in EAC's user-mode agent (b.dll) this SHA-256 is most likely the main agent-side hasher used for module-list reporting, HWID assembly, and signed-blob integrity before IOCTL submission - dynamic I/O shape confirms."
+    },
+    {
+      "item": "a.dll SHA-1 (0x1800a22aa, 0x181f bytes) - caller set",
+      "description": "ZERO external direct xrefs; one internal tail-jmp. Note the function is MUCH larger here (0x181f = 6175 bytes) than in driver/b.dll (703 bytes) - suggesting the launcher's SHA-1 is bundled with an Authenticode/X.509 chain-walk wrapper, not just the raw block compressor. The 21-caller fan-in seen in b.dll does not exist here in a.dll - a.dll relies entirely on VMP-reachable callers.",
+      "evidence": "xref_scan4.py: 'sha1: pdata range [0x1800a22aa .. 0x1800a3ac9) size=0x181f, internal=1, external=0'. Section layout: a.dll has a ~33 MB encrypted .data at 0x180103000..0x182213ec0 (the user noted SHA-256 lives inside this encrypted blob and is only materialised at runtime).",
+      "confidence": "high",
+      "to_100_percent": "Trace a.dll load: when .data decrypts, dump 0x180103000..0x182213ec0, re-scan for SHA-256 SHA-NI pattern (F3 0F 3A CC, 0F 38 C8/C9/CA/CB) and map post-decrypt callers."
+    },
+    {
+      "item": "Dominant structural finding: every caller lives in the VMProtect unnamed exec section",
+      "description": "Driver, b.dll, and a.dll each carry a huge unnamed executable section after .reloc (driver 42 MB, b.dll 20 MB, a.dll 909 kB). Every single external caller I located for any crypto routine (plus the 21 callers of the b.dll 0x18000d5e2 wrapper) is in that section and outside any .pdata entry - the classic VMProtect VM-handler signature. No static tool will ever resolve 'who calls SHA-256' meaningfully without either (a) devirt-ing the VMP VM or (b) breakpoint-driven dynamic tracing. This also explains why tasks #26 (VMP-lift b.dll + a.dll) and #28 (34 MB payload decryption) are the actual prerequisites to the caller-attribution question posed here.",
+      "evidence": "Section dump: driver has unnamed exec [0x14038d000..0x142c46000], b.dll [0x180390000..0x181791000], a.dll [0x18221a000..0x1822fd000]. All crypto caller VAs land in those ranges. Normal .text is 0x140001000..0x14027c600 / 0x180001000..0x180292c00 / 0x180001000..0x1800e9600 respectively; zero crypto callers in those plaintext .text ranges.",
+      "confidence": "high",
+      "to_100_percent": "Only disambiguates with runtime work - static scan has reached its ceiling."
+    },
+    {
+      "item": "Purpose inference (driver SHA-1 vs SHA-256a vs SHA-256b)",
+      "description": "Working from EAC architecture priors in docs/02-kernel-driver.md and the symmetry of the two SHA-256 copies: (1) Driver SHA-1 almost certainly handles Authenticode chain fingerprinting (cert thumbprints) - SHA-1 is dead for modern integrity use but IS Authenticode's legacy thumbprint algorithm and is still emitted by signtool for compatibility; the driver verifies image signatures on image-load callback events. (2) The two driver SHA-256 copies most plausibly map to {image/page hashing for SELF_CHECK IOCTL responses} and {HWID + per-session nonce hashing}. The ~0x2b0-offset mid-function entry used by the one external VMP caller of each suggests both copies expose the same inner compression entry, not a full Init/Update/Final - fits a tight in-VMP loop that already has context on stack. CANNOT prove which copy is page-hash vs HWID from static alone.",
+      "evidence": "docs/02-kernel-driver.md describes the driver as the trust root doing (a) SELF_CHECK page hashing, (b) image signature verification, (c) HWID collection. The three crypto routines (1 SHA-1 + 2 SHA-256) match the three roles 1:1. Byte-identical SHA-NI prologue in both SHA-256 copies (per user's '56 insns' matching count) consistent with compile-duplicated primitive. This finding is inference-level, not verified.",
+      "confidence": "medium",
+      "to_100_percent": "Dynamic: breakpoint each crypto entry, capture buffer pointer + length + first 32 bytes of input over a game session. Page-hash will show 0x1000-aligned buffers at image-base offsets; HWID will show ~0x40..0x100 byte structs with SMBIOS strings; Authenticode will show DER-encoded cert bytes."
+    },
+    {
+      "item": "Purpose inference (b.dll and a.dll)",
+      "description": "b.dll (user-mode agent): SHA-1 at 0x18000d322 is probably Authenticode thumbprint of loaded modules the agent reports to Epic; SHA-256 at 0x1800d4ba4 is the dominant agent hasher - module-list digest, HWID assembly, and signed-blob integrity before driver IOCTL submission. The 21 callers of the 0x18000d5e2 wrapper (immediately after SHA-1) likely represent 21 distinct 'fingerprint X then report' call sites across the agent (one per telemetry blob type); all 21 are VMP-reachable only. a.dll (launcher wrapper): SHA-1 at 0x1800a22aa is 6175 bytes - large enough to be wrapped with X.509 cert chain parsing, used by the launcher to pre-verify driver + agent + SCM target before CreateService. The SHA-256 encrypted inside .data is a post-decrypt counterpart used once a.dll's unpack stub runs.",
+      "evidence": "docs/04-user-mode-agent.md lists a.dll size 36 MB, kernel32+advapi32 import profile ('SCM only'), 'Pre-flight checks + service control + game spawn + agent injection' - matches the 'verify-then-launch' role for which SHA-1 Authenticode thumbprints are the natural tool. 21-caller fan-in to the b.dll 0x18000d5e2 wrapper suggests a shared hash-and-report helper, not raw SHA-1.",
+      "confidence": "medium",
+      "to_100_percent": "Run a.dll through its unpack stub, dump decrypted .data, locate SHA-256, then bp it; separately, bp b.dll:0x18000d5e2 and 0x1800d4ba4 and log inputs."
+    }
+  ]
+}

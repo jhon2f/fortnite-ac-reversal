@@ -1,0 +1,258 @@
+{
+  "title": "a.dll Blacklist String Analysis",
+  "summary": "Analysis of plaintext process/tool blacklist strings in a.dll. The list mixes genuine competing anti-cheats, well-known RE/debug and injector tools, vulnerable \"bring your own vulnerable driver\" (BYOVD) kernel modules, generic exploit technique labels, and a cluster of opaque short alphanumeric tokens that appear to be the vendor's internal cheat-family IDs. UnknownCheats native search was rate-limited (\"Too many requests\") during the session and the local index coverage is partial, so the short-ID findings carry low confidence. Several entries look like misspellings or likely false-positive strings (e.g. TermDD, MyhProt2). I could not verify from the DLL text alone which strings are actively checked vs. merely compiled-in dead strings — that requires xref analysis in the binary.",
+  "findings": [
+    {
+      "item": "BattlEye",
+      "description": "Legitimate commercial kernel-mode anti-cheat (BE Service, BEDaisy.sys) used by Rust, PUBG, R6S, DayZ, Arma, etc. Its presence in a blacklist implies the loader refuses to run when BE is active, either to avoid being detected by BE or to prevent conflict between two kernel ACs.",
+      "evidence": "Well-known product; appears on countless cheat loader blacklists on UC. Entry name matches exactly.",
+      "confidence": "high",
+      "to_100_percent": "Confirm via xref whether the string is compared against process/service name or driver name."
+    },
+    {
+      "item": "ACE-BASE",
+      "description": "Tencent's Anti-Cheat Expert (ACE / ACE-BASE) kernel driver, used by Call of Duty Mobile on PC emulators, PUBG Mobile, Delta Force, Honor of Kings, etc. ACE-BASE is the base/common component; blacklisting prevents conflicts with another kernel AC loaded on the host.",
+      "evidence": "ACE is a documented Tencent AC; ACE-BASE.sys / ACE-GUARD.sys are its common module names referenced in many UC threads.",
+      "confidence": "high",
+      "to_100_percent": "Confirm specific component (driver vs user service) targeted."
+    },
+    {
+      "item": "EchoAC",
+      "description": "Commercial Chinese anti-cheat (echoac.cn) that ships a kernel driver and user service, used by several Chinese MMO/FPS titles. Blacklisting is a conflict-avoidance / anti-telemetry gate.",
+      "evidence": "Vendor is public (echoac.cn); UC has multiple threads discussing EchoAC bypasses.",
+      "confidence": "high",
+      "to_100_percent": "N/A"
+    },
+    {
+      "item": "MyhProt2 (likely mhyprot2)",
+      "description": "Almost certainly a typo/casing variant of mhyprot2.sys, miHoYo's Genshin Impact anti-cheat driver. That driver was widely abused as BYOVD (ransomware, EDR killers). Why a cheat loader would blacklist it: either to avoid loading in a Genshin environment, or to detect rival cheats that use mhyprot2 for privilege escalation.",
+      "evidence": "mhyprot2 BYOVD abuse is well documented (Trend Micro 2022 writeup, ransomware families). String differs only in case/typo (Myh vs mhy).",
+      "confidence": "high",
+      "to_100_percent": "Confirm actual string bytes (case and spelling) and whether it is matched case-insensitively."
+    },
+    {
+      "item": "Cheat Engine",
+      "description": "The canonical open-source memory scanner/debugger by Dark Byte. Standard entry on every cheat/AC blacklist — detected by process name (cheatengine-x86_64.exe), window class, or dbk driver.",
+      "evidence": "Universal; trivial to confirm.",
+      "confidence": "high",
+      "to_100_percent": "N/A"
+    },
+    {
+      "item": "Xenos Injector",
+      "description": "DarthTon's open-source manual-map / kernel-mode DLL injector (BlackBone-based). Blacklisted to stop rival cheats or tamperers injecting into the protected process.",
+      "evidence": "Public GitHub project (DarthTon/Xenos); very common on blacklists.",
+      "confidence": "high",
+      "to_100_percent": "N/A"
+    },
+    {
+      "item": "HideToolz",
+      "description": "Russian ring0 anti-rootkit / hide-utility (HideToolz.exe, uses its own driver). Can hide processes and bypass PsSetCreateProcessNotifyRoutine-based ACs. Blacklisted because it defeats detection and can itself be used as a BYOVD surface.",
+      "evidence": "Known kernel tool; documented on multiple RE forums.",
+      "confidence": "high",
+      "to_100_percent": "Confirm whether the driver or GUI is the detection target."
+    },
+    {
+      "item": "Global Hack",
+      "description": "Generic name — most likely refers to the Chinese 'GlobalHack' / GH series of public kernel cheats (\"GH\" suite). Without xrefs this is ambiguous; could also just mean a window/process named 'Global Hack' from a specific low-tier public cheat.",
+      "evidence": "Common cheap-cheat branding in CN scene; no single canonical product.",
+      "confidence": "low",
+      "to_100_percent": "Pivot the string in UC's Chinese cheat threads and verify the exact product."
+    },
+    {
+      "item": "Iuebesks",
+      "description": "Does not match any known tool, driver, or malware family I can corroborate. Shape suggests a transliteration/obfuscation (possible Cyrillic→Latin mangling, or a reversed/rotated string of a real name). UnknownCheats search was rate-limited for this term during the session so no community corroboration.",
+      "evidence": "No hits in local index; native search returned 'Too many requests'. No public references in my training data.",
+      "confidence": "low",
+      "to_100_percent": "Try a UC logged-in title-only search, Google site:unknowncheats.me, and check whether the string is referenced by xref in a.dll (dead string vs. active compare)."
+    },
+    {
+      "item": "WinDbg",
+      "description": "Microsoft's official kernel/user debugger (windbg.exe / WinDbgX). Standard anti-debug blacklist entry.",
+      "evidence": "Microsoft product, universally blacklisted by anti-cheats.",
+      "confidence": "high",
+      "to_100_percent": "N/A"
+    },
+    {
+      "item": "LiveKD",
+      "description": "Sysinternals utility (livekd.exe) that gives live kernel debugging on a running system by loading a helper driver. Used for reversing kernel ACs.",
+      "evidence": "Sysinternals product; documented use in kernel reversing tutorials.",
+      "confidence": "high",
+      "to_100_percent": "N/A"
+    },
+    {
+      "item": "PCHunter64",
+      "description": "Chinese advanced system/kernel inspection tool (epoolsoft / xuetr successor). Shows SSDT hooks, hidden processes, kernel callbacks — standard anti-RE blacklist entry. Its driver (PCHunter.sys / kHelper) has also been abused as a BYOVD.",
+      "evidence": "Well-known CN RE tool; its driver is on Microsoft's vulnerable driver blocklist.",
+      "confidence": "high",
+      "to_100_percent": "N/A"
+    },
+    {
+      "item": "PowerTool X64",
+      "description": "Chinese kernel inspection/cleanup tool (ithurricane PowerTool). Similar capability set to PCHunter; also ships a kernel driver that has been reported as BYOVD-adjacent.",
+      "evidence": "Publicly distributed tool; recurring entry on CN anti-cheat blacklists.",
+      "confidence": "high",
+      "to_100_percent": "N/A"
+    },
+    {
+      "item": "WIN64AST",
+      "description": "'Windows 64-bit AST' — Windows 64 Advanced System Tool (kernel-mode inspector similar to PCHunter/PowerTool, originally by anti-rootkit community). RE/anti-rootkit utility.",
+      "evidence": "Known CN forum RE tool; recurring on cheat/anti-cheat blacklists.",
+      "confidence": "medium",
+      "to_100_percent": "Pin exact author/project page; several forks exist."
+    },
+    {
+      "item": "Windows Kernel Explorer",
+      "description": "Open-source kernel inspection GUI (SoulSellCat / AxtMueller — multiple projects go by this name) that enumerates kernel objects, hooks, callbacks. Blacklisted as an RE tool.",
+      "evidence": "Multiple GitHub projects by this exact name focused on kernel introspection.",
+      "confidence": "medium",
+      "to_100_percent": "Identify which specific build the AC targets (process name vs. driver name)."
+    },
+    {
+      "item": "BlEM",
+      "description": "Ambiguous short token. Plausible candidates: (a) 'BlackEagle Memory' / 'Blem' user-mode memory tool, (b) abbreviation of a BE ('BattlEye') emulator or 'Blocker-Emulator'. No confident single mapping.",
+      "evidence": "No canonical match; no UC index hits; native search unavailable.",
+      "confidence": "low",
+      "to_100_percent": "UC logged-in search and binary xref to see context (window title vs. process name vs. driver name)."
+    },
+    {
+      "item": "CAIs",
+      "description": "Ambiguous. Could be a process/service name fragment ('CAIs.exe') from a specific cheat or an abbreviation (e.g. 'Cheat AI System'). Not a known public tool I can corroborate.",
+      "evidence": "No canonical reference; no index hits.",
+      "confidence": "low",
+      "to_100_percent": "UC title search and xref the string in the DLL."
+    },
+    {
+      "item": "WinD64",
+      "description": "Likely refers to 'WinDbg x64' shortened, or to the 'WinD64' kernel RE tool variant. Given WinDbg is already on the list, this is more likely a specific binary name (e.g. a windbg.exe copy or the 'WinD64.exe' tool from a CN RE pack).",
+      "evidence": "Loose match to WinDbg naming conventions; appears in CN RE toolpacks.",
+      "confidence": "low",
+      "to_100_percent": "Confirm whether the string is compared as a full process name."
+    },
+    {
+      "item": "TermDD",
+      "description": "termdd.sys is the Microsoft Terminal Server driver (RDP transport). This looks like a false positive / copy-paste error from an old blacklist, OR it is intentional because termdd.sys had a historical RCE (CVE-2019-0708 'BlueKeep') and some ACs probe for its state. Treating it as a BYOVD target is not standard — it is an in-box Windows driver and killing it would break RDP.",
+      "evidence": "termdd.sys is a documented Microsoft-signed component; BlueKeep CVE-2019-0708 is a server-side bug, not a user-land LPE via driver IOCTL.",
+      "confidence": "medium",
+      "to_100_percent": "User confirmed suspicion is correct; verify in binary that string is only logged, not acted on."
+    },
+    {
+      "item": "CPU-Z driver (cpuz141.sys / cpuz149.sys)",
+      "description": "CPUID's CPU-Z ships a signed kernel driver exposing arbitrary MSR read, physical-memory read/write, and I/O port access via IOCTLs with no caller validation. This is a textbook BYOVD primitive: an unprivileged user that loads the signed driver gains full kernel R/W → SMEP/KASLR defeat, cr0 flip, DKOM. It is on Microsoft's recommended driver blocklist. Different versioned filenames (141, 149, etc.) exist because vendors blacklist by exact hash/name and each new CPU-Z release ships a new filename.",
+      "evidence": "Public writeups (e.g. Secret Club, Connor McGarr) demonstrate the IOCTL interface; Microsoft's recommended driver block rules list cpuz.sys.",
+      "confidence": "high",
+      "to_100_percent": "N/A"
+    },
+    {
+      "item": "WinIO",
+      "description": "Yariv Kaplan's old signed driver exposing raw port I/O and physical-memory mapping (MmMapIoSpace) to user mode with no ACL. Classic BYOVD: lets an unprivileged process map arbitrary physical memory and defeat kernel protections. Heavily abused by overclocking utilities, old cheats, and malware.",
+      "evidence": "WinIO is a long-documented BYOVD; appears on Microsoft's vulnerable driver blocklist.",
+      "confidence": "high",
+      "to_100_percent": "N/A"
+    },
+    {
+      "item": "RWDrv (RwDrv.sys)",
+      "description": "Driver shipped with RWEverything (rweverything.com). Exposes IOCTLs for arbitrary MMIO, PCI config space, and physical memory read/write — effectively ring0 R/W for any caller. Extensively abused as BYOVD (notably by RobinHood ransomware and numerous cheats/EDR-killers).",
+      "evidence": "RWEverything RwDrv.sys BYOVD is well documented (e.g. Sophos RobinHood writeup); on MS blocklist.",
+      "confidence": "high",
+      "to_100_percent": "N/A"
+    },
+    {
+      "item": "WinPmem",
+      "description": "Open-source memory acquisition driver (Rekall / Velociraptor). Signed and intended for forensics, but it exposes a broad physical-memory read interface. Abuse vector: an attacker with admin loads it and dumps LSASS / cheat memory / AC state without going through Windows APIs. More often used for RE/forensics on anti-cheats than as a privilege-escalation BYOVD.",
+      "evidence": "Public GitHub (Velocidex/WinPmem); documented forensics tool.",
+      "confidence": "high",
+      "to_100_percent": "N/A"
+    },
+    {
+      "item": "WinDivert",
+      "description": "User-mode packet capture/divert library backed by a signed kernel driver (WinDivert64.sys / WinDivert32.sys). Not a classical privesc BYOVD — the risk the AC cares about is traffic interception: a cheat or MITM can intercept/modify the game's network packets, enabling lag switches, packet replay, or AC-telemetry tampering.",
+      "evidence": "Public project (basil00/WinDivert); frequently used by game proxies and networking cheats.",
+      "confidence": "high",
+      "to_100_percent": "N/A"
+    },
+    {
+      "item": "Moonlight Engine",
+      "description": "Moonlight is the FOSS client reimplementation of NVIDIA GameStream (moonlight-stream.org). Blacklisting it is common in competitive AC configs because it enables remote play / cross-device cheats (streaming the game to a second PC where vision-based cheats run without touching the host game process). Not a BYOVD; a stream-bridge concern.",
+      "evidence": "Public project; documented use in 'DMA + external PC + vision AI' cheat setups discussed on UC.",
+      "confidence": "high",
+      "to_100_percent": "N/A"
+    },
+    {
+      "item": "SMEP Bypass (B) / SMEP Bypass (C)",
+      "description": "Labels for two internal detections of Supervisor Mode Execution Prevention bypass techniques. SMEP (bit 20 of CR4) prevents ring0 from executing user-mapped pages; cheats using BYOVD toggle CR4.SMEP off or ROP within kernel pages. '(B)' and '(C)' are almost certainly the vendor's internal pattern labels (likely patterns A/B/C — only B and C are in this list, which is itself notable). They are detection categories, not public tool names.",
+      "evidence": "SMEP bypass via CR4 toggle through BYOVD is the standard public technique (described by Connor McGarr, Alex Ionescu, and others).",
+      "confidence": "medium",
+      "to_100_percent": "Xref the strings to see whether they tag specific signatures (e.g. cr4 write patterns) vs. just log labels."
+    },
+    {
+      "item": "B957",
+      "description": "Short alphanumeric token with no public-tool match. Pattern (letter + 3 digits) is consistent with an internal cheat-family code the AC vendor assigns (telemetry bucket). UC searches for this term were blocked by rate-limit; local index returned no hits.",
+      "evidence": "No canonical product; no UC/Google hits I could verify this session.",
+      "confidence": "low",
+      "to_100_percent": "Logged-in UC search for 'B957' in title+body and xref inside a.dll to see what detection rule emits this tag."
+    },
+    {
+      "item": "S10 / S11 / S12 / S13",
+      "description": "Looks like a family series — sequential 'S' bucket IDs. Likely the vendor's internal labels for a sequence of related cheat loaders/versions (e.g. 'S' = 'Series' or 'Suspect' bucket 10–13). Not a public cheat name set I can corroborate.",
+      "evidence": "Sequential form strongly suggests internal enumeration rather than public products; no UC hits.",
+      "confidence": "low",
+      "to_100_percent": "Binary xref; also check whether these appear alongside version strings in the same log table."
+    },
+    {
+      "item": "N11 / N14",
+      "description": "Same pattern as the S-series — internal bucket IDs ('N' family, non-contiguous 11 and 14 suggests not every slot is populated/public yet). No public cheat product matches.",
+      "evidence": "No corroboration; naming shape matches internal enumeration.",
+      "confidence": "low",
+      "to_100_percent": "Same as S-series: xref and logged-in UC search."
+    },
+    {
+      "item": "XT15",
+      "description": "Internal-looking ID. Could potentially map to 'XTaimbot' / 'XTcheat' line (there have been cheats branded 'XT' on CN forums), but without xref this is speculative.",
+      "evidence": "No confirmable product match; UC search unavailable.",
+      "confidence": "low",
+      "to_100_percent": "Pivot via CN cheat marketplaces for 'XT15' branding; xref the DLL."
+    },
+    {
+      "item": "UZF1",
+      "description": "Opaque four-char tag. No public tool/cheat known by that exact ID. Consistent with the vendor's private telemetry bucketing.",
+      "evidence": "No hits.",
+      "confidence": "low",
+      "to_100_percent": "Xref and UC logged-in search."
+    },
+    {
+      "item": "2RT5",
+      "description": "Opaque. Possibly a scrambled/obfuscated reference to a cheat loader, or just another bucket ID. Shape mixes digits and letters which could also be a short hash prefix.",
+      "evidence": "No hits.",
+      "confidence": "low",
+      "to_100_percent": "Xref; check if it is used as a map key rather than a product name."
+    },
+    {
+      "item": "99fT",
+      "description": "Opaque mixed-case token. Mixed casing argues against a Windows process/service name (those are case-insensitive but by convention consistent). More consistent with a vendor-side family label.",
+      "evidence": "No hits.",
+      "confidence": "low",
+      "to_100_percent": "Xref inside a.dll to see where/how the string is compared."
+    },
+    {
+      "item": "2r@W",
+      "description": "Contains '@' which is not valid in Win32 process/driver names — so this cannot be a process/service name. Almost certainly a vendor family label, server-side key, or part of an obfuscated marker. Could also be a packed string for 'raw' variants.",
+      "evidence": "'@' excludes Win32 naming; strong structural evidence.",
+      "confidence": "medium",
+      "to_100_percent": "Xref; it is most likely used as a dictionary key or report code, not a filename compare."
+    },
+    {
+      "item": "01DB42",
+      "description": "6-hex-digit string. Classic shape for either a short hash prefix, a CRC16/truncated-CRC, a build/revision ID, or a Discord/vendor snowflake truncation. Not a tool name.",
+      "evidence": "Pure hex; no public product name match.",
+      "confidence": "medium",
+      "to_100_percent": "Xref — if it is compared against a computed hash of a module name / signature, that confirms the 'detection code' interpretation."
+    },
+    {
+      "item": "W2U8_ERROR",
+      "description": "Not a product name — the '_ERROR' suffix and SHOUT_CASE are the vendor's error/result token convention. Likely the string reported to telemetry when a specific detection rule 'W2U8' trips (i.e. this is the message, and 'W2U8' is the rule ID). Should NOT be interpreted as a blacklisted tool.",
+      "evidence": "'_ERROR' suffix is a universal code convention; this entry is categorically different from process/driver names in the same list.",
+      "confidence": "high",
+      "to_100_percent": "Xref: confirm it is passed to a logging/telemetry function, not to a strcmp against a process name."
+    }
+  ]
+}

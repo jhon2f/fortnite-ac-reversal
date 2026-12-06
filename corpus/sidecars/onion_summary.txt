@@ -1,0 +1,28 @@
+# Onion crawl summary — one line per onion, grouped by reachability.
+
+## Live (7)
+
+- dreadohblesmagfagqup24vw7catlvmqhhce5itz7wxr4vffgemjzaad.onion — HTTP 200 — dread Access Queue
+- dreadytofatroptsdj6io7l3xptbet6onoyno2yv7jicoxknyazubrad.onion — HTTP 200 — Dread has moved
+- duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion — HTTP 200 — DuckDuckGo - Protection. Privacy. Peace of mind.
+- juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion — HTTP 200 — Ahmia &mdash; Search Tor Hidden Services
+- protonmailrmez3lotccipshtkleegetolb73fuirgj7r4o4vfu7ozyd.onion — HTTP 200 — Proton: Privacy by default
+- xmh57jrknzkhv6y3ls3ubitzfqnkrwxhopf5aygthi7d6rplyvk3noyd.onion — HTTP 200 — 
+- zqktlwiuavvvqqt4ybvgvi7tyo4hjl5xgfuvpdf6otjiycgwqbym2qad.onion — HTTP 200 — Hello!
+
+## Unreachable this run (14)
+
+- amq7kw7kkh4r6o2gjvnlxmfvc4a3yuzn2cz4ey52jdrvx2lxbtogfjid.onion — ConnectionError
+- archivebyd3rzt3ehjpm4c3bjkyxv3hjleiytnvxcn7x32psn2kxcuid.onion — ConnectionError
+- darkfailenbsdla5mal2mxn2uz66od5vtzd5qozslagrfzachha3f3id.onion — ConnectionError
+- deepsearchpro6lmfxtj4ev4wqcfxpxmnlvyp242jhbxovf5igykh6qd.onion — ConnectionError
+- exploitivzcm5dawzhe6c32bbylyggbjvh5dyvsvb5lkuz5ptmunkmqd.onion — ConnectionError
+- haystak5njsmn2hqkewecpaxetahtwhsbsa64jom2k22z5afxhnpxfid.onion — ConnectionError
+- ibarajztopxnuhabfu7fg6gbudynxofbnmvis3ltj6lfx47b6fhrd5qd.onion — ConnectionError
+- kbhcl3suo7mebwn5iamnncuopqlraqzygsuizubjvmtyiepe7j4xvlad.onion — ConnectionError
+- nichankqxxljqksu7pavqvss2ktvwdkhdw4awpt5y2kftm4oz5ifjuqd.onion — ConnectionError
+- paste2vljvhmwq5zy5wbo2ss3bql2e7asg3equtlcxocg3ikcrvroiqd.onion — ConnectionError
+- s7clinmo4cazmhulxwutn3zmgto3nndnvh3myx4ahpc25x2bbrvbvoid.onion — ConnectionError
+- submarinejl3fn4h7ltoxbaf5pv77ceyn6uazu7uv2ry3pf55jvprdyd.onion — ConnectionError
+- tornetupfu7fcay5ulcmwmnuue74zpnw3oqtfbhq7akpijgfp35sl2qd.onion — ConnectionError
+- xssforumv3isucukbxhdhwz67hoa5e2voakcfkuieq4ch257vsburuid.onion — ConnectionError

@@ -1,0 +1,378 @@
+{
+  "iat": {
+    "CreateServiceW": "0x4cc1b0",
+    "ChangeServiceConfig2W": "0x4cc19c",
+    "OpenSCManagerW": "0x4cc1e8",
+    "CloseServiceHandle": "0x4cc1a0",
+    "DeleteService": "0x4cc1d0",
+    "OpenServiceW": "0x4cc1ec",
+    "StartServiceW": "0x4cc230",
+    "ControlService": "0x4cc1a4",
+    "QueryServiceStatus": "0x4cc1f4"
+  },
+  "call_sites": {
+    "CreateServiceW": [
+      "0x41eda5",
+      "0x428549"
+    ],
+    "ChangeServiceConfig2W": [
+      "0x41eea2"
+    ],
+    "OpenSCManagerW": [
+      "0x41b292",
+      "0x4284f8",
+      "0x430bd8",
+      "0x430f31",
+      "0x431397"
+    ],
+    "CloseServiceHandle": [
+      "0x41b766",
+      "0x41eeae",
+      "0x4242a9",
+      "0x4287a0",
+      "0x4287a9",
+      "0x430c4f",
+      "0x430f6a",
+      "0x43114c",
+      "0x4316b9"
+    ],
+    "DeleteService": [
+      "0x428799",
+      "0x4311bb"
+    ],
+    "OpenServiceW": [
+      "0x430bf4",
+      "0x430f4d",
+      "0x4313b6"
+    ],
+    "StartServiceW": [
+      "0x42855e"
+    ],
+    "ControlService": [
+      "0x4311b4"
+    ],
+    "QueryServiceStatus": [
+      "0x430d38",
+      "0x430d70"
+    ]
+  },
+  "createservicew": [
+    {
+      "call_va": "0x41eda5",
+      "args": [
+        {
+          "name": "hSCManager",
+          "push_va": "0x41ed9a",
+          "value": "[ebp + 8]",
+          "interp": "<memory operand `ebp + 8`>"
+        },
+        {
+          "name": "lpServiceName",
+          "push_va": "0x41ed96",
+          "value": "[ebx]",
+          "interp": "<memory operand `ebx`>"
+        },
+        {
+          "name": "lpDisplayName",
+          "push_va": "0x41ed92",
+          "value": "[eax]",
+          "interp": "<memory operand `eax`>"
+        },
+        {
+          "name": "dwDesiredAccess",
+          "push_va": "0x41ed8d",
+          "value": "0x000f01ff",
+          "interp": "SERVICE_ALL_ACCESS"
+        },
+        {
+          "name": "dwServiceType",
+          "push_va": "0x41ed8d",
+          "value": "0x00000010",
+          "interp": "SERVICE_WIN32_OWN_PROCESS"
+        },
+        {
+          "name": "dwStartType",
+          "push_va": "0x41ed8d",
+          "value": "0x00000003",
+          "interp": "SERVICE_DEMAND_START"
+        },
+        {
+          "name": "dwErrorControl",
+          "push_va": "0x41ed8d",
+          "value": "0x00000001",
+          "interp": "SERVICE_ERROR_NORMAL"
+        },
+        {
+          "name": "lpBinaryPathName",
+          "push_va": "0x41ed82",
+          "value": "lea ebp - 0x38",
+          "interp": "<local/computed addr via `ebp - 0x38`>"
+        },
+        {
+          "name": "lpLoadOrderGroup",
+          "push_va": "0x41ed7d",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "lpdwTagId",
+          "push_va": "0x41ed7d",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "lpDependencies",
+          "push_va": "0x41ed7d",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "lpServiceStartName",
+          "push_va": "0x41ed7d",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "lpPassword",
+          "push_va": "0x41ed9d",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        }
+      ]
+    },
+    {
+      "call_va": "0x428549",
+      "args": [
+        {
+          "name": "hSCManager",
+          "push_va": "0x42852e",
+          "value": "esi",
+          "interp": "<reg from unknown>"
+        },
+        {
+          "name": "lpServiceName",
+          "push_va": "0x428541",
+          "value": "0x004bd24c",
+          "interp": "LPCWSTR \"EasyAntiCheat_EOSSys\""
+        },
+        {
+          "name": "lpDisplayName",
+          "push_va": "0x428539",
+          "value": "0x004bd24c",
+          "interp": "LPCWSTR \"EasyAntiCheat_EOSSys\""
+        },
+        {
+          "name": "dwDesiredAccess",
+          "push_va": "0x428529",
+          "value": "0x00010030",
+          "interp": "SERVICE_STOP|SERVICE_START|0x10000"
+        },
+        {
+          "name": "dwServiceType",
+          "push_va": "0x428529",
+          "value": "0x00000001",
+          "interp": "SERVICE_KERNEL_DRIVER"
+        },
+        {
+          "name": "dwStartType",
+          "push_va": "0x428529",
+          "value": "0x00000003",
+          "interp": "SERVICE_DEMAND_START"
+        },
+        {
+          "name": "dwErrorControl",
+          "push_va": "0x428529",
+          "value": "0x00000000",
+          "interp": "SERVICE_ERROR_IGNORE"
+        },
+        {
+          "name": "lpBinaryPathName",
+          "push_va": "0x42851e",
+          "value": "eax",
+          "interp": "<reg from unknown>"
+        },
+        {
+          "name": "lpLoadOrderGroup",
+          "push_va": "0x428519",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "lpdwTagId",
+          "push_va": "0x428519",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "lpDependencies",
+          "push_va": "0x428519",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "lpServiceStartName",
+          "push_va": "0x428519",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "lpPassword",
+          "push_va": "0x428531",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        }
+      ]
+    }
+  ],
+  "changeserviceconfig2w": [
+    {
+      "call_va": "0x41eea2",
+      "args": [
+        {
+          "name": "hService",
+          "push_va": "0x41ee97",
+          "value": "esi",
+          "interp": "<reg from unknown>"
+        },
+        {
+          "name": "dwInfoLevel",
+          "push_va": "0x41ee9a",
+          "value": "0x00000001",
+          "interp": "SERVICE_CONFIG_DESCRIPTION"
+        },
+        {
+          "name": "lpInfo",
+          "push_va": "0x41ee93",
+          "value": "lea ebp - 0x3c",
+          "interp": "<local/computed addr via `ebp - 0x3c`>"
+        }
+      ]
+    }
+  ],
+  "openscmanagerw": [
+    {
+      "call_va": "0x41b292",
+      "args": [
+        {
+          "name": "lpMachineName",
+          "push_va": "0x41b290",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "lpDatabaseName",
+          "push_va": "0x41b28e",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "dwDesiredAccess",
+          "push_va": "0x41b28c",
+          "value": "0x00000002",
+          "interp": "SC_MANAGER_CREATE_SERVICE"
+        }
+      ]
+    },
+    {
+      "call_va": "0x4284f8",
+      "args": [
+        {
+          "name": "lpMachineName",
+          "push_va": "0x4284f6",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "lpDatabaseName",
+          "push_va": "0x4284f4",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "dwDesiredAccess",
+          "push_va": "0x4284f2",
+          "value": "0x00000002",
+          "interp": "SC_MANAGER_CREATE_SERVICE"
+        }
+      ]
+    },
+    {
+      "call_va": "0x430bd8",
+      "args": [
+        {
+          "name": "lpMachineName",
+          "push_va": "0x430bd6",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "lpDatabaseName",
+          "push_va": "0x430bd4",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "dwDesiredAccess",
+          "push_va": "0x430bd2",
+          "value": "0x00000001",
+          "interp": "SC_MANAGER_CONNECT"
+        }
+      ]
+    },
+    {
+      "call_va": "0x430f31",
+      "args": [
+        {
+          "name": "lpMachineName",
+          "push_va": "0x430f2f",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "lpDatabaseName",
+          "push_va": "0x430f2d",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "dwDesiredAccess",
+          "push_va": "0x430f2b",
+          "value": "0x00000001",
+          "interp": "SC_MANAGER_CONNECT"
+        }
+      ]
+    },
+    {
+      "call_va": "0x431397",
+      "args": [
+        {
+          "name": "lpMachineName",
+          "push_va": "0x431395",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "lpDatabaseName",
+          "push_va": "0x431393",
+          "value": "0x00000000",
+          "interp": "constant 0 (0x0)"
+        },
+        {
+          "name": "dwDesiredAccess",
+          "push_va": "0x431391",
+          "value": "0x00000001",
+          "interp": "SC_MANAGER_CONNECT"
+        }
+      ]
+    }
+  ],
+  "classification": {
+    "service_type": "0x10",
+    "service_type_name": "SERVICE_WIN32_OWN_PROCESS",
+    "start_type": "0x3",
+    "start_type_name": "SERVICE_DEMAND_START",
+    "error_control": "0x1",
+    "error_control_name": "SERVICE_ERROR_NORMAL",
+    "summary": "svc registers **2 service(s)** via CreateServiceW:\n  [0] call @ `0x41eda5` -> **user-mode Win32 own-process service** (SERVICE_WIN32_OWN_PROCESS = `0x10`) | start = **SERVICE_DEMAND_START** | errctl = **SERVICE_ERROR_NORMAL** | access = `0xf01ff`\n  [1] call @ `0x428549` -> **kernel-driver service** (SERVICE_KERNEL_DRIVER = `0x01`) | start = **SERVICE_DEMAND_START** | errctl = **SERVICE_ERROR_IGNORE** | access = `0x10030`\n\nEAC installs **two** services from a single binary: a user-mode Win32 own-process watchdog AND a kernel-driver pair. Both use SERVICE_DEMAND_START (SCM launches them on request, not at boot)."
+  }
+}

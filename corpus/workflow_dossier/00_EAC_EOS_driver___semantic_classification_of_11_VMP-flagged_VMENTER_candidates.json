@@ -1,0 +1,90 @@
+{
+  "title": "EAC EOS driver — semantic classification of 11 VMP-flagged VMENTER candidates",
+  "summary": "Out of the 11 \"VMENTER candidates\" flagged by vmp-lift against EasyAntiCheat_EOS.sys, only 0x140004ef0 is a meaningfully deep lift (24 handlers / 403 insns across the callgraph-mode run). The other 10 are either: (a) terminal basic-blocks that happen to carry a VMP-like push_imm+movabs prologue but are actually ordinary native code (epilogues, GS-cookie checks, obfuscated indirect-call thunks), or (b) short helpers inside otherwise-native EAC functions. VMP-lift's semantic classifier returns \"ADD\" / \"SUB\" / \"ret_exit\" — these are heuristic labels on the FIRST instruction block, not evidence of VM dispatch; the vip_trace shows no key-rolling and total_insns are small. In short: there is no evidence that this build of the EOS driver uses a full VMProtect virtual machine — these are all **native functions** that triggered the candidate-finder's push_imm / movabs / entropy heuristics. Below is the per-entry native semantic rather than a VM semantic.",
+  "findings": [
+    {
+      "item": "0x140004ef0 — VMPLift class: ADD (VOP_0 'add imm=0x140004f2c' + ret_exit)",
+      "description": "Native TLV/telemetry record serializer. Takes a context pointer in rcx (fields: +8=out_buf, +0x10=out_buflen, +0x28/+0x30/+0x38=write cursors, +0x48=writer-state init to 0xa), plus five stack-passed fields (u16 edi, u8 ebp, u64 r15/r12 blob ptrs, qword rbx variant, u32 r13d/r14d). Calls 0x1400055d0 with edx=0x176 which stamps a message-type header (loops a 0x77-entry type-descriptor table at rip+0x2ca0c6 comparing edx vs entries at [+0,+0xc,+0x18,+0x24,+0x30]) and bswap's the type into the buffer (network byte order). Then invokes a chain of primitive writers: 0x1400054a0 (bounded write_u32, twice), 0x140006010 (bounded write_bytes with GS-cookie — optional blob 1), 0x140006600 (bounded write_bytes — optional blob 2), 0x140005360 (write_u8), 0x1400012f0 (variant writer: reads WORD tag at rbx, dispatches through 0x140005c00/0x140005c70 which gate by two bitmaps 0x4000080440 and 0x4000080040 via `bt r10, rdx` with max-index 0x26 — a wire-type whitelist with exactly 5 and 3 valid types respectively), 0x1400053f0 (write_u32). Each helper returns a status; any non-zero propagates to a common error-exit (jne 0x14000502c). 0x14027bdd0 (called from each sub-writer's epilogue) is `__security_check_cookie` (cmp rcx,[rip+0xab3b1]; rol rcx,0x10; test cx,0xffff — classic MSVC /GS cookie checker, 30 bytes). This function does NOT demultiplex an IRP (no IoGetCurrentIrpStackLocation; no IRP_MJ_* switch), does NOT decode an IOCTL (no METHOD_* / FSCTL arithmetic), and does NOT verify an incoming packet (it only writes outbound, with a single top-level 'can-we-run' check at 0x1400058e0 which just returns 0). It is therefore an **outbound telemetry/report emitter for message class 0x176 (dec 374)** — one of hundreds of such 'record serializer' leaves that higher-level notifiers (process/thread/image/registry/ObRegisterCallbacks branches and PsSet*NotifyRoutine trampolines) call to push a structured event into EAC's in-kernel report queue before it is drained by the usermode EOS service. This matches the pattern described in BishopTopG/all-about-eac and goldzik1/eac-eos-driver-analysis as EAC's 'event protocol writer' family.",
+      "evidence": "lifted.c handlers 0..23; report.txt (24 handlers lifted, 403 insns, callgraph mode); devirt.json (only 2 'ops' classified → VMPLift did not find a real VM — it lifted native call-tree); pdata containing function 0x4ed0 size 393 (small leaf — not a dispatcher); 0x27bdd0 cookie-check signature; type-id table loop at 0x140005650 stride 0x3c with 0x77 entries; bitmap gates 0x4000080440 / 0x4000080040.",
+      "confidence": "high",
+      "to_100_percent": "Dynamic kprobe/WPP trace capturing the caller of 0x140004ef0 and the resulting outbound buffer bytes, to prove the (type=0x176, fields=...) → serialized wire-format mapping; or recovery of the EAC protocol enum header from the EOS usermode service to name '0x176' explicitly."
+    },
+    {
+      "item": "0x14000db50 — VMPLift class: ret_exit (conf=95)",
+      "description": "Not a VM entry — this is the **inner body of a canonical Huffman / RFC1951 inflate-style bitstream decoder loop** embedded inside a 10,772-byte native function (0xbb97..0xe693 per pdata). Signature-perfect matches: bit buffer in rsi (`rsi >>= cl`), bit counter in r15d (`r15d -= edx`, refill with `[rsp+0xac]`), code-length comparison against `[rsp+0x64]`, canonical-code table lookup via `movsx r14d, word ptr [rcx + rax*2 + 0x168]`, state lives in a frame at rsp+0x50/+0x68/+0x80/+0xa0/+0xc8 (table ptr, mask, buf, buf_end, length_limit). The VOP trace is 256 identical 2-state ping-pongs because vmp-lift could not seed a real VIP and just iterated the back-edge.",
+      "evidence": "lifted.c handlers_1/2/3 — classic Huffman code: `movsx word[rcx+rax*2+0x168]`, `cmp ax, [rsp+0x64]`, `rsi >>= cl`, `r15d -= edx`, refill from stack; pdata wrap (0xbb97 size 10772) is the right order of magnitude for an LZ/inflate decoder; vip_trace repeats 128× the same 2-handler cycle meaning no real VM dispatch (back-edge inner loop only).",
+      "confidence": "high",
+      "to_100_percent": "A single kernel-mode trace of the bit-stream input and reconstructed symbol output compared against zlib / aPLib / brotli reference, or an xref to a known EAC payload section header (per BishopTopG writeups EAC embeds an aPLib/custom-LZ payload in `.data`/rsrc)."
+    },
+    {
+      "item": "0x140004ef0 — context cross-check vs. 0x140001340 inner loop",
+      "description": "Nested detail that reinforces the 0x140004ef0 verdict: the helper 0x1400012f0 → 0x140001340 is a **WORD-tagged variant writer** that calls 0x1400053f0 (write u32), 0x140005c00 (write-if-type-in-bitmap-A), 0x140005c70 (write-if-type-in-bitmap-B). Bitmaps 0x4000080440 and 0x4000080040 restrict the type-code to ≤0x26 and only bits {6,10,11,18,30} or {6,18,30} — a tight wire-type whitelist exactly like protobuf's (0..5 subset) or a custom EAC schema. The epilogue restores rbx/rbp/rdi/rsi/r14/r15 and calls 0x14027bdd0, confirming GS-cookie-protected frame.",
+      "evidence": "handler_17/20/21/22 of 0x140004ef0's callgraph lift — `cmp edx, 0x26` + `bt r10, rdx` + branch, same shape in 0x140005c00 and 0x140005c70; both tail-jump into 0x1400053f0 (write int).",
+      "confidence": "high",
+      "to_100_percent": "Same as parent — dynamic trace or usermode enum header."
+    },
+    {
+      "item": "0x140007fd0 — VMPLift class: ret_exit (conf=95)",
+      "description": "Not a VM entry — a plain function epilogue block that happens to follow a `pushfq`+junk pattern (VMP-candidate finder). The 16 instructions are the standard MSVC end-of-function sequence: `call 0x14027bdd0` (GS cookie check), `rsp += 0x38`, restore rbx/rbp/rdi/rsi/r12/r13/r14/r15, ret. Lives inside a 424-byte native function at 0x7e50 (per pdata); VMP-lift simply landed on the tail basic block.",
+      "evidence": "lifted.c handler_0 shows the complete MSVC GS-cookie-protected epilogue; pdata shows containing function 0x7e50/size 424 — far too small for a real VMProtect VM entry; vmexit classification conf=95 and only 2 blocks reported.",
+      "confidence": "high",
+      "to_100_percent": "Cross-reference caller(s) of 0x140007e50 in Ghidra to confirm the enclosing function is ordinary native code; strings/xref around its call site should name the subsystem (likely process-notification callback given pattern)."
+    },
+    {
+      "item": "0x14000da90 — VMPLift class: ret_exit (conf=95)",
+      "description": "Same 10,772-byte function as 0x14000db50 — this is a different basic-block entrance (the outer loop header at 0x14000da90 falls through into the inner body at 0x14000dae7). Still the Huffman / bitstream-decoder inner routine. The vmp-lift candidate finder repeatedly pointed at the same loop because the `push_imm target=0x14000dae7` pattern looks superficially like a VMP's push-handler-RVA move.",
+      "evidence": "same pdata wrap 0xbb97..0xe693 as 0xdb50; handler chain da90 -> dae7 -> db5a -> da25 -> dae7 in vip_trace; 'target=0x14000dae7' noted in the candidate list — a native fall-through, not a VMP next-handler.",
+      "confidence": "high",
+      "to_100_percent": "Same as 0x14000db50."
+    },
+    {
+      "item": "0x1400171f0 — VMPLift class: ret_exit (conf=95)",
+      "description": "Native **hash-indexed bounded memcpy / dispatch helper**. XORs eax with a fixed constant 0xf30e20f0, loads a record pointer r12 from a hash-table at r14+rdx (rdx computed via `imul rcx, rsi` with magic multiplier 0x8d7fcb13d77f9b35 XOR 0x370cf2ecac99b7d6 — classic MulHash fingerprint), reads a 16-bit record header at r12+6, length fields at r12+4/+8, bounds-checks r13d vs length and ebx vs offset (so the record contains two coord fields), then calls 0x14027bf40 which is MSVC's **small-memmove intrinsic** (the hand-unrolled size≤16 copy with branches on r8 vs 8/16/8..16). Lives inside a 3,657-byte function at 0x17084; this is one entry/sub-arm of that dispatcher.",
+      "evidence": "lifted.c shows `imul rcx, rsi` + xor with two 64-bit magic constants + hash-table index, then dispatch to 0x14027bf40 whose body has the diagnostic `cmp r8, 8 / cmp r8, 0x10 / ja / qword[rcx]=... / qword[rcx+r8-8]=...` — textbook `memmove_<=16` or `memcpy_short` inline from the CRT.",
+      "confidence": "high",
+      "to_100_percent": "Rename 0x14027bf40 after confirming against CRT `__memmove` signature (31-byte function; compare against MSVC x64 CRT source) and resolve the hash-table at r14 to prove which lookup table it is (likely the EAC ioctl-dispatch or syscall-descriptor table given the 3.6 KB parent)."
+    },
+    {
+      "item": "0x140016ec0 — VMPLift class: ret_exit (conf=95)",
+      "description": "Native **integrity-magic / anti-tamper gate**. Reads a 64-bit field at [r8+0x10], XORs with rcx (prior imul'd by r9 — i.e. (rcx*r9) ^ [r8+0x10]), compares to the hardcoded constant 0x374e2c085b2dc184; on mismatch jumps past; on match writes a transformed byte `(r9b * -0x56) XOR 0x41` to `[rsi]` and returns 0 in eax after restoring rbx/rdi/rsi. This is a small 'if the stored magic matches the computed hash of (rcx,r9), emit a derived status byte' — fingerprint of EAC's distributed per-record integrity checks (seed-dependent magic).",
+      "evidence": "lifted.c handler_0 + handler_1; 447-byte containing function at 0x16e3a; `cmp rcx, r11` where r11 is a 64-bit literal immediately after an `imul`+`xor [r8+0x10]`; no cookie, no API calls.",
+      "confidence": "medium",
+      "to_100_percent": "Determine what structure r8 points at (via callers of 0x140016e3a) — likely a cryptographic record header in EAC's packet or module-hash table. Comparing the output byte against observed usermode service bytes would pin it."
+    },
+    {
+      "item": "0x140017cb0 — VMPLift class: ret_exit (conf=95)",
+      "description": "Native **obfuscated indirect-call / encrypted v-table dispatch**. Three blocks: load counter+base from r15 slots, bounds-check cursor r15 against `[rcx+4]+rcx` (buffer end), then compute a target by XOR-multiplying two 64-bit magics (0x7554c708cd5397a3*rsi XOR 0xf53dfc36fbc27827 XOR `[rsp+0xc8]`) and `r8 = [rip + 0x2fba40] - 0xd3c01500adee82c4 * rsi`, finally `call r8`. Epilogue at 0x140017e69 pops 0x178 bytes. This is EAC's per-site **encrypted function-pointer caller** — the target is derived at call time from a per-invocation rsi (a tag/hash) so static call-graph recovery misses it. Lives inside the same 3,657-byte parent at 0x17084 as 0x1400171f0.",
+      "evidence": "lifted.c handler_2 with two 64-bit magic multiplications + a load-and-subtract from [rip+const] + `call r8`; stack-adjust 0x178 confirms large frame; VMPLift's conf=62 and only 4 blocks lifted.",
+      "confidence": "high",
+      "to_100_percent": "Instrument the call site with a breakpoint to dump r8 and rsi at runtime across invocations and recover the real callees; the set of unique r8's is the encrypted v-table."
+    },
+    {
+      "item": "0x140015860 — VMPLift class: ADD (VOP_0 'add' conf=80)",
+      "description": "Native **context-slot swapper (per-thread or per-request state save)**. 10 instructions, no pdata record (meaning it's a small leaf not emitted by MS link), does: read edi from [r12+0x190], cmove rdi from [r12+0xe8], store rdi back to [r12+0xe8] and rcx→[r12+0x190], rdx→[r12+0x198]. This is an atomic-ish exchange of three slots in a thread-context / request-context structure r12 — the sort of thing EAC uses to park 'current syscall' / 'current callback' metadata around a notify-routine invocation. The ADD class is a false positive from the `al &= 0x80; [rax]+=al` garbage preamble (not a real VMP ADD handler).",
+      "evidence": "lifted.c handler_0 — three 64-bit field moves at fixed offsets +0x190, +0xe8, +0x198 of r12; no pdata entry (stub); VMP-candidate finder's 'movabs seed' is bogus.",
+      "confidence": "medium",
+      "to_100_percent": "Resolve the type of r12 by tracking its origin — likely a `EAC_REQUEST_CONTEXT` allocated per-thread; dumping the offsets' meanings from the enclosing caller (which supplies r12/rcx/rdx) would nail it."
+    },
+    {
+      "item": "0x14001d050 — VMPLift class: SUB (conf=65)",
+      "description": "Native **encrypted indirect-call thunk** inside a 2,745-byte function at 0x1cf3d. Preamble shuffles r8/r9/rcx (XOR/AND/rol pattern used by EAC's parameter-mangling calling convention), computes `rax = [rip + 0x2f6961] - r10` where r10 = `imul r10, r13` (i.e. target = (global_base) - (tag * r13)), spills r10 and r8 into shadow-space, `call rax`. Same encrypted-call pattern as 0x140017cb0, different magic. The SUB semantic is derived from the literal `sub` in the pointer-decrypt arithmetic, not a VM SUB handler.",
+      "evidence": "lifted.c handler_0 — `imul r10, r13` + `rax = [rip+0x2f6961] - r10` + `call rax`; same encrypted-vtable pattern as 0x140017cb0; VMPLift conf=65 and only 1 block.",
+      "confidence": "high",
+      "to_100_percent": "Runtime trace of r13 values and resolved rax at this call site; a handful of trace samples enumerates the callee set."
+    },
+    {
+      "item": "0x14027c438 — VMPLift class: SUB (conf=65) — entry point region",
+      "description": "This is an **early-init / DriverEntry helper** at the very end of .text (RVA 0x27c438 is near the end of the mapped code — hence 'src=entry' in the candidate list). 44 bytes: saves rbx/rdi, calls 0x14027c408, then calls 0x14017d881 with the same two args. 0x14027c408 is **`__security_init_cookie`**: reads the global cookie at `[rip+0xaad79]`, compares against the default 0x2b992ddfa232, if default then randomize-and-store (rax=~rax ; store to global). 0x14017d881 is a tail-jump into deeper init logic at 0x14046e812. So 0x14027c438 is the **CRT-style driver-startup prologue** that initializes the stack-cookie and hands off to DriverEntry proper.",
+      "evidence": "lifted.c handler_1 is a textbook `__security_init_cookie` (default literal 0x2b992ddfa232 matches MSVC's x64 default stack cookie); handler_2 tail-jumps into 0x14046e812; pdata entry at 0x27c438 exactly 44 bytes (consistent with a CRT thunk).",
+      "confidence": "high",
+      "to_100_percent": "Confirm against MSVC CRT `__security_init_cookie` reference implementation (public in the Windows driver kit) and check that 0x14046e812 reaches the AddressOfEntryPoint in the PE header."
+    },
+    {
+      "item": "0x1400150f0 — VMPLift class: ADD (conf=80)",
+      "description": "Not a VM entry — a **tail/epilogue chunk of a split function**. 10 instructions; no pdata entry (so it's not a standalone function — it's the landing-pad of a jump from elsewhere). Signature: `cmove edx, edi` (conditional result select), `rsp += 0x18`, restore rbp, tail-jump. The 'ADD' label comes from the junk byte `al &= 0xe8; [rax]+=al` scanner preamble. Looks like a shared return-shim used by several callers to converge on a common cleanup path.",
+      "evidence": "lifted.c handler_0 is <= 10 insns, writes to a bogus address, has cmove+small epilogue; NOT present in pdata (confirmed via lookup); VMP-candidate 'push_imm+movabs' seed is bogus.",
+      "confidence": "medium",
+      "to_100_percent": "Find the jump-source(s) landing on 0x1400150f0 in the containing (unknown) function — the semantic depends entirely on that caller's state. Ghidra's reference graph would reveal it in seconds."
+    }
+  ]
+}

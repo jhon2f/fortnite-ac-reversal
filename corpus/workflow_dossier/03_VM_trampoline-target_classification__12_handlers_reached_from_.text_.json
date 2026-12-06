@@ -1,0 +1,48 @@
+{
+  "title": "VM trampoline-target classification (12 handlers reached from .text)",
+  "summary": "No prior enumeration of the 12 trampoline targets or their .text call-sites exists in this workspace, so Q1/Q2/Q3 cannot be answered from direct evidence. Answers below are structural inferences from the per-target 4-tuple (VIP seed, KEY1, KEY2, KEY3) and the ctx[0xc0] + new_VIP + KEY3 dispatch you described. The 4-tuple pattern is diagnostic of VMProtect-style per-function entry stubs, not shared mid-chain handlers, so the twelve targets most plausibly represent twelve distinct top-level virtualized functions, each entered once from .text.",
+  "findings": [
+    {
+      "item": "Q1 - .text origin of each JMP",
+      "description": "I cannot enumerate the twelve source JMP sites. The workspace contains no cross-reference log, IDA/Binja export, or script output listing them; only the two sample sources you cited (0x14000ad82, 0x14000b70a) appear in your message. Producing this list requires an xref pass over the loaded driver image, which is not present here.",
+      "evidence": "grep across workspace for the twelve target VAs returned zero matches; no driver .exe/.sys or disassembly artifact exists under Workspace, dumps/, or extracted/ that could resolve the sources.",
+      "confidence": "high",
+      "to_100_percent": "A disassembly of the driver (IDA .i64 / Binja .bndb / objdump text with VAs) so an xref-to query against each of the 12 targets can be run; or a prior lift log that already recorded the call-site -> trampoline map."
+    },
+    {
+      "item": "Q2 - Context at each .text source (containing function)",
+      "description": "Unknown from this workspace. Determining the containing function of each JMP site needs the driver's function boundary map (IDA/Binja analysis or PDB), which is not available here. The low source addresses (0x14000ad82, 0x14000b70a) sit in the early .text region, which in VMP-protected drivers is where the thin dispatcher stubs that forward to per-function VM entries are usually packed, consistent with these being VM-entry forwarders rather than ordinary business logic.",
+      "evidence": "No symbol file, PDB, or function listing for the target driver was found; only an unrelated ntoskrnl PDB exists in the workspace.",
+      "confidence": "medium",
+      "to_100_percent": "Driver binary + PDB or analysis DB to resolve 0x14000ad82 / 0x14000b70a / ... to owning function symbols or at least to IDA sub_* boundaries."
+    },
+    {
+      "item": "Q3 - Fan-in (one vs. many VM entries per trampoline)",
+      "description": "Most likely 1:1 - each trampoline is reached from a single .text JMP. The decisive signal is that each trampoline carries its own 4-tuple (VIP seed, KEY1, KEY2, KEY3). In VMProtect 2.x/3.x those constants are baked per virtualized function, and a shared mid-chain handler reused across entries would not embed per-function VIP/key material inline; it would take them as live state from registers or ctx. Distinct inline 4-tuples therefore argue against many-to-one fan-in.",
+      "evidence": "User-provided: 12 trampolines each with a function-specific 4-tuple and the dispatch computes next VIP from ctx[0xc0] + new_VIP + KEY3 - a VMProtect per-function key-schedule shape. VMPLift returning 0 blocks is consistent with a tiny entry/forwarder stub, not a handler body that would be hit by many callers.",
+      "confidence": "medium",
+      "to_100_percent": "Static xrefs from .text to each of the 12 targets - if every target has exactly one xref, 1:1 is confirmed; any target with >=2 xrefs would refute it for that target."
+    },
+    {
+      "item": "Q4 - VM operation class of the trampolines",
+      "description": "Classify them as per-function VM-ENTER trampolines (entry prologues / rekey stubs), not generic mid-chain dispatchers and not VM-EXITs. They sit between the native caller in .text and the true VM interpreter: they load the function's VIP seed + KEY1-3 into the VM context and then jump into the shared dispatcher using ctx[0xc0] + new_VIP + KEY3. VMPLift's '0 blocks' result is expected for such thin stubs because VMPLift walks the handler stream from the entry's dispatcher, and these stubs fall through to the dispatcher rather than being the dispatcher head VMPLift pattern-matches on.",
+      "evidence": "User's dispatch formula (ctx[0xc0] + new_VIP + KEY3) is the canonical VMProtect next-handler computation seeded at function entry; per-stub inline constants match VMProtect's per-function key material; a 0-block lift result matches a prologue/forwarder rather than a handler body or exit stub (exits typically restore native regs and ret/iretq, which VMPLift does recognize).",
+      "confidence": "medium",
+      "to_100_percent": "Byte-level disassembly of one trampoline showing the sequence: load/xor VIP seed, load KEY1-3 into ctx slots, compute ctx[0xc0]+new_VIP+KEY3, JMP to the real dispatcher. If instead the stub performs a handler-op (ALU/memory/flag) and then dispatches, reclassify as a mid-chain handler."
+    },
+    {
+      "item": "Different functions vs. different paths within one function",
+      "description": "The per-trampoline 4-tuples strongly indicate twelve DIFFERENT top-level virtualized functions. In VMProtect, VIP seed and KEY1-3 are generated per virtualized routine: all basic blocks and handler dispatches inside one function share the same key schedule (the keys evolve via the rolling KEY3 update but the initial seed/keys are a single set per function). Twelve distinct inline (seed, KEY1, KEY2, KEY3) tuples therefore map to twelve distinct protected functions, not twelve branches of one. If they were paths within one function they would share KEY1/KEY2 and differ only in VIP offset.",
+      "evidence": "User-reported invariant: each trampoline has its own 4-tuple. This is the per-function key-schedule signature of VMProtect's VM entry. The count (12) also lines up with 'twelve protected driver routines' rather than 'twelve branches of one function,' which would be an unusual degree of trampoline fan-out for a single VM body.",
+      "confidence": "high",
+      "to_100_percent": "Confirm by (a) checking that each trampoline is xref'd from a distinct .text site that looks like a function head (prologue/aligned, called from the driver's dispatch tables or IRP handlers), and (b) verifying the KEY1/KEY2 values across the 12 trampolines are pairwise distinct rather than two shared keys + varying VIP."
+    },
+    {
+      "item": "Why VMPLift returned 0 blocks (and what to do next)",
+      "description": "VMPLift's lifter expects to start at the real VM dispatcher (the handler-decode loop). These trampolines are the entry rekey stubs that precede the dispatcher, so the lifter has no handler stream to walk from them. To lift, follow the JMP: the ctx[0xc0] + new_VIP + KEY3 computation at each trampoline's end resolves to the actual dispatcher address for that function - that is the address to hand to VMPLift, not the trampoline itself.",
+      "evidence": "VMPLift semantics (entry = dispatcher); the described trampoline body is a prologue, not a dispatcher loop; the dispatch expression is the standard VMProtect next-handler fetch that points at the dispatcher head.",
+      "confidence": "medium",
+      "to_100_percent": "Symbolically evaluate ctx[0xc0] + new_VIP + KEY3 for one trampoline using the inline constants, locate the resulting VA, confirm it contains a VM dispatcher pattern, and re-run VMPLift from there - a non-zero block count confirms the classification."
+    }
+  ]
+}

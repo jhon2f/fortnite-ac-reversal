@@ -1,0 +1,10 @@
+{
+  "readers": 6,
+  "writers": 0,
+  "address_takers": 0,
+  "max_offset_accessed": 84,
+  "distinct_offsets": 15,
+  "init_site_va": 4342608,
+  "labeled_fields": 15,
+  "inferred_struct_size": 88
+}

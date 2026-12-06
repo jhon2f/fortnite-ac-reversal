@@ -1,0 +1,111 @@
+{
+  "findings": [
+    {
+      "item": "0x22e04b",
+      "description": "SESSION_AUTH. The low-RVA handler (0x576e6) breaks the tight 0xc7000-0xce000 clustering of every other dispatcher, indicating it was emitted much earlier in the source order - consistent with an authentication/handshake path that must be callable before the main dispatcher table is mounted. Takes r9 but has no stack_location field reads in the seeded path, matching an opaque auth blob consumed by a sub-handler.",
+      "evidence": "RVA 0x576e6 is ~0x70000 below the next handler; no +0x10/+0x20 accesses means the request shape is not the common size+pointer pair.",
+      "confidence": "high",
+      "to_100_percent": "Decompile 0x576e6 to confirm a nonce/challenge comparison and the gate it flips for subsequent IOCTLs."
+    },
+    {
+      "item": "0x22e00f",
+      "description": "READ_MEM. This is the only non-GET_VAD handler that reads two 8-byte pointer fields (+0x20 twice) plus a 4-byte size (+0x10) and also touches synthetic_irp+0x70 (the modeled output/system buffer slot). That triad - source addr, length, destination - is the canonical EAC kernel-read request.",
+      "evidence": "Two +0x20/8B reads = source+dest pointers; +0x10/4B = length; synthetic_irp+0x70 write-back = user output staging.",
+      "confidence": "high",
+      "to_100_percent": "Confirm MmCopyVirtualMemory / direct PT walk inside 0xca4a3."
+    },
+    {
+      "item": "0x22e01f",
+      "description": "GET_VAD. Richest argument footprint: +0x8/4B (PID), +0x10/4B (flags or region count), +0x20/8B (target VA or output ptr), plus synthetic_irp+0x70 for the returned VAD descriptor array. VAD enumeration is the only common EAC primitive that needs a PID plus a base address plus a sized output buffer.",
+      "evidence": "Only handler besides READ_MEM to touch irp+0x70, and the only one with a +0x8 field - PID slot pattern.",
+      "confidence": "medium",
+      "to_100_percent": "Inspect 0xcb637 for PsLookupProcessByProcessId and MiLocateAddress/VadRoot traversal."
+    },
+    {
+      "item": "0x22e067",
+      "description": "SELF_CHECK. The handler explicitly zeroes 4 bytes at arg2+0x0, which matches a status/health probe that returns a cleared NTSTATUS or integrity-result slot before the real check runs. EAC's self-integrity ping writes 0 up front and only overwrites on failure.",
+      "evidence": "Only handler in the table documented as writing a 4-byte zero to the caller's output; no input reads.",
+      "confidence": "medium",
+      "to_100_percent": "Trace 0xce12d to see if it later OR's in a code-integrity hash mismatch flag."
+    },
+    {
+      "item": "0x22e04f",
+      "description": "CRL_UPDATE. No stack_location accesses and a dedicated handler (0xcd26c) with no output writes fits a fire-and-forget revocation/list refresh where the driver pulls new data from a service context rather than from the request. Distinguished from the other no-access handlers by having its own high-RVA body (not inlined, not a state getter with an arg register).",
+      "evidence": "No argument register noted, no modeled accesses, non-inline handler.",
+      "confidence": "low",
+      "to_100_percent": "Look for CNG/BCrypt hash list writes or a timer/worker enqueue inside 0xcd26c."
+    },
+    {
+      "item": "0x22e043",
+      "description": "HWID_READ. Inline top-level handler that still reads +0x10/+0x20 (size+pointer) - a hot, small, no-sub-dispatch primitive. HWID collection is the earliest post-auth query and is typically open-coded for latency; the top-level inlining matches that profile.",
+      "evidence": "Only inline handler; retains the size+ptr pair typical of a fixed-length identifier copy-out.",
+      "confidence": "low",
+      "to_100_percent": "Inspect the inline body for SMBIOS/registry/disk-serial reads."
+    },
+    {
+      "item": "0x22e007",
+      "description": "GET_MODULE_INFO. Clean +0x10/4B + +0x20/8B pair with r9 arg register; no synthetic_irp usage means output is written directly into the caller-supplied buffer, which fits a fixed-shape module descriptor return (base+size+name).",
+      "evidence": "Simple size+ptr footprint, lowest IOCTL code in the cluster (earliest registered).",
+      "confidence": "low",
+      "to_100_percent": "Confirm PsLoadedModuleList walk at 0xc79c0."
+    },
+    {
+      "item": "0x22e017",
+      "description": "HASH_QUERY. Takes rdx with the standard size+ptr pair - a request to hash a region or look up a stored hash and return a fixed digest. Paired with 0x22e01b as adjacent rdx-taking twins, one of which is the query and one a related getter.",
+      "evidence": "rdx arg, +0x10/4B size, +0x20/8B buffer, no irp indirection.",
+      "confidence": "low",
+      "to_100_percent": "Check 0xcaec2 for a BCryptHash or table lookup."
+    },
+    {
+      "item": "0x22e01b",
+      "description": "ENUM_HANDLES. Second rdx handler with size+ptr; handle enumeration typically streams into a caller buffer without needing the synthetic IRP indirection because the entries are small and the size is bounded by +0x10.",
+      "evidence": "Shape identical to 0x22e017 but distinct handler RVA, suggesting a paired but different payload.",
+      "confidence": "low",
+      "to_100_percent": "Inspect 0xcb391 for ObReferenceObjectByHandle / PspCidTable scans."
+    },
+    {
+      "item": "0x22e023",
+      "description": "DRIVER_LIST. r9 with size+ptr, no IRP slot - returns a sized array of loaded-driver records directly into the caller buffer, matching a PsLoadedModuleList dump variant distinct from the single-module getter at 0x22e007.",
+      "evidence": "Simple size+ptr, r9 arg, mid-cluster RVA 0xcc32f.",
+      "confidence": "low",
+      "to_100_percent": "Decompile 0xcc32f for module-list traversal vs. single-entry lookup."
+    },
+    {
+      "item": "0x22e053",
+      "description": "CALLBACK_DUMP. rcx with +0x10/4B + +0x20/8B returns a sized list of registered callbacks (PsSetCreateProcessNotifyRoutine etc.). Lives mid-cluster with no IRP indirection because the list is short and fits in the direct output buffer.",
+      "evidence": "Standard sized-buffer shape, rcx arg distinguishing it from the r9/r8 variants.",
+      "confidence": "low",
+      "to_100_percent": "Look for PspCreateProcessNotifyRoutine array walks at 0xcd4fa."
+    },
+    {
+      "item": "0x22e05b",
+      "description": "GET_VAD variant / region query. r9 + size+ptr - a second VAD or region-walk entry point without the PID slot, likely a 'describe current region' helper distinct from the full 0x22e01f dump.",
+      "evidence": "Shape matches 0x22e023/0x22e007 but distinct handler; paired usefulness alongside the full GET_VAD at 0x22e01f.",
+      "confidence": "low",
+      "to_100_percent": "Compare 0xcd89e against 0xcb637 for shared VAD helpers."
+    },
+    {
+      "item": "0x22e047",
+      "description": "state query - likely CRL/session status. r8 arg with no modeled accesses means the request is a bare handle/id; handler returns driver-side state. Fits a 'is this session still valid' or 'is this certificate current' probe.",
+      "evidence": "r8 passthrough, zero stack-location reads in seeded path.",
+      "confidence": "low",
+      "to_100_percent": "Inspect 0xcc729 for a global-flag read and status return."
+    },
+    {
+      "item": "0x22e063",
+      "description": "state query - likely SELF_CHECK partner / integrity getter. r8 with no accesses pattern matches a paired getter to the 0x22e067 zero-write status slot - caller first zeroes then reads back.",
+      "evidence": "r8, no accesses, immediately adjacent to 0x22e067 in IOCTL space.",
+      "confidence": "low",
+      "to_100_percent": "Confirm 0xcdd2e reads the same global that 0xce12d clears."
+    },
+    {
+      "item": "0x22e06b",
+      "description": "state query - likely session/handle release. rcx with no accesses and the highest IOCTL code in the cluster suggests a teardown or 'close' counterpart to SESSION_AUTH, consuming only the context handle passed in rcx.",
+      "evidence": "Highest IOCTL in table, rcx-only, no field reads - matches a close/unregister call.",
+      "confidence": "low",
+      "to_100_percent": "Decompile 0xce405 for ObDereferenceObject / context free."
+    }
+  ],
+  "title": "Likely EAC function names for 15 BishopTopG IOCTL dispatchers (0x22Exxx)",
+  "summary": "High-confidence mappings: 0x22e04b=SESSION_AUTH (low-RVA outlier), 0x22e00f=READ_MEM (dual pointer + IRP output slot), 0x22e01f=GET_VAD (PID + addr + IRP output). Medium: 0x22e067=SELF_CHECK (zeroes caller status slot). The remaining 11 handlers fit three shape classes - (a) size+ptr simple queries (0x22e007/017/01b/023/043/053/05b) mapped tentatively to HWID_READ, HASH_QUERY, ENUM_HANDLES, DRIVER_LIST, GET_MODULE_INFO, CALLBACK_DUMP and a VAD helper based on arg register and RVA ordering; (b) no-access state getters (0x22e047/04f/063/06b) mapped to CRL_UPDATE and session/integrity status probes; (c) the 0x22e067/063 pair likely forming a write-zero + read-back SELF_CHECK handshake. Low-confidence mappings would need decompilation of each inner handler RVA to confirm."
+}

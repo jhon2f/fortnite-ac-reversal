@@ -1,0 +1,38 @@
+{
+  "results": [
+    {
+      "ok": true,
+      "chain_index": 0,
+      "stmts": 2035,
+      "killed": 533,
+      "cse_saved": 15,
+      "mba_applied": 0,
+      "mba_failed": 0,
+      "wall_sec": 0.032,
+      "md_path": "C:\\Users\\user\\Downloads\\eac\\DEVIRT_CHAIN_0_PSEUDOCODE.md"
+    },
+    {
+      "ok": true,
+      "chain_index": 1,
+      "stmts": 2096,
+      "killed": 602,
+      "cse_saved": 52,
+      "mba_applied": 0,
+      "mba_failed": 0,
+      "wall_sec": 3.591,
+      "md_path": "C:\\Users\\user\\Downloads\\eac\\DEVIRT_CHAIN_1_PSEUDOCODE.md"
+    },
+    {
+      "ok": true,
+      "chain_index": 2,
+      "stmts": 9004,
+      "killed": 2502,
+      "cse_saved": 189,
+      "mba_applied": 0,
+      "mba_failed": 0,
+      "wall_sec": 0.234,
+      "md_path": "C:\\Users\\user\\Downloads\\eac\\DEVIRT_CHAIN_2_PSEUDOCODE.md"
+    }
+  ],
+  "ts": "2026-11-23 11:30:21"
+}

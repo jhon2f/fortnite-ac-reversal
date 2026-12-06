@@ -1,0 +1,14 @@
+{
+  "k_triples": 9566,
+  "bases_tried": 5,
+  "formulas_tried": 7,
+  "vip_modes_tried": 2,
+  "combos_tried": 70,
+  "best_base": "image_base_0x140000000",
+  "best_base_val": "0x140000000",
+  "best_formula": "K3^K1^VIP^base",
+  "best_vip_mode": "vip=seed_va-base",
+  "best_chains_reaching_long": 0,
+  "best_chains_reaching_long_shallow": 0,
+  "best_max_chain_length": 2
+}

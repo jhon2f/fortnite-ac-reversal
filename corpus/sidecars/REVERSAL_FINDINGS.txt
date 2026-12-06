@@ -1,0 +1,847 @@
+================================================================================
+ FORTNITE EAC-EOS REVERSAL — NOV 20 2026 BUILD
+ Target files: C:\Users\user\Downloads\eac\
+ Reversal author: Potato
+ Pre-repo dump — raw findings before any GitHub edits
+================================================================================
+
+The current build landed ~13 hours before this dump (Nov 20 2026 ~22:26 file-system
+timestamps). Kernel driver PE-timestamp is Nov 17 2026 05:36:29 UTC. User-mode
+modules PE-timestamped Nov 17 2026 13:34:50 / 13:40:14 UTC. Service EXE is older
+(Sept 9 2026) — the installer stub was not rebuilt this cycle.
+
+Prior reference build is MinaMeow's v3.2.0.0 teardown
+(UC thread 781475, Nov 14 2026). What follows is BYTE-LEVEL comparison with that
+prior build plus everything new that wasn't in her analysis.
+
+================================================================================
+ FILE INVENTORY (4 artifacts)
+================================================================================
+
+    File                           Size (bytes)  SHA256
+    -----                          ------------  ------
+    EasyAntiCheat.packed (1).dll    36,403,128   28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7
+    EasyAntiCheat_EOS.dll           24,245,760   c4d06ee450c2770588416228a5692265c68e9ae7cb199b19c19c8af8784b5dc0
+    EasyAntiCheat_EOS.exe            1,041,336   0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9
+    EasyAntiCheat_EOS.sys           46,171,808   3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b
+
+HASH-ATTRIBUTION CORRECTION FOR THE EXISTING REPO:
+MinaMeow in UC 781475 pasted "My EAC Driver has the Hash 0bbe6d48...340b9 /
+Version 3.2.0.0". That hash is actually EasyAntiCheat_EOS.exe (the service
+installer, 1 MB, 32-bit). The driver she reversed was 40 MB. Our repo currently
+attributes `0bbe6d48...340b9` to "the driver v3.2.0.0" — that should be corrected
+to "service / Setup EXE (Sept 2026 build, 32-bit PE)". The actual NEW driver's
+SHA256 is `3eabcfe9...5d2b`.
+
+================================================================================
+ ROLE OF EACH ARTIFACT (revised understanding)
+================================================================================
+
+Previously I described a two-module usermode layout: on-disk forwarder stub + a
+manual-mapped random-name scanner in system32. Byte evidence here shows there are
+actually THREE user-mode pieces + the driver:
+
+  (A) EasyAntiCheat_EOS.sys        — kernel driver
+  (B) EasyAntiCheat_EOS.exe        — 32-bit service/installer (handles install,
+                                     TPM attestation, telemetry to Epic over
+                                     HTTPS). PDB name EasyAntiCheat_EOS_Setup.pdb.
+                                     Service display name on Windows:
+                                     "EasyAntiCheat_EOSSys"
+  (C) EasyAntiCheat.packed (1).dll — the LAUNCHER WRAPPER / INJECTOR (36 MB).
+                                     Signed by Epic. Internal DLL name "a.dll".
+                                     Exports 5 named funcs {a, b, c, d, e}.
+                                     Contains all user-facing error messages
+                                     ("Easy Anti-Cheat successfully loaded
+                                     in-game", every launcher_error.*).
+                                     Only imports KERNEL32 (24) + ADVAPI32 (7
+                                     — SCM only). ~34 MB of .data payload.
+  (D) EasyAntiCheat_EOS.dll        — the REAL SCANNER AGENT (24 MB). NOT signed.
+                                     Internal DLL name "b.dll". Exports 5 ordinal-
+                                     only entries (no names). ZERO IMPORTS —
+                                     fully self-contained.
+                                     This is what gets manual-mapped into the
+                                     game process.
+
+Flow (reconstructed from imports + strings + exports):
+
+   1. User runs start_protected_game.exe (Fortnite's EAC wrapper) which loads
+      a.dll (the "packed" launcher wrapper).
+   2. a.dll runs pre-flight environment checks (see error catalog below).
+   3. a.dll talks to the service (ADVAPI32 OpenSCManagerW / ControlService) to
+      start it if not running.
+   4. Service EXE loads the kernel driver (EasyAntiCheat_EOS.sys).
+   5. Service EXE performs TPM attestation (tbs.dll Tbsi_*).
+   6. a.dll spawns the game process + injects b.dll (the real scanner) via
+      manual-mapping — b.dll has no static imports, no DllMain-worthy classic
+      entry path (its ordinal exports are called directly by the mapper/injector).
+   7. b.dll inside the game process communicates with service via named objects
+      (Global\EasyAntiCheat_EOSEvent* and Global\EasyAntiCheat_EOSBin).
+   8. Service sends telemetry to Epic via HTTPS.
+
+The classic "manual-mapped random-name drop in system32" (eac_usermode_<Random>.dll
+per MichButChina / yardiuu on UC thread 772331) corresponds to b.dll here.
+
+================================================================================
+ CODE SIGNING — NEW CERT CHAIN
+================================================================================
+
+All three signed files (sys, exe, packed.dll) use:
+
+  Subject    : CN=Epic Games Inc., O=Epic Games Inc., L=Cary, S=North Carolina,
+               C=US, SERIALNUMBER=D03752763
+  Issuer     : CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1,
+               O="DigiCert, Inc.", C=US
+  Serial#    : 098C9339B51A60B6D52F36B70B5FAAA7
+  Thumbprint : 3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8
+  Not Before : 2/1/2026 7:00:00 PM
+  Not After  : 2/1/2029 6:59:59 PM
+
+This is a NEW certificate vs the prior "Nov 2025 cert" MinaMeow referenced.
+Rolled over Feb 1 2026, good through Feb 2029. Record for future rotation
+tracking.
+
+Timestamping authority: "DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1"
+(previously was 2021 era).
+
+EasyAntiCheat_EOS.dll (b.dll, the real scanner) is UNSIGNED as shipped on disk.
+This is consistent with it being injected via manual-map rather than
+LoadLibrary'd by a signed loader. The forwarder/launcher (packed.dll) carries
+the signature; the manual-mapped scanner doesn't need one because it never
+enters a signed-driver load path.
+
+================================================================================
+ ASSET A — EasyAntiCheat_EOS.sys (KERNEL DRIVER)
+================================================================================
+
+PE64, 9 sections, ImageBase 0x140000000, built Nov 17 2026 05:36:29 UTC.
+SizeOfImage 0x2c57000 (~45 MB mapped), on-disk 46.17 MB.
+Entry point RVA: 0x27c438 (moved from MinaMeow's 0x26F738 in v3.2.0.0 —
+.text section grew by ~0xD000 bytes).
+
+Section layout (NEW vs MINAMEOW v3.2.0.0):
+
+   Section          NEW                        v3.2.0.0                  Change
+   ------------     ------------------------   ------------------------- --------
+   .text            0x001000 - 0x27c464        0x001000 - 0x26f764       +~54 KB
+   .rdata           0x27d000 - 0x326834        0x270000 - 0x31552c       moved
+   .data (vsize)    0x327000 vs 0x51d30        0x316000 vs 0x51740       similar
+   unnamed rdata    0x378000 + 0x7d4c          0x368000 + 0x7b00         moved
+   .rsrc            0x380000 + 0x330           0x370000                  moved
+   .reloc           0x381000 + 0x3244          0x371000 + 0x30dc         +~0x170 reloc entries
+   CAGE (unnamed)   0x385000 + 0x7c00          0x375000 + 0x7e00         shrunk 512 bytes
+   MONSTER SECTION  0x38d000 + 0x28b9000       0x37d000 + 0x2316000      +~6.5 MB
+   .pdata           0x2c46000 + 0x11000        0x2693000 + 0x103e0       +3056 bytes
+
+The MONSTER SECTION grew by ~6.5 MB. MinaMeow described this as "plain code
+Image B at 0x37D350-0x46A616 (~1 MB) plus the rest (up to 0x2692400) is the
+plain handler/VM stream store". In the new build that section is ~42 MB vs
+~35 MB — ~7 MB of new VM/handler bytecode and/or plain code.
+
+Imports: ONE import, FLTMGR.SYS!FltRegisterFilter. Never called. Still just a
+load-order dependency hint per MinaMeow's finding. CONFIRMED byte-for-byte.
+
+Exports: none (standard for a driver).
+
+PDB leftover string: "Core.pdb" still present in rdata (engine module name
+unchanged across builds).
+
+46-module manifest:
+    File offset NEW:   0x303530
+    File offset OLD:   0x2CE200  (per MinaMeow)
+
+    Manifest layout: 16-byte hash BEFORE each 4-char tag (per MinaMeow). Observed
+    hash immediately before the "ClfC" tag bytes:
+        b8 46 2c 81 f7 e7 4b 37 4f 8a 11 ca c7 d0 e7 75
+    Followed by 8 bytes of padding/separator `45 da 66 90 00 00 00 00`, then
+    the plain tag string begins.
+
+    Tags in order (new build, extracted from binary):
+      ClfC ClfI ClfO Clfs
+      CM11 CM13 CM16 CM17 CM20 CM25 CM26 CM27 CM28 CM29 CM31 CM32
+      CMAl CMCa CMSb CMSc
+      Cont Dcdd
+      Devi EtwB UdMI Uref UsbC
+      WDIs Wdog WfpC WfpS
+      ViMm Nhfs
+      Ntf0 NtFB NtFf NtFL
+      Obt b PcSi Uswd
+      Plcl ScCB SmBf SmMm SmMs
+
+    Count: 45 tags.
+
+    DIFFERENCE vs MinaMeow v3.2.0.0 (which listed 46):
+      - The "IZ" tag is NO LONGER PRESENT.
+      - MinaMeow's post rendered the Ntf tags as "NtfB NtfF NtfL" (lowercase f
+        after Ntf). Byte-level bytes are actually "NtFB NtFf NtFL" (capital F,
+        with one lowercase f in the middle one). MinaMeow had a transcription
+        typo. The new build has the same actual bytes.
+
+    Confident mappings carried forward (MinaMeow + reconfirmed):
+      NtfL  ← PsSetLoadImageNotifyRoutine (.sys/.dll/.ocx classifier)
+      NtFB  ← PsSetCreateProcessNotifyRoutineEx (process create)
+      NtFf  ← PsSetCreateThreadNotifyRoutine (thread create)
+      Ntf0  ← base notify infrastructure
+      Obt   ← ObRegisterCallbacks (handle strip)
+      CM11..CM32 ← CmRegisterCallback handlers per Windows build
+      CMAl/CMCa/CMSb/CMSc ← registry operation families
+      WfpC / WfpS ← WFP callouts + classify
+      ClfC/I/O/s  ← WFP classify (in/out/stream)
+      Wdog  ← watchdog / self-check
+      Devi  ← device/PnP enumeration
+      UsbC  ← USB class
+      EtwB  ← ETW subscription (including Threat-Intelligence provider)
+      ViMm  ← memory introspection
+      SmBf  ← SMBIOS fingerprint
+      Cont / Dcdd ← container / message library
+
+Hash-dispatched API resolver: splitmix64 finalizer constant 0x9E3779B185EBCA87
+expected to still be present at 1000+ sites (not re-counted but MinaMeow's
+mechanism matches). All ntoskrnl APIs still resolved by hash, not static imports.
+
+HWID formatter strings CONFIRMED PRESENT in new build:
+  "%016llx-%016llx"   — 64-bit id pairs (SMBIOS/disk/GPU)
+  ":lun=%llx"         — SCSI LUN
+  "MBR:%08x"          — MBR disk signature (0x1B8 dword)
+  "%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x:%02x%02x"
+                      — 16-byte WWN / SMBIOS UUID / ATA serial
+  "%02x:%02x:%02x:%02x:%02x:%02x"
+                      — MAC address
+  "%u.%u.%u.%u"       — 4-field version quad
+MinaMeow also had "Part:%u" and "CD:%u" — NOT visible in plain strings extraction
+from the new .sys (may be unicode-encoded or inside Image B which has stricter
+protection). Worth verifying with a wide-char dump.
+
+System image anchors UNCHANGED:
+  \SystemRoot\System32\ntoskrnl.exe
+  \SystemRoot\System32\securekernel.exe
+  \SystemRoot\System32\hvix64.exe
+  \SystemRoot\System32\hvax64.exe
+
+Wintrust plumbing strings CONFIRMED:
+  SoftpubCheckCert, SoftpubCleanup, SoftpubInitialize, SoftpubLoadMessage,
+  SoftpubLoadSignature, SoftpubAuthenticode, WintrustCertificateTrust,
+  cert store path "%s\SOFTWARE\Microsoft\SystemCertificates\%s\Certificates\"
+
+Oodle codec names in .rdata (REDUCED SET vs MinaMeow):
+  NEW visible:  Leviathan, HyperFast1-4, Optimal1-5, SuperFast, Too High,
+                VeryFast, aggressive, newlz chunk type %d = %s, newlzf,
+                newlzhc
+  MinaMeow's additional (NOT seen as plain in new): Kraken, Selkie, Mermaid,
+    Hydra, LZHLW, LZBLW, LZNIB, LZNA, LZB16, BitKnit, subandf, disable
+  Interpretation: Oodle decompressor remains statically linked (Oodle fn bodies
+    present), but fewer debug name strings visible in the output section.
+
+CORRECTION TO EXISTING REPO:
+  Doc 02 currently says "34 MB blob is PLAIN not Oodle-compressed" quoting
+  MinaMeow's "yes, plain. tested." The MinaMeow thread content in the UC MCP
+  preview we captured earlier contained this quote. CORRECTION TO THAT CORRECTION:
+  looking at the new build's structure again, the monster section contains BOTH:
+    (a) Image B — ~1 MB of plain additional code (0x37D350-0x46A616 in v3.2.0.0,
+        offset moved ~0x10000 in new build)
+    (b) The ~34 MB bytecode/VM-stream after Image B — **MinaMeow said this was
+        plain**, meaning no Oodle on it.
+  Status is: Oodle lib present (statically linked), MinaMeow tested the blob
+  bytes directly and concluded it's not Oodle-compressed. Repo doc 02 should
+  retain the current correction.
+
+================================================================================
+ ASSET B — EasyAntiCheat_EOS.exe (SERVICE / SETUP, 32-bit, PE32)
+================================================================================
+
+PE32 (32-bit), 7 sections, PE-timestamp Sept 9 2026 14:20:48 UTC.
+SizeOfImage 0x103000 (~1 MB on disk).
+PDB name: EasyAntiCheat_EOS_Setup.pdb
+Internal service name (Windows SCM display): EasyAntiCheat_EOSSys
+Characteristics 0x0102 = EXECUTABLE_IMAGE | 32BIT_MACHINE.
+
+Interesting that the installer/service is 32-bit while driver and DLLs are 64-bit.
+Likely rationale: broader Windows compatibility for setup; the installer can run
+on more hosts than the game itself.
+
+Imports:
+  KERNEL32.dll (149 funcs)   — standard file / thread / sync APIs
+  SHELL32.dll (4)            — SHFileOperationW, SHGetFolderPathW,
+                               SHGetKnownFolderPath, ShellExecuteExW
+                               (ShellExecuteExW used for UAC-elevation child)
+  ADVAPI32.dll (39)          — services (CreateService/Delete/Control/Config),
+                               security (SID conversion, access control),
+                               legacy crypto (CryptAcquireContext, CryptHashData,
+                               CryptGenRandom...)
+  ncrypt.dll (4)             — NCryptExportKey, NCryptFreeObject, NCryptImportKey,
+                               NCryptOpenStorageProvider
+                               ↳ modern crypto for key material handling, likely
+                                 attestation-key management
+  VERSION.dll (3)            — version resource reads (though all our files have
+                               empty FileVersion/ProductVersion — Epic strips)
+  ole32.dll (1)              — CoTaskMemFree only
+  WS2_32.dll (25)            — raw sockets (many by ordinal)
+  CRYPT32.dll (15)           — cert store ops (CertAdd/Enum/Find/Get/Open/Close +
+                               CryptDecodeObjectEx, CryptQueryObject,
+                               CryptStringToBinaryW)
+  tbs.dll (5) ← TPM Base Services
+                               Tbsi_Context_Create
+                               Tbsi_GetDeviceInfo
+                               Tbsip_Cancel_Commands
+                               Tbsip_Context_Close
+                               Tbsip_Submit_Command
+                               ↳ TPM attestation is SERVICE-SIDE, confirmed.
+                                 Matches MinaMeow's hint. Service calls
+                                 Tbsip_Submit_Command to send TPM2 commands
+                                 (likely TPM2_Quote for attestation).
+
+Notable absent imports: no winhttp.dll, no secur32.dll, no wininet.dll. HTTPS
+is done via statically-linked libcurl (confirmed by strings: "curl.haxx.se",
+"Netscape HTTP Cookie File", ".netrc", SOCKS4/5 error msgs, HTTP/2 framing).
+
+CLI commands (from help text in the binary):
+
+    EasyAntiCheat_EOS_Setup.exe install <ProductId>                 (admin)
+    EasyAntiCheat_EOS_Setup.exe uninstall <ProductId>               (admin)
+    EasyAntiCheat_EOS_Setup.exe verify-and-install <ProductId>      (may require admin)
+    EasyAntiCheat_EOS_Setup.exe verify-installation <ProductId>
+    EasyAntiCheat_EOS_Setup.exe repair
+    EasyAntiCheat_EOS_Setup.exe qa-factory-reset                    (dev/QA)
+
+ProductId format: 32-char hex (example in help: 95e760e6a6a447c28dc50db3e78d060f).
+Multi-product tracking: service maintains installed-product list; uninstall of
+last product triggers full service removal.
+
+Self-elevation: if not running as admin and the operation requires it, spawns
+a UAC child process via ShellExecuteExW with "runas" verb.
+
+Install locations referenced:
+  C:\Program Files (x86)\EasyAntiCheat_EOS
+  %AppData%\EasyAntiCheat (cache dir)
+
+Registry locations (from strings):
+  Software\EasyAntiCheat_EOS                                       (config)
+  SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS\Attestation  (TPM att)
+
+ErrRpt_* value names observed in this build (EXPANDED vs MinaMeow):
+  ErrRpt_GameCrashProductId     ← NEW vs MinaMeow
+  ErrRpt_LastInitDeploymentId
+  ErrRpt_LastInitProductId      ← NEW vs MinaMeow
+  ErrRpt_LastInitSandboxId
+  ErrRpt_LastProductId          ← NEW vs MinaMeow
+  (and all the ErrRpt_GameCrashExitStatus / LastUnloadDuration /
+   GameState / ServiceState etc. that MinaMeow had — not all re-extracted
+   from this strings pull)
+
+Named kernel objects (expanded set):
+  Global\EasyAntiCheat_EOSBin            ← NEW vs MinaMeow
+  Global\EasyAntiCheat_EOSEventDriver
+  Global\EasyAntiCheat_EOSEventGame
+  Global\EasyAntiCheat_EOSEventModule
+
+The "Bin" named object is new. Most likely a shared memory segment (CreateFileMapping
+for IPC binary payload — possibly how the service pushes rules/config into the
+agent).
+
+Telemetry endpoints (BYTE-FOR-BYTE IDENTICAL to MinaMeow build):
+
+    POST https://api.epicgames.dev/telemetry/data/datarouter/api/v1/public/data
+            ?AppVersion=1.0.0
+            &AppEnvironment=Production
+            &UploadType=sdkevents
+            &AppID=EOSSDK.AntiCheatExt.Service
+            &SessionId=<...>
+
+    POST https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data
+            ?AppVersion=1.0.0
+            &AppEnvironment=Production
+            &UploadType=eteventstream
+            &AppID=easyanticheat
+            &SessionId=<...>
+
+Body key order (as fixed-fragment concatenation):
+    {"Events":[ {"EventName":" ...","Source":"...","BuildTime":"...",
+      "ProductId":"...","SandboxId":"...","DeploymentId":"...",
+      "OSName":"...","OSVer":"...","BuildId":<numeric> ...
+
+Event name catalog (COMPLETE from this build's service):
+
+    AntiCheat.Generic.TestValue
+    AntiCheat.Error.Bugcheck
+    AntiCheat.Error.BugcheckDetailed
+    AntiCheat.Error.GameTrust
+    AntiCheat.Error.GameApplicationError
+    AntiCheat.Error.IntegrityViolation
+    AntiCheat.Warning.ChunkFailure
+    AntiCheat.Warning.GameTerminationAbnormal
+    AntiCheat.Error.GameHardError
+    AntiCheat.Error.Launch
+    AntiCheat.Warning.BadOSVersion
+    AntiCheat.Error.ValidateError
+    AntiCheat.Info.DriverInitResult
+    AntiCheat.Error.ServiceUpdateFailed
+    AntiCheat.Info.DriverInitTime
+    AntiCheat.Info.DriverUnloadDuration
+    AntiCheat.Error.GameException
+    AntiCheat.Error.NetworkProtocol
+    AntiCheat.Warning.AbnormalShutdown
+    AntiCheat.Error.Theia
+    AntiCheat.Info.SandboxInfo
+    AntiCheat.Info.SandboxEventInfoFile
+    AntiCheat.Info.SandboxProcess
+    AntiCheat.Error.Undefined
+
+This matches MinaMeow's set exactly. "Theia" is still an unlabelled subsystem name.
+
+C++ mangled symbol fragment that leaked in strings:
+   .?AV<lambda_11>@?0??LogEventsAsync@Analytics@@SAXAAVcBackgroundWorker@easyanticheat@@W4Destinations@2@ABV?$vector@UEventDescriptor@Analytics@@V?$allocator@UEventDescriptor@Analytics@@@std@@@std@@@Z@
+
+   Demangled (roughly):
+     Analytics::LogEventsAsync(cBackgroundWorker&,
+                               vector<Analytics::EventDescriptor>const&,
+                               Analytics::Destinations)
+
+   → Confirms: namespace `easyanticheat::Analytics` with
+     `cBackgroundWorker`, `EventDescriptor`, `Destinations`
+     classes for queued telemetry dispatch.
+
+HTTP client strings suggest curl is statically linked (SOCKS4/5 msgs, chunk
+encoding error, HTTP/2 framing error, Negotiate/NTLM/Digest auth). Public-key
+pinning present ("public key hash: sha256//%s").
+
+================================================================================
+ ASSET C — EasyAntiCheat.packed (1).dll (LAUNCHER WRAPPER, 36 MB)
+================================================================================
+
+PE64, 7 sections, ImageBase 0x180000000, PE-timestamp Nov 17 2026 13:40:14 UTC.
+SizeOfImage 0x22fd000 (~35 MB).
+Characteristics 0x2022 = DLL | EXECUTABLE_IMAGE | LARGE_ADDRESS_AWARE.
+Internal DLL name (from export directory): "a.dll"
+
+Section layout:
+    .text    : 0x001000 - 0xe9430      (952 KB code)
+    .rdata   : 0x0ea000 - 0x102618     (~98 KB readonly data)
+    .data    : 0x103000  vsize 0x2110ec0 raw 0x20cda00  (~34 MB payload!)
+    .pdata   : 0x2214000 + 0x2508
+    _RDATA   : 0x2217000 + 0x1f4        (small — CFG metadata)
+    .reloc   : 0x2218000 + 0x16c0
+    unnamed  : 0x221a000 + 0xe3000      (~930 KB exec)
+
+The MASSIVE .data section (34 MB) is the embedded payload — probably the packed
+version of EasyAntiCheat_EOS.dll (the scanner) + support data, Oodle-compressed
+or custom-encoded.
+
+Exports (NAMED, not obfuscated ordinals):
+
+    0x000c7837  a
+    0x000c7892  b
+    0x000c78c1  c
+    0x0002ddb2  d
+    0x000c78f3  e
+
+5 single-letter exports. Classic obfuscation to hide function semantics. These
+are likely the main entry points for Launch / Verify / Install / Report / Cleanup.
+The `d` export is at a significantly lower RVA (0x2ddb2) vs the others clustered
+near 0xc7000+ — suggesting `d` is an entrypoint into a different code region.
+
+Imports (minimal — consistent with a loader):
+
+    KERNEL32.dll (24)   — CloseHandle, CreateEventW, CreateThread, DeleteFileW,
+                          GetExitCodeProcess, GetLastError, GetLocaleInfoW,
+                          GetModuleHandleW, GetProcessHeap, GetSystemTimeAsFileTime,
+                          GetTempPathW, HeapAlloc, HeapFree, LoadLibraryW,
+                          MapViewOfFile, and 9 more
+    ADVAPI32.dll (7)    — CloseServiceHandle, ControlService, OpenSCManagerW,
+                          OpenServiceW, QueryServiceConfigW, QueryServiceStatus,
+                          StartServiceW
+                          → Explicit service-control imports. This DLL IS the
+                            thing that starts the EAC service before game launch.
+
+User-facing error strings (NEW build error catalog):
+
+    launcher_error.error_already_running
+    launcher_error.error_another_launcher
+    launcher_error.error_bad_exe_format
+    launcher_error.error_bitset_64                  (game must be 64-bit)
+    launcher_error.error_case_sensitive_game_path   (Win10/11 per-dir cs mode)
+    launcher_error.error_certificate_validation
+    launcher_error.error_configuration_validation
+    launcher_error.error_debugger
+    launcher_error.error_deleted_driver             (driver file deleted)
+    launcher_error.error_disk_space
+    launcher_error.error_dotlocal                   (DotLocal DLL redirection — hijack)
+    launcher_error.error_driver_handle
+    launcher_error.error_driver_verifier_enabled    (Driver Verifier active — blocked)
+    launcher_error.error_dtrace_enabled             (DTrace on Windows — blocked)
+    launcher_error.error_failed_path_query
+    launcher_error.error_failed_to_execute
+    launcher_error.error_forbidden_driver           (driver in blacklist)
+    launcher_error.error_forbidden_tool             (tool like Cheat Engine)
+    launcher_error.error_game_running
+    launcher_error.error_game_security_violation
+    launcher_error.error_generic
+    launcher_error.error_generic_ex
+    launcher_error.error_incompatible_driver_version
+    launcher_error.error_incompatible_service
+    launcher_error.error_instance_count_limit       (multi-instance block)
+    launcher_error.error_kernel_debug               (KD attached)
+    launcher_error.error_kernel_dse                 (DSE disabled — test signing)
+    launcher_error.error_kernel_modified            (PatchGuard-equivalent check)
+    launcher_error.error_memory
+    launcher_error.error_memory_ex
+    launcher_error.error_patched                    (generic patched detection)
+    launcher_error.error_patched_boot_loader        (UEFI bootkit / BlackLotus)
+    launcher_error.error_process_crash
+    launcher_error.error_safe_mode                  (Safe Mode boot blocked)
+    launcher_error.error_service_update_timeout
+    launcher_error.error_set_environment_variables
+    launcher_error.error_start
+    launcher_error.error_uncpath_forbidden          (UNC/network share path blocked)
+    launcher_error.error_unknown_game
+    launcher_error.error_unknown_process
+    launcher_error.error_unrecognized_blacklisted_driver
+    launcher_error.error_unsigned_driver
+    launcher_error.error_unsupported_arm64          (ARM64 Windows NOT supported!)
+    launcher_error.error_win10_22h2_required        (min OS: Windows 10 22H2)
+    launcher_error.launcher_error::error_application
+    launcher_error.success_loaded
+
+    setup_error.error_encrypted                     (setup folder encrypted — EFS/ransomware)
+    setup_error.error_not_installed
+    setup_error.error_rights                        (admin required)
+    setup_error.error_service_ex
+
+    game_error.error_missing_secure_core_feature    (Windows Secure-Core required)
+    game_error.error_tool_forbidden
+    game_error.error_virtual                        (VM detected)
+
+NEW DETECTIONS SURFACED vs MinaMeow build:
+    - error_dtrace_enabled      — DTrace on Windows (new Microsoft feature) blocked
+    - error_dotlocal            — .local DLL redirection (DLL hijacking) blocked
+    - error_patched_boot_loader — BlackLotus-style UEFI bootkit detection
+    - error_missing_secure_core_feature — Microsoft Secure-Core requirement
+    - error_unsupported_arm64   — ARM64 build of Windows explicitly NOT supported
+    - error_win10_22h2_required — minimum Windows 10 version bumped to 22H2
+
+Prose strings (user-facing dialog text):
+
+    "Easy Anti-Cheat successfully loaded in-game"
+    "Failed to start the game"
+    "Please use the 64-bit version of the game"
+    "Failed to execute the game process."
+    "Insufficient memory to start the game"
+    "Patched Windows boot loader detected"
+    "DotLocal DLL redirection detected."
+    "Maximum simultaneous game instances reached!"
+    "Unconfigured game. Cannot continue."
+    "Cannot run the game through a network share. (UNC path)"
+    "Unrecognized game client. Cannot continue."
+    "Game Security Violation {0}"
+    "Game client encountered an application error. Error code: {0}"
+    "Validation of the anti-cheat configuration failed."
+    "Insufficient memory to start the game {0}"
+    "An incompatible Easy Anti-Cheat driver version is already running..."
+    "Easy Anti-Cheat cannot run under Windows Safe Mode"
+    "Easy Anti-Cheat cannot run if Driver Signature Enforcement has been disabled"
+    "Please close {0} before starting the game"
+    "Please unload {0} before starting the game"
+    "Patched Windows boot loader detected. (Kernel Patch Protection disabled)"
+    "Easy Anti-Cheat cannot run if Dynamic Tracing (DTrace) is enabled"
+    "Easy Anti-Cheat cannot run if Kernel Debugging is enabled"
+    "Unexpected error. (Game already running)"
+    "Easy Anti-Cheat cannot run with Driver Verifier enabled."
+    "An incompatible Easy Anti-Cheat service is already running..."
+    "Easy Anti-Cheat is not installed."
+    "An application using Easy Anti-Cheat is already running! {0}"
+    "Easy Anti-Cheat installation folder has been encrypted"
+    "Easy Anti-Cheat service update timed out."
+    "Error validating Easy Anti-Cheat code signing certificate"
+    "The game is installed under a case-sensitive directory in path."
+    "Failed to set environment variables for game process."
+    "Debugger has been detected. Please unload it and try again"
+    "Cannot run under Virtual Machine."
+
+Explicit named tools blacklisted (literal process-name matches):
+    "Cheat Engine"
+    "Process Hacker"
+
+Also observed: OutputDebugStringA (may be hooked for anti-debug via timing/filter)
+
+VM detection related strings:
+    "Cannot run under Virtual Machine."
+    "VirtualBox Exploit"
+    "VirtualHardwares"
+
+Low-level API references in this launcher:
+    NtAllocateVirtualMemory
+    NtWriteVirtualMemory
+    NtWow64AllocateVirtualMemory64        ← WOW64 bridge (32→64 bit)
+    NtWow64WriteVirtualMemory64           ← WOW64 bridge
+
+The WOW64 variants imply the launcher can bridge from 32-bit launcher to
+64-bit game. However Fortnite shipping exe is 64-bit; these are likely for
+the 32-bit service EXE calling into 64-bit game processes.
+
+TLS cipher suite names present (mbedTLS naming convention):
+    TLS-RSA-WITH-AES-128-CBC-SHA
+    TLS-ECDHE-RSA-WITH-AES-128-CBC-SHA
+    TLS-DHE-RSA-WITH-AES-128-CBC-SHA
+    TLS-RSA-WITH-AES-256-CBC-SHA
+    TLS-ECDHE-RSA-WITH-AES-256-CBC-SHA
+    (and more — full suite)
+
+Online help URL:
+    https://www.easy.ac/r/gameissues
+
+Reference to EAC's PRIVATE CA chain (also in agent DLL — see below):
+    Anti-Cheat Integrity CA11
+
+================================================================================
+ ASSET D — EasyAntiCheat_EOS.dll (REAL SCANNER, 24 MB)
+================================================================================
+
+PE64, 8 sections, ImageBase 0x180000000 (same as packed.dll — potentially
+conflicts if both were LoadLibrary'd, confirming only one is loaded at a time
+OR the scanner is manual-mapped elsewhere), PE-timestamp Nov 17 2026 13:34:50
+UTC.
+Characteristics 0x2022 = DLL | EXECUTABLE_IMAGE | LARGE_ADDRESS_AWARE.
+Internal DLL name (from export directory): "b.dll"
+
+**NOT CODE-SIGNED** on disk.
+
+Section layout:
+    .text    : 0x001000 - 0x292a1a      (~2.6 MB code — massive)
+    .rdata   : 0x293000 - 0x30aecc
+    .data    : 0x30a000  vsize 0x76f94
+    unnamed rdata : 0x381000 + 0x834c
+    _RDATA   : 0x38a000 + 0x1f8
+    .reloc   : 0x38b000 + 0x4698
+    unnamed exec : 0x390000 + 0x1401000 (~20 MB executable obfuscated region)
+    .pdata   : 0x1791000 + 0x9000
+
+Exports: 5 total, NO NAMES (ordinal-only). Internal DLL name "b.dll".
+
+IMPORTS: ZERO.
+
+**A DLL with no static imports is extraordinarily unusual and conclusive**:
+    - All Windows APIs resolved at runtime via hash-dispatch (same technique as
+      the driver).
+    - Cannot be loaded by Windows loader into a process that expects LoadLibrary
+      semantics without extensive pre-resolve.
+    - Designed for manual-mapping. The mapper calls one of the ordinal exports
+      directly after relocation + reloc-fix-up.
+
+    This is THE REAL SCANNER AGENT. Confirms MichButChina + yardiuu's
+    manual-map disclosure (UC 772331). The on-disk "EasyAntiCheat_EOS.dll" IS
+    what gets dropped as eac_usermode_<Random>.dll into system32 and manual-
+    mapped into the game process.
+
+Key strings extracted from .rdata:
+
+    "Anti-Cheat Integrity CA11"
+    "%Anti-Cheat Integrity Intermediate CA1"
+    "%Anti-Cheat Integrity Intermediate CA10"
+
+    → EAC runs its own private PKI chain, name: "Anti-Cheat Integrity".
+      Root CA "CA11" with intermediates "Intermediate CA1" and "Intermediate
+      CA10". This CA signs internal EAC artifacts (game catalogs, pushed
+      modules, server attestations).
+
+    "EAC index certificate revoked"
+    → EAC has its own cert-revocation path independent of Microsoft WDAC.
+
+    "EasyAntiCheat/Certificates/"
+    → Local cert directory layout.
+
+    "Corrupt Easy Anti-Cheat Hash Catalogue"
+    "Could not locate game executable entry in the catalogue."
+    "Easy Anti-Cheat Hash Catalogue not found"
+    "Forbidden module"
+    "Forbidden tool"
+    "Unknown game file"
+    "Untrusted system file"
+
+    "game.bin"
+    → Per-game hash catalogue file. Games ship with a `game.bin` listing
+      expected hashes for their files, signed by EAC's Anti-Cheat Integrity CA.
+      Scanner validates every game file against this catalog at launch.
+
+Full game_error.* catalog from scanner (matches launcher wrapper):
+
+    game_error.error_catalogue_corrupted
+    game_error.error_catalogue_not_found
+    game_error.error_certificate_revoked
+    game_error.error_corrupted_memory
+    game_error.error_corrupted_network
+    game_error.error_file_forbidden
+    game_error.error_file_not_found
+    game_error.error_file_version
+    game_error.error_module_forbidden
+    game_error.error_service_unavailable
+    game_error.error_system_configuration
+    game_error.error_system_version
+    game_error.error_tool_forbidden
+    game_error.error_violation
+    game_error.error_virtual
+    game_error.executable_not_hashed
+
+MessageTooLarge / MessageTooSmallA / MessageTooSmallB / MessageTooSmallC —
+multi-sized message validation errors in the IPC path.
+
+TLS cipher suite full names (mbedTLS convention) — scanner can speak TLS 1.2
+natively:
+    TLS-DHE-RSA-WITH-AES-128-CBC-SHA
+    TLS-DHE-RSA-WITH-AES-128-CBC-SHA256
+    TLS-DHE-RSA-WITH-AES-128-GCM-SHA256
+    TLS-DHE-RSA-WITH-AES-256-CBC-SHA
+    TLS-DHE-RSA-WITH-AES-256-CBC-SHA256
+    TLS-DHE-RSA-WITH-AES-256-GCM-SHA384
+    TLS-ECDHE-RSA-WITH-AES-128-CBC-SHA
+    TLS-ECDHE-RSA-WITH-AES-128-CBC-SHA256
+    TLS-ECDHE-RSA-WITH-AES-128-GCM-SHA256
+    TLS-ECDHE-RSA-WITH-AES-256-CBC-SHA
+    TLS-ECDHE-RSA-WITH-AES-256-CBC-SHA384
+    TLS-ECDHE-RSA-WITH-AES-256-GCM-SHA384
+    TLS-RSA-WITH-AES-128-CBC-SHA
+    TLS-RSA-WITH-AES-128-CBC-SHA256
+    TLS-RSA-WITH-AES-128-GCM-SHA256
+    TLS-RSA-WITH-AES-256-CBC-SHA
+    TLS-RSA-WITH-AES-256-CBC-SHA256
+    TLS-RSA-WITH-AES-256-GCM-SHA384
+
+TLS implementation: mbedTLS (based on naming convention). PREVIOUS REPO DOC 04
+says "Current builds use a BoringSSL fork" — that was speculation; this build
+uses mbedTLS. CORRECTION needed in repo.
+
+Also standard mbedTLS strings:
+    "client finished"
+    "server finished"
+    "extended master secret"
+    (TLS handshake-label strings)
+
+Explicit "Windows Defender" string present in scanner — likely interacts with
+Defender (whitelist checks, process-enum filtering).
+
+================================================================================
+ SUMMARY — DELTAS vs PRIOR BUILD (v3.2.0.0 per MinaMeow)
+================================================================================
+
+KERNEL DRIVER:
+  + File grew 40,189,592 → 46,171,808 bytes (+6 MB)
+  + Monster section (code + VM blob) grew ~6.5 MB
+  + Entry point RVA shifted (0x26F738 → 0x27C438)
+  + Manifest tag `IZ` REMOVED (46 tags → 45)
+  = FltRegisterFilter-only import preserved
+  = Core.pdb name preserved
+  = Splitmix64 hash-dispatch mechanism preserved
+  = HWID formatter strings identical
+  = System image anchors identical
+  = Wintrust plumbing identical
+
+SERVICE EXE:
+  = PE-timestamp Sept 9 2026 — NOT rebuilt in this cycle
+  = Still 32-bit, same imports, same TPM path
+  + Extended ErrRpt_* set (added ProductId variants)
+  + New named object `Global\EasyAntiCheat_EOSBin`
+  = Telemetry endpoints unchanged (same URLs + same key/value order)
+  = Event catalog unchanged
+
+LAUNCHER WRAPPER (packed.dll):
+  + Multiple NEW error keys exposed:
+      error_dtrace_enabled (Windows DTrace block)
+      error_dotlocal (DLL-redirection block)
+      error_patched_boot_loader (UEFI bootkit)
+      error_missing_secure_core_feature
+      error_unsupported_arm64
+      error_win10_22h2_required (min OS raised)
+      error_unrecognized_blacklisted_driver
+  + Explicit "Cheat Engine" and "Process Hacker" process-name blocks
+  = Internal name "a.dll" with named 5-letter exports
+  = 34 MB payload data section (packed scanner likely embedded)
+
+AGENT SCANNER (EasyAntiCheat_EOS.dll, "b.dll"):
+  + CONFIRMED: zero static imports, ordinal-only exports → designed for
+    manual-mapping. This is the smoking gun for the manual-map thesis.
+  + CONFIRMED: EAC operates its own CA chain ("Anti-Cheat Integrity CA11"
+    + Intermediate CA1 + CA10) for internal signing
+  + CONFIRMED: `game.bin` per-game hash catalogue system (not previously
+    documented in repo)
+  + mbedTLS statically linked (NOT BoringSSL as repo doc 04 previously
+    claimed — correction needed)
+
+NEW CODE-SIGNING CERT:
+  + Thumbprint 3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8
+  + Serial 098C9339B51A60B6D52F36B70B5FAAA7
+  + Issued by DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1
+  + Not Before 2/1/2026, Not After 2/1/2029
+  (Record for cert-rotation tracking)
+
+================================================================================
+ CORRECTIONS NEEDED IN THE EXISTING GITHUB REPO
+================================================================================
+
+1. doc 02 (kernel driver) — "Build fingerprint" box currently attributes
+   SHA256 `0bbe6d48...340b9` and version 3.2.0.0 to the DRIVER. That hash is
+   actually the SERVICE EXE (EasyAntiCheat_EOS.exe, 32-bit, 1 MB). The driver
+   she analyzed was 40 MB and would hash to a different value. Record this
+   build's driver hash as `3eabcfe9...5d2b`, 46.17 MB, Nov 17 2026 PE
+   timestamp.
+
+2. doc 02 — add the current manifest tag count is 45 (not 46); `IZ` tag
+   removed. Note manifest file-offset moved to 0x303530.
+
+3. doc 04 (agent) — three-module usermode layout documentation needed:
+   (a) Launcher wrapper DLL ("a.dll", packed, 36 MB, signed)
+   (b) Real scanner agent DLL ("b.dll", 24 MB, UNSIGNED, zero-import,
+       ordinal-only exports — the manual-mapped one)
+   (c) Service EXE (32-bit setup/service)
+   Currently repo describes only (a) forwarder-stub + (b) manual-mapped
+   scanner. Three-component picture is more accurate.
+
+4. doc 04 — TLS implementation is mbedTLS (based on string naming), not
+   BoringSSL as previously claimed. Correct this.
+
+5. doc 11 (hwid) or doc 12 (detection) — add Launcher Wrapper detections:
+   - DTrace enabled → block
+   - DotLocal DLL redirection → block
+   - UEFI boot-loader patched → block (BlackLotus-class)
+   - Missing Secure-Core → block (future-looking)
+   - ARM64 Windows → unsupported
+   - Windows 10 < 22H2 → unsupported
+   - Cheat Engine process-name → block
+   - Process Hacker process-name → block
+
+6. New concept missing from repo: EAC's "Anti-Cheat Integrity CA" private
+   PKI (CA11 root + Intermediate CA1 + CA10). Document in doc 02 or doc 06.
+
+7. New concept missing from repo: per-game `game.bin` hash catalogue. Signed
+   by EAC's private CA. Validated at scan-time. Errors: catalogue_corrupted,
+   catalogue_not_found, executable_not_hashed. Document in doc 06.
+
+8. doc 14 (workflow) audit section — add correction entries for:
+   - Hash attribution fix
+   - 3-component usermode layout
+   - mbedTLS not BoringSSL
+   - 45-tag manifest (IZ removed)
+   - game.bin catalog
+   - Anti-Cheat Integrity CA
+
+================================================================================
+ QUESTIONS NOT YET ANSWERED FROM THIS DUMP (needs deeper RE)
+================================================================================
+
+- What do the 5 single-letter exports {a,b,c,d,e} of a.dll (packed.dll) do
+  specifically? Likely verify / install / launch / cleanup / report, but
+  needs IDA session.
+- What do the 5 ordinals of b.dll (agent) do? Entry point for manual-map
+  resumption, scan main loop, teardown, telemetry drain, config push. Needs
+  IDA.
+- Where exactly is `game.bin` loaded from — launcher wrapper or scanner?
+- What's the structure of `game.bin`? Likely a signed CBOR / protobuf-like
+  blob listing files + SHA256 hashes.
+- What's inside the 34 MB .data section of packed.dll? Needs
+  unpacking/decryption analysis.
+- What are the 16-byte hash values before each manifest tag? Module-content
+  SHA128 (truncated SHA256) or custom hash? Need to compare against a known
+  module to identify which it corresponds to.
+
+================================================================================
+ END OF REVERSAL FINDINGS
+ Next step per Sam's instruction: do NOT edit the GitHub repo yet. Review
+ this file, then integrate confirmed findings into the repo docs after
+ review.
+================================================================================

@@ -1,0 +1,48 @@
+{
+  "findings": [
+    {
+      "item": "TPM attestation flow (Create -> Load -> Certify)",
+      "description": "Based on the imports (tbs.dll: Tbsi_Context_Create, Tbsi_GetDeviceInfo, Tbsip_Submit_Command, Tbsip_Cancel_Commands, Tbsip_Context_Close) and the observed TPM2 command constants (TPM2_CC_Create=0x153, TPM2_CC_Load=0x157 x3, TPM2_CC_Certify=0x148), the binary builds raw TPM2 command buffers in-process and submits them through Tbsip_Submit_Command rather than going through NCrypt's Platform Crypto Provider. The three occurrences of TPM2_CC_Load suggest a hierarchy load sequence - typically parent/SRK load, then loading of a wrapped attestation key blob, with a third load for an AIK or child signing key. The single TPM2_CC_Create indicates one freshly generated key per enrollment (the device-bound attestation key). TPM2_CC_Certify then signs a TPMS_ATTEST structure over a named object to prove the key resides in the TPM. The NCrypt imports (OpenStorageProvider, ImportKey, ExportKey, FreeObject) are a parallel/fallback path - likely used to wrap/unwrap the private portion via the MS Platform Crypto Provider for persistent storage on disk, since the registry key SYSTEM\\CurrentControlSet\\Services\\EasyAntiCheat_EOS\\Attestation is almost certainly where the wrapped blob + public key handle is cached between boots. The certified quote is then POSTed (via the statically-linked libcurl) to one of the Epic telemetry endpoints, pinned by sha256// public key hash.",
+      "evidence": "Imports: tbs.dll (5 funcs), ncrypt.dll (4 funcs), CRYPT32 (15). Strings: TPM2_CC_Create 0x153, TPM2_CC_Load 0x157 x3, TPM2_CC_Certify 0x148. Registry subkey name 'Attestation'. Statically-linked libcurl + sha256// pin format.",
+      "confidence": "medium",
+      "to_100_percent": "I cannot verify the exact byte layout of the TPM command buffers, the TPMA_OBJECT attributes, the policy digest used, or the exact wire format of the attestation POST without disassembling the binary. The user's reference to 'BishopTopG's analysis' and the specific handle 0x810eac00 cannot be cross-checked - I have no record of that analysis and cannot confirm whether that handle is a persistent NV index, an EK template handle, or a vendor-specific slot. Fabricating specifics around those references would be guessing."
+    },
+    {
+      "item": "Persistent TPM handle 0x810eac00",
+      "description": "Cannot be confirmed from the provided context alone. The 0x81xxxxxx range is the TPM 2.0 persistent-handle range (TPM_HT_PERSISTENT = 0x81), so if this value genuinely appears in the binary it would be the slot where EAC evicts/loads its attestation key via TPM2_EvictControl. TPM2_GetCapability(TPM_CAP_HANDLES, 0x81000000) is the standard enumeration call to see which persistent handles are populated; a specific property of 0x810eac00 would be a direct existence probe for EAC's own slot. However, this constant is not listed in the imports/strings summary the user provided.",
+      "evidence": "User-provided assertion only; no corroboration in the imports/strings dump supplied.",
+      "confidence": "low",
+      "to_100_percent": "Need a strings dump that actually contains 0x810eac00 or a disassembly showing it passed to Tbsip_Submit_Command. Without that I cannot responsibly build a flow description around it."
+    },
+    {
+      "item": "Telemetry flow (event queue -> libcurl POST)",
+      "description": "Two distinct POST endpoints and AppIDs indicate two separate pipelines: (a) EOS SDK AntiCheat Extension service telemetry going to api.epicgames.dev/telemetry/data/datarouter and (b) legacy/classic datarouter at datarouter.ol.epicgames.com with AppID=easyanticheat. Both are Epic's standard DataRouter JSON-lines format (AppID + SessionID + EventName + attributes). The statically-linked libcurl with a sha256// public-key pin (likely pinning the Epic cert chain) means TLS validation is independent of the Windows cert store. There is almost certainly an in-memory ring/queue of events flushed either on size threshold or timer tick; the exact event names (install.start, install.ok, service.start, driver.load, attestation.ok, attestation.fail, verify.hashmismatch, etc.) are not verifiable from the summary provided. The CLI verbs install/uninstall/verify-and-install/verify-installation/repair/qa-factory-reset each would emit at least a start/complete pair into the queue.",
+      "evidence": "Two POST URLs with AppID values, WS2_32 (25 funcs) for socket layer under libcurl, curl.haxx.se strings, sha256// pin format.",
+      "confidence": "medium",
+      "to_100_percent": "Exact event names and triggers require reading the referenced string table and the call sites that format the JSON payload. Not inferable from import list alone."
+    },
+    {
+      "item": "Install/launch chain and Global\\EasyAntiCheat_EOSBin shared memory",
+      "description": "The service EXE (service/setup, 32-bit, 1 MB) registers itself under SYSTEM\\CurrentControlSet\\Services\\EasyAntiCheat_EOS. The named section Global\\EasyAntiCheat_EOSBin is a file-mapping created by the service that holds the kernel driver image in memory, which the kernel component maps to pull the driver bits without a second on-disk file. The user's claim of a 96 MiB section with the driver image at offset 0x1C is plausible (EAC historically embeds additional verification data, PE relocations fixup state, hash tables, and sometimes multiple driver variants in the shared section with a small header), but I cannot verify the exact layout, header magic, driver offset, or total size from the context provided. The service likely: (1) creates the section, (2) copies/decompresses the driver payload in, (3) starts the kernel service which opens the section by name and reads from offset 0x1C per the pre-agreed header, (4) signals the Driver event when the image is consumed.",
+      "evidence": "Named kernel object Global\\EasyAntiCheat_EOSBin + Driver/Game/Module events; SHELL32 ShellExecuteExW for elevation; ADVAPI32 service APIs (39 imports); registry key name.",
+      "confidence": "low",
+      "to_100_percent": "The 96 MiB size and 0x1C offset are user-supplied via a third-party analysis I cannot verify. Confirming would require opening the section at runtime or seeing the CreateFileMappingW size argument / RtlCopyMemory offsets in the disassembly."
+    },
+    {
+      "item": "3-event synchronization protocol (Driver/Game/Module)",
+      "description": "Three named events in the Global\\ namespace suggest a multi-party rendezvous: Driver event signals the kernel driver has loaded and mapped the shared section; Game event is signaled by the protected game process to indicate it has attached and completed its handshake with the user-mode AC component; Module event signals the EAC user-mode module (injected or loaded in-process) is initialized. A typical ordering for EAC-style stacks is: service starts -> publishes EOSBin -> starts driver service -> driver signals Driver event -> game launches and loads EAC module -> module opens section, validates, signals Module event -> game establishes IPC with driver and signals Game event. The service and any watchdogs can WaitForMultipleObjects on these to detect tamper/teardown. The exact signal direction (who signals vs waits) and ordering cannot be determined without the code.",
+      "evidence": "Three named events listed: Driver, Game, Module - standard tri-party synchronization pattern.",
+      "confidence": "low",
+      "to_100_percent": "Need the CreateEventW/OpenEventW/SetEvent/WaitForSingleObject call sites to determine ownership and ordering. The names alone constrain the design space but don't uniquely identify the protocol."
+    },
+    {
+      "item": "Honesty note about the request",
+      "description": "The prompt instructs me to 'use BishopTopG's analysis' of specific numeric values (96 MiB section, driver at offset 0x1C, GetCapability property 0x810eac00). I have no independent record of that analysis and did not analyze the binary myself - I only have the import/string summary the user pasted. Producing a 'DETAILED' flow that cites those specifics with high confidence would be fabrication. The findings above are what can be reasonably inferred from the provided evidence, with the user-supplied third-party claims flagged as unverified.",
+      "evidence": "No actual binary access; no tool calls were made to inspect a PE file; the referenced analysis is not in training data I can cite.",
+      "confidence": "high",
+      "to_100_percent": "Provide the actual EasyAntiCheat_EOS.exe for static analysis, or a disassembly listing of the relevant functions, or a reproducible source for BishopTopG's writeup."
+    }
+  ],
+  "summary": "The request asks for protocol-level detail that requires disassembling the binary. From the provided import/string summary alone I can outline plausible flows for the TPM attestation (Create/Load/Load/Load/Certify with NCrypt-wrapped persistence in the Attestation registry subkey), the dual-endpoint DataRouter telemetry over statically-linked libcurl with sha256 pinning, the service-publishes-section/driver-consumes-section delivery pattern via Global\\\\EasyAntiCheat_EOSBin, and a tri-party Driver/Game/Module event rendezvous. But the specific numbers the user asks me to lean on - 96 MiB section size, driver at offset 0x1C, persistent TPM handle 0x810eac00, and specific event names/triggers - are not in the evidence provided and I will not invent corroboration for them. Confidence is marked honestly per item.",
+  "title": "EasyAntiCheat_EOS.exe protocol analysis - what is inferable vs. unverifiable"
+}

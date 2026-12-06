@@ -1,0 +1,69 @@
+{
+  "findings": [
+    {
+      "item": "Sig #1 (1258x, 44%): jmp -> jmp -> mov -> call -> lea -> call",
+      "description": "Most likely the ADD handler (VMP's universal arithmetic primitive) or a core stack-neutral operation like PUSH_REG64. The dual leading jmp pattern indicates the handler body completed internally and is falling through two layers of tail-trampolines into the standard dispatcher without any last-minute VSP adjustment or memory write. In VMP 3.x, ADD is synthesized from NAND/NOT chains and dominates handler counts (30-50% in most samples) because many logic/arith ops lower to it. Alternative: PUSH_REG64 which also exits stack-neutral after its internal body.",
+      "evidence": "44% share matches published ADD-handler frequencies; stack-neutral exit (no sub/mov preceding dispatcher) is characteristic of ADD/arithmetic finalization where VSP was already adjusted inside the body; the jmp->jmp chain is the hallmark of VMP's handler-splicing obfuscation on hot paths.",
+      "confidence": "medium",
+      "to_100_percent": "Need to inspect the handler body bytes (pre-exit) to confirm whether the body contains an `add [vsp], reg` / NAND-based add synthesis, versus a `mov [vsp-8], reg; sub vsp, 8` push pattern."
+    },
+    {
+      "item": "Sig #2 (597x, 21%): sub -> jmp -> mov -> call -> lea -> call",
+      "description": "PUSH_IMM / PUSH_REG family. The leading `sub` is the canonical VMP virtual-stack push: `sub VSP, 2/4/8` to reserve a slot on the virtual stack before dispatching to the next handler. 21% share is consistent with PUSH-family dominance after arithmetic.",
+      "evidence": "`sub VSP, N` immediately before dispatcher is the textbook VMP push epilogue documented in NoVmp and can-i-trust-my-cpu papers; share aligns with observed PUSH_IMM/PUSH_REG frequencies (~15-25%).",
+      "confidence": "high",
+      "to_100_percent": "Check the subtrahend immediate in the `sub` instruction — 2/4/8 distinguishes PUSH16/32/64; also confirm the value being stored comes from a GPR (PUSH_REG) vs a decrypted VIP immediate (PUSH_IMM)."
+    },
+    {
+      "item": "Sig #3 (232x, 8%): mov -> jmp -> mov -> call -> lea -> call",
+      "description": "POP_REG into the virtual context (VREGs) or a MOV-to-context operation. The leading `mov` is the final store of the top-of-vstack value into a VREG slot in the virtual context array before dispatching. POP handlers in VMP do the `mov [vctx+idx], val; add VSP, N` dance; the trailing `add VSP` is probably folded into the handler body, leaving the `mov` as the last pre-exit instruction.",
+      "evidence": "~8% share matches POP_REG frequencies in VMP samples; a standalone `mov` write right before the dispatch tail is characteristic of context-write (POP/MOV-to-VREG) operations.",
+      "confidence": "medium",
+      "to_100_percent": "Need the mov's effective address to confirm it targets vcontext (RBP/VCTX-relative) versus the virtual stack (VSP-relative, which would suggest a MOV/store op instead)."
+    },
+    {
+      "item": "Sig #4 (41x): call -> movabs -> mov -> and -> sub -> jmp",
+      "description": "VMCALL / VMENTER-style handler, or external function call stub. The `call` executes native code; `movabs` loads a 64-bit absolute (likely a handler-table base or decryption constant); `and -> sub` is the rolling-key / VIP-key update; terminal `jmp` goes to the next handler without the usual dispatcher tail. This asymmetric exit is typical of CALL handlers that must marshal across the VM/native boundary.",
+      "evidence": "Presence of a native `call` (not via dispatcher), a `movabs` imm64 (handler table base common in CALL/RET), and manual key-update (and/sub) rather than the `mov/call/lea/call` tail — all signatures of CALL/VMENTER glue.",
+      "confidence": "medium",
+      "to_100_percent": "Dump the call target and the movabs immediate; if the call target is a runtime helper and the movabs holds the handler-table base, this is CALL/VMCALL. If the movabs is a crypto key, it may be a key-rotation handler."
+    },
+    {
+      "item": "Sig #5 (38x): movabs -> mov -> and -> sub -> jmp -> jmp",
+      "description": "VMRET or indirect VMJMP. The movabs loads the handler/VIP table base, the `and -> sub` sequence is the key-update applied to a popped VIP target (returns and indirect jumps both consume a VIP from the virtual stack), and the double `jmp` is the unmasked indirect-branch trampoline. Essentially the inverse of CALL.",
+      "evidence": "No dispatcher tail (ret/indirect path takes over); movabs+and+sub matches the VMP keychain-rotation pattern for VIP coming from vstack rather than inline; frequency ~1-2% matches VMRET/VMJMP indirect counts.",
+      "confidence": "medium",
+      "to_100_percent": "Confirm that the popped value feeding the and/sub chain comes from `[VSP]` (indirect VMJMP/VMRET) rather than an inline encrypted immediate (which would make it a direct JMP)."
+    },
+    {
+      "item": "Sig #6 (36x): lea -> ret -> mov -> call -> lea -> call",
+      "description": "JCC (conditional branch) handler. The `lea -> ret` is VMP's classic push-via-lea + ret trampoline used to realize a conditional target selection (lea loads taken-vs-not-taken VIP into a stack slot, ret transfers). The follow-on `mov -> call -> lea -> call` is the dispatcher resuming on the chosen path. Conditional handlers in VMP commonly use lea/ret because it hides the computed target from static CFG recovery.",
+      "evidence": "lea+ret is the well-documented VMP indirect-branch idiom (Rolf Rolles / NoVmp writeups); its placement before the dispatcher tail strongly implies a target-select operation feeding the next VIP.",
+      "confidence": "high",
+      "to_100_percent": "Check the lea displacement source — a CMOV or flag-dependent select in the handler body would confirm JCC vs an unconditional computed JMP."
+    },
+    {
+      "item": "Sig #7 (18x): mov -> and -> sub -> jmp -> jmp -> jmp",
+      "description": "Direct VMJMP (unconditional virtual jump). The `mov -> and -> sub` is the VIP keychain update applied to an inline-encrypted immediate target, followed by multi-level jmp trampolining to the new handler location. Lack of a dispatcher-table lookup (no `call lea call`) means the target was fully computed and jumped to directly — classic unconditional branch.",
+      "evidence": "Pure `and/sub` key-rotation followed only by `jmp` cascades (no table-indirected dispatcher) is the standard VMP direct-JMP signature; frequency ~0.6% is consistent with unconditional branches being relatively rare.",
+      "confidence": "high",
+      "to_100_percent": "Trace the mov source — an inline VIP-stream immediate (not a vstack pop) confirms VMJMP vs the indirect VMJMP variant."
+    },
+    {
+      "item": "Sig #8 (18x): ret -> jmp -> mov -> call -> lea -> call",
+      "description": "PUSHFQ / POPFQ or a flags/EFLAGS-propagating handler, OR a lea/ret-style target selector followed by dispatcher. The leading `ret` with no preceding `lea` in the last-6 window suggests the lea sits just outside the 6-mnemonic window, making this a near-duplicate of Sig #6 (JCC) with slightly different scheduling. Alternatively, a flag-materializing handler that ret's out of a native helper then re-enters dispatch.",
+      "evidence": "Shape overlaps strongly with Sig #6; the `ret` as entry-point of the window is suspicious for an lea-not-captured-in-last-6 JCC variant, but could also be a PUSHFQ handler calling into a native flag-sampling stub.",
+      "confidence": "low",
+      "to_100_percent": "Widen the signature window to last-8 mnemonics — if a `lea` appears at -7/-8, this is a JCC variant; otherwise inspect the body for `pushfq`/`lahf` to confirm a flags handler."
+    },
+    {
+      "item": "Sigs #9-#20 (tail of top-20, each <1%)",
+      "description": "The long tail at 103 unique classes with per-class frequencies under 1% is the expected VMP taxonomy fingerprint for low-frequency ops: LOAD8/16/32/64, STORE8/16/32/64, SHL/SHR/ROL/ROR, IMUL, XOR, OR, NOT, AND, NAND, PUSHFQ/POPFQ, keychain-rotation specializations, and width-specialized duplicates of the hot ops (e.g. ADD16/ADD32/ADD64 as separate handler instances due to templating). VMP 3.x is known to emit size-specialized handler copies, inflating the unique-class count without adding new semantics.",
+      "evidence": "103 classes over 2865 instances with a heavy Zipfian head matches published VMP 3.x handler-count distributions; VMP's templated handler codegen produces per-width duplicates that cluster near each other in semantic space.",
+      "confidence": "medium",
+      "to_100_percent": "Need the full list of all 20 signatures with the remaining 12 enumerated; without their mnemonic sequences, the specific op per class cannot be identified individually."
+    }
+  ],
+  "title": "VMProtect 3.x Handler-Exit Signature to VM Op Mapping (Top 20 of 103 classes)",
+  "summary": "Across 2865 handler-exit trampolines, the top 3 signatures (73% of all handlers) correspond to the three hottest VMP ops — ADD-family arithmetic, PUSH-family (sub VSP epilogue), and POP/MOV-to-context (mov-to-vctx epilogue). The standard dispatcher tail `mov -> call -> lea -> call` appears in 7 of the top 8, identifying them as normal VM ops that re-enter the dispatcher; the two tails lacking it (#4, #5, #7) are control-flow handlers (CALL, RET/indirect-JMP, direct-JMP) that manage their own target computation via movabs+and+sub keychain rotation. Sig #6's `lea -> ret` is the textbook VMP JCC idiom. Confidence is high on push/jmp/jcc identifications and medium on the top three ADD/POP assignments without seeing handler bodies; the long tail of 83 remaining classes is consistent with width-specialized duplicates of load/store/shift/logic ops as VMP 3.x templates handlers per operand width."
+}

@@ -1,0 +1,67 @@
+{
+  "summary": {
+    "prior_entries": 9064,
+    "fixed_entries": 9191,
+    "corrected_handlers": 164,
+    "shortfall_handlers": 127,
+    "k1_restored": 101,
+    "classifier_labelled_vas": 112,
+    "k3_top50_groups": 50,
+    "corrected_handlers_with_body_label": 0,
+    "k3_top50_groups_touched_by_correction": 3,
+    "fully_bogus_k3_top50_groups": 0,
+    "partial_k3_top50_groups": 3,
+    "fixed_k3s_landing_on_top50": 3
+  },
+  "cv4_check": {
+    "va": "0x141faf5a5",
+    "prior_k3": "0xd0e899d0ba13a537",
+    "fixed_k3": "0x5c66e913d2f10ada",
+    "expected_prior": "0xd0e899d0ba13a537",
+    "expected_fixed": "0x5c66e913d2f10ada",
+    "prior_match": true,
+    "fixed_match": true
+  },
+  "d0e899d0ba13a537_in_top50_prior": null,
+  "opcode_label_overlap": {},
+  "k3_group_impact_sample": {
+    "0x63211a3fb070a7f": {
+      "group_size_prior": 4,
+      "members_moved_in_fix": 2,
+      "moved_vas": [
+        "140eca7a4",
+        "141e5f8c9"
+      ],
+      "status": "partial"
+    },
+    "0xa071b800d5fa116": {
+      "group_size_prior": 4,
+      "members_moved_in_fix": 3,
+      "moved_vas": [
+        "14158a3e5",
+        "1417e38d5",
+        "1428c72fb"
+      ],
+      "status": "partial"
+    },
+    "0xa48a7a50a3f0d4e": {
+      "group_size_prior": 4,
+      "members_moved_in_fix": 2,
+      "moved_vas": [
+        "141f411d2",
+        "14240e7ee"
+      ],
+      "status": "partial"
+    }
+  },
+  "classifier_label_counts": {
+    "CAS": 20,
+    "CAS128": 20,
+    "CPUID": 20,
+    "WRMSR": 20,
+    "OUT": 10,
+    "RDMSR": 20,
+    "INVLPG": 15,
+    "IN": 7
+  }
+}

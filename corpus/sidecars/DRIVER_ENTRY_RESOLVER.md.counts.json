@@ -1,0 +1,15 @@
+{
+  "driver_entry_va": 5371315256,
+  "real_entry_va": 5373356050,
+  "bootstrap_fn_candidates": 267,
+  "bootstrap_hits": 1,
+  "resolver_loop_candidates": 11,
+  "dispatch_table_writers": 0,
+  "total_table_refs": 20,
+  "unique_slots_written": 0,
+  "fmix64_hashes_found": 1490,
+  "hash_slot_pairs": 0,
+  "psloaded_module_list_refs": 1,
+  "resolver_loop_va": 5368773062,
+  "elapsed_s": 228.07
+}

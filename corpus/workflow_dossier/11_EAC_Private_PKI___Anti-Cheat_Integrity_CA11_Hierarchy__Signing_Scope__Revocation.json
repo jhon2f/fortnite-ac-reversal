@@ -1,0 +1,90 @@
+{
+  "findings": [
+    {
+      "item": "PKI Hierarchy — Root CA (Anti-Cheat Integrity CA11)",
+      "description": "The offline/semi-offline root of EAC's private PKI. It signs only a small number of intermediate CAs (CA1, CA10, and likely others numbered sequentially) and never directly signs leaf artifacts. The '11' in the name is almost certainly a generation/rotation counter — successive roots are retired and replaced (CA11 implies prior CA1..CA10 generations existed, or that numbering reflects an internal versioning scheme independent of the intermediate names). Its public key/thumbprint is the single trust anchor the scanner pins.",
+      "evidence": "Subject of embedded intermediate cert is 'Anti-Cheat Integrity Intermediate CA1' with Issuer 'Anti-Cheat Integrity CA11'. The string table also contains 'Anti-Cheat Integrity Intermediate CA10' — proof of multiple intermediates issued by the same root. Root cert itself is NOT embedded (only the intermediate is at a.dll@0x000f4d50 / b.dll@0x002f46c0).",
+      "confidence": "high",
+      "to_100_percent": "Dump the hard-coded SHA-256/SHA-1 constant the scanner compares against after chain build — usually a 32-byte or 20-byte blob near the X509 verify callsite — to prove the root key is hash-pinned rather than fetched."
+    },
+    {
+      "item": "PKI Hierarchy — Intermediate CAs (Intermediate CA1, CA10, …)",
+      "description": "Purpose-segregated issuing CAs chained to CA11. CA1 appears to be the general-purpose signer embedded in the scanner for offline chain validation; CA10 (and by extension others) are role-specific issuers (e.g. one for game.bin catalogues, one for pushed/streamed scanner modules, one for session/attestation certs, one for operator/build signing). Segregation limits blast radius: revoking one intermediate kills only that artifact class.",
+      "evidence": "Two distinct intermediate name strings ('Intermediate CA1' and 'Intermediate CA10') coexist in the same binary, implying the scanner is prepared to validate chains terminating in more than one intermediate under the same root. The '%' prefix on two of the three strings is a Pascal/length-prefixed BSTR marker (0x25 = '%' is also 37 decimal, matching the length of the string that follows) — typical of cert-name storage, not format-string use.",
+      "confidence": "medium",
+      "to_100_percent": "Locate each intermediate cert's EKU (Extended Key Usage) OIDs and Name Constraints extension; those fields explicitly scope what each intermediate may sign. Also check for any custom EAC OID under the 1.3.6.1.4.1 private arc."
+    },
+    {
+      "item": "PKI Hierarchy — Leaf signers (what the intermediates actually sign)",
+      "description": "Leaves are not CA certs — they are code-signing / content-signing certs issued per role: (a) a 'catalogue signer' whose private key signs game.bin hash manifests, (b) a 'module signer' for dynamically pushed scanner DLLs/drivers streamed from EAC backend, (c) a 'session/attestation signer' that produces short-lived per-session tokens binding a client to a match, and optionally (d) HWID/identity leaves if bans are cert-bound. Leaves are short-lived and rotate frequently; the intermediates are long-lived.",
+      "evidence": "Scanner strings 'Easy Anti-Cheat Hash Catalogue not found' and 'Could not locate game executable entry in the catalogue' prove game.bin is a signed catalogue the scanner consults. The 'game.bin' literal + presence of a CRL check ('EAC index certificate revoked') together imply catalogue entries are signed by a cert whose status is verified — i.e. a leaf, not the intermediate itself.",
+      "confidence": "medium",
+      "to_100_percent": "Extract a live game.bin from a running EAC install and parse its signature block (likely PKCS#7 SignedData or a custom TLV); the signer-info field names the leaf cert and its issuing intermediate explicitly."
+    },
+    {
+      "item": "Signing scope — game.bin catalogue",
+      "description": "game.bin is a per-title hash catalogue: a signed list of {executable name/path, section hashes or whole-file hashes, expected version} entries. The scanner opens game.bin at startup, locates the entry for the launched game executable, verifies the catalogue's signature chain to CA11, and compares runtime hashes against catalogue entries. A missing/mismatched entry is the 'Could not locate game executable entry in the catalogue' failure path.",
+      "evidence": "Two scanner error strings reference the catalogue by exact name, and 'EAC index certificate revoked' sits alongside them — strongly implying the 'index certificate' IS the catalogue's signing cert ('index' = the index/catalogue of hashes).",
+      "confidence": "high",
+      "to_100_percent": "Confirm by reading the game.bin header: EAC catalogues typically start with a fixed magic and contain an embedded PKCS#7 blob or detached signature pointer."
+    },
+    {
+      "item": "Signing scope — pushed scanner modules",
+      "description": "EAC streams updated scanner payloads (anti-tamper routines, new detection signatures) to the client at runtime. Each pushed module is signed by a module-signer leaf under one of the intermediates. The client refuses to load/execute any payload whose signature does not chain to CA11, preventing a MITM or compromised CDN from injecting malicious scanner logic.",
+      "evidence": "General EAC architecture and the presence of a full PKI (not just a single code-signing cert) only makes sense if multiple artifact classes are signed. The fact that CA10 exists in addition to CA1 is strong structural evidence of multiple signing roles.",
+      "confidence": "medium",
+      "to_100_percent": "Instrument the network path and capture a module push; parse the response body for its signature header."
+    },
+    {
+      "item": "Signing scope — session attestations",
+      "description": "When a client joins a match, EAC backend issues a short-lived attestation (likely a signed token or ephemeral X.509 leaf) binding the client's HWID/session to that match. The game server verifies the attestation chain to CA11 before accepting the player. This is how 'ticket' validation works in EAC-protected titles.",
+      "evidence": "The full PKI with intermediate rotation and CRL support is overkill for just signing game.bin; a per-session or per-client cert issuance path is the standard reason for maintaining an online intermediate.",
+      "confidence": "low",
+      "to_100_percent": "Reverse the EAC ticket/handshake protocol between client and EasyAntiCheat.net — the signed blob format and its signer DN would confirm."
+    },
+    {
+      "item": "Signing scope — HWID identities",
+      "description": "Likely NOT directly cert-bound. HWID bans are enforced via server-side blocklists keyed off hardware fingerprints, not by issuing per-device certificates (that model would be operationally expensive and wouldn't survive hardware spoofing anyway). The CA is unlikely to mint per-HWID leaves; HWID tracking is a separate backend concern.",
+      "evidence": "No HWID- or device-related strings appear in the provided evidence alongside the CA strings. PKI operational cost argues against per-device issuance.",
+      "confidence": "low",
+      "to_100_percent": "Audit EAC backend protocol for any device-enrollment endpoint that returns an X.509 leaf; its absence would confirm."
+    },
+    {
+      "item": "Revocation path — CRL distribution",
+      "description": "The scanner performs its own revocation check ('EAC index certificate revoked' string) rather than relying on Windows CryptoAPI chain validation alone. The CRL is almost certainly fetched over HTTPS from an EAC-controlled endpoint (modules.eac-cdn.com / download.eac-cdn.com / easyanticheat.net paths) and cached locally. The CRL is itself signed by CA11 (or by a dedicated CRL-signer intermediate) so the client can validate it offline against the pinned root. CRL freshness is enforced by a nextUpdate field; stale CRLs likely trigger a hard-fail or a forced re-fetch.",
+      "evidence": "Explicit scanner-owned revocation error string indicates custom CRL logic (Windows' default error would surface a different message). The pattern of 'own CRL' is standard for anti-cheat vendors who cannot rely on the client's system trust store.",
+      "confidence": "medium",
+      "to_100_percent": "Find the HTTP fetch URL constant near the CRL-parsing routine; the CRL DP (Distribution Point) extension in the embedded intermediate cert, if present, names the exact URL."
+    },
+    {
+      "item": "Root key storage — hash-pinned in scanner",
+      "description": "CA11's full public key is NOT embedded (only CA1's cert is). The scanner pins the root by comparing the SPKI (SubjectPublicKeyInfo) SHA-256 — or the full cert thumbprint — of whatever CA the chain terminates in against a hard-coded constant. This is the standard 'root pinning' pattern: minimal binary footprint, no runtime fetch needed, root compromise requires a client update to rotate.",
+      "evidence": "Embedded cert at fixed offsets has Subject=Intermediate CA1 and Issuer=CA11, meaning the scanner holds the intermediate and must verify its issuer signature using a key it has from somewhere. No second cert was reported at a nearby offset, so the root key is stored as a bare SPKI blob or a thumbprint, not a full cert.",
+      "confidence": "high",
+      "to_100_percent": "Scan both DLLs for a 32-byte (SHA-256 thumbprint), 20-byte (SHA-1), or 270/294-byte (raw RSA-2048 SPKI DER) constant in the .rdata section near the cert-verify routine."
+    },
+    {
+      "item": "Root key storage — alternative: runtime fetch (ruled out as unlikely)",
+      "description": "A runtime-fetched root would be a bootstrap problem: the fetch itself needs a trust anchor, forcing either reliance on the system CA store (undesirable for an anti-cheat) or a pre-pinned key anyway. Therefore hash-pinning is overwhelmingly more likely than runtime fetch for the root. However, intermediates below CA1/CA10 could legitimately be fetched at runtime since they chain to the pinned root.",
+      "evidence": "Standard PKI bootstrap logic. If the root were fetched, there would still need to be a pinned verifier key, so the 'fetch' model collapses into the pinned model.",
+      "confidence": "high",
+      "to_100_percent": "Static analysis of the scanner's HTTPS client setup — if it uses WinHTTP's default cert validation vs. a custom callback, that answers it."
+    },
+    {
+      "item": "Lifecycle of a signed game.bin",
+      "description": "(1) Game publisher ships a new title build to Epic/EAC. (2) EAC build pipeline computes section/whole-file hashes of the shipping executables and dependent modules. (3) An EAC operator or automated signer feeds those hashes into a game.bin generator; the catalogue is signed by the current 'catalogue signer' leaf (whose cert chains CA1/CA10 -> CA11). (4) The signed game.bin is published to EAC's CDN and shipped with the game installer or pulled at first launch. (5) Scanner on client reads game.bin, validates chain to pinned CA11, checks the leaf's revocation against the cached CRL, locates the entry for the running executable, and enforces hash match. (6) When the leaf signer rotates or is compromised, old game.bins become invalid via CRL; a fresh game.bin signed by the new leaf is pushed. (7) When an intermediate rotates (CA1 -> CA2), the scanner itself must be updated to carry the new intermediate cert — which is exactly why the intermediate is embedded in the DLL rather than fetched.",
+      "evidence": "Composed from: the 'Hash Catalogue not found' and 'game executable entry in the catalogue' strings (steps 1–5), the 'index certificate revoked' string (step 6), and the fact that the intermediate is embedded at a fixed offset in the binary (step 7).",
+      "confidence": "medium",
+      "to_100_percent": "Diff two successive EAC releases that straddle a known game.bin rotation and compare the embedded intermediate cert's serial/validity dates."
+    },
+    {
+      "item": "Serial / signature cross-check",
+      "description": "The serial first 8 bytes 'f57160a5190e5908' is a 20-byte-class randomized serial typical of modern CA software (EJBCA, Microsoft ADCS with randomized serials, or OpenSSL with -CAcreateserial). The RSA signature OID (1.2.840.113549.1.1.x) narrows to RSA-with-{MD5,SHA1,SHA256,SHA384,SHA512}; given modern practice and a 1511-byte outer length consistent with RSA-2048 or RSA-3072, the final sub-OID is almost certainly 11 (sha256WithRSAEncryption).",
+      "evidence": "1511-byte DER cert length is in the 'RSA-2048 + modest extensions' or 'RSA-3072 minimal' range. Randomized high-entropy serial is standard for post-2012 CAs to resist SHA-1 collision attacks on name constraints.",
+      "confidence": "medium",
+      "to_100_percent": "Parse byte 0x0D..0x0F of the signatureAlgorithm OID tail or dump with openssl x509 -text to confirm 1.1.11 (sha256) vs 1.1.12 (sha384)."
+    }
+  ],
+  "title": "EAC Private PKI — Anti-Cheat Integrity CA11 Hierarchy, Signing Scope, Revocation, and game.bin Lifecycle",
+  "summary": "EAC operates a private two-tier PKI rooted at 'Anti-Cheat Integrity CA11' (hash-pinned in the scanner, not embedded as a full cert) with multiple role-segregated intermediates ('Intermediate CA1', 'Intermediate CA10', likely more). Only CA1 is embedded in the scanner binaries at fixed offsets (a.dll@0x000f4d50, b.dll@0x002f46c0); the root is pinned by SPKI hash. The intermediates issue short-lived leaf signers for: (a) game.bin hash catalogues — the primary observed signing scope, confirmed by the 'Hash Catalogue not found' / 'game executable entry in the catalogue' error strings; (b) pushed scanner modules streamed from EAC CDN; (c) likely session/attestation tokens for matchmaking handshakes. HWID identity binding is probably NOT cert-based. Revocation is handled by a scanner-owned CRL check (evidenced by the custom 'EAC index certificate revoked' string, which bypasses Windows' default CryptoAPI error surface) — the CRL is fetched from an EAC HTTPS endpoint, itself signed by CA11, cached locally, and enforced with a nextUpdate freshness window. game.bin lifecycle: Epic/EAC pipeline hashes a new game build, signs the catalogue with the current catalogue-signer leaf, publishes to CDN; clients validate chain to pinned CA11 and enforce hash match at runtime; leaf rotation invalidates old catalogues via CRL; intermediate rotation requires a scanner binary update (which is why the intermediate is embedded rather than fetched). The '11' in CA11 and the coexistence of 'Intermediate CA1' and 'Intermediate CA10' strongly suggest a rotation/generation numbering scheme."
+}
