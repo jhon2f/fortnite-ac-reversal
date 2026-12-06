@@ -1,0 +1,58 @@
+{
+  "probed_at": "2026-12-05T19:24:35.925477Z",
+  "probes": [
+    {
+      "url": "https://winbindex.m417z.com/data/by_filename_compressed/easyanticheat_x64.sys.json.gz",
+      "status": 404,
+      "bytes": 9379
+    },
+    {
+      "url": "https://winbindex.m417z.com/data/by_filename/easyanticheat_x64.sys.json",
+      "status": 404,
+      "bytes": 9379
+    },
+    {
+      "url": "https://winbindex.m417z.com/data/by_filename_compressed/EasyAntiCheat_EOS.sys.json.gz",
+      "status": 404,
+      "bytes": 9379
+    },
+    {
+      "url": "https://winbindex.m417z.com/data/by_filename/EasyAntiCheat_EOS.sys.json",
+      "status": 404,
+      "bytes": 9379
+    },
+    {
+      "url": "https://winbindex.m417z.com/data/by_filename_compressed/easyanticheat_x64.eac.json.gz",
+      "status": 404,
+      "bytes": 9379
+    },
+    {
+      "url": "https://winbindex.m417z.com/data/by_filename/easyanticheat_x64.eac.json",
+      "status": 404,
+      "bytes": 9379
+    },
+    {
+      "url": "https://winbindex.m417z.com/data/by_filename_compressed/easyanticheat.sys.json.gz",
+      "status": 404,
+      "bytes": 9379
+    },
+    {
+      "url": "https://winbindex.m417z.com/data/by_filename/easyanticheat.sys.json",
+      "status": 404,
+      "bytes": 9379
+    },
+    {
+      "url": "https://winbindex.m417z.com/data/by_filename_compressed/EasyAntiCheat.exe.json.gz",
+      "status": 404,
+      "bytes": 9379
+    },
+    {
+      "url": "https://winbindex.m417z.com/data/by_filename/EasyAntiCheat.exe.json",
+      "status": 404,
+      "bytes": 9379
+    }
+  ],
+  "any_hits": false,
+  "master_index_size": 64798,
+  "master_index_eac_hits": []
+}

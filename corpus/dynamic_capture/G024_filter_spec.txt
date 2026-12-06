@@ -1,0 +1,88 @@
+G024 - ProcMon filter specification (human-readable)
+=====================================================
+
+This is the plain-English description of what G024_eac_filters.pmc keeps and
+what it drops. Keep this file in sync with G024_build_pmc.py (the authoritative
+generator). The post-processor G024_analyze_timing.py re-applies the same
+filter in Python, so analysis stays correct even if the capture ran /NoFilter.
+
+Rule evaluation
+---------------
+ProcMon walks rules top-to-bottom. First rule that matches a given event
+wins. If no rule matches, the event is INCLUDED by default (procmon's default
+action is include for unmatched rows).
+
+Our .pmc puts EXCLUDE rules first (so noise is dropped immediately), then
+INCLUDE rules.
+
+EXCLUDE (apply first)
+---------------------
+  Process Name    is          Procmon.exe
+  Process Name    is          Procmon64.exe
+  Process Name    is          Procexp.exe
+  Process Name    is          Procexp64.exe
+  Process Name    is          procexp64a.exe
+
+  Operation       is          Thread Profile      [polled kernel sampling, ~1 kHz, swamps buffer]
+  Operation       is          Load Image          [one-shot per module load, not heartbeat]
+  Operation       is          Process Profiling
+
+  Path            ends with   .pf                 [Prefetcher noise]
+  Path            ends with   pagefile.sys
+  Path            ends with   swapfile.sys
+
+INCLUDE (apply after excludes)
+------------------------------
+  Process Name    is          EasyAntiCheat_EOS.exe
+                              [the user-mode service under services.exe]
+  Process Name    is          FortniteClient-Win64-Shipping_EAC_EOS.exe
+                              [EAC-wrapped game launcher, step 4 in launch chain]
+  Process Name    is          FortniteClient-Win64-Shipping.exe
+                              [the game proper, step 5 in launch chain]
+  Process Name    is          FortniteLauncher.exe
+  Process Name    is          EpicGamesLauncher.exe
+  Process Name    is          EpicWebHelper.exe
+  Process Name    is          lsass.exe
+                              [eac_usermode_<rand>.dll injects here; see
+                               EAC_USERMODE_STUB_ANALYSIS.md in repo root]
+  Process Name    is          services.exe
+                              [parent of the EAC service, spawns EAC scans]
+  Process Name    is          System
+                              [kernel-mode thread events surface under this
+                               caller name when the driver originates I/O]
+
+  Path            contains    EasyAntiCheat_EOS   [driver file + install dir]
+  Path            contains    EasyAntiCheat       [per-game EAC subdir, user data dir]
+  Path            contains    eac_usermode        [all rotating stub DLLs]
+  Path            contains    EOSSDK              [Epic Online Services SDK]
+  Path            contains    \Services\EasyAntiCheat_EOS
+                              [registry service key path fragment]
+  Path            contains    \EasyAntiCheat_EOS\ [device + install dir path fragment]
+
+What this captures vs. drops
+----------------------------
+KEEPS:
+  - Every file/registry/process/thread op whose Process Name is in the EAC
+    launch chain or where eac_usermode is injected (lsass).
+  - Every file/registry op touching an EAC artifact regardless of which
+    process originated it (catches "who opens the driver?", "who reads the
+    service's config?", "who tries to load the stub?").
+  - Kernel-originated events surfaced under System caller name.
+KEEPS BUT NOISY (we'll see these):
+  - Every tick of libcurl's TLS negotiation, DNS, networking from
+    EasyAntiCheat_EOS.exe.
+  - Every file-handle churn on \EasyAntiCheat_EOS\ fragment during runtime.
+
+DROPS:
+  - ProcMon's own self-events.
+  - Thread Profile + Process Profiling (rich-but-constant kernel sampling).
+  - Load Image events (one-shot per load, not a heartbeat signal).
+  - Prefetcher + pagefile churn (unrelated OS activity).
+
+Notes
+-----
+"Destructive filter" (DestructiveFilter=1 in the .pmc) means filtered-out
+events are discarded at capture time - they never hit the backing .pml. This
+keeps the .pml small enough to export to CSV in reasonable time on a 30-min
+capture. If you want to see events the filter rejects, re-run the capture
+with -NoFilter.

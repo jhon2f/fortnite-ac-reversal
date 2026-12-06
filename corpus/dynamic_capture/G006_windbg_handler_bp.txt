@@ -1,0 +1,74 @@
+; =====================================================================
+; G006 - WinDbg KERNEL-MODE breakpoint script for the 0x22E047 PE-walker
+; =====================================================================
+; Purpose:
+;   Byte-verified handler at EasyAntiCheat_EOS+0xCC729 takes the IOCTL
+;   InputBuffer in RAX, validates MZ (XOR 0xFFFF881E vs 0x823) and PE
+;   (XOR 0x6D5B7E48 vs 0xE03AA258), then walks the section-header array.
+;   rdi carries the 8-byte section-name key, r15 and rsi are out-slots
+;   (section base, section size).
+;
+;   This script sets a deferred (bu) breakpoint that re-arms every time
+;   EAC loads its driver, prints the inputs at every hit, and resolves
+;   rax back to a loaded module name via `lm a`.
+;
+; Prereqs:
+;   - A second machine (or test VM) attached to this host via COM/net
+;     kernel debugging. This is a KERNEL bp; it cannot be set from a
+;     user-mode WinDbg attached to the game.
+;   - On the target: `bcdedit /debug on` and a working null-modem/net
+;     connection. If VM: `bcdedit /dbgsettings NET HOSTIP:x PORT:y KEY:z`.
+;   - On the host: WinDbg (x64, from the Windows SDK or WDK).
+;
+; Usage (host-side WinDbg command window):
+;   Break into kernel, then:
+;     .scriptrun C:\Users\user\Downloads\eac\dynamic_capture\G006_windbg_handler_bp.txt
+;   OR paste the block below line-by-line.
+;
+; Tip: if `.scriptrun` complains, use `$<` instead:
+;     $<C:\Users\user\Downloads\eac\dynamic_capture\G006_windbg_handler_bp.txt
+;
+; Output goes to WinDbg command window; capture with `.logopen <path>`.
+
+; ---- 1. Logging & symbols --------------------------------------------
+.logopen C:\Users\user\Downloads\eac\dynamic_capture\captures\windbg_G006.log
+.sympath cache*c:\symcache;srv*https://msdl.microsoft.com/download/symbols
+.reload /f
+
+; ---- 2. Snapshot current driver state (will show empty until loaded) -
+lm m EasyAntiCheat_EOS
+
+; ---- 3. Install the deferred breakpoint ------------------------------
+; Handler RVA 0xCC729 under driver ImageBase. The command block at every
+; hit logs inputs, prints the 8-byte section-name as ASCII, resolves rax
+; against the loaded-module list, dumps a short back-trace, and continues.
+;
+; `bu` is the unresolved (deferred) variant; it re-resolves every time
+; EasyAntiCheat_EOS.sys is loaded.
+bu EasyAntiCheat_EOS+0xCC729 ".printf \"\\n--- G006 0x22E047 hit ---\\n  tid=%08x proc=%p irql=%x\\n  rax (PE-image base) = %p\\n  rdi (section-name key) = %p\\n  r15 (out: section_base ptr) = %p\\n  rsi (out: section_size ptr) = %p\\n\", @$tid, @$proc, @$dbgpcid, @rax, @rdi, @r15, @rsi; .echo [section name bytes @ rdi]; db @rdi L10; .echo [resolve rax to loaded module]; lm a @rax; .echo [header sanity: rax points at a PE?]; dc @rax L2; .echo [backtrace]; kb 6; .echo ---; gc"
+
+; ---- 4. Optional: break on handler and inspect interactively ---------
+; Uncomment the next line to actually stop the target at every hit so
+; you can single-step and inspect manually. Remember to `g` after each.
+;bu EasyAntiCheat_EOS+0xCC729 ".echo [G006] handler hit - stopped. @rax=; r rax; @rdi=; r rdi"
+
+; ---- 5. Resume target ------------------------------------------------
+g
+
+; =====================================================================
+; After the first hit, these commands help identify the module:
+;   lm a @rax                   ; names the module whose range contains rax
+;   !pte @rax                   ; is the page present + kernel-writable?
+;   !address @rax               ; which pool / section / region?
+;   db @rax L40                 ; expect "MZ ... PE\0\0" at some offset
+;   .printf "e_lfanew=%x\n", @dword(@rax+3C)
+;   .printf "PE sig  =%x\n", @dword(@rax+@dword(@rax+3C))
+; If `lm a @rax` returns no match, the PE is likely a user-mode module
+; mapped into a ProbeForRead window - check the caller process:
+;   !process @$proc 0
+;   !vad @$proc
+; and search its VAD tree for a committed private/image region holding rax.
+;
+; Done. Close the log with:
+;   .logclose
+; =====================================================================

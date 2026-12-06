@@ -1,0 +1,14 @@
+{
+  "scanned_logs": 62,
+  "versions_seen": {
+    "2.0.0/x86-64.": {
+      "first_seen": "2026-12-02T00:53:13Z",
+      "last_seen": "2026-12-05T12:03:37.573756Z",
+      "log_count": 62
+    }
+  },
+  "cdn_urls": [
+    "https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/62a9473a2dca46b29ccf17577fcf42d7/win64"
+  ],
+  "redacted_lines_total": 0
+}

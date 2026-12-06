@@ -1,0 +1,33 @@
+{
+  "_comment": "Authoritative IOCTL handler map for EasyAntiCheat_EOS.sys. Image base 0x140000000, SizeOfImage 0x2c57000, AMD64. All 14 resolved handlers sit in .text (byte-verified). 0x22E043 is inline in the IRP_MJ_DEVICE_CONTROL body and has no distinct handler VA; it is excluded from capture because setting a BP on the dispatch body would fire on every IOCTL and cannot discriminate 0x22E043.",
+  "image_base": "0x140000000",
+  "module_name": "EasyAntiCheat_EOS",
+  "size_of_image": "0x2c57000",
+  "source_dossier": "DRIVER_IOCTL_HANDLER_STRUCTS.md",
+  "handlers": [
+    {"ioctl":"0x22E007","handler_va":"0x1400C79C0","rva":"0xC79C0","method":"METHOD_NEITHER","static_min_struct":72,"static_tag":false,"notes":"deepest offset 0x40"},
+    {"ioctl":"0x22E00F","handler_va":"0x1400C74A3","rva":"0xC74A3","method":"METHOD_NEITHER","static_min_struct":448,"static_tag":false,"notes":"deepest offset 0x1B8"},
+    {"ioctl":"0x22E017","handler_va":"0x1400CAEC2","rva":"0xCAEC2","method":"METHOD_NEITHER","static_min_struct":3,"static_tag":false,"notes":"deepest offset 0x2"},
+    {"ioctl":"0x22E01B","handler_va":"0x1400CB391","rva":"0xCB391","method":"METHOD_NEITHER","static_min_struct":432,"static_tag":false,"notes":"deepest offset 0x1A8"},
+    {"ioctl":"0x22E01F","handler_va":"0x1400CB637","rva":"0xCB637","method":"METHOD_NEITHER","static_min_struct":432,"static_tag":false,"notes":"deepest offset 0x1A8"},
+    {"ioctl":"0x22E023","handler_va":"0x1400CC32F","rva":"0xCC32F","method":"METHOD_NEITHER","static_min_struct":104,"static_tag":false,"notes":"deepest offset 0x60"},
+    {"ioctl":"0x22E047","handler_va":"0x1400CC729","rva":"0xCC729","method":"METHOD_NEITHER","static_min_struct":64,"static_tag":true,"notes":"byte-confirmed; keep as reference"},
+    {"ioctl":"0x22E04B","handler_va":"0x1400576E6","rva":"0x576E6","method":"METHOD_NEITHER","static_min_struct":16,"static_tag":false,"notes":"byte-confirmed; keep as reference"},
+    {"ioctl":"0x22E04F","handler_va":"0x1400CD26C","rva":"0xCD26C","method":"METHOD_NEITHER","static_min_struct":0,"static_tag":false,"notes":"no static field reads; shape entirely unknown"},
+    {"ioctl":"0x22E053","handler_va":"0x1400CD4FA","rva":"0xCD4FA","method":"METHOD_NEITHER","static_min_struct":16,"static_tag":true,"notes":"tag cmps at +0x2 and +0x8"},
+    {"ioctl":"0x22E05B","handler_va":"0x1400CD89E","rva":"0xCD89E","method":"METHOD_NEITHER","static_min_struct":24,"static_tag":false,"notes":"deepest offset 0x10"},
+    {"ioctl":"0x22E063","handler_va":"0x1400CDD2E","rva":"0xCDD2E","method":"METHOD_NEITHER","static_min_struct":77,"static_tag":false,"notes":"deepest offset 0x49"},
+    {"ioctl":"0x22E067","handler_va":"0x1400CE12D","rva":"0xCE12D","method":"METHOD_NEITHER","static_min_struct":8,"static_tag":false,"notes":"deepest offset 0x4"},
+    {"ioctl":"0x22E06B","handler_va":"0x1400CE405","rva":"0xCE405","method":"METHOD_NEITHER","static_min_struct":16,"static_tag":false,"notes":"deepest offset 0x8"}
+  ],
+  "capture_ceiling_bytes": 512,
+  "comment_offsets": {
+    "_irp_system_buffer": "0xB8 (AssociatedIrp.SystemBuffer)",
+    "_irp_user_buffer": "0x70 (UserBuffer; METHOD_NEITHER output pointer)",
+    "_irp_current_stack_x64": "0xB8 (Tail.Overlay.CurrentStackLocation on current builds)",
+    "_iostack_outputlen": "0x08",
+    "_iostack_inputlen": "0x10",
+    "_iostack_ioctlcode": "0x18",
+    "_iostack_type3inputbuffer": "0x20"
+  }
+}
