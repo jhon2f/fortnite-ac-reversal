@@ -1,5 +1,28 @@
 # CHANGELOG
 
+## 2026-12-06 — repo clean-pass (post-corpus)
+
+README rewritten as intent-based navigation. 476 lines → 170 lines. New
+"What do you want to do?" table routes directly to the right doc/dir
+per goal: emulate HW, bypass ban, clean traces, emulate EAC on-host,
+blind the driver, build cheats, reverse binaries, protocol work,
+defeat VMProtect, defender-side detection, Fortnite-specific integrity,
+private server, raw plain-text teardown. Docs table compacted to 15
+core + 3 analysis. PoC table added (5 compilable builds). Corpus
+roadmap table with per-subtree counts + sizes. Current-build anchors
+collapsed. Nov 2026 EAC change summary condensed to 3 paragraphs.
+
+Dead-weight removed:
+
+- `corpus/symbols/pingme.txt` (0-byte placeholder).
+
+Kept — differ by content, not duplicates:
+
+- `corpus/binaries/EOSSDK-Win64-Shipping.dll` vs
+  `corpus/binaries/eossdk/EOSSDK-Win64-Shipping.dll` — different EOSSDK
+  versions (`7c3310…6811e2` vs `35d960…635b60`), both retained with
+  the newer under `eossdk/`.
+
 ## 2026-12-06 — full corpus upload (cycle 4)
 
 Entire local research tree pushed to GitHub under [`corpus/`](corpus/). 20
