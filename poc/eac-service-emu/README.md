@@ -1,6 +1,6 @@
 # `eac-service-emu` — service-side emulator skeleton
 
-**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Service-side emulation is interoperability research per DMCA §1201(f) and EU Directive 2009/24/EC Articles 5(3)/6 — not a bypass. Pipe-frame and shared-memory internals remain reconstructed from doc 15 and have **not** been live-byte-verified against the driver's IPC side (that side is the arbitrate IOCTL, not the pipe; see corrections below).
+**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Pipe-frame and shared-memory internals remain reconstructed from doc 15 and have **not** been live-byte-verified against the driver's IPC side (that side is the arbitrate IOCTL, not the pipe; see corrections below).
 
 Companion to [`eac-emu-stub`](../eac-emu-stub) (the agent DLL replacement). That one stands in for the client-side `bdll` / usermode-stub scanner surface; this one stands up the on-host service stack that the agent and game expect to be present.
 

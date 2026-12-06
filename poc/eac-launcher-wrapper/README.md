@@ -2,9 +2,7 @@
 
 **Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Current live binary set: driver TimeDateStamp 0x6AFBE7DD = 2026-11-20 UTC; `FortniteClient-Win64-Shipping_EAC_EOS.exe` signed 2026-11-26; EOSSDK signed 2026-11-09.
 
-Replacement for `EasyAntiCheat.packed (1).dll` (internal name `a.dll`) — the pre-flight + game-launch DLL. Research-only reimplementation written for software-interoperability study under DMCA §1201(f) / EU Directive 2009/24/EC Art. 5(3) & 6.
-
-## Why a separate PoC
+Replacement for `EasyAntiCheat.packed (1).dll` (internal name `a.dll`) — the pre-flight + game-launch DLL. ## Why a separate PoC
 
 The agent (`b.dll`) and the launcher wrapper (`a.dll`) are two different DLLs with two different responsibilities:
 

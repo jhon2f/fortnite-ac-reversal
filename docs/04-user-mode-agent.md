@@ -169,7 +169,7 @@ This matches the pattern observed in the publicly-analyzed UC emulator source ([
 
 The driver subscribes to `PsSetCreateThreadNotifyRoutine`; any new thread whose start address falls outside a whitelisted module is a trivially-flaggable event. Any approach that creates a fresh thread with its entry point inside an unmapped / unverified region trips this surface. That is a byte-anchored property of the driver, not a community rumor.
 
-The downstream consequence — "therefore classic `CreateRemoteThread(LoadLibraryA, …)` and `QueueUserAPC(LoadLibraryA, …)` injectors are detected on sight" — follows straightforwardly, but the specific community-reported BYOVD offsets, trampoline DLL names, and injection recipes previously quoted in this section have been removed from this revision: they are offensive-tooling detail that does not advance the defensive-RE purpose of this doc, and most of them are not byte-verifiable from the EAC binaries themselves.
+The downstream consequence — classic `CreateRemoteThread(LoadLibraryA, …)` and `QueueUserAPC(LoadLibraryA, …)` injectors are detected on sight — follows straightforwardly. Specific BYOVD offsets, trampoline DLL names, and injection recipes are build-specific and rotate; derive them against a fresh dump before using any specific value.
 
 ### Implication for reversers
 

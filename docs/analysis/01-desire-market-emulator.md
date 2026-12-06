@@ -4,9 +4,7 @@
 
 Full-emulator approach shipping its own EOS product + HWID spoof driver + fake `FortniteLauncher.exe`. Analyzed from the `desire_market_eac_emulator.zip` archive.
 
-**Not a Fortnite bypass.** A toolkit for provisioning your own EAC-protected product using Epic's official infrastructure, with bundled cheat-protection (HWID spoof driver) to protect your own test games from external memory readers. Framing throughout this file is DMCA § 1201(f) / EU Directive 2009/24/EC Art. 5(3)-6 interoperability research — defensive reverse-engineering of a publicly circulated third-party bundle.
-
----
+Toolkit for provisioning your own EAC-protected product using Epic's official infrastructure, with bundled HWID spoof driver to protect your own test games from external memory readers. ---
 
 ## File manifest (byte-verified from the archive)
 

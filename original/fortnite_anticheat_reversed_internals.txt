@@ -28,12 +28,6 @@ codes, pin hashes, flag IDs — rotate every few builds. memorize the
 architecture. always re-derive the constants against your own pulled
 binaries before trusting a specific value.
 
-framing note on interop: this is reverse-engineering research under the
-DMCA §1201(f) interoperability exception / EU Directive 2009/24/EC
-Art. 5(3) & 6. The document describes what EAC does, not how to evade
-bans. Treat the "bypass" and "spoof" framings in Parts A-D as attack-
-surface documentation — defender teardown. No live exploits ship here.
-
 what changed since the last write-up of this document and what's
 specifically current-build (Fortnite chapter 6 era, driver TDS
 2026-11-20, agent version strings around EAC_2026_*):

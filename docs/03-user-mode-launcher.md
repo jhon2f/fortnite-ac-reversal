@@ -72,7 +72,7 @@ The chain (community-reported model, exact crypto not byte-anchored in current c
 
 Only an agent-inside-the-real-game can present a valid token because only the real `FortniteLauncher.exe` can mint one, and tokens include a short-lived timestamp so you can't replay.
 
-This is why "inject your own code alongside `EasyAntiCheat_EOS_x64.dll`" doesn't just-work from an interoperability standpoint. Your injected code can run, but it can't produce the signed token the agent needs to reach the driver. Without driver IOCTLs (the arbitrate channel `0x22E043` plus the 14 other METHOD_NEITHER codes in `0x22E007..0x22E06B`, cycle 1 G019), the agent can't do its own scans either — you'd end up with a broken session the backend rejects immediately.
+"Inject your own code alongside `EasyAntiCheat_EOS_x64.dll`" doesn't just-work. Your injected code can run, but it can't produce the signed token the agent needs to reach the driver. Without driver IOCTLs (the arbitrate channel `0x22E043` plus the 14 other METHOD_NEITHER codes in `0x22E007..0x22E06B`, cycle 1 G019), the agent can't do its own scans either — you'd end up with a broken session the backend rejects immediately.
 
 ---
 
@@ -95,7 +95,7 @@ The launcher checks its own `.text` on startup (same pattern as the agent and dr
 
 Note that this check only covers the on-disk forwarder — the real scanner image never touches disk as a loadable file; it's manual-mapped by the service from a decrypted in-memory ciphertext blob (see [04 Part 7.5](04-user-mode-agent.md)), so its integrity is enforced by the service, not by this launcher hash-check. The ciphertext primitive is behind a VMProtect stub at `0x18221a000` in `a.dll` — prior claims of "AES Rcon at `0x1800f3ee0` / `0x1800f3f38`" are byte-refuted (those sites are power-of-2 / saturating bitmask tables, cycle 2 G014).
 
-For interoperability research (DMCA §1201(f) / EU Directive 2009/24/EC Art. 5(3)/6), the direct-launch path — running `FortniteClient-Win64-Shipping_EAC_EOS.exe` outside the EAC launcher — is documented in [13 — EAC emulation](13-eac-emulation.md).
+For interoperability research, the direct-launch path — running `FortniteClient-Win64-Shipping_EAC_EOS.exe` outside the EAC launcher — is documented in [13 — EAC emulation](13-eac-emulation.md).
 
 ---
 

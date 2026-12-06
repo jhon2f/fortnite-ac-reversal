@@ -1,6 +1,6 @@
 # fortnite-ac-reversal
 
-Deep reverse-engineering notes on Fortnite's full anti-cheat stack: Easy Anti-Cheat (EOS variant), Fortnite's own integrity layer, HWID / fingerprint surface, trust-score mechanics, ETW-TI hazards, real-world emulator architectures, and an EAC emulation PoC. Defensive research / interoperability (DMCA §1201(f), EU Directive 2009/24/EC Art. 5(3)/6).
+Deep reverse-engineering notes on Fortnite's full anti-cheat stack: Easy Anti-Cheat (EOS variant), Fortnite's own integrity layer, HWID / fingerprint surface, trust-score mechanics, ETW-TI hazards, real-world emulator architectures, bypass paths, cleaner/ban-trace maps, and an EAC emulation PoC.
 
 **Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Full per-file + per-correction diary in [`CHANGELOG.md`](CHANGELOG.md) — 185 corrections landed, 257 byte citations added, 66 unverified community claims removed, 0 OPSEC leaks.
 

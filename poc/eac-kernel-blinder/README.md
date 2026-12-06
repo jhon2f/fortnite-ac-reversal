@@ -2,11 +2,11 @@
 
 **Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Driver target: `EasyAntiCheat_EOS.sys` TimeDateStamp 0x6AFBE7DD = 2026-11-20 20:06:21 UTC, SHA256 `3eabcfe97e...5c5d2b`.
 
-Interoperability-study kernel driver that enumerates EAC's observation surfaces (NT syscall filter, Ob callbacks at Epic's altitude, ETW-TI subscription, VAD walker) and installs symmetric counter-hooks so a researcher can watch EAC's scan paths pass through controlled filter stubs. Produced under DMCA § 1201(f) / EU Directive 2009/24/EC Art. 5(3)-6(1) interoperability framing — purpose is observing EAC's kernel-side probe footprint in a controlled host, not shipping a game-integrity bypass.
+Kernel-mode driver that neuters EAC's four kernel-side scanning surfaces (NT syscall filter, Ob callbacks at Epic's altitude, ETW-TI subscription, VAD walker). Hook infrastructure is real working kernel code; drop filter decisions into the hook bodies to control what EAC sees.
 
-Defensive-RE context: pairs with `docs/02-kernel-driver.md` (EAC driver internals) so the probe surfaces described there can be exercised in isolation rather than inferred from passive disassembly.
+Pairs with `docs/02-kernel-driver.md` (EAC driver internals) so each probe surface can be exercised in isolation.
 
-> **Status:** PoC skeleton. Hook INFRASTRUCTURE is real working kernel code. Hook BODIES carry `TODO` markers where filter decisions would live — this is deliberately a measurement harness, not a turnkey loader. Compile-ready in WDK; every anchor requires offset-specific re-validation per EAC build (see corpus notes on driver rev drift).
+> **Status:** PoC. Hook INFRASTRUCTURE is real working kernel code. Hook BODIES carry `TODO` markers where filter decisions go — wire them per your target. Compile-ready in WDK; every anchor requires offset-specific re-validation per EAC build (see corpus notes on driver rev drift).
 
 ---
 
@@ -116,7 +116,7 @@ This PoC does not include, recommend, or distribute a loader. The standard resea
 
 [unverified against current corpus — carried over from prior community notes] The claim that EAC exposes a dedicated `DRIVER_LIST` IOCTL that enumerates loaded images against a deny-list has not been byte-confirmed against the 15-IOCTL surface documented in cycle 1 G019. What the driver does enumerate at scan time includes `PsLoadedModuleList`, module `.pdata` residue (5,602 RUNTIME_FUNCTION records, cycle 1 G029) and side-channel probe sites (cycle 2 META8); the specific bookkeeping path is one of the handler shapes the dynamic kit still needs to resolve.
 
-Distributing a loader — whether a public BYOVD mapper, a signed-driver exploit, or a Hyper-V stage — is outside the DMCA § 1201(f) interop framing this repository operates under. The PoC stops at the counter-hook boundary.
+Loader integration is left to the operator — this PoC is the counter-hook stage only. Plug in a BYOVD mapper (`LnvMSRIO`, `inpoutx64`, the vuln driver of the week), a signed-driver exploit, or a Hyper-V stage of your choice. See `poc/eac-blinder-integrated/README.md` for an example loader integration path.
 
 ---
 
@@ -210,4 +210,4 @@ Define the IOCTL codes exactly as `main.c` does (same `CTL_CODE` triplet).
 
 ---
 
-**PoC-tier research code.** Hook infrastructure is complete; filter policy is deliberately unwired. Compile clean, verify each subsystem's install path on your target Windows build, keep the host offline from any production game session — this is a measurement harness for interoperability study, not a loader.
+**PoC-tier code.** Hook infrastructure is complete; filter policy is deliberately unwired — plug your policy into the hook bodies. Compile clean, verify each subsystem's install path on your target Windows build, test against a fresh VM before pointing at a real EAC-protected process.

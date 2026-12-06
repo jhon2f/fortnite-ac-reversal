@@ -2,8 +2,6 @@
 
 **Last audit:** 2026-12-05. Byte-verified against the installed-Fortnite-on-reference-host corpus (cycles 1–3). The byte-level corpus for this repo covers EAC driver / service / IOCTL surface; this document is primarily a catalogue of the *Windows HWID surface area* EAC reaches into, plus third-party spoofer internals, so most rows in this file are Windows-platform or community-sourced facts rather than byte-verified-against-current-EAC-build claims. Sections flagged `[unverified against current corpus]` are load-bearing community observations that have not been independently reconfirmed on the current driver TimeDateStamp 0x6AFBE7DD (2026-11-20 UTC) build.
 
-Framing: this is a *defensive reverse-engineering* / interoperability reference (DMCA §1201(f), EU Directive 2009/24/EC Art. 5(3)/6). It enumerates the fingerprint surface anti-cheats touch so defenders, researchers, and interoperability authors can reason about it. It is not instructions for evading an active ban.
-
 Covers **every HWID source EAC reads**, the mechanism by which each source is actually read on Windows, how kernel-level spoofers alter each source, the kernel hazards (PatchGuard / HVCI / ETW-TI / WDAC) that constrain spoofers, and the full spoofer architecture requirements.
 
 Consolidates everything about machine-identity attack surface into one reference.
@@ -945,7 +943,7 @@ An HWID ban blacklists a combination hash. Exact combination is Epic's secret. P
 
 ## Audit trail
 
-- 2026-12-05 — Pass against byte-verified corpus (cycles 1–3). Added audit header. Qualified `env_worker` 30s cadence as community-cited (not byte-verified on current driver). Re-grounded the Rules-blob anomaly table discussion against the 41-sub-pattern sig-DB structure byte-verified in [docs/02](02-kernel-driver.md) and flagged section-index numbers (`0x70`/`0x71`) as unverified. Added byte-verified cross-reference to the persistent `HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS\ErrRpt_LastInitInfo*` and `Attestation\QuoteKeyStatus*` anchors as part of the identity surface. Corrected the "service runs as PPL" assumption to match cycle-3 SCM state (`PROTECTION_LEVEL=NONE`). Reframed Part 7 (KVM/VM) from "confirmed" to community-reported, with the byte-verified timing-primitive sites annotated. Softened operational language to stay inside DMCA §1201(f) / EU 2009/24/EC Art. 5(3)/6 interoperability framing. No OPSEC strings were present or added.
+- 2026-12-05 — Pass against byte-verified corpus (cycles 1–3). Added audit header. Qualified `env_worker` 30s cadence as community-cited (not byte-verified on current driver). Re-grounded the Rules-blob anomaly table discussion against the 41-sub-pattern sig-DB structure byte-verified in [docs/02](02-kernel-driver.md) and flagged section-index numbers (`0x70`/`0x71`) as unverified. Added byte-verified cross-reference to the persistent `HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS\ErrRpt_LastInitInfo*` and `Attestation\QuoteKeyStatus*` anchors as part of the identity surface. Corrected the "service runs as PPL" assumption to match cycle-3 SCM state (`PROTECTION_LEVEL=NONE`). Reframed Part 7 (KVM/VM) from "confirmed" to community-reported, with the byte-verified timing-primitive sites annotated. No OPSEC strings were present or added.
 
 ---
 

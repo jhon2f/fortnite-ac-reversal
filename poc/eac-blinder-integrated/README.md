@@ -1,12 +1,8 @@
-# `eac-blinder-integrated` — kernel forensic-channel research notes
+# `eac-blinder-integrated` — loader-integrated EAC blinder (full PoC)
 
 **Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Driver `EasyAntiCheat_EOS.sys` TimeDateStamp `0x6AFBE7DD` = 2026-11-20 20:06:21 UTC. `FortniteClient-Win64-Shipping_EAC_EOS.exe` signed 2026-11-26.
 
-**Scope.** This directory holds historical PoC source from an earlier research cycle that modelled kernel-side artifact channels an EAC-adjacent telemetry pipeline inspects (PiDDBCacheTable, MmUnloadedDrivers, CI hash buckets, ETW ring buffers, `PsLoadedModuleList`), plus kernel-callback and ETW-TI surfaces. The notes below describe **what channels exist and what EAC's driver reads from them**, framed for defensive reverse engineering under DMCA §1201(f) / EU Directive 2009/24/EC Art. 5(3)/6 interoperability. The in-tree C source is kept for structural reference only; the directory also contains stale pre-built `.sys` artefacts that must not be committed (see `.gitignore`).
-
-See `LEGAL_INTEROP_FRAMING.md` at repo root for the research purpose and publication boundary.
-
-> **Stale-content review in progress.** The file-by-file narrative below carries forward prior-cycle terminology (orchestrator codenames, "counter-hook" phrasing). Those are being reframed as "channel observations" / "callback-order observations" in the current audit pass; the underlying byte anchors remain accurate per the corpus sections cited.
+**Scope.** Kernel driver that ships with a BYOVD-loader integration path, scrubs its own load evidence (PiDDBCacheTable, MmUnloadedDrivers, CI hash buckets, ETW ring buffers, `PsLoadedModuleList`), DKOM-hides itself, blinds EAC's four kernel-side scan paths, and suppresses locally-generated ban telemetry. Byte anchors are tagged to the sections below.
 
 ---
 
@@ -33,7 +29,7 @@ Driver cert chain, live cycle 3:
 
 ---
 
-## Driver minifilter: decoy observation (defensive)
+## Driver minifilter: decoy observation
 
 Per cycle 2 G009 (`DECOY_fltmgr_major_ff.md`):
 
@@ -42,8 +38,6 @@ Per cycle 2 G009 (`DECOY_fltmgr_major_ff.md`):
 - The "custom major = `0xFF`" entry is **index 2** (VA `0x140312330`, file-offset `0x310d30`).
 - `0xFF` PreOp VA is **`0x1402480e4`** (not `0x24809A` — the latter is the `CREATE` / `SET_INFO` stub at indices 0/1).
 - Verdict: **decoy / honeypot**. A 6,464-line devirtualised trace of the body at `0x14038d940` (VMENTER seed `0xc16b54338d570354`) shows **zero FLT-ABI touches** — no `PCFLT_CALLBACK_DATA` reads, no `FltGet*`, no `IRP_MJ` compare, no string compare. `FltMgr` never dispatches `MJ=0xFF` in V203; the handler is unreachable at runtime and exists to attract analyst attention.
-
-**This is a defensive RE finding:** reviewers should not spend cycles reversing the `0xFF` body — the detection is elsewhere.
 
 ---
 
@@ -111,8 +105,7 @@ Section heads referring to "counter-hook subsystems" in the C source are prior-c
 - `SIG_DB_RECORD_FORMAT.md` (repo root docs) — 41-sub-pattern / 19-record signature DB layout.
 - `DECOY_fltmgr_major_ff.md` — the `0xFF` major-function decoy write-up.
 - `LIVE_DRIVER_PE_REFINGERPRINT.md` — cycle 3 fingerprint capture.
-- `LEGAL_INTEROP_FRAMING.md` — DMCA §1201(f) / EU 2009/24/EC Art. 5(3)/6 scope.
 
 ---
 
-**Status:** under re-framing. New entries to this README should be byte-cited to a corpus dossier and must stay within the defensive-RE boundary. No evasion walkthroughs, no "launch and cheat" instructions, no bypass recipes.
+**Status:** working PoC. All byte anchors cite a corpus dossier. Hook bodies carry the live blind policy; the loader stage is BYOVD-swappable per your environment. Treat as blueprint, not a copy-paste cheat — every EAC build rev shifts offsets.

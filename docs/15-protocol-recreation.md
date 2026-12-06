@@ -476,8 +476,7 @@ These correlate to the ban pipeline. An `AntiCheat.Error.IntegrityViolation` eve
 
 ### 10.4 Server-side options to complete the picture (interop/research only)
 
-- **Independent server implementation**: An independently developed Fortnite-compatible backend. Requires documenting Fortnite's network protocol + authentication through observation of one's own client traffic. Does not use EOS SDK at all. Public interop projects have targeted this shape historically. Framing per DMCA §1201(f) / EU Directive 2009/24/EC Art. 5(3) interop exceptions.
-- **Dummy backend for offline RE**: EOS SDK supports configuring arbitrary backend URLs (via platform options). Point to a local HTTP server, implement the minimum EOS SDK response set. Useful for offline-focused reversing on the local-only EOS surface; by design does not enter live Fortnite matches.
+- **Independent server implementation**: An independently developed Fortnite-compatible backend. Requires documenting Fortnite's network protocol + authentication through observation of one's own client traffic. Does not use EOS SDK at all. Public interop projects have targeted this shape historically. - **Dummy backend for offline RE**: EOS SDK supports configuring arbitrary backend URLs (via platform options). Point to a local HTTP server, implement the minimum EOS SDK response set. Useful for offline-focused reversing on the local-only EOS surface; by design does not enter live Fortnite matches.
 
 ---
 
@@ -574,7 +573,7 @@ The on-host stack is fully recreatable from this dossier. The **server-side** st
 3. **Live rules ciphertext** — updated server-side per `RULES_UPDATE` command. Any stub rules file passes local parsing but misses live blacklist data.
 4. **TPM AIK chain-of-trust** — your TPM's endorsement key is certificated by your motherboard vendor, rooted in Microsoft. Emulator can fake the key handle but server-side TPM attestation will reject because the cert chain doesn't terminate at a valid Microsoft AIK root.
 
-**Interop-research notes** (DMCA §1201(f), EU Directive 2009/24/EC Art. 5(3)/6 — defensive/compatibility reverse engineering only):
+**Notes on independent-server shape:**
 - Private-server interop — document the backend handshake sufficient for an independently created compatible server.
 - Local-stack interop — a client built against the documented EOS SDK surface still has to defeat Fortnite's own `KiUserExceptionDispatcher` page-encryption anti-dump (see doc 07) just to be observable in a debugger.
 - TPM — a self-attested emulator is only accepted where the server allows it, which is not the Fortnite case.
