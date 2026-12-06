@@ -4,6 +4,8 @@ Deep reverse-engineering notes on Fortnite's full anti-cheat stack: Easy Anti-Ch
 
 **Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Full per-file + per-correction diary in [`CHANGELOG.md`](CHANGELOG.md) — 185 corrections landed, 257 byte citations added, 66 unverified community claims removed, 0 OPSEC leaks.
 
+**Full research corpus is now in [`corpus/`](corpus/)** — 16,000+ files (~7 GB): 754 root dossiers, 13,774 per-handler devirtualized VMProtect chain dumps, 910 extraction scripts, 104 live-capture kits, 284 per-chain trace JSONs, 19 workflow-agent findings, the eight-section folder analysis, reference PE binaries (`.dll` / `.exe` for EOSSDK, launcher, service, usermode stub), `securekernel.pdb` for SKCI symbol resolution, and the ten mega-dump aggregates (1.1 GB driver chains, 540 MB bdll chains, etc.) split into 90 MB chunks. This is the raw byte-verified output that produced the curated `docs/` tree. Start at [`corpus/INDEX.md`](corpus/INDEX.md).
+
 Current-build anchors (byte-verified):
 - Driver `EasyAntiCheat_EOS.sys` TimeDateStamp `0x6AFBE7DD` = **2026-11-20 20:06:21 UTC**, SHA256 `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b`, 46,171,808 B.
 - `FortniteClient-Win64-Shipping_EAC_EOS.exe` signed **2026-11-26** (SHA256 `ece78de48adf5793902f312ea520822530120c2ab240e016531daab21024283b`).
