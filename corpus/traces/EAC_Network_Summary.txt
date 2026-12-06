@@ -1,0 +1,9 @@
+EAC/Fortnite Network Trace Summary
+Total rows: 553,012
+EAC-related rows: 0
+
+Processes:
+
+Top endpoints (dst IP / port / proto):
+
+Sample unique connections (src -> dst):

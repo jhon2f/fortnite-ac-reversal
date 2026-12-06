@@ -1,0 +1,2113 @@
+{
+  "file": "traces/EAC_Network_Trace.pcapng",
+  "local_ip": "REDACTED",
+  "total_packets": 798650,
+  "ip_packets": 798425,
+  "unique_flows": 1345,
+  "top_outbound": [
+    {
+      "protocol": "UDP",
+      "ip": "74.125.247.128",
+      "port": 3478,
+      "packets": 88895
+    },
+    {
+      "protocol": "TCP",
+      "ip": "3.167.37.97",
+      "port": 443,
+      "packets": 65706
+    },
+    {
+      "protocol": "TCP",
+      "ip": "18.67.76.128",
+      "port": 443,
+      "packets": 7604
+    },
+    {
+      "protocol": "TCP",
+      "ip": "23.10.105.193",
+      "port": 443,
+      "packets": 5825
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.16.93",
+      "port": 443,
+      "packets": 2246
+    },
+    {
+      "protocol": "TCP",
+      "ip": "23.15.3.82",
+      "port": 443,
+      "packets": 1748
+    },
+    {
+      "protocol": "UDP",
+      "ip": "3.237.168.28",
+      "port": 9083,
+      "packets": 1330
+    },
+    {
+      "protocol": "TCP",
+      "ip": "34.104.35.123",
+      "port": 80,
+      "packets": 720
+    },
+    {
+      "protocol": "UDP",
+      "ip": "3.237.168.28",
+      "port": 15083,
+      "packets": 518
+    },
+    {
+      "protocol": "TCP",
+      "ip": "13.226.209.54",
+      "port": 443,
+      "packets": 360
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.125.108",
+      "port": 443,
+      "packets": 343
+    },
+    {
+      "protocol": "TCP",
+      "ip": "23.205.104.14",
+      "port": 443,
+      "packets": 276
+    },
+    {
+      "protocol": "TCP",
+      "ip": "199.232.210.229",
+      "port": 443,
+      "packets": 256
+    },
+    {
+      "protocol": "TCP",
+      "ip": "199.232.214.229",
+      "port": 443,
+      "packets": 255
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.32.47",
+      "port": 443,
+      "packets": 250
+    },
+    {
+      "protocol": "TCP",
+      "ip": "192.168.4.84",
+      "port": 8009,
+      "packets": 241
+    },
+    {
+      "protocol": "TCP",
+      "ip": "172.64.155.209",
+      "port": 443,
+      "packets": 228
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.13.166",
+      "port": 443,
+      "packets": 226
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.6.216",
+      "port": 443,
+      "packets": 175
+    },
+    {
+      "protocol": "TCP",
+      "ip": "23.205.104.34",
+      "port": 443,
+      "packets": 155
+    },
+    {
+      "protocol": "TCP",
+      "ip": "184.194.3.13",
+      "port": 443,
+      "packets": 155
+    },
+    {
+      "protocol": "TCP",
+      "ip": "3.93.160.30",
+      "port": 443,
+      "packets": 151
+    },
+    {
+      "protocol": "UDP",
+      "ip": "192.168.4.1",
+      "port": 53,
+      "packets": 146
+    },
+    {
+      "protocol": "TCP",
+      "ip": "44.219.126.206",
+      "port": 443,
+      "packets": 142
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.13.27",
+      "port": 443,
+      "packets": 137
+    },
+    {
+      "protocol": "TCP",
+      "ip": "54.243.214.70",
+      "port": 443,
+      "packets": 136
+    },
+    {
+      "protocol": "TCP",
+      "ip": "54.80.162.10",
+      "port": 443,
+      "packets": 135
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.14.105",
+      "port": 443,
+      "packets": 117
+    },
+    {
+      "protocol": "TCP",
+      "ip": "13.226.209.16",
+      "port": 443,
+      "packets": 110
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.12.27",
+      "port": 443,
+      "packets": 89
+    },
+    {
+      "protocol": "TCP",
+      "ip": "54.161.61.164",
+      "port": 443,
+      "packets": 74
+    },
+    {
+      "protocol": "TCP",
+      "ip": "199.232.213.133",
+      "port": 443,
+      "packets": 70
+    },
+    {
+      "protocol": "UDP",
+      "ip": "224.0.0.251",
+      "port": 5353,
+      "packets": 66
+    },
+    {
+      "protocol": "TCP",
+      "ip": "98.90.56.251",
+      "port": 443,
+      "packets": 66
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.37.228",
+      "port": 443,
+      "packets": 60
+    },
+    {
+      "protocol": "TCP",
+      "ip": "23.205.104.23",
+      "port": 443,
+      "packets": 58
+    },
+    {
+      "protocol": "TCP",
+      "ip": "172.64.148.235",
+      "port": 443,
+      "packets": 54
+    },
+    {
+      "protocol": "TCP",
+      "ip": "34.128.128.0",
+      "port": 443,
+      "packets": 54
+    },
+    {
+      "protocol": "UDP",
+      "ip": "172.217.117.4",
+      "port": 443,
+      "packets": 52
+    },
+    {
+      "protocol": "TCP",
+      "ip": "100.63.254.144",
+      "port": 443,
+      "packets": 51
+    },
+    {
+      "protocol": "TCP",
+      "ip": "23.61.251.142",
+      "port": 443,
+      "packets": 49
+    },
+    {
+      "protocol": "TCP",
+      "ip": "3.87.164.10",
+      "port": 443,
+      "packets": 47
+    },
+    {
+      "protocol": "UDP",
+      "ip": "192.168.7.255",
+      "port": 15600,
+      "packets": 46
+    },
+    {
+      "protocol": "UDP",
+      "ip": "239.255.255.250",
+      "port": 15600,
+      "packets": 45
+    },
+    {
+      "protocol": "TCP",
+      "ip": "34.203.122.66",
+      "port": 443,
+      "packets": 44
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.39.21",
+      "port": 443,
+      "packets": 42
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.124.108",
+      "port": 443,
+      "packets": 41
+    },
+    {
+      "protocol": "TCP",
+      "ip": "34.225.96.225",
+      "port": 443,
+      "packets": 40
+    },
+    {
+      "protocol": "UDP",
+      "ip": "239.255.255.250",
+      "port": 1900,
+      "packets": 38
+    },
+    {
+      "protocol": "TCP",
+      "ip": "100.60.50.135",
+      "port": 443,
+      "packets": 37
+    },
+    {
+      "protocol": "TCP",
+      "ip": "54.221.252.48",
+      "port": 443,
+      "packets": 35
+    },
+    {
+      "protocol": "TCP",
+      "ip": "98.83.69.226",
+      "port": 443,
+      "packets": 34
+    },
+    {
+      "protocol": "UDP",
+      "ip": "35.186.224.24",
+      "port": 443,
+      "packets": 33
+    },
+    {
+      "protocol": "TCP",
+      "ip": "35.186.224.38",
+      "port": 443,
+      "packets": 31
+    },
+    {
+      "protocol": "TCP",
+      "ip": "34.193.174.103",
+      "port": 443,
+      "packets": 30
+    },
+    {
+      "protocol": "TCP",
+      "ip": "192.168.4.23",
+      "port": 8060,
+      "packets": 29
+    },
+    {
+      "protocol": "TCP",
+      "ip": "54.209.81.169",
+      "port": 443,
+      "packets": 29
+    },
+    {
+      "protocol": "TCP",
+      "ip": "54.83.42.31",
+      "port": 443,
+      "packets": 29
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.7.216",
+      "port": 443,
+      "packets": 28
+    },
+    {
+      "protocol": "TCP",
+      "ip": "44.194.151.226",
+      "port": 443,
+      "packets": 27
+    },
+    {
+      "protocol": "TCP",
+      "ip": "100.48.253.175",
+      "port": 443,
+      "packets": 27
+    },
+    {
+      "protocol": "TCP",
+      "ip": "34.237.58.232",
+      "port": 443,
+      "packets": 27
+    },
+    {
+      "protocol": "TCP",
+      "ip": "172.253.62.101",
+      "port": 443,
+      "packets": 27
+    },
+    {
+      "protocol": "TCP",
+      "ip": "13.226.209.104",
+      "port": 443,
+      "packets": 26
+    },
+    {
+      "protocol": "TCP",
+      "ip": "107.21.122.183",
+      "port": 443,
+      "packets": 26
+    },
+    {
+      "protocol": "TCP",
+      "ip": "34.202.248.177",
+      "port": 443,
+      "packets": 25
+    },
+    {
+      "protocol": "TCP",
+      "ip": "54.243.215.171",
+      "port": 443,
+      "packets": 25
+    },
+    {
+      "protocol": "TCP",
+      "ip": "23.212.249.80",
+      "port": 443,
+      "packets": 22
+    },
+    {
+      "protocol": "TCP",
+      "ip": "172.217.117.4",
+      "port": 443,
+      "packets": 22
+    },
+    {
+      "protocol": "TCP",
+      "ip": "16.15.213.130",
+      "port": 443,
+      "packets": 21
+    },
+    {
+      "protocol": "UDP",
+      "ip": "3.237.168.28",
+      "port": 22222,
+      "packets": 21
+    },
+    {
+      "protocol": "TCP",
+      "ip": "54.86.132.224",
+      "port": 443,
+      "packets": 20
+    },
+    {
+      "protocol": "TCP",
+      "ip": "192.168.4.23",
+      "port": 8009,
+      "packets": 20
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.22.33",
+      "port": 443,
+      "packets": 20
+    },
+    {
+      "protocol": "TCP",
+      "ip": "54.196.131.226",
+      "port": 443,
+      "packets": 20
+    },
+    {
+      "protocol": "TCP",
+      "ip": "192.168.4.1",
+      "port": 1900,
+      "packets": 18
+    },
+    {
+      "protocol": "TCP",
+      "ip": "23.21.123.253",
+      "port": 443,
+      "packets": 18
+    },
+    {
+      "protocol": "UDP",
+      "ip": "35.186.224.9",
+      "port": 443,
+      "packets": 18
+    },
+    {
+      "protocol": "TCP",
+      "ip": "23.15.3.213",
+      "port": 443,
+      "packets": 17
+    },
+    {
+      "protocol": "TCP",
+      "ip": "74.125.247.128",
+      "port": 3478,
+      "packets": 17
+    },
+    {
+      "protocol": "TCP",
+      "ip": "23.15.3.197",
+      "port": 443,
+      "packets": 16
+    },
+    {
+      "protocol": "TCP",
+      "ip": "13.249.30.67",
+      "port": 443,
+      "packets": 16
+    },
+    {
+      "protocol": "TCP",
+      "ip": "192.168.4.97",
+      "port": 8009,
+      "packets": 16
+    },
+    {
+      "protocol": "TCP",
+      "ip": "3.170.42.42",
+      "port": 443,
+      "packets": 16
+    },
+    {
+      "protocol": "TCP",
+      "ip": "51.11.192.55",
+      "port": 443,
+      "packets": 16
+    },
+    {
+      "protocol": "TCP",
+      "ip": "173.194.45.84",
+      "port": 443,
+      "packets": 15
+    },
+    {
+      "protocol": "TCP",
+      "ip": "52.7.157.55",
+      "port": 443,
+      "packets": 15
+    },
+    {
+      "protocol": "TCP",
+      "ip": "3.170.3.25",
+      "port": 443,
+      "packets": 15
+    },
+    {
+      "protocol": "TCP",
+      "ip": "13.35.78.52",
+      "port": 443,
+      "packets": 15
+    },
+    {
+      "protocol": "TCP",
+      "ip": "172.253.62.95",
+      "port": 443,
+      "packets": 15
+    },
+    {
+      "protocol": "TCP",
+      "ip": "98.87.46.112",
+      "port": 443,
+      "packets": 15
+    },
+    {
+      "protocol": "TCP",
+      "ip": "3.215.241.248",
+      "port": 443,
+      "packets": 15
+    },
+    {
+      "protocol": "TCP",
+      "ip": "3.170.42.22",
+      "port": 443,
+      "packets": 15
+    },
+    {
+      "protocol": "TCP",
+      "ip": "52.73.158.249",
+      "port": 443,
+      "packets": 14
+    },
+    {
+      "protocol": "TCP",
+      "ip": "44.220.2.235",
+      "port": 443,
+      "packets": 14
+    },
+    {
+      "protocol": "TCP",
+      "ip": "44.210.75.105",
+      "port": 443,
+      "packets": 14
+    },
+    {
+      "protocol": "TCP",
+      "ip": "3.82.135.75",
+      "port": 443,
+      "packets": 14
+    },
+    {
+      "protocol": "TCP",
+      "ip": "192.168.4.97",
+      "port": 7678,
+      "packets": 13
+    },
+    {
+      "protocol": "TCP",
+      "ip": "3.167.88.88",
+      "port": 443,
+      "packets": 13
+    },
+    {
+      "protocol": "TCP",
+      "ip": "54.227.36.239",
+      "port": 443,
+      "packets": 13
+    }
+  ],
+  "top_inbound": [
+    {
+      "protocol": "TCP",
+      "ip": "3.167.37.97",
+      "port": 443,
+      "packets": 503662
+    },
+    {
+      "protocol": "TCP",
+      "ip": "18.67.76.128",
+      "port": 443,
+      "packets": 56802
+    },
+    {
+      "protocol": "TCP",
+      "ip": "23.10.105.193",
+      "port": 443,
+      "packets": 17173
+    },
+    {
+      "protocol": "UDP",
+      "ip": "74.125.247.128",
+      "port": 3478,
+      "packets": 11348
+    },
+    {
+      "protocol": "TCP",
+      "ip": "23.15.3.82",
+      "port": 443,
+      "packets": 10177
+    },
+    {
+      "protocol": "TCP",
+      "ip": "34.104.35.123",
+      "port": 80,
+      "packets": 5602
+    },
+    {
+      "protocol": "TCP",
+      "ip": "13.226.209.54",
+      "port": 443,
+      "packets": 2458
+    },
+    {
+      "protocol": "UDP",
+      "ip": "3.237.168.28",
+      "port": 9083,
+      "packets": 1765
+    },
+    {
+      "protocol": "TCP",
+      "ip": "199.232.214.229",
+      "port": 443,
+      "packets": 1075
+    },
+    {
+      "protocol": "TCP",
+      "ip": "23.205.104.14",
+      "port": 443,
+      "packets": 1034
+    },
+    {
+      "protocol": "TCP",
+      "ip": "199.232.210.229",
+      "port": 443,
+      "packets": 1016
+    },
+    {
+      "protocol": "TCP",
+      "ip": "23.205.104.34",
+      "port": 443,
+      "packets": 685
+    },
+    {
+      "protocol": "UDP",
+      "ip": "3.237.168.28",
+      "port": 15083,
+      "packets": 507
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.16.93",
+      "port": 443,
+      "packets": 494
+    },
+    {
+      "protocol": "TCP",
+      "ip": "184.194.3.13",
+      "port": 443,
+      "packets": 399
+    },
+    {
+      "protocol": "TCP",
+      "ip": "172.64.155.209",
+      "port": 443,
+      "packets": 297
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.32.47",
+      "port": 443,
+      "packets": 225
+    },
+    {
+      "protocol": "TCP",
+      "ip": "13.226.209.16",
+      "port": 443,
+      "packets": 182
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.6.216",
+      "port": 443,
+      "packets": 166
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.14.105",
+      "port": 443,
+      "packets": 133
+    },
+    {
+      "protocol": "TCP",
+      "ip": "192.168.4.84",
+      "port": 8009,
+      "packets": 114
+    },
+    {
+      "protocol": "TCP",
+      "ip": "54.80.162.10",
+      "port": 443,
+      "packets": 105
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.13.166",
+      "port": 443,
+      "packets": 99
+    },
+    {
+      "protocol": "UDP",
+      "ip": "192.168.4.1",
+      "port": 53,
+      "packets": 90
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.125.108",
+      "port": 443,
+      "packets": 90
+    },
+    {
+      "protocol": "TCP",
+      "ip": "172.64.148.235",
+      "port": 443,
+      "packets": 83
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.39.21",
+      "port": 443,
+      "packets": 65
+    },
+    {
+      "protocol": "TCP",
+      "ip": "3.93.160.30",
+      "port": 443,
+      "packets": 65
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.12.27",
+      "port": 443,
+      "packets": 61
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.37.228",
+      "port": 443,
+      "packets": 59
+    },
+    {
+      "protocol": "TCP",
+      "ip": "3.87.164.10",
+      "port": 443,
+      "packets": 56
+    },
+    {
+      "protocol": "UDP",
+      "ip": "172.217.117.4",
+      "port": 443,
+      "packets": 53
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.13.27",
+      "port": 443,
+      "packets": 46
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.7.216",
+      "port": 443,
+      "packets": 43
+    },
+    {
+      "protocol": "UDP",
+      "ip": "35.186.224.24",
+      "port": 443,
+      "packets": 36
+    },
+    {
+      "protocol": "TCP",
+      "ip": "100.60.50.135",
+      "port": 443,
+      "packets": 34
+    },
+    {
+      "protocol": "TCP",
+      "ip": "104.18.124.108",
+      "port": 443,
+      "packets": 33
+    },
+    {
+      "protocol": "TCP",
+      "ip": "172.253.62.101",
+      "port": 443,
+      "packets": 31
+    },
+    {
+      "protocol": "UDP",
+      "ip": "192.168.4.23",
+      "port": 1900,
+      "packets": 30
+    },
+    {
+      "protocol": "TCP",
+      "ip": "3.170.42.42",
+      "port": 443,
+      "packets": 30
+    },
+    {
+      "protocol": "TCP",
+      "ip": "98.90.56.251",
+      "port": 443,
+      "packets": 30
+    },
+    {
+      "protocol": "TCP",
+      "ip": "3.170.42.22",
+      "port": 443,
+      "packets": 30
+    },
+    {
+      "protocol": "TCP",
+      "ip": "34.128.128.0",
+      "port": 443,
+      "packets": 29
+    },
+    {
+      "protocol": "TCP",
+      "ip": "54.83.42.31",
+      "port": 443,
+      "packets": 28
+    },
+    {
+      "protocol": "TCP",
+      "ip": "35.186.224.38",
+      "port": 443,
+      "packets": 27
+    },
+    {
+      "protocol": "TCP",
+      "ip": "3.170.3.25",
+      "port": 443,
+      "packets": 24
+    },
+    {
+      "protocol": "TCP",
+      "ip": "13.226.209.104",
+      "port": 443,
+      "packets": 24
+    },
+    {
+      "protocol": "TCP",
+      "ip": "54.209.81.169",
+      "port": 443,
+      "packets": 23
+    },
+    {
+      "protocol": "UDP",
+      "ip": "35.186.224.9",
+      "port": 443,
+      "packets": 23
+    },
+    {
+      "protocol": "TCP",
+      "ip": "107.21.122.183",
+      "port": 443,
+      "packets": 23
+    }
+  ],
+  "top_flows": [
+    {
+      "protocol": "TCP",
+      "src": "3.167.37.97:443",
+      "dst": "[REDACTED]:52582",
+      "packets": 503661
+    },
+    {
+      "protocol": "UDP",
+      "src": "[REDACTED]:56453",
+      "dst": "74.125.247.128:3478",
+      "packets": 88864
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52582",
+      "dst": "3.167.37.97:443",
+      "packets": 65670
+    },
+    {
+      "protocol": "TCP",
+      "src": "18.67.76.128:443",
+      "dst": "[REDACTED]:52785",
+      "packets": 33469
+    },
+    {
+      "protocol": "TCP",
+      "src": "18.67.76.128:443",
+      "dst": "[REDACTED]:52770",
+      "packets": 18526
+    },
+    {
+      "protocol": "UDP",
+      "src": "74.125.247.128:3478",
+      "dst": "[REDACTED]:56453",
+      "packets": 11321
+    },
+    {
+      "protocol": "TCP",
+      "src": "34.104.35.123:80",
+      "dst": "[REDACTED]:52692",
+      "packets": 5602
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.15.3.82:443",
+      "dst": "[REDACTED]:52789",
+      "packets": 5271
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52785",
+      "dst": "18.67.76.128:443",
+      "packets": 4451
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.15.3.82:443",
+      "dst": "[REDACTED]:52757",
+      "packets": 4174
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52746",
+      "packets": 3448
+    },
+    {
+      "protocol": "TCP",
+      "src": "18.67.76.128:443",
+      "dst": "[REDACTED]:52769",
+      "packets": 3032
+    },
+    {
+      "protocol": "TCP",
+      "src": "13.226.209.54:443",
+      "dst": "[REDACTED]:52795",
+      "packets": 2458
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52482",
+      "packets": 2365
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52770",
+      "dst": "18.67.76.128:443",
+      "packets": 2264
+    },
+    {
+      "protocol": "UDP",
+      "src": "3.237.168.28:9083",
+      "dst": "[REDACTED]:65010",
+      "packets": 1765
+    },
+    {
+      "protocol": "TCP",
+      "src": "18.67.76.128:443",
+      "dst": "[REDACTED]:52779",
+      "packets": 1553
+    },
+    {
+      "protocol": "UDP",
+      "src": "[REDACTED]:65010",
+      "dst": "3.237.168.28:9083",
+      "packets": 1330
+    },
+    {
+      "protocol": "TCP",
+      "src": "199.232.214.229:443",
+      "dst": "[REDACTED]:52538",
+      "packets": 835
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52789",
+      "dst": "23.15.3.82:443",
+      "packets": 816
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52473",
+      "packets": 803
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.205.104.14:443",
+      "dst": "[REDACTED]:52551",
+      "packets": 743
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52692",
+      "dst": "34.104.35.123:80",
+      "packets": 720
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.205.104.34:443",
+      "dst": "[REDACTED]:52528",
+      "packets": 685
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52740",
+      "packets": 684
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52469",
+      "packets": 680
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52778",
+      "packets": 672
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52746",
+      "dst": "23.10.105.193:443",
+      "packets": 648
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52757",
+      "dst": "23.15.3.82:443",
+      "packets": 631
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52486",
+      "packets": 623
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52719",
+      "packets": 616
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52727",
+      "packets": 591
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52487",
+      "packets": 565
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52541",
+      "dst": "104.18.16.93:443",
+      "packets": 547
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52577",
+      "dst": "104.18.16.93:443",
+      "packets": 546
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52768",
+      "dst": "104.18.16.93:443",
+      "packets": 531
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52786",
+      "dst": "104.18.16.93:443",
+      "packets": 531
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52769",
+      "dst": "18.67.76.128:443",
+      "packets": 503
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52482",
+      "dst": "23.10.105.193:443",
+      "packets": 472
+    },
+    {
+      "protocol": "UDP",
+      "src": "3.237.168.28:15083",
+      "dst": "[REDACTED]:61205",
+      "packets": 456
+    },
+    {
+      "protocol": "UDP",
+      "src": "[REDACTED]:61205",
+      "dst": "3.237.168.28:15083",
+      "packets": 446
+    },
+    {
+      "protocol": "TCP",
+      "src": "199.232.210.229:443",
+      "dst": "[REDACTED]:52590",
+      "packets": 425
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.15.3.82:443",
+      "dst": "[REDACTED]:52749",
+      "packets": 383
+    },
+    {
+      "protocol": "TCP",
+      "src": "199.232.210.229:443",
+      "dst": "[REDACTED]:52674",
+      "packets": 375
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52795",
+      "dst": "13.226.209.54:443",
+      "packets": 360
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.205.104.14:443",
+      "dst": "[REDACTED]:52565",
+      "packets": 291
+    },
+    {
+      "protocol": "TCP",
+      "src": "184.194.3.13:443",
+      "dst": "[REDACTED]:52697",
+      "packets": 291
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52718",
+      "packets": 291
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52779",
+      "dst": "18.67.76.128:443",
+      "packets": 279
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52777",
+      "packets": 275
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52506",
+      "packets": 271
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52739",
+      "packets": 268
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52468",
+      "packets": 266
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52744",
+      "packets": 266
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52456",
+      "packets": 263
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52472",
+      "packets": 263
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52726",
+      "packets": 253
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52473",
+      "dst": "23.10.105.193:443",
+      "packets": 240
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52743",
+      "packets": 235
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52471",
+      "packets": 234
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52507",
+      "packets": 234
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52740",
+      "dst": "23.10.105.193:443",
+      "packets": 227
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52486",
+      "dst": "23.10.105.193:443",
+      "packets": 226
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52778",
+      "dst": "23.10.105.193:443",
+      "packets": 226
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52719",
+      "dst": "23.10.105.193:443",
+      "packets": 209
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52727",
+      "dst": "23.10.105.193:443",
+      "packets": 200
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52226",
+      "dst": "104.18.125.108:443",
+      "packets": 198
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52487",
+      "dst": "23.10.105.193:443",
+      "packets": 196
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52469",
+      "dst": "23.10.105.193:443",
+      "packets": 188
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52787",
+      "packets": 186
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52538",
+      "dst": "199.232.214.229:443",
+      "packets": 173
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52493",
+      "packets": 164
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52551",
+      "dst": "23.205.104.14:443",
+      "packets": 159
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:51119",
+      "dst": "172.64.155.209:443",
+      "packets": 157
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52528",
+      "dst": "23.205.104.34:443",
+      "packets": 155
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.15.3.82:443",
+      "dst": "[REDACTED]:52737",
+      "packets": 153
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52470",
+      "packets": 145
+    },
+    {
+      "protocol": "TCP",
+      "src": "104.18.16.93:443",
+      "dst": "[REDACTED]:52541",
+      "packets": 145
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52753",
+      "packets": 145
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52476",
+      "packets": 144
+    },
+    {
+      "protocol": "TCP",
+      "src": "104.18.16.93:443",
+      "dst": "[REDACTED]:52577",
+      "packets": 144
+    },
+    {
+      "protocol": "TCP",
+      "src": "13.226.209.16:443",
+      "dst": "[REDACTED]:52652",
+      "packets": 143
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52741",
+      "packets": 143
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52094",
+      "dst": "44.219.126.206:443",
+      "packets": 142
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52718",
+      "dst": "23.10.105.193:443",
+      "packets": 138
+    },
+    {
+      "protocol": "TCP",
+      "src": "172.64.155.209:443",
+      "dst": "[REDACTED]:51119",
+      "packets": 137
+    },
+    {
+      "protocol": "TCP",
+      "src": "172.64.155.209:443",
+      "dst": "[REDACTED]:52804",
+      "packets": 136
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52777",
+      "dst": "23.10.105.193:443",
+      "packets": 131
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52472",
+      "dst": "23.10.105.193:443",
+      "packets": 127
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:49818",
+      "dst": "192.168.4.84:8009",
+      "packets": 125
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52506",
+      "dst": "23.10.105.193:443",
+      "packets": 124
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52726",
+      "dst": "23.10.105.193:443",
+      "packets": 123
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52739",
+      "dst": "23.10.105.193:443",
+      "packets": 123
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52468",
+      "dst": "23.10.105.193:443",
+      "packets": 121
+    },
+    {
+      "protocol": "TCP",
+      "src": "199.232.210.229:443",
+      "dst": "[REDACTED]:52591",
+      "packets": 121
+    },
+    {
+      "protocol": "TCP",
+      "src": "199.232.214.229:443",
+      "dst": "[REDACTED]:52539",
+      "packets": 120
+    },
+    {
+      "protocol": "TCP",
+      "src": "199.232.214.229:443",
+      "dst": "[REDACTED]:52552",
+      "packets": 120
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52744",
+      "dst": "23.10.105.193:443",
+      "packets": 120
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52565",
+      "dst": "23.205.104.14:443",
+      "packets": 117
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:49821",
+      "dst": "192.168.4.84:8009",
+      "packets": 116
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52743",
+      "dst": "23.10.105.193:443",
+      "packets": 115
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52507",
+      "dst": "23.10.105.193:443",
+      "packets": 112
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52471",
+      "dst": "23.10.105.193:443",
+      "packets": 111
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52503",
+      "packets": 101
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52590",
+      "dst": "199.232.210.229:443",
+      "packets": 101
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52730",
+      "packets": 99
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52494",
+      "packets": 98
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52754",
+      "packets": 98
+    },
+    {
+      "protocol": "TCP",
+      "src": "199.232.210.229:443",
+      "dst": "[REDACTED]:52675",
+      "packets": 95
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52477",
+      "packets": 94
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52787",
+      "dst": "23.10.105.193:443",
+      "packets": 93
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:49955",
+      "dst": "104.18.32.47:443",
+      "packets": 90
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52674",
+      "dst": "199.232.210.229:443",
+      "packets": 87
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52508",
+      "packets": 86
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52751",
+      "packets": 86
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52475",
+      "packets": 85
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52493",
+      "dst": "23.10.105.193:443",
+      "packets": 82
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52504",
+      "packets": 82
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52732",
+      "packets": 78
+    },
+    {
+      "protocol": "TCP",
+      "src": "104.18.32.47:443",
+      "dst": "[REDACTED]:49955",
+      "packets": 76
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52749",
+      "dst": "23.15.3.82:443",
+      "packets": 74
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52476",
+      "dst": "23.10.105.193:443",
+      "packets": 73
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52492",
+      "packets": 73
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:51610",
+      "dst": "104.18.32.47:443",
+      "packets": 72
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52741",
+      "dst": "23.10.105.193:443",
+      "packets": 72
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52753",
+      "dst": "23.10.105.193:443",
+      "packets": 72
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52568",
+      "dst": "3.93.160.30:443",
+      "packets": 71
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52505",
+      "packets": 69
+    },
+    {
+      "protocol": "TCP",
+      "src": "104.18.16.93:443",
+      "dst": "[REDACTED]:52786",
+      "packets": 69
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52728",
+      "packets": 68
+    },
+    {
+      "protocol": "TCP",
+      "src": "104.18.16.93:443",
+      "dst": "[REDACTED]:52768",
+      "packets": 68
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52470",
+      "dst": "23.10.105.193:443",
+      "packets": 67
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52709",
+      "packets": 67
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52710",
+      "packets": 67
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52500",
+      "packets": 66
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52652",
+      "dst": "13.226.209.16:443",
+      "packets": 66
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52736",
+      "packets": 66
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52467",
+      "packets": 64
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52723",
+      "packets": 64
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52697",
+      "dst": "184.194.3.13:443",
+      "packets": 63
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52722",
+      "packets": 63
+    },
+    {
+      "protocol": "TCP",
+      "src": "18.67.76.128:443",
+      "dst": "[REDACTED]:52716",
+      "packets": 61
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:49959",
+      "dst": "104.18.37.228:443",
+      "packets": 60
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52474",
+      "packets": 59
+    },
+    {
+      "protocol": "TCP",
+      "src": "192.168.4.84:8009",
+      "dst": "[REDACTED]:49818",
+      "packets": 59
+    },
+    {
+      "protocol": "TCP",
+      "src": "104.18.37.228:443",
+      "dst": "[REDACTED]:49959",
+      "packets": 59
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52735",
+      "packets": 59
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52748",
+      "packets": 59
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52464",
+      "packets": 57
+    },
+    {
+      "protocol": "TCP",
+      "src": "192.168.4.84:8009",
+      "dst": "[REDACTED]:49821",
+      "packets": 55
+    },
+    {
+      "protocol": "TCP",
+      "src": "18.67.76.128:443",
+      "dst": "[REDACTED]:52713",
+      "packets": 55
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52737",
+      "dst": "23.15.3.82:443",
+      "packets": 55
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52491",
+      "packets": 54
+    },
+    {
+      "protocol": "TCP",
+      "src": "104.18.32.47:443",
+      "dst": "[REDACTED]:49897",
+      "packets": 54
+    },
+    {
+      "protocol": "TCP",
+      "src": "104.18.32.47:443",
+      "dst": "[REDACTED]:51610",
+      "packets": 54
+    },
+    {
+      "protocol": "TCP",
+      "src": "104.18.125.108:443",
+      "dst": "[REDACTED]:52226",
+      "packets": 53
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52712",
+      "packets": 53
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52711",
+      "packets": 53
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52456",
+      "dst": "23.10.105.193:443",
+      "packets": 52
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52126",
+      "dst": "104.18.125.108:443",
+      "packets": 51
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52503",
+      "dst": "23.10.105.193:443",
+      "packets": 51
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52731",
+      "packets": 51
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52754",
+      "dst": "23.10.105.193:443",
+      "packets": 51
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52494",
+      "dst": "23.10.105.193:443",
+      "packets": 50
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52730",
+      "dst": "23.10.105.193:443",
+      "packets": 50
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52477",
+      "dst": "23.10.105.193:443",
+      "packets": 46
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52610",
+      "dst": "3.93.160.30:443",
+      "packets": 46
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52513",
+      "dst": "104.18.6.216:443",
+      "packets": 45
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52539",
+      "dst": "199.232.214.229:443",
+      "packets": 44
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52751",
+      "dst": "23.10.105.193:443",
+      "packets": 43
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52139",
+      "dst": "104.18.13.27:443",
+      "packets": 42
+    },
+    {
+      "protocol": "TCP",
+      "src": "104.18.7.216:443",
+      "dst": "[REDACTED]:52502",
+      "packets": 42
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52504",
+      "dst": "23.10.105.193:443",
+      "packets": 42
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52508",
+      "dst": "23.10.105.193:443",
+      "packets": 42
+    },
+    {
+      "protocol": "TCP",
+      "src": "18.67.76.128:443",
+      "dst": "[REDACTED]:52714",
+      "packets": 42
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:49897",
+      "dst": "104.18.32.47:443",
+      "packets": 41
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52475",
+      "dst": "23.10.105.193:443",
+      "packets": 41
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52643",
+      "dst": "98.90.56.251:443",
+      "packets": 41
+    },
+    {
+      "protocol": "TCP",
+      "src": "104.18.6.216:443",
+      "dst": "[REDACTED]:52666",
+      "packets": 41
+    },
+    {
+      "protocol": "TCP",
+      "src": "104.18.6.216:443",
+      "dst": "[REDACTED]:52513",
+      "packets": 40
+    },
+    {
+      "protocol": "UDP",
+      "src": "[REDACTED]:50545",
+      "dst": "172.217.117.4:443",
+      "packets": 39
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52732",
+      "dst": "23.10.105.193:443",
+      "packets": 39
+    },
+    {
+      "protocol": "TCP",
+      "src": "23.10.105.193:443",
+      "dst": "[REDACTED]:52465",
+      "packets": 38
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52492",
+      "dst": "23.10.105.193:443",
+      "packets": 38
+    },
+    {
+      "protocol": "UDP",
+      "src": "172.217.117.4:443",
+      "dst": "[REDACTED]:50545",
+      "packets": 38
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52552",
+      "dst": "199.232.214.229:443",
+      "packets": 38
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52601",
+      "dst": "104.18.13.166:443",
+      "packets": 38
+    },
+    {
+      "protocol": "UDP",
+      "src": "[REDACTED]:56973",
+      "dst": "3.237.168.28:15083",
+      "packets": 38
+    },
+    {
+      "protocol": "TCP",
+      "src": "104.18.13.166:443",
+      "dst": "[REDACTED]:52657",
+      "packets": 36
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52804",
+      "dst": "172.64.155.209:443",
+      "packets": 36
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52464",
+      "dst": "23.10.105.193:443",
+      "packets": 35
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52505",
+      "dst": "23.10.105.193:443",
+      "packets": 34
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52591",
+      "dst": "199.232.210.229:443",
+      "packets": 34
+    },
+    {
+      "protocol": "UDP",
+      "src": "[REDACTED]:56974",
+      "dst": "3.237.168.28:15083",
+      "packets": 34
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52675",
+      "dst": "199.232.210.229:443",
+      "packets": 34
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52681",
+      "dst": "104.18.6.216:443",
+      "packets": 34
+    },
+    {
+      "protocol": "TCP",
+      "src": "104.18.6.216:443",
+      "dst": "[REDACTED]:52681",
+      "packets": 34
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52728",
+      "dst": "23.10.105.193:443",
+      "packets": 34
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52467",
+      "dst": "23.10.105.193:443",
+      "packets": 33
+    },
+    {
+      "protocol": "TCP",
+      "src": "[REDACTED]:52500",
+      "dst": "23.10.105.193:443",
+      "packets": 33
+    }
+  ]
+}

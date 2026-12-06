@@ -1,0 +1,111 @@
+{
+  "gap_id": "G002",
+  "tool": "G002_extract_adll_from_dump.py",
+  "generated_utc": "2026-12-06T04:45:37Z",
+  "capture_stamp": null,
+  "target": {
+    "pid": null,
+    "name": null
+  },
+  "dump": {
+    "path": "C:\\Users\\user\\Downloads\\eac\\tools\\dumps\\adll_loaded.dmp",
+    "size": 78524557,
+    "sha256": "40f776b8275e711fa51f97b2ed74cca11414ae3d8708061c690b713ec5b1614e"
+  },
+  "procdump_sha256": null,
+  "module": {
+    "name_in_dump": "C:\\Users\\user\\Downloads\\eac\\EasyAntiCheat.packed (1).dll",
+    "requested": "EasyAntiCheat",
+    "base_va": "0x7ffd94a80000",
+    "size": 36687872,
+    "size_hex": "0x22fd000",
+    "timestamp": "0x6afc593e",
+    "checksum": "0x22c1f05",
+    "segments_overlapping": 11,
+    "bytes_from_segments": 36687872,
+    "bytes_mapped": 36687872,
+    "bytes_unmapped": 0,
+    "coverage_ratio": 1.0
+  },
+  "image_bin": {
+    "path": "C:\\Users\\user\\Downloads\\eac\\traces\\adll_loaded_v1.image.bin",
+    "size": 36687872,
+    "sha256": "8c13b31b2e3d76b5924e4284e6ba91f4e231fff7f4b8ee171397e257eb5cfa18"
+  },
+  "image_mask": {
+    "path": "C:\\Users\\user\\Downloads\\eac\\traces\\adll_loaded_v1.image.bin.mask",
+    "size": 36687872,
+    "note": "1 = byte came from a real memory segment; 0 = placeholder (unmapped)"
+  },
+  "pe_header": {
+    "machine": 34404,
+    "number_of_sections": 7,
+    "timedate_stamp": 1794922814,
+    "image_base": 140727097491456,
+    "size_of_image": 36687872,
+    "size_of_headers": 1024,
+    "entry_point_rva": 345514,
+    "pe32_plus": true
+  },
+  "sections": [
+    {
+      "name": ".text",
+      "virtual_address": 4096,
+      "virtual_size": 951498,
+      "raw_size_in_file": 951808,
+      "raw_ptr_in_file": 1024,
+      "characteristics": 1610612768
+    },
+    {
+      "name": ".rdata",
+      "virtual_address": 958464,
+      "virtual_size": 99864,
+      "raw_size_in_file": 100352,
+      "raw_ptr_in_file": 952832,
+      "characteristics": 1073741888
+    },
+    {
+      "name": ".data",
+      "virtual_address": 1060864,
+      "virtual_size": 34672320,
+      "raw_size_in_file": 34396672,
+      "raw_ptr_in_file": 1053184,
+      "characteristics": 3221225536
+    },
+    {
+      "name": ".pdata",
+      "virtual_address": 35733504,
+      "virtual_size": 9480,
+      "raw_size_in_file": 9728,
+      "raw_ptr_in_file": 35449856,
+      "characteristics": 1073741888
+    },
+    {
+      "name": "_RDATA",
+      "virtual_address": 35745792,
+      "virtual_size": 500,
+      "raw_size_in_file": 512,
+      "raw_ptr_in_file": 35459584,
+      "characteristics": 1073741888
+    },
+    {
+      "name": ".reloc",
+      "virtual_address": 35749888,
+      "virtual_size": 5824,
+      "raw_size_in_file": 6144,
+      "raw_ptr_in_file": 35460096,
+      "characteristics": 1107296320
+    },
+    {
+      "name": "",
+      "virtual_address": 35758080,
+      "virtual_size": 929792,
+      "raw_size_in_file": 926208,
+      "raw_ptr_in_file": 35466240,
+      "characteristics": 1744830464
+    }
+  ],
+  "timings_sec": {
+    "carve": 1.419
+  }
+}

@@ -1,0 +1,3979 @@
+[
+  {
+    "time": "2026-12-04T21:04:00.010572000-0500",
+    "event": {
+      "EventName": "Launcher.MachineStats",
+      "DateOffset": "+00:00:58.605",
+      "AppMode": "Default",
+      "CPUString": "AuthenticAMD",
+      "CPU_NumCoresP": 8,
+      "CPU_NumCoresL": 16,
+      "InstalledMemoryMB": 61440,
+      "MemorySizeBucket": "Ultra",
+      "GPUAdapter": "GPU-REDACTED",
+      "GPUVendor": "C:/",
+      "GPUVendorID": 0,
+      "GPUDeviceID": 0,
+      "GPURevisionID": 0,
+      "GPUDriverVerI": 0,
+      "GPUDriverVerU": 0,
+      "OSString": "Windows 10 (22H2)",
+      "LauncherDriveName": "C:/",
+      "LauncherDriveType": "",
+      "LauncherDriveTotalSpace": 0,
+      "LauncherDriveFreeSpace": 0,
+      "ProjectDriveName": "C:/",
+      "ProjectDriveType": "",
+      "ProjectDriveTotalSpace": 0,
+      "ProjectDriveFreeSpace": 0,
+      "Language": "en",
+      "Locale": "en-US"
+    }
+  },
+  {
+    "time": "2026-12-04T21:04:00.010572000-0500",
+    "event": {
+      "EventName": "Launcher.PlatformInfo",
+      "DateOffset": "+00:00:58.216",
+      "AppMode": "Default",
+      "PlatformName": "Windows",
+      "OSVersion": "10.0.19045.1.256.64bit",
+      "OSLabel": "Windows 10 (22H2) [10.0.19045.6466]",
+      "OSSublabel": ""
+    }
+  },
+  {
+    "time": "2026-12-04T21:04:00.010572000-0500",
+    "event": {
+      "EventName": "Launcher.HardwareInfo",
+      "DateOffset": "+00:00:58.216",
+      "AppMode": "Default",
+      "GPUAdapterName": "NVIDIA GeForce RTX 2060 SUPER",
+      "GPUVendorID": 0,
+      "GPUDeviceID": 0,
+      "CPUVendor": "AuthenticAMD",
+      "CPUBrand": "CPU-REDACTED",
+      "CPUPhysicalCores": 8,
+      "CPULogicalCores": 16,
+      "TotalPhysicalRAM": 64424509440,
+      "TotalVirtualRAM": 141655900160
+    }
+  },
+  {
+    "time": "2026-12-04T21:04:19.951269000-0500",
+    "event": {
+      "EventName": "Core.DriverCacheInformation",
+      "DateOffset": "+00:00:51.381",
+      "GameSessionID": "REDACTED",
+      "Platform": "Windows",
+      "ProviderType": "Client",
+      "GameState": "FrontEnd_GameState_C-Athena",
+      "BuildFlavor": "",
+      "CollectionEvent": "Runtime",
+      "CacheClearTokenWrittenLocations": 0,
+      "TotalDiskSize": 1368866816,
+      "FortniteDiskSize": 806354944,
+      "DeviceProfile": "WindowsClient_D3D12RHI",
+      "CPU": "AuthenticAMD|AMD Ryzen 7 5800X3D 8-Core Processor",
+      "CPU_NumCoresP": 8,
+      "CPU_NumCoresL": 16,
+      "InstalledMemoryMB": 65536,
+      "MemorySizeBucket": "Largest",
+      "GPUAdapter": "GPU-REDACTED",
+      "GPUVendor": "NVIDIA",
+      "GPUVendorID": 0,
+      "GPUDeviceID": 0,
+      "GPURevisionID": 0,
+      "GPUDriverVerI": 0,
+      "GPUDriverVerU": 0,
+      "OS": "Windows 10 (22H2) [10.0.19045.6466] ",
+      "IsMinSpecOrAbove": true,
+      "IsRunningOnBattery": false,
+      "DeviceProfileFragmentsSorted": "",
+      "RHIName": "D3D12",
+      "RHIIgnoredSM5Preference": false,
+      "RHIIgnoredPreferredRHI": "",
+      "DiskSpaceCacheAge": 14.015016,
+      "InstallPathTotalSpace": 480719409152,
+      "InstallPathFreeSpace": 20031156224,
+      "StoragePathTotalSpace": 480719409152,
+      "StoragePathFreeSpace": 20031156224,
+      "IsUsingBatterySaver": false,
+      "HostArchitecture": "x64",
+      "IsDeviceHandheld": false,
+      "SupportsWin11MinSpec": false,
+      "PSORuntimeTotalCreations": 237,
+      "PSORuntimeGraphicsHitches": 0,
+      "PSORuntimeComputeHitches": 0,
+      "PSORuntimePrecachedHitches": 0,
+      "PSORuntimeSuspectedUnhealthyDriverCacheHitches": 0,
+      "PSORuntimeSuspectedUnhealthyDriverCacheFlag": false,
+      "PSOPrecacheTotalPrecached": 6357,
+      "PSOPrecacheTotalUsed": 41,
+      "PSOPrecacheTotalHit": 41,
+      "PSOPrecacheTotalMissed": 0,
+      "PSOPrecacheTotalUntracked": 0,
+      "PSOPrecacheTotalTooLate": 0,
+      "PSOPrecacheHitRate": 100.0,
+      "PSOPrecacheMissedRate": 0.0,
+      "PSOPrecacheUntrackedRate": 0.0,
+      "PSOPrecacheTooLateRate": 0.0,
+      "PSOPrecacheUsedRate": 0.644958
+    }
+  },
+  {
+    "time": "2026-12-04T21:04:19.951269000-0500",
+    "event": {
+      "EventName": "Core.SettingsSnapshotV2",
+      "DateOffset": "+00:00:50.925",
+      "GameSessionID": "REDACTED",
+      "Platform": "Windows",
+      "ProviderType": "Client",
+      "GameState": "FrontEnd_GameState_C-Athena",
+      "BuildFlavor": "",
+      "CPU": "AuthenticAMD|AMD Ryzen 7 5800X3D 8-Core Processor",
+      "DeviceProfile": "WindowsClient_D3D12RHI",
+      "Registry": "AnalyticsAggregator",
+      "Settings": []
+    }
+  },
+  {
+    "time": "2026-12-04T21:04:19.951269000-0500",
+    "event": {
+      "EventName": "Core.SettingsSnapshotV2",
+      "DateOffset": "+00:00:50.920",
+      "GameSessionID": "REDACTED",
+      "Platform": "Windows",
+      "ProviderType": "Client",
+      "GameState": "FrontEnd_GameState_C-Athena",
+      "BuildFlavor": "",
+      "CPU": "AuthenticAMD|AMD Ryzen 7 5800X3D 8-Core Processor",
+      "DeviceProfile": "WindowsClient_D3D12RHI",
+      "Registry": "AnalyticsAggregator",
+      "Settings": [
+        {
+          "Name": "WindowMode",
+          "Value": "Windowed Fullscreen",
+          "IsEnabled": true
+        },
+        {
+          "Name": "Display",
+          "Value": "XZ306C X",
+          "IsEnabled": true
+        },
+        {
+          "Name": "Resolution",
+          "Value": "2560 x 1080 ",
+          "IsEnabled": false
+        },
+        {
+          "Name": "Vsync",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FrameRateLimit",
+          "Value": "120 FPS",
+          "IsEnabled": true
+        },
+        {
+          "Name": "RenderingMode",
+          "Value": "DIRECTX 12",
+          "IsEnabled": true
+        },
+        {
+          "Name": "Brightness",
+          "Value": "2.200000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "UserInterfaceContrast",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ColorBlindMode",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ColorBlindStrength",
+          "Value": "5",
+          "IsEnabled": true
+        },
+        {
+          "Name": "SafeZoneValue",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MotionBlur",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "UserInterfaceParallax",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GraphicsQualityPresets",
+          "Value": "Custom",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AntiAliasingMethod",
+          "Value": "NVIDIA DLSS",
+          "IsEnabled": true
+        },
+        {
+          "Name": "TemporalSuperResolution",
+          "Value": "Recommended",
+          "IsEnabled": true
+        },
+        {
+          "Name": "DLSS",
+          "Value": "Balanced",
+          "IsEnabled": true
+        },
+        {
+          "Name": "XeSS",
+          "Value": "Balanced",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ResolutionScale",
+          "Value": "0.580000",
+          "IsEnabled": false
+        },
+        {
+          "Name": "DynamicResolution",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EnableNanite",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GlobalIllumination",
+          "Value": "Ambient Occlusion",
+          "IsEnabled": true
+        },
+        {
+          "Name": "Reflections",
+          "Value": "Screen Space",
+          "IsEnabled": true
+        },
+        {
+          "Name": "Shadows",
+          "Value": "High",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ViewDistance",
+          "Value": "Far",
+          "IsEnabled": true
+        },
+        {
+          "Name": "TextureQuality",
+          "Value": "High",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MeshQuality",
+          "Value": "Low",
+          "IsEnabled": false
+        },
+        {
+          "Name": "VisualEffectQuality",
+          "Value": "High",
+          "IsEnabled": true
+        },
+        {
+          "Name": "PostProcessingQuality",
+          "Value": "High",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ShowFPS",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "STW_ShowGrass",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "UseGPUCrashDebugging",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "Latency2",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ReportPerfStats",
+          "Value": "Disabled",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MasterVolume",
+          "Value": "0.280000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MusicVolume",
+          "Value": "0.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LobbyMusicVolume",
+          "Value": "0.330000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "PilgrimMusic",
+          "Value": "0.310000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "SoundEffectsVolume",
+          "Value": "0.290000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "DialogueVolume",
+          "Value": "0.370000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "VoiceChatVolume",
+          "Value": "0.540000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "CinematicVolume",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "PIPVolume",
+          "Value": "0.500000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "SoundQuality",
+          "Value": "High",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HeadphoneMode",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "Hitmarkers",
+          "Value": "Default",
+          "IsEnabled": true
+        },
+        {
+          "Name": "BackgroundAudio",
+          "Value": "Notifications Only",
+          "IsEnabled": true
+        },
+        {
+          "Name": "Subtitles",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "SubtitleTextSize",
+          "Value": "Medium",
+          "IsEnabled": true
+        },
+        {
+          "Name": "SubtitleTextColor",
+          "Value": "White",
+          "IsEnabled": true
+        },
+        {
+          "Name": "SubtitleTextBorder",
+          "Value": "None",
+          "IsEnabled": true
+        },
+        {
+          "Name": "SubtitleBackgroundOpacity",
+          "Value": "Medium",
+          "IsEnabled": true
+        },
+        {
+          "Name": "VisualizeSoundEffects",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AudioOutputDevice",
+          "Value": "<Unknown Index>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LicensedAudioTreatment",
+          "Value": "Play",
+          "IsEnabled": true
+        },
+        {
+          "Name": "bSynchronizeMyDanceEmotesToJamTracks",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "JamQuantizationMethod",
+          "Value": "Bar",
+          "IsEnabled": true
+        },
+        {
+          "Name": "DefaultJamPrivacy",
+          "Value": "Anyone",
+          "IsEnabled": true
+        },
+        {
+          "Name": "VoiceChat_User",
+          "Value": "Supervised Setting Value : String:nobody | Option Value : Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "VoiceChatRVR",
+          "Value": "Supervised Setting Value : String:prefer-not-recording | Option Value : Off When Possible",
+          "IsEnabled": true
+        },
+        {
+          "Name": "VoiceChatMethodWithMute",
+          "Value": "Open Mic",
+          "IsEnabled": true
+        },
+        {
+          "Name": "VoiceChatInputDevice",
+          "Value": "Default Input",
+          "IsEnabled": true
+        },
+        {
+          "Name": "VoiceChatOutputDevice",
+          "Value": "Default Output",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ShowVoiceIndicators",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "VoiceChatUseNoiseReduction",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ShowTextChat",
+          "Value": "Supervised Setting Value : String:everybody | Option Value : Everybody",
+          "IsEnabled": true
+        },
+        {
+          "Name": "TextChatRTR",
+          "Value": "Supervised Setting Value : String:prefer-not-recording | Option Value : Off When Possible",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MatureLanguageFilter",
+          "Value": "Supervised Setting Value : Bool:true | Option Value : On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "PIIFilter",
+          "Value": "Supervised Setting Value : Bool:false | Option Value : Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "PartyJoinedChime",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "PartyLeftChime",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MutedChime",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "UnmutedChime",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ChatMessageReceivedChime",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ShowTextToSpeech",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "TextToSpeechVolume",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ShowSpeechToText",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MatchmakingRegion",
+          "Value": "Auto (20-85ms)",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MatchmakingSubregion",
+          "Value": "Auto",
+          "IsEnabled": false
+        },
+        {
+          "Name": "CompetitiveRegion",
+          "Value": "NA-Central",
+          "IsEnabled": true
+        },
+        {
+          "Name": "Language",
+          "Value": "English",
+          "IsEnabled": true
+        },
+        {
+          "Name": "CameraAssists",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FollowCamera",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AutoCenter",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "JunoCombatAnyDirection",
+          "Value": "Camera Direction",
+          "IsEnabled": true
+        },
+        {
+          "Name": "VCUCamera",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "CameraShakeEnabled",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ToggleSprint",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AutoOpenDoors",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AutoClamber",
+          "Value": "Hold Jump",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AutoHurdle",
+          "Value": "Press Jump",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HoldToSwapPickup",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ToggleTargeting",
+          "Value": "While Held",
+          "IsEnabled": true
+        },
+        {
+          "Name": "STW_AutoEquipBetterItems",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "PingPlaceDangerMarkerWhenTargeting",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AutoPickUpEnabledSetting",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "SwapFireInputsDualWieldShotgunSMG",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EnablePreferredItemSlots",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "PreferredItemSlots_1",
+          "Value": "Assault Rifle",
+          "IsEnabled": true
+        },
+        {
+          "Name": "PreferredItemSlots_2",
+          "Value": "Shotgun",
+          "IsEnabled": true
+        },
+        {
+          "Name": "PreferredItemSlots_3",
+          "Value": "Unassigned",
+          "IsEnabled": true
+        },
+        {
+          "Name": "PreferredItemSlots_4",
+          "Value": "Unassigned",
+          "IsEnabled": true
+        },
+        {
+          "Name": "PreferredItemSlots_5",
+          "Value": "Consumable Item",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AutoSortConsumablesToRight",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ContinuousFireGameplay",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "SimpleBuild",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "SimpleBuildSTW",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EquipFirstBuildingPieceWhenSwappingQuickbars",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EquipFirstBuildingPieceWhenSwappingQuickbarsAthena",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "TurboBuild",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "QuickEdit",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "QuickEditSTW",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "TapQuickEdit",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "DisablePreEditsWhenPlacingBuilding",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AutoConfirmEdits",
+          "Value": "Both",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ContextTutorial",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "CreativeTurboDelete",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ShadowPlayHighlights",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "PeripheralLighting",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "TapToInteract",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LowInputLatencyMode",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FOVMinimum",
+          "Value": "70.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FOVMaximum",
+          "Value": "100.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "TelekineticonToggleActivation",
+          "Value": "Hold Trigger",
+          "IsEnabled": true
+        },
+        {
+          "Name": "StrictInjectionPolicy",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ReplayRecording",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ReplayRecordingLargeTeams",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ReplayRecordingCreativeMode",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ReplayHighQualityRecording",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AutomaticallyApplyXP",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AutoMulchMode_Weapons",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AutoMulchMode_Traps",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AutoMulchMode_Survivors",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AutoMulchMode_Defenders",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AutoMulchMode_Heroes",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "Parsley",
+          "Value": "15 minutes",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EnergySavingIdle",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EnergySavingFocusLoss",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDElementVisibility_HUD.Center.Reticle",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDElementVisibility_HUD.Athena.AmmoIndicator",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ReticleShowsSpread",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ReticleShowsSpreadThirdPerson",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ReticleShowsRecoil",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ReticleShowsRecoilThirdPerson",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ReticleRecoilPullBehavior",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ReticleColorChangeForEnemy",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ReticleColorForEnemy",
+          "Value": "Red",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDScale",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GlobalMaxAspectRatio",
+          "Value": "Expand",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ShowSpectatorCount",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AutoHideBuildingMaterials",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "UseBothQuickbarsLayout",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MapPickupDotRarity",
+          "Value": "Rare",
+          "IsEnabled": true
+        },
+        {
+          "Name": "CircularMinimap",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MinimapPlayerAlwaysFaceNorth",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ShowQuickbarKeybinds",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDElementVisibility_HUD.TopLeft.PlayerHitPoints",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDElementVisibility_HUD.TopLeft.PickupManager",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDElementVisibility_HUD.TopRight.Minimap",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDElementVisibility_HUD.Quickbar",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDElementVisibility_HUD.InWorld.BuildingInfoIndicator",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDElementVisibility_HUD.Athena.LootStream",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDElementVisibility_HUD.Athena.MapPackKeys",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDElementVisibility_HUD.Athena.KillFeed",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDElementVisibility_HUD.TopLeft.LatencyUI",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDElementVisibility_HUD.TopLeft.NetDebugUI",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDElementVisibility_HUD.TopRight.QuestUpdatesLog",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDElementVisibility_HUD.Vehicle.Controls",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HUDElementVisibility_HUD.Creative.UIMetrics.RuntimeStats",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "InvertPitchMouse",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "InvertPitchForAircraftSecondary",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "InvertPitchForFightersMouse",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MouseSensitivityYaw",
+          "Value": "0.070000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MouseSensitivityPitch",
+          "Value": "0.049000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MouseTargetingMultiplier",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MouseScopedMultiplier",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MouseBuildingMultiplier",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MouseEditingMultiplier",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FPSMultiplierMouse",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MouseZoomScaling",
+          "Value": "Legacy",
+          "IsEnabled": true
+        },
+        {
+          "Name": "IgnoreGamepadInput",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LockPrimaryInputMethodToMouse",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MouseOffsetCombat",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MouseOffsetBuild",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MouseOffsetLimit",
+          "Value": "2.500000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MouseOffsetCentering",
+          "Value": "2.500000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EnableCustomKeyboardDiagonals",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "KeyboardMovementForwardDiagonal",
+          "Value": "45.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "KeyboardMovementStrafeDiagonal",
+          "Value": "90.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "KeyboardMovementBackwardDiagonal",
+          "Value": "135.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ForceTouchpadSensitivityToMaximum",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MouseSensitivityMultiplierForAircraft",
+          "Value": "2.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_MoveForward_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_MoveLeft_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_MoveBackward_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_MoveRight_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Crouch_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Sprint_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_AutoRun_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Jump_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Fire_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Target_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Reload_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Interact_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_EditSelect_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_CompleteBuildingEditInteraction_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_PushToTalk_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_PlaceMapMarkerInWorld_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_PlaceEnemyMarkerInWorld_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_SquadQuickChatPicker_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_ToggleFullscreenMap_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_ToggleInventory_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_OpenQuests_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Valet_Cars_ChangeSeat_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Valet_Cars_DriverExit_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Valet_Cars_Honk_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Valet_Cars_Boost_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Valet_Cars_EBrake_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Valet_Cars_ToggleRadio_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Valet_Cars_RadioNext_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_RidingExit_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_RidingAbility_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Track_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Place_Marker_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Reset_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Toggle_View_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Zoom_In_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Zoom_Out_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Craft_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Scrap_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Favorite_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Inspect_Item_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Next_Tab_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Previous_Tab_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Next_Page_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Previous_Page_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Use_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Inspect_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Drop_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Sort_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot1_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot2_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot3_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot4_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot5_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot6_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot7_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot8_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_JamSystem_QuickJoin_Action_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Bean_Dive_InputUserSettings.Profiles.Default_KeyboardAndMouse",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2Enabled",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2ActiveMode",
+          "Value": "Scope or Aiming",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2ActiveBuildMode",
+          "Value": "Editing",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2StickMode",
+          "Value": "None",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2Button",
+          "Value": "Custom Only",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2Sensitivity",
+          "Value": "50.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2VerticalMultiplier",
+          "Value": "0.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroSimpleSteadying",
+          "Value": "5.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2AimAssist",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2Acceleration",
+          "Value": "Medium (2x)",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroAccelMultiplier",
+          "Value": "60.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroAccelMinThreshold",
+          "Value": "0.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroAccelMaxThreshold",
+          "Value": "75.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroCalibrationContext",
+          "Value": "Menus Only",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroDisabledWhileDriving",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroOffsetCombat",
+          "Value": "Always Offset",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroOffsetBuild",
+          "Value": "Build or Edit",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroOffsetLimit",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroOffsetCameraToggle",
+          "Value": "Yes",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroOffsetCentering",
+          "Value": "7.500000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FPSMultiplierGyro",
+          "Value": "50.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2ScopedSensitivity",
+          "Value": "50.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2TargetingSensitivity",
+          "Value": "50.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2HarvestingToolSensitivity",
+          "Value": "50.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2BuildingToolSensitivity",
+          "Value": "50.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2EditingToolSensitivity",
+          "Value": "50.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroSensitivityScaledByZoom",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GamepadFlickStick",
+          "Value": "Off",
+          "IsEnabled": false
+        },
+        {
+          "Name": "FlickTime",
+          "Value": "0.100000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FlickSmoothingThreshold",
+          "Value": "0.800000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "WindingSpeed",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "WindingSpeedScaledByZoom",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FlickDeadZone",
+          "Value": "0.900000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FlickForwardDeadZone",
+          "Value": "7.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2AdvancedEnabled",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2Space",
+          "Value": "Player",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2InvertYaw",
+          "Value": "Standard",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2InvertRoll",
+          "Value": "Standard",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroV2InvertPitch",
+          "Value": "Standard",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroSmoothingThreshold",
+          "Value": "5.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroSmoothingWindow",
+          "Value": "0.125000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroTighteningThreshold",
+          "Value": "5.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroDeadZone",
+          "Value": "0.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FilterControllerVibrationFromGyro",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroButtonX",
+          "Value": "Disable Gyro",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroButtonY",
+          "Value": "Disable Gyro",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroButtonHoldTime",
+          "Value": "0.200000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GyroTrackballDecay",
+          "Value": "2.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "InvertPitchController",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "InvertPitchForAircraftPrimary",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "InvertPitchForFightersGamepad",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GamepadAutoRun",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EnableTryBuildOnFocus",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EditButtonHoldTime",
+          "Value": "0.200000",
+          "IsEnabled": false
+        },
+        {
+          "Name": "SimpleEditButtonHoldTime",
+          "Value": "0.200000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "SlideButtonHoldTime",
+          "Value": "0.150000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "CameraResetAxes",
+          "Value": "Pitch",
+          "IsEnabled": true
+        },
+        {
+          "Name": "CameraResetTime",
+          "Value": "0.100000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GamepadVibration",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "QuickWeaponToggle",
+          "Value": "Custom Only",
+          "IsEnabled": true
+        },
+        {
+          "Name": "QuickWeaponDiamondDelay",
+          "Value": "0.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "QuickWeaponToggleFunction",
+          "Value": "Slot 2",
+          "IsEnabled": true
+        },
+        {
+          "Name": "QuickWeaponOnPress",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "QuickWeaponButtonGroup",
+          "Value": "Both",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookSensitivityPreset",
+          "Value": "4 (Normal)",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookSensitivityPresetAds",
+          "Value": "4 (Normal)",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookBuildModeMultiplier",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookEditModeMultiplier",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FPSMultiplierController",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "UseAdvancedOptions",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookHorizontalSpeed",
+          "Value": "16.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookVerticalSpeed",
+          "Value": "16.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookHorizontalBoostSpeed",
+          "Value": "16.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookVerticalBoostSpeed",
+          "Value": "16.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookBoostAccelerationTime",
+          "Value": "0.200000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "InstantBoostWhenBuilding",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookHorizontalSpeedAds",
+          "Value": "16.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookVerticalSpeedAds",
+          "Value": "16.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookHorizontalBoostSpeedAds",
+          "Value": "0.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookVerticalBoostSpeedAds",
+          "Value": "0.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookBoostAccelerationTimeAds",
+          "Value": "0.200000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ScopedSpeedMultiplier",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookEaseTime",
+          "Value": "0.200000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookInputCurve",
+          "Value": "Exponential",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AimAssistSlowStrength",
+          "Value": "100.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AimAssistPullStrength",
+          "Value": "100.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "UseLegacyControls",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AimAssist",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EditModeAimAssist",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ControllerLookSensitivityYaw",
+          "Value": "5.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ControllerLookSensitivityPitch",
+          "Value": "5.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GamepadTargetingMultiplier",
+          "Value": "0.650000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GamepadScopedMultiplier",
+          "Value": "0.650000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GamepadBuildingMultiplier",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "GamepadEditModeMultiplier",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MoveStickDeadZone",
+          "Value": "0.240000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LookStickDeadZone",
+          "Value": "0.270000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "LeftTriggerDynamicReleaseThreshold",
+          "Value": "0.250000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "RightTriggerDynamicReleaseThreshold",
+          "Value": "0.250000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "CombatTweakZone",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "BuildingTweakZone",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "TweakZone",
+          "Value": "0.300000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "TweakZoneScale",
+          "Value": "3.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EnableRudderControl",
+          "Value": "Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "RudderDeadZone",
+          "Value": "0.010000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "RudderMaxThrottle",
+          "Value": "0.500000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "MoveStickAccelerates",
+          "Value": "On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "VirtualPointerSpeed",
+          "Value": "0.500000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "VirtualPointerCursorOpacity",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "VirtualPointerHapticIntensity",
+          "Value": "1.000000",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ControllerBindingPreset",
+          "Value": "Builder Pro",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ControllerPlatform",
+          "Value": "Xbox One",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Crouch_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Sprint_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_GamepadAutoRun_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Jump_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_NextWeaponorCarryPressPickaxeorGizmosHold_GamepadNextWeaponOrAltInteractOrHarvestHold",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_PocketSlot_GamepadSwitchModeOrEditBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_NextWeaponorCarryPressPickaxeorGizmosHold_GamepadNextWeaponOrAltInteractOrHarvestHold",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_PocketSlot_GamepadSwitchModeOrEditBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_NextWeapon_GamepadSelectNextWeapon",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_PreviousWeapon_GamepadSelectPreviousWeapon",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_TogglePickaxeorCarryPressGizmosHold_GamepadToggleHarvestWeaponOrAltInteract",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_PocketSlot_GamepadSwitchModeOrEditBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_NextWeapon_GamepadSelectNextWeapon",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_PreviousWeapon_GamepadSelectPreviousWeapon",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_TogglePickaxeorCarryPressGizmosHold_GamepadToggleHarvestWeaponOrAltInteract",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_PocketSlot_GamepadSwitchModeOrEditBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Fire_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Target_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Reload_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Interact_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_EditSelect_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_CompleteBuildingEditInteraction_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_GamepadToggleFullScreenMapWhileEditing_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_GamepadToggleInventoryWhileEditing_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_GamepadToggleFullScreenMapWhileBuilding_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_GamepadToggleInventoryWhileBuilding_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_SwitchModeEditHold_GamepadSwitchModeOrEditBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_SprintAuto-RunDouble-Press_GamepadSprintWhileBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_ChangeMaterial_ChangeMaterial",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_EmoteReplayHold_GamepadEmotePickerOrReplayLastEmoteHoldWhileBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_RepairBuilding_PerformBuildingImprovementInteraction",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_Place_BuildConfirm",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_Next_GamepadNextBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_Rotate_RotatePrimitiveClockwise",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_TrapEquipPickerorUse_GamepadUseOrTrapPicker",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_Reset_BuildingEditReset",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_SprintAuto-RunDouble-Press_GamepadSprintWhileEditing",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_EmoteReplayHold_GamepadEmotePickerOrReplayLastEmoteHoldWhileEditing",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_SwitchModeEditHold_GamepadSwitchModeOrEditBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_ChangeMaterial_ChangeMaterial",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_EmoteReplayHold_GamepadEmotePickerOrReplayLastEmoteHoldWhileBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_RepairBuilding_PerformBuildingImprovementInteraction",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_Place_BuildConfirm",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_Next_GamepadNextBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_Previous_GamepadPreviousBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_TrapEquipPicker_GamepadTrapPicker",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_Reset_BuildingEditReset",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_SprintAuto-RunDouble-Press_GamepadSprintWhileEditing",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_EmoteReplayHold_GamepadEmotePickerOrReplayLastEmoteHoldWhileEditing",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_SwitchModeEditHold_GamepadSwitchModeOrEditBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_SprintAuto-RunDouble-Press_GamepadSprintWhileBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_ChangeMaterial_ChangeMaterial",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_RotateRepairHold_GamepadRepairHoldOrRotateBuildingPiece",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_EmoteReplayHold_GamepadEmotePickerOrReplayLastEmoteHoldWhileBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_Place_BuildConfirm",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_Next_GamepadNextBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_Previous_GamepadPreviousBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_TrapEquipPickerorUse_GamepadUseOrTrapPicker",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_Reset_BuildingEditReset",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_SprintAuto-RunDouble-Press_GamepadSprintWhileEditing",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_EmoteReplayHold_GamepadEmotePickerOrReplayLastEmoteHoldWhileEditing",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_SwitchModeEditHold_GamepadSwitchModeOrEditBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_SprintAuto-RunDouble-Press_GamepadSprintWhileBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_ChangeMaterial_ChangeMaterial",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_RotateRepairHold_GamepadRepairHoldOrRotateBuildingPiece",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_TrapEquipPickerPlaceorUse_GamepadUseOrTrapPickerAndPlace",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_Wall_GamepadBuildingSlot1",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_Floor_GamepadBuildingSlot2",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_Stairs_GamepadBuildingSlot3",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_Roof_GamepadBuildingSlot4",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_EmoteReplayHold_GamepadEmotePickerOrReplayLastEmoteHoldWhileBuilding",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_PrimaryTraversal_GamepadSimpleBuildSlot1",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_SecondaryWall_GamepadSimpleBuildSlot2",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_SimpleBuildChangeMaterial_GamepadChangeMaterialSimpleBuild",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_Reset_BuildingEditReset",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_SprintAuto-RunDouble-Press_GamepadSprintWhileEditing",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_EmoteReplayHold_GamepadEmotePickerOrReplayLastEmoteHoldWhileEditing",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_PlaceMapMarkerInWorld_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_SquadQuickChatPicker_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_EmoteReplayHold_GamepadEmotePickerOrReplayLastEmoteHold",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_EmoteReplayHold_GamepadEmotePickerOrReplayLastEmoteHold",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_EmoteReplayHold_GamepadEmotePickerOrReplayLastEmoteHold",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_EmoteReplayHold_GamepadEmotePickerOrReplayLastEmoteHold",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_ToggleFullscreenMap_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_ToggleInventory_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_PlaceRemoveMapPin_ToggleMapCursor_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_PlaceRemoveMapPin_ToggleMapCursor_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_PlaceRemoveMapPin_ToggleMapCursor_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_PlaceRemoveMapPin_ToggleMapCursor_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_GamepadRidingExit_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_RidingAbility_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Track_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Place_Marker_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Reset_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Toggle_View_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Zoom_In_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Zoom_Out_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Craft_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Scrap_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Favorite_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Inspect_Item_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Next_Tab_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Previous_Tab_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Next_Page_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Previous_Page_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Use_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Inspect_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Drop_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_UI_Sort_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot1_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot2_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot3_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot4_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot5_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot6_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot7_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_UEFN_Custom_Hotbar_Slot8_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_SecondaryAbility_Trait.HighTower.Power.Type.Secondary",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigD_Athena_UtilityAbility_Trait.HighTower.Power.Type.Utility",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_SecondaryAbility_Trait.HighTower.Power.Type.Secondary",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigE_Athena_UtilityAbility_Trait.HighTower.Power.Type.Utility",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_SecondaryAbility_Trait.HighTower.Power.Type.Secondary",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigF_Athena_UtilityAbility_Trait.HighTower.Power.Type.Utility",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_SecondaryAbility_Trait.HighTower.Power.Type.Secondary",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FortSettingPreviewInput_ConfigG_Athena_UtilityAbility_Trait.HighTower.Power.Type.Utility",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_JamSystem_QuickJoin_Action_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "EI_Bean_Dive_InputUserSettings.Profiles.Default_Gamepad",
+          "Value": "<Not Implemented>",
+          "IsEnabled": true
+        },
+        {
+          "Name": "PlayerSurveys",
+          "Value": "Supervised Setting Value : Bool:true | Option Value : On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "FriendInvitePolicy",
+          "Value": "Anyone",
+          "IsEnabled": true
+        },
+        {
+          "Name": "CanReceiveGifts",
+          "Value": "Supervised Setting Value : Bool:true | Option Value : On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "SocialStatus_AllowedConfrontationalEmoteSources",
+          "Value": "From Friends In Party",
+          "IsEnabled": true
+        },
+        {
+          "Name": "SocialPrivacy_MutualFriends",
+          "Value": "Friends only",
+          "IsEnabled": true
+        },
+        {
+          "Name": "CanAppearOnCareerLeaderboard",
+          "Value": "Supervised Setting Value : Bool:true | Option Value : On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "ShowSeasonLevel",
+          "Value": "Supervised Setting Value : Bool:true | Option Value : On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AllowPersonalizationExperience",
+          "Value": "Supervised Setting Value : Bool:true | Option Value : On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AllowPersonalizationPurchase",
+          "Value": "Supervised Setting Value : Bool:true | Option Value : On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AllowDiscoveryPersonalization",
+          "Value": "Supervised Setting Value : Bool:true | Option Value : On",
+          "IsEnabled": true
+        },
+        {
+          "Name": "AnonymousMode",
+          "Value": "Supervised Setting Value : Bool:true | Option Value : Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HideOtherPlayerNames",
+          "Value": "Supervised Setting Value : Bool:true | Option Value : Off",
+          "IsEnabled": true
+        },
+        {
+          "Name": "HiddenMatchmakingDelay",
+          "Value": "0.000000",
+          "IsEnabled": true
+        }
+      ]
+    }
+  },
+  {
+    "time": "2026-12-04T21:05:15.558592000-0500",
+    "event": {
+      "EventName": "Matchmaking.ReadyUpBlocked",
+      "DateOffset": "+00:00:15.466",
+      "GameSessionID": "REDACTED",
+      "Platform": "Windows",
+      "ProviderType": "Client",
+      "GameState": "FrontEnd_GameState_C-Athena",
+      "BuildFlavor": "",
+      "ErrorId": "EEcosystemReadyUpErrors::RequiresPreDownload",
+      "IslandLinkId": "Mnemonic=[experience_br] Version=[latest]",
+      "IsGroupReadyUp": true
+    }
+  },
+  {
+    "time": "2026-12-04T21:05:15.558592000-0500",
+    "event": {
+      "EventName": "Core.ClientPerformance",
+      "DateOffset": "+00:00:00.320",
+      "GameSessionID": "REDACTED",
+      "Platform": "Windows",
+      "ProviderType": "Client",
+      "GameState": "FrontEnd_GameState_C-Athena",
+      "BuildFlavor": "",
+      "RegionId": "NA",
+      "NumMatchesPlayed": 0,
+      "MatchTime": 114,
+      "FPSMode": "120.000000FPS",
+      "RecommendedFps": 60,
+      "BuildType": "Shipping",
+      "GPUMemory": 8394899456,
+      "TotalPhysical": 68641456128,
+      "PeakPhysical": 4820922368,
+      "PeakVirtual": 4289961984,
+      "ScalabilityLevel": "MediumOrAbove",
+      "SizeX": 1280,
+      "SizeY": 720,
+      "HitchTimeThreshold": 60,
+      "ReplicationEngine": "Unavailable",
+      "TargetScreenPct": 100.0,
+      "MemorySizeBucket": "Largest",
+      "FramePace": 200,
+      "TextureStreamingBudget_Threshold_MB": 15.0,
+      "CurrentLocale": "English (United States)",
+      "LatencyTweak2": 1,
+      "ConfigRulesVersion": 15,
+      "ConfigRulesCohorts": "",
+      "RHIName": "D3D12",
+      "ResolutionQuality": 100.0,
+      "ViewDistanceQuality": 2,
+      "AntiAliasingQuality": 3,
+      "ShadowQuality": 2,
+      "DesiredReflectionQuality": 1,
+      "ActualReflectionQuality": 1,
+      "PostProcessQuality": 2,
+      "TextureQuality": 2,
+      "FXQuality": 2,
+      "FoliageQuality": 2,
+      "ScreenPct": 58.0,
+      "FrameRateLimit": 120.0,
+      "VSync": 0,
+      "MotionBlur": false,
+      "FortAntiAlisingMode": 8,
+      "DynamicResolution": 1,
+      "DesiredGlobalIlluminationQuality": 1,
+      "ActualGlobalIlluminationQuality": 1,
+      "WindowMode": "Windowed",
+      "SupportsDLSS": 1,
+      "FortTemporalSuperResolutionSetting": 0,
+      "NaniteSelected": "False",
+      "Nanite": "Disabled",
+      "DeviceProfile": "WindowsClient_D3D12RHI",
+      "CPU": "AuthenticAMD|AMD Ryzen 7 5800X3D 8-Core Processor",
+      "CPU_NumCoresP": 8,
+      "CPU_NumCoresL": 16,
+      "InstalledMemoryMB": 65536,
+      "GPUAdapter": "GPU-REDACTED",
+      "GPUVendor": "NVIDIA",
+      "GPUVendorID": 0,
+      "GPUDeviceID": 0,
+      "GPURevisionID": 0,
+      "GPUDriverVerI": 0,
+      "GPUDriverVerU": 0,
+      "OS": "Windows 10 (22H2) [10.0.19045.6466] ",
+      "IsMinSpecOrAbove": true,
+      "IsRunningOnBattery": false,
+      "DeviceProfileFragmentsSorted": "",
+      "RHIIgnoredSM5Preference": false,
+      "RHIIgnoredPreferredRHI": "",
+      "DiskSpaceCacheAge": 16.140909,
+      "InstallPathTotalSpace": 480719409152,
+      "InstallPathFreeSpace": 18101317632,
+      "StoragePathTotalSpace": 480719409152,
+      "StoragePathFreeSpace": 18101317632,
+      "IsUsingBatterySaver": false,
+      "HostArchitecture": "x64",
+      "IsDeviceHandheld": false,
+      "SupportsWin11MinSpec": false,
+      "IsInSplitscreen": false,
+      "SplitscreenPlayerIndex": 0,
+      "AntiCheatProvider": "eaceos",
+      "GameClipsIsRecording": false,
+      "GameClipsIsConnectedToPostparty": false,
+      "QPM_Version": "1.0.0",
+      "QPM_Profile": "Default",
+      "EnergyModeTotalTime_Off": 23.947825,
+      "EnergyModeTotalTime_Low": 82.581766,
+      "EnergyModeTotalTime_High": 0.0,
+      "ControllerClassName": "FrontEnd_PlayerController_C",
+      "InGameLoadingScreen_Avg": 0.0,
+      "InGameLoadingScreen_Max": 0.0,
+      "InGameLoadingScreen_Max_ScreenName": "null",
+      "MapLoadScreenDuration": 2.615532,
+      "GamePhase": "OverallChart",
+      "FrameCount": 2173,
+      "TimeMeasured": 23.93806,
+      "FramesDisregarded": 2505,
+      "TimeDisregarded": 85.629468,
+      "DeviceProfileChanged": false,
+      "FlushAsyncLoadCalls": 4,
+      "SyncLoadCount": 104,
+      "FortSyncLoadCount": 0,
+      "NumLevelsRequestedLate": 0,
+      "NumLevelsLoadedLate": 0,
+      "NumLevelsShownLate": 0,
+      "PercentCriticalStreaming": 0.0,
+      "PercentImmediateStreaming": 0.0,
+      "MaxImmediateStreamingDuration": 0.0,
+      "PercentIOBusy": 4.970087,
+      "PercentIOVeryBusy": 1.426599,
+      "TotalGameBoundHitches": 5,
+      "TotalRenderBoundHitches": 0,
+      "TotalGPUBoundHitches": 0,
+      "TotalRHIBoundHitches": 0,
+      "TotalGameThreadTime": 10.812022,
+      "TotalRenderThreadTime": 3.905081,
+      "TotalGPUTime": 13.029974,
+      "TotalRHIThreadTime": 3.755042,
+      "TotalDrawCalls": 1211163,
+      "AvgPlayerTicks": 1,
+      "AvgVehicleTicks": 0,
+      "MaxPhysicalUsed": 4813205504,
+      "MinPhysicalUsed": 3975606272,
+      "AvgPhysicalUsed": 4748771814.317533,
+      "MaxVirtualUsed": 4277010432,
+      "MinVirtualUsed": 3617722368,
+      "AvgVirtualUsed": 4222430302.718822,
+      "MinPhysicalFree": 50378653696,
+      "NumFramesAtCriticalMemoryPressure": 0,
+      "HitchesPerMinute": 42.609968,
+      "HitchTimePercent": 12.62616,
+      "AvgFrameTime": 0.011016,
+      "MaxFrameTime": 0.636106,
+      "TotalHitches": 17,
+      "AvgDynamicRes": 96.352958,
+      "AvgGPUTimeInMS": 5.996307,
+      "TextureStreamingBudget_TimeOver_Sec": 0.0,
+      "TextureStreamingBudget_TimeOver_Pct": 0.0,
+      "SlowFrameTime": 4.853944,
+      "SlowFrameTimePercent": 20.277098,
+      "HitchFrameTime": 3.188743,
+      "HitchFrameTimePercent": 13.320809,
+      "NumEOSTicks": 264,
+      "NumSlowEOSTicks": 0,
+      "NumVerySlowEOSTicks": 0,
+      "PercentSlowEOSTicks": 0.0,
+      "TotalGameThreadWaitTime": 13.170411,
+      "TotalGameThreadCriticalPathWaitTime": 0.30998,
+      "TotalRenderThreadWaitTime": 19.919989,
+      "TotalRenderThreadCriticalPathWaitTime": 17.807148,
+      "TotalSwapBufferTime": 0.011194,
+      "TotalIdleTime": 0.001931,
+      "MVP": 24.33844,
+      "MVP20": 0.0,
+      "MVP30": 0.0,
+      "MVP60": 0.0,
+      "MVP120": 24.33844,
+      "FrameTimes": [
+        {
+          "Bin": "0_15",
+          "Count": 2097,
+          "Sum": 17.82189
+        },
+        {
+          "Bin": "15_20",
+          "Count": 20,
+          "Sum": 0.34385
+        },
+        {
+          "Bin": "20_30",
+          "Count": 13,
+          "Sum": 0.3088
+        },
+        {
+          "Bin": "30_35",
+          "Count": 5,
+          "Sum": 0.15978
+        },
+        {
+          "Bin": "35_60",
+          "Count": 12,
+          "Sum": 0.55499
+        },
+        {
+          "Bin": "60_100",
+          "Count": 13,
+          "Sum": 0.98038
+        },
+        {
+          "Bin": "100_1000",
+          "Count": 13,
+          "Sum": 3.76836
+        },
+        {
+          "Bin": "1000_Plus",
+          "Count": 0,
+          "Sum": 0.0
+        }
+      ],
+      "Hitches": [
+        {
+          "Bin": "60_100",
+          "Count": 4,
+          "Sum": 0.2741
+        },
+        {
+          "Bin": "100_150",
+          "Count": 5,
+          "Sum": 0.59216
+        },
+        {
+          "Bin": "150_500",
+          "Count": 6,
+          "Sum": 1.99091
+        },
+        {
+          "Bin": "500_2000",
+          "Count": 2,
+          "Sum": 1.18529
+        },
+        {
+          "Bin": "2000_Plus",
+          "Count": 0,
+          "Sum": 0.0
+        },
+        {
+          "Bin": "0_60",
+          "Count": 0,
+          "Sum": 0.0
+        }
+      ],
+      "DynRes": [
+        {
+          "Bin": "60_70",
+          "Count": 9,
+          "Sum": 572.02618
+        },
+        {
+          "Bin": "70_80",
+          "Count": 52,
+          "Sum": 3942.48449
+        },
+        {
+          "Bin": "80_90",
+          "Count": 78,
+          "Sum": 6726.98663
+        },
+        {
+          "Bin": "90_100",
+          "Count": 887,
+          "Sum": 85732.65019
+        },
+        {
+          "Bin": "100_Plus",
+          "Count": 1092,
+          "Sum": 109200.0
+        },
+        {
+          "Bin": "0_60",
+          "Count": 55,
+          "Sum": 3200.8308
+        }
+      ],
+      "BadNetworkTimePct": 0.0,
+      "PacketsDroppedDueToDeadline": 0,
+      "PacketsConsideredForDeadline": 0,
+      "BWAllocatorMode": "Enforced",
+      "BWMeasuredBandwidthKbps": 576565,
+      "IaxTextureQuality": 2,
+      "IaxEpicQualityOptionalInstall": false,
+      "IaxEpicQualityOnDemand": true,
+      "IaxHighQualityOptionalInstall": false,
+      "IaxHighQualityOnDemand": true
+    }
+  },
+  {
+    "time": "2026-12-04T21:05:15.558592000-0500",
+    "event": {
+      "EventName": "Core.ClientPerformance",
+      "DateOffset": "+00:00:00.320",
+      "GameSessionID": "REDACTED",
+      "Platform": "Windows",
+      "ProviderType": "Client",
+      "GameState": "FrontEnd_GameState_C-Athena",
+      "BuildFlavor": "",
+      "RegionId": "NA",
+      "NumMatchesPlayed": 0,
+      "MatchTime": 114,
+      "FPSMode": "120.000000FPS",
+      "RecommendedFps": 60,
+      "BuildType": "Shipping",
+      "GPUMemory": 8394899456,
+      "TotalPhysical": 68641456128,
+      "PeakPhysical": 4820922368,
+      "PeakVirtual": 4289961984,
+      "ScalabilityLevel": "MediumOrAbove",
+      "SizeX": 1280,
+      "SizeY": 720,
+      "HitchTimeThreshold": 60,
+      "ReplicationEngine": "Unavailable",
+      "TargetScreenPct": 100.0,
+      "MemorySizeBucket": "Largest",
+      "FramePace": 200,
+      "TextureStreamingBudget_Threshold_MB": 15.0,
+      "CurrentLocale": "English (United States)",
+      "LatencyTweak2": 1,
+      "ConfigRulesVersion": 15,
+      "ConfigRulesCohorts": "",
+      "RHIName": "D3D12",
+      "ResolutionQuality": 100.0,
+      "ViewDistanceQuality": 2,
+      "AntiAliasingQuality": 3,
+      "ShadowQuality": 2,
+      "DesiredReflectionQuality": 1,
+      "ActualReflectionQuality": 1,
+      "PostProcessQuality": 2,
+      "TextureQuality": 2,
+      "FXQuality": 2,
+      "FoliageQuality": 2,
+      "ScreenPct": 58.0,
+      "FrameRateLimit": 120.0,
+      "VSync": 0,
+      "MotionBlur": false,
+      "FortAntiAlisingMode": 8,
+      "DynamicResolution": 1,
+      "DesiredGlobalIlluminationQuality": 1,
+      "ActualGlobalIlluminationQuality": 1,
+      "WindowMode": "Windowed",
+      "SupportsDLSS": 1,
+      "FortTemporalSuperResolutionSetting": 0,
+      "NaniteSelected": "False",
+      "Nanite": "Disabled",
+      "DeviceProfile": "WindowsClient_D3D12RHI",
+      "CPU": "AuthenticAMD|AMD Ryzen 7 5800X3D 8-Core Processor",
+      "CPU_NumCoresP": 8,
+      "CPU_NumCoresL": 16,
+      "InstalledMemoryMB": 65536,
+      "GPUAdapter": "GPU-REDACTED",
+      "GPUVendor": "NVIDIA",
+      "GPUVendorID": 0,
+      "GPUDeviceID": 0,
+      "GPURevisionID": 0,
+      "GPUDriverVerI": 0,
+      "GPUDriverVerU": 0,
+      "OS": "Windows 10 (22H2) [10.0.19045.6466] ",
+      "IsMinSpecOrAbove": true,
+      "IsRunningOnBattery": false,
+      "DeviceProfileFragmentsSorted": "",
+      "RHIIgnoredSM5Preference": false,
+      "RHIIgnoredPreferredRHI": "",
+      "DiskSpaceCacheAge": 16.140909,
+      "InstallPathTotalSpace": 480719409152,
+      "InstallPathFreeSpace": 18101317632,
+      "StoragePathTotalSpace": 480719409152,
+      "StoragePathFreeSpace": 18101317632,
+      "IsUsingBatterySaver": false,
+      "HostArchitecture": "x64",
+      "IsDeviceHandheld": false,
+      "SupportsWin11MinSpec": false,
+      "IsInSplitscreen": false,
+      "SplitscreenPlayerIndex": 0,
+      "AntiCheatProvider": "eaceos",
+      "GameClipsIsRecording": false,
+      "GameClipsIsConnectedToPostparty": false,
+      "GamePhase": "Frontend_AthenaLobby",
+      "FrameCount": 1928,
+      "TimeMeasured": 20.492472,
+      "FramesDisregarded": 30,
+      "TimeDisregarded": 1.607789,
+      "DeviceProfileChanged": false,
+      "FlushAsyncLoadCalls": 1,
+      "SyncLoadCount": 89,
+      "FortSyncLoadCount": 0,
+      "NumLevelsRequestedLate": 0,
+      "NumLevelsLoadedLate": 0,
+      "NumLevelsShownLate": 0,
+      "PercentCriticalStreaming": 0.0,
+      "PercentImmediateStreaming": 0.0,
+      "MaxImmediateStreamingDuration": 0.0,
+      "PercentIOBusy": 2.23029,
+      "PercentIOVeryBusy": 0.985477,
+      "TotalGameBoundHitches": 5,
+      "TotalRenderBoundHitches": 0,
+      "TotalGPUBoundHitches": 0,
+      "TotalRHIBoundHitches": 0,
+      "TotalGameThreadTime": 8.572726,
+      "TotalRenderThreadTime": 3.481597,
+      "TotalGPUTime": 11.677509,
+      "TotalRHIThreadTime": 3.354623,
+      "TotalDrawCalls": 1127202,
+      "AvgPlayerTicks": 1,
+      "AvgVehicleTicks": 0,
+      "MaxPhysicalUsed": 4813205504,
+      "MinPhysicalUsed": 3975606272,
+      "AvgPhysicalUsed": 4754852124.680498,
+      "MaxVirtualUsed": 4277010432,
+      "MinVirtualUsed": 3617722368,
+      "AvgVirtualUsed": 4229569166.340249,
+      "MinPhysicalFree": 50378653696,
+      "NumFramesAtCriticalMemoryPressure": 0,
+      "HitchesPerMinute": 35.134853,
+      "HitchTimePercent": 12.564773,
+      "AvgFrameTime": 0.010629,
+      "MaxFrameTime": 0.636106,
+      "TotalHitches": 12,
+      "AvgDynamicRes": 96.429694,
+      "AvgGPUTimeInMS": 6.056799,
+      "TextureStreamingBudget_TimeOver_Sec": 0.0,
+      "TextureStreamingBudget_TimeOver_Pct": 0.0,
+      "SlowFrameTime": 3.754919,
+      "SlowFrameTimePercent": 18.323409,
+      "HitchFrameTime": 2.672954,
+      "HitchFrameTimePercent": 13.043589,
+      "NumEOSTicks": 234,
+      "NumSlowEOSTicks": 0,
+      "NumVerySlowEOSTicks": 0,
+      "PercentSlowEOSTicks": 0.0,
+      "TotalGameThreadWaitTime": 11.941761,
+      "TotalGameThreadCriticalPathWaitTime": 0.276918,
+      "TotalRenderThreadWaitTime": 16.942679,
+      "TotalRenderThreadCriticalPathWaitTime": 15.235343,
+      "TotalSwapBufferTime": 0.009846,
+      "TotalIdleTime": 0.001721,
+      "MVP": 21.594144,
+      "MVP20": 0.0,
+      "MVP30": 0.0,
+      "MVP60": 0.0,
+      "MVP120": 21.594144,
+      "FrameTimes": [
+        {
+          "Bin": "0_15",
+          "Count": 1881,
+          "Sum": 15.95898
+        },
+        {
+          "Bin": "15_20",
+          "Count": 12,
+          "Sum": 0.20034
+        },
+        {
+          "Bin": "20_30",
+          "Count": 5,
+          "Sum": 0.11427
+        },
+        {
+          "Bin": "30_35",
+          "Count": 5,
+          "Sum": 0.15978
+        },
+        {
+          "Bin": "35_60",
+          "Count": 8,
+          "Sum": 0.36615
+        },
+        {
+          "Bin": "60_100",
+          "Count": 7,
+          "Sum": 0.53069
+        },
+        {
+          "Bin": "100_1000",
+          "Count": 10,
+          "Sum": 3.16227
+        },
+        {
+          "Bin": "1000_Plus",
+          "Count": 0,
+          "Sum": 0.0
+        }
+      ],
+      "Hitches": [
+        {
+          "Bin": "60_100",
+          "Count": 2,
+          "Sum": 0.13257
+        },
+        {
+          "Bin": "100_150",
+          "Count": 3,
+          "Sum": 0.35366
+        },
+        {
+          "Bin": "150_500",
+          "Count": 5,
+          "Sum": 1.62331
+        },
+        {
+          "Bin": "500_2000",
+          "Count": 2,
+          "Sum": 1.18529
+        },
+        {
+          "Bin": "2000_Plus",
+          "Count": 0,
+          "Sum": 0.0
+        },
+        {
+          "Bin": "0_60",
+          "Count": 0,
+          "Sum": 0.0
+        }
+      ],
+      "DynRes": [
+        {
+          "Bin": "60_70",
+          "Count": 0,
+          "Sum": 0.0
+        },
+        {
+          "Bin": "70_80",
+          "Count": 52,
+          "Sum": 3942.48449
+        },
+        {
+          "Bin": "80_90",
+          "Count": 69,
+          "Sum": 5991.749
+        },
+        {
+          "Bin": "90_100",
+          "Count": 785,
+          "Sum": 75958.99535
+        },
+        {
+          "Bin": "100_Plus",
+          "Count": 970,
+          "Sum": 97000.0
+        },
+        {
+          "Bin": "0_60",
+          "Count": 52,
+          "Sum": 3023.22054
+        }
+      ]
+    }
+  },
+  {
+    "time": "2026-12-04T21:05:15.558592000-0500",
+    "event": {
+      "EventName": "Core.Disconnect",
+      "DateOffset": "+00:00:00.004",
+      "GameSessionID": "REDACTED",
+      "Platform": "Windows",
+      "ProviderType": "Client",
+      "GameState": "FrontEnd_GameState_C-Athena",
+      "BuildFlavor": "",
+      "Reason": "Destroyed",
+      "GracefulDisconnect": true,
+      "DisconnectReason": "None",
+      "IrisReplicationModel": -1,
+      "CreativeDescriptionTags": ""
+    }
+  },
+  {
+    "time": "2026-12-04T21:05:57.072512000-0500",
+    "event": {
+      "EventName": "Combat.ClientPlayerDeath",
+      "DateOffset": "+00:00:00.000",
+      "GameSessionID": "REDACTED",
+      "Platform": "Windows",
+      "ProviderType": "Client",
+      "GameState": "Athena_GameState_C",
+      "BuildFlavor": "",
+      "InGameLinkMeta": {
+        "LinkCode": "playlist_defaultsquad",
+        "LinkCodeVersion": 123,
+        "IsEpicOriginal": true,
+        "PublishingPartyType": "FirstParty",
+        "ProductTag": "Product.BR.Build.Squad"
+      },
+      "UniverseLinkMeta": {
+        "LinkCode": "universe_66512eb8",
+        "LinkCodeVersion": -1
+      },
+      "PlaylistName": "Playlist_DefaultSquad",
+      "PlaylistType": "BR",
+      "CPU": "AuthenticAMD|AMD Ryzen 7 5800X3D 8-Core Processor",
+      "AthenaGamePhase": "Warmup",
+      "AthenaSafeZonePhase": 0,
+      "AthenaSafeZoneCenter": "0.000,0.000,0.000",
+      "AthenaSafeZoneRadius": 0.0,
+      "AthenaSafeZoneState": "None",
+      "AthenaMapName": "Delilah_Terrain",
+      "AthenaMatchTimeSec": 0.0,
+      "AthenaPlayersLeft": 79,
+      "AthenaTeamsLeft": 20,
+      "CreativeAttributeSource": "Unresolved",
+      "PlayerLocation": "-49152,144992,2009",
+      "PlayerPOITags": "",
+      "PlayerLandmarkTags": "",
+      "AthenaPlayerStatus": "Alive",
+      "AthenaTotalGlobalCurrency": 0,
+      "AthenaTeamNumber": "Team_6",
+      "AthenaTeammatesLeft": 4,
+      "FinisherLocation": "-49152.000,144992.000,2009.125",
+      "FinisherMeshLocation": "-49152.000,144992.000,1934.125"
+    }
+  },
+  {
+    "time": "2026-12-04T21:05:57.473414000-0500",
+    "event": {
+      "EventName": "Core.Disconnect",
+      "DateOffset": "+00:00:00.421",
+      "GameSessionID": "REDACTED",
+      "Platform": "Windows",
+      "ProviderType": "Client",
+      "GameState": "Athena_GameState_C",
+      "BuildFlavor": "",
+      "InGameLinkMeta": {
+        "LinkCode": "playlist_defaultsquad",
+        "LinkCodeVersion": 123,
+        "IsEpicOriginal": true,
+        "PublishingPartyType": "FirstParty",
+        "ProductTag": "Product.BR.Build.Squad"
+      },
+      "UniverseLinkMeta": {
+        "LinkCode": "universe_66512eb8",
+        "LinkCodeVersion": -1
+      },
+      "PlaylistName": "Playlist_DefaultSquad",
+      "PlaylistType": "BR",
+      "Reason": "Kicked",
+      "GracefulDisconnect": true,
+      "DisconnectReason": "None",
+      "AthenaGamePhase": "Warmup",
+      "AthenaMatchTimeSec": 0.0,
+      "AthenaMapName": "Delilah_Terrain",
+      "IrisReplicationModel": 1,
+      "CreativeDescriptionTags": ""
+    }
+  },
+  {
+    "time": "2026-12-04T21:05:57.473414000-0500",
+    "event": {
+      "EventName": "Core.PlayerKicked",
+      "DateOffset": "+00:00:00.421",
+      "GameSessionID": "REDACTED",
+      "Platform": "Windows",
+      "ProviderType": "Client",
+      "GameState": "Athena_GameState_C",
+      "BuildFlavor": "",
+      "InGameLinkMeta": {
+        "LinkCode": "playlist_defaultsquad",
+        "LinkCodeVersion": 123,
+        "IsEpicOriginal": true,
+        "PublishingPartyType": "FirstParty",
+        "ProductTag": "Product.BR.Build.Squad"
+      },
+      "UniverseLinkMeta": {
+        "LinkCode": "universe_66512eb8",
+        "LinkCodeVersion": -1
+      },
+      "PlaylistName": "Playlist_DefaultSquad",
+      "PlaylistType": "BR",
+      "KickReason": "PartyKickPlayerCheating"
+    }
+  },
+  {
+    "time": "2026-12-04T21:05:57.473414000-0500",
+    "event": {
+      "EventName": "Core.ClientPerformance",
+      "DateOffset": "+00:00:00.154",
+      "GameSessionID": "REDACTED",
+      "Platform": "Windows",
+      "ProviderType": "Client",
+      "GameState": "Athena_GameState_C",
+      "BuildFlavor": "",
+      "InGameLinkMeta": {
+        "LinkCode": "playlist_defaultsquad",
+        "LinkCodeVersion": 123,
+        "IsEpicOriginal": true,
+        "PublishingPartyType": "FirstParty",
+        "ProductTag": "Product.BR.Build.Squad"
+      },
+      "UniverseLinkMeta": {
+        "LinkCode": "universe_66512eb8",
+        "LinkCodeVersion": -1
+      },
+      "PlaylistName": "Playlist_DefaultSquad",
+      "PlaylistType": "BR",
+      "RegionId": "NA",
+      "NumMatchesPlayed": 1,
+      "MatchTime": 42,
+      "FPSMode": "120.000000FPS",
+      "RecommendedFps": 60,
+      "BuildType": "Shipping",
+      "GPUMemory": 8394899456,
+      "TotalPhysical": 68641456128,
+      "PeakPhysical": 6387204096,
+      "PeakVirtual": 6625722368,
+      "ScalabilityLevel": "MediumOrAbove",
+      "SizeX": 1280,
+      "SizeY": 720,
+      "HitchTimeThreshold": 60,
+      "ReplicationEngine": "Iris",
+      "TargetScreenPct": 100.0,
+      "MemorySizeBucket": "Largest",
+      "FramePace": 200,
+      "TextureStreamingBudget_Threshold_MB": 15.0,
+      "CurrentLocale": "English (United States)",
+      "LatencyTweak2": 1,
+      "ConfigRulesVersion": 15,
+      "ConfigRulesCohorts": "",
+      "RHIName": "D3D12",
+      "ResolutionQuality": 100.0,
+      "ViewDistanceQuality": 2,
+      "AntiAliasingQuality": 3,
+      "ShadowQuality": 2,
+      "DesiredReflectionQuality": 1,
+      "ActualReflectionQuality": 1,
+      "PostProcessQuality": 2,
+      "TextureQuality": 2,
+      "FXQuality": 2,
+      "FoliageQuality": 2,
+      "ScreenPct": 58.0,
+      "FrameRateLimit": 120.0,
+      "VSync": 0,
+      "MotionBlur": false,
+      "FortAntiAlisingMode": 8,
+      "DynamicResolution": 1,
+      "DesiredGlobalIlluminationQuality": 1,
+      "ActualGlobalIlluminationQuality": 1,
+      "WindowMode": "Windowed",
+      "SupportsDLSS": 1,
+      "FortTemporalSuperResolutionSetting": 0,
+      "NaniteSelected": "False",
+      "Nanite": "Disabled",
+      "DeviceProfile": "WindowsClient_D3D12RHI",
+      "CPU": "AuthenticAMD|AMD Ryzen 7 5800X3D 8-Core Processor",
+      "CPU_NumCoresP": 8,
+      "CPU_NumCoresL": 16,
+      "InstalledMemoryMB": 65536,
+      "GPUAdapter": "GPU-REDACTED",
+      "GPUVendor": "NVIDIA",
+      "GPUVendorID": 0,
+      "GPUDeviceID": 0,
+      "GPURevisionID": 0,
+      "GPUDriverVerI": 0,
+      "GPUDriverVerU": 0,
+      "OS": "Windows 10 (22H2) [10.0.19045.6466] ",
+      "IsMinSpecOrAbove": true,
+      "IsRunningOnBattery": false,
+      "DeviceProfileFragmentsSorted": "",
+      "RHIIgnoredSM5Preference": false,
+      "RHIIgnoredPreferredRHI": "",
+      "DiskSpaceCacheAge": 58.290615,
+      "InstallPathTotalSpace": 480719409152,
+      "InstallPathFreeSpace": 18101317632,
+      "StoragePathTotalSpace": 480719409152,
+      "StoragePathFreeSpace": 18101317632,
+      "IsUsingBatterySaver": false,
+      "HostArchitecture": "x64",
+      "IsDeviceHandheld": false,
+      "SupportsWin11MinSpec": false,
+      "UACClientModuleBuildId": 14280,
+      "IsInSplitscreen": false,
+      "SplitscreenPlayerIndex": 0,
+      "AthenaMapName": "Delilah_Terrain",
+      "AntiCheatProvider": "eaceos",
+      "GameClipsIsRecording": false,
+      "GameClipsIsConnectedToPostparty": false,
+      "CreativeDescriptionTags": "",
+      "QPM_Version": "1.0.0",
+      "QPM_Profile": "Default",
+      "ControllerClassName": "Athena_PlayerController_C",
+      "InGameLoadingScreen_Avg": 0.0,
+      "InGameLoadingScreen_Max": 0.0,
+      "InGameLoadingScreen_Max_ScreenName": "null",
+      "MapLoadScreenDuration": 18.173339,
+      "MatchStartMissedTime": 0.0,
+      "GamePhase": "OverallChart",
+      "FrameCount": 2414,
+      "TimeMeasured": 23.929285,
+      "FramesDisregarded": 583,
+      "TimeDisregarded": 9.458943,
+      "DeviceProfileChanged": false,
+      "FlushAsyncLoadCalls": 0,
+      "SyncLoadCount": 0,
+      "FortSyncLoadCount": 0,
+      "NumLevelsRequestedLate": 0,
+      "NumLevelsLoadedLate": 0,
+      "NumLevelsShownLate": 0,
+      "PercentCriticalStreaming": 0.0,
+      "PercentImmediateStreaming": 0.0,
+      "MaxImmediateStreamingDuration": 0.0,
+      "PercentIOBusy": 13.421707,
+      "PercentIOVeryBusy": 0.4971,
+      "TotalGameBoundHitches": 0,
+      "TotalRenderBoundHitches": 1,
+      "TotalGPUBoundHitches": 0,
+      "TotalRHIBoundHitches": 0,
+      "TotalGameThreadTime": 19.23988,
+      "TotalRenderThreadTime": 7.717471,
+      "TotalGPUTime": 14.559355,
+      "TotalRHIThreadTime": 9.823578,
+      "TotalDrawCalls": 4623217,
+      "AvgPlayerTicks": 73,
+      "AvgVehicleTicks": 0,
+      "MaxPhysicalUsed": 6376095744,
+      "MinPhysicalUsed": 5746434048,
+      "AvgPhysicalUsed": 6170636422.044739,
+      "MaxVirtualUsed": 6625640448,
+      "MinVirtualUsed": 5616566272,
+      "AvgVirtualUsed": 6328396334.236951,
+      "MinPhysicalFree": 48582561792,
+      "NumFramesAtCriticalMemoryPressure": 0,
+      "HitchesPerMinute": 2.507388,
+      "HitchTimePercent": 0.341768,
+      "AvgFrameTime": 0.009913,
+      "MaxFrameTime": 0.141783,
+      "TotalHitches": 1,
+      "AvgDynamicRes": 91.986457,
+      "AvgGPUTimeInMS": 6.031216,
+      "TextureStreamingBudget_TimeOver_Sec": 0.0,
+      "TextureStreamingBudget_TimeOver_Pct": 0.0,
+      "SlowFrameTime": 0.963378,
+      "SlowFrameTimePercent": 4.025939,
+      "HitchFrameTime": 0.139556,
+      "HitchFrameTimePercent": 0.583201,
+      "NumEOSTicks": 353,
+      "NumSlowEOSTicks": 0,
+      "NumVerySlowEOSTicks": 0,
+      "PercentSlowEOSTicks": 0.0,
+      "TotalGameThreadWaitTime": 4.757474,
+      "TotalGameThreadCriticalPathWaitTime": 0.281457,
+      "TotalRenderThreadWaitTime": 15.820809,
+      "TotalRenderThreadCriticalPathWaitTime": 3.027419,
+      "TotalSwapBufferTime": 0.020847,
+      "TotalIdleTime": 0.001192,
+      "MVP": 15.917799,
+      "MVP20": 0.0,
+      "MVP30": 0.0,
+      "MVP60": 0.0,
+      "MVP120": 15.917799,
+      "FrameTimes": [
+        {
+          "Bin": "0_15",
+          "Count": 2300,
+          "Sum": 21.07566
+        },
+        {
+          "Bin": "15_20",
+          "Count": 62,
+          "Sum": 1.09019
+        },
+        {
+          "Bin": "20_30",
+          "Count": 33,
+          "Sum": 0.80305
+        },
+        {
+          "Bin": "30_35",
+          "Count": 7,
+          "Sum": 0.22895
+        },
+        {
+          "Bin": "35_60",
+          "Count": 7,
+          "Sum": 0.29188
+        },
+        {
+          "Bin": "60_100",
+          "Count": 4,
+          "Sum": 0.29777
+        },
+        {
+          "Bin": "100_1000",
+          "Count": 1,
+          "Sum": 0.14178
+        },
+        {
+          "Bin": "1000_Plus",
+          "Count": 0,
+          "Sum": 0.0
+        }
+      ],
+      "Hitches": [
+        {
+          "Bin": "60_100",
+          "Count": 0,
+          "Sum": 0.0
+        },
+        {
+          "Bin": "100_150",
+          "Count": 1,
+          "Sum": 0.14178
+        },
+        {
+          "Bin": "150_500",
+          "Count": 0,
+          "Sum": 0.0
+        },
+        {
+          "Bin": "500_2000",
+          "Count": 0,
+          "Sum": 0.0
+        },
+        {
+          "Bin": "2000_Plus",
+          "Count": 0,
+          "Sum": 0.0
+        },
+        {
+          "Bin": "0_60",
+          "Count": 0,
+          "Sum": 0.0
+        }
+      ],
+      "DynRes": [
+        {
+          "Bin": "60_70",
+          "Count": 0,
+          "Sum": 0.0
+        },
+        {
+          "Bin": "70_80",
+          "Count": 0,
+          "Sum": 0.0
+        },
+        {
+          "Bin": "80_90",
+          "Count": 524,
+          "Sum": 46202.38512
+        },
+        {
+          "Bin": "90_100",
+          "Count": 1874,
+          "Sum": 174252.92323
+        },
+        {
+          "Bin": "100_Plus",
+          "Count": 16,
+          "Sum": 1600.0
+        },
+        {
+          "Bin": "0_60",
+          "Count": 0,
+          "Sum": 0.0
+        }
+      ],
+      "BadNetworkTimePct": 21.85861,
+      "PacketsDroppedDueToDeadline": 0,
+      "PacketsConsideredForDeadline": 0,
+      "BWAllocatorMode": "Enforced",
+      "BWMeasuredBandwidthKbps": 576565,
+      "IaxTextureQuality": 2,
+      "IaxEpicQualityOptionalInstall": false,
+      "IaxEpicQualityOnDemand": true,
+      "IaxHighQualityOptionalInstall": false,
+      "IaxHighQualityOnDemand": true
+    }
+  },
+  {
+    "time": "2026-12-04T21:05:57.473414000-0500",
+    "event": {
+      "EventName": "Core.ClientPerformance",
+      "DateOffset": "+00:00:00.154",
+      "GameSessionID": "REDACTED",
+      "Platform": "Windows",
+      "ProviderType": "Client",
+      "GameState": "Athena_GameState_C",
+      "BuildFlavor": "",
+      "InGameLinkMeta": {
+        "LinkCode": "playlist_defaultsquad",
+        "LinkCodeVersion": 123,
+        "IsEpicOriginal": true,
+        "PublishingPartyType": "FirstParty",
+        "ProductTag": "Product.BR.Build.Squad"
+      },
+      "UniverseLinkMeta": {
+        "LinkCode": "universe_66512eb8",
+        "LinkCodeVersion": -1
+      },
+      "PlaylistName": "Playlist_DefaultSquad",
+      "PlaylistType": "BR",
+      "RegionId": "NA",
+      "NumMatchesPlayed": 1,
+      "MatchTime": 42,
+      "FPSMode": "120.000000FPS",
+      "RecommendedFps": 60,
+      "BuildType": "Shipping",
+      "GPUMemory": 8394899456,
+      "TotalPhysical": 68641456128,
+      "PeakPhysical": 6387204096,
+      "PeakVirtual": 6625722368,
+      "ScalabilityLevel": "MediumOrAbove",
+      "SizeX": 1280,
+      "SizeY": 720,
+      "HitchTimeThreshold": 60,
+      "ReplicationEngine": "Iris",
+      "TargetScreenPct": 100.0,
+      "MemorySizeBucket": "Largest",
+      "FramePace": 200,
+      "TextureStreamingBudget_Threshold_MB": 15.0,
+      "CurrentLocale": "English (United States)",
+      "LatencyTweak2": 1,
+      "ConfigRulesVersion": 15,
+      "ConfigRulesCohorts": "",
+      "RHIName": "D3D12",
+      "ResolutionQuality": 100.0,
+      "ViewDistanceQuality": 2,
+      "AntiAliasingQuality": 3,
+      "ShadowQuality": 2,
+      "DesiredReflectionQuality": 1,
+      "ActualReflectionQuality": 1,
+      "PostProcessQuality": 2,
+      "TextureQuality": 2,
+      "FXQuality": 2,
+      "FoliageQuality": 2,
+      "ScreenPct": 58.0,
+      "FrameRateLimit": 120.0,
+      "VSync": 0,
+      "MotionBlur": false,
+      "FortAntiAlisingMode": 8,
+      "DynamicResolution": 1,
+      "DesiredGlobalIlluminationQuality": 1,
+      "ActualGlobalIlluminationQuality": 1,
+      "WindowMode": "Windowed",
+      "SupportsDLSS": 1,
+      "FortTemporalSuperResolutionSetting": 0,
+      "NaniteSelected": "False",
+      "Nanite": "Disabled",
+      "DeviceProfile": "WindowsClient_D3D12RHI",
+      "CPU": "AuthenticAMD|AMD Ryzen 7 5800X3D 8-Core Processor",
+      "CPU_NumCoresP": 8,
+      "CPU_NumCoresL": 16,
+      "InstalledMemoryMB": 65536,
+      "GPUAdapter": "GPU-REDACTED",
+      "GPUVendor": "NVIDIA",
+      "GPUVendorID": 0,
+      "GPUDeviceID": 0,
+      "GPURevisionID": 0,
+      "GPUDriverVerI": 0,
+      "GPUDriverVerU": 0,
+      "OS": "Windows 10 (22H2) [10.0.19045.6466] ",
+      "IsMinSpecOrAbove": true,
+      "IsRunningOnBattery": false,
+      "DeviceProfileFragmentsSorted": "",
+      "RHIIgnoredSM5Preference": false,
+      "RHIIgnoredPreferredRHI": "",
+      "DiskSpaceCacheAge": 58.290615,
+      "InstallPathTotalSpace": 480719409152,
+      "InstallPathFreeSpace": 18101317632,
+      "StoragePathTotalSpace": 480719409152,
+      "StoragePathFreeSpace": 18101317632,
+      "IsUsingBatterySaver": false,
+      "HostArchitecture": "x64",
+      "IsDeviceHandheld": false,
+      "SupportsWin11MinSpec": false,
+      "UACClientModuleBuildId": 14280,
+      "IsInSplitscreen": false,
+      "SplitscreenPlayerIndex": 0,
+      "AthenaMapName": "Delilah_Terrain",
+      "AntiCheatProvider": "eaceos",
+      "GameClipsIsRecording": false,
+      "GameClipsIsConnectedToPostparty": false,
+      "CreativeDescriptionTags": "",
+      "GamePhase": "Athena_WarmupPhase",
+      "FrameCount": 2414,
+      "TimeMeasured": 23.929285,
+      "FramesDisregarded": 583,
+      "TimeDisregarded": 9.458943,
+      "DeviceProfileChanged": false,
+      "FlushAsyncLoadCalls": 0,
+      "SyncLoadCount": 0,
+      "FortSyncLoadCount": 0,
+      "NumLevelsRequestedLate": 0,
+      "NumLevelsLoadedLate": 0,
+      "NumLevelsShownLate": 0,
+      "PercentCriticalStreaming": 0.0,
+      "PercentImmediateStreaming": 0.0,
+      "MaxImmediateStreamingDuration": 0.0,
+      "PercentIOBusy": 13.421707,
+      "PercentIOVeryBusy": 0.4971,
+      "TotalGameBoundHitches": 0,
+      "TotalRenderBoundHitches": 1,
+      "TotalGPUBoundHitches": 0,
+      "TotalRHIBoundHitches": 0,
+      "TotalGameThreadTime": 19.23988,
+      "TotalRenderThreadTime": 7.717471,
+      "TotalGPUTime": 14.559355,
+      "TotalRHIThreadTime": 9.823578,
+      "TotalDrawCalls": 4623357,
+      "AvgPlayerTicks": 73,
+      "AvgVehicleTicks": 0,
+      "MaxPhysicalUsed": 6376095744,
+      "MinPhysicalUsed": 5746434048,
+      "AvgPhysicalUsed": 6170636422.044739,
+      "MaxVirtualUsed": 6625640448,
+      "MinVirtualUsed": 5616566272,
+      "AvgVirtualUsed": 6328396334.236951,
+      "MinPhysicalFree": 48582561792,
+      "NumFramesAtCriticalMemoryPressure": 0,
+      "HitchesPerMinute": 2.507388,
+      "HitchTimePercent": 0.341768,
+      "AvgFrameTime": 0.009913,
+      "MaxFrameTime": 0.141783,
+      "TotalHitches": 1,
+      "AvgDynamicRes": 91.986457,
+      "AvgGPUTimeInMS": 6.031216,
+      "TextureStreamingBudget_TimeOver_Sec": 0.0,
+      "TextureStreamingBudget_TimeOver_Pct": 0.0,
+      "SlowFrameTime": 0.963378,
+      "SlowFrameTimePercent": 4.025939,
+      "HitchFrameTime": 0.139556,
+      "HitchFrameTimePercent": 0.583201,
+      "NumEOSTicks": 353,
+      "NumSlowEOSTicks": 0,
+      "NumVerySlowEOSTicks": 0,
+      "PercentSlowEOSTicks": 0.0,
+      "TotalGameThreadWaitTime": 4.757474,
+      "TotalGameThreadCriticalPathWaitTime": 0.281457,
+      "TotalRenderThreadWaitTime": 15.820809,
+      "TotalRenderThreadCriticalPathWaitTime": 3.027419,
+      "TotalSwapBufferTime": 0.020847,
+      "TotalIdleTime": 0.001192,
+      "MVP": 15.917799,
+      "MVP20": 0.0,
+      "MVP30": 0.0,
+      "MVP60": 0.0,
+      "MVP120": 15.917799,
+      "FrameTimes": [
+        {
+          "Bin": "0_15",
+          "Count": 2300,
+          "Sum": 21.07566
+        },
+        {
+          "Bin": "15_20",
+          "Count": 62,
+          "Sum": 1.09019
+        },
+        {
+          "Bin": "20_30",
+          "Count": 33,
+          "Sum": 0.80305
+        },
+        {
+          "Bin": "30_35",
+          "Count": 7,
+          "Sum": 0.22895
+        },
+        {
+          "Bin": "35_60",
+          "Count": 7,
+          "Sum": 0.29188
+        },
+        {
+          "Bin": "60_100",
+          "Count": 4,
+          "Sum": 0.29777
+        },
+        {
+          "Bin": "100_1000",
+          "Count": 1,
+          "Sum": 0.14178
+        },
+        {
+          "Bin": "1000_Plus",
+          "Count": 0,
+          "Sum": 0.0
+        }
+      ],
+      "Hitches": [
+        {
+          "Bin": "60_100",
+          "Count": 0,
+          "Sum": 0.0
+        },
+        {
+          "Bin": "100_150",
+          "Count": 1,
+          "Sum": 0.14178
+        },
+        {
+          "Bin": "150_500",
+          "Count": 0,
+          "Sum": 0.0
+        },
+        {
+          "Bin": "500_2000",
+          "Count": 0,
+          "Sum": 0.0
+        },
+        {
+          "Bin": "2000_Plus",
+          "Count": 0,
+          "Sum": 0.0
+        },
+        {
+          "Bin": "0_60",
+          "Count": 0,
+          "Sum": 0.0
+        }
+      ],
+      "DynRes": [
+        {
+          "Bin": "60_70",
+          "Count": 0,
+          "Sum": 0.0
+        },
+        {
+          "Bin": "70_80",
+          "Count": 0,
+          "Sum": 0.0
+        },
+        {
+          "Bin": "80_90",
+          "Count": 524,
+          "Sum": 46202.38512
+        },
+        {
+          "Bin": "90_100",
+          "Count": 1874,
+          "Sum": 174252.92323
+        },
+        {
+          "Bin": "100_Plus",
+          "Count": 16,
+          "Sum": 1600.0
+        },
+        {
+          "Bin": "0_60",
+          "Count": 0,
+          "Sum": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "time": "2026-12-04T21:06:19.850151000-0500",
+    "event": {
+      "EventName": "Core.DriverCacheInformation",
+      "DateOffset": "+00:00:17.449",
+      "GameSessionID": "REDACTED",
+      "Platform": "Windows",
+      "ProviderType": "Client",
+      "GameState": "FrontEnd_GameState_C-Athena",
+      "BuildFlavor": "",
+      "CollectionEvent": "Runtime",
+      "CacheClearTokenWrittenLocations": 0,
+      "TotalDiskSize": 1637302272,
+      "FortniteDiskSize": 1074790400,
+      "DeviceProfile": "WindowsClient_D3D12RHI",
+      "CPU": "AuthenticAMD|AMD Ryzen 7 5800X3D 8-Core Processor",
+      "CPU_NumCoresP": 8,
+      "CPU_NumCoresL": 16,
+      "InstalledMemoryMB": 65536,
+      "MemorySizeBucket": "Largest",
+      "GPUAdapter": "GPU-REDACTED",
+      "GPUVendor": "NVIDIA",
+      "GPUVendorID": 0,
+      "GPUDeviceID": 0,
+      "GPURevisionID": 0,
+      "GPUDriverVerI": 0,
+      "GPUDriverVerU": 0,
+      "OS": "Windows 10 (22H2) [10.0.19045.6466] ",
+      "IsMinSpecOrAbove": true,
+      "IsRunningOnBattery": false,
+      "DeviceProfileFragmentsSorted": "",
+      "RHIName": "D3D12",
+      "RHIIgnoredSM5Preference": false,
+      "RHIIgnoredPreferredRHI": "",
+      "DiskSpaceCacheAge": 1.613507,
+      "InstallPathTotalSpace": 480719409152,
+      "InstallPathFreeSpace": 14299897856,
+      "StoragePathTotalSpace": 480719409152,
+      "StoragePathFreeSpace": 14299897856,
+      "IsUsingBatterySaver": false,
+      "HostArchitecture": "x64",
+      "IsDeviceHandheld": false,
+      "SupportsWin11MinSpec": false,
+      "PSORuntimeTotalCreations": 1412,
+      "PSORuntimeGraphicsHitches": 20,
+      "PSORuntimeComputeHitches": 8,
+      "PSORuntimePrecachedHitches": 0,
+      "PSORuntimeSuspectedUnhealthyDriverCacheHitches": 0,
+      "PSORuntimeSuspectedUnhealthyDriverCacheFlag": false,
+      "PSOPrecacheTotalPrecached": 10809,
+      "PSOPrecacheTotalUsed": 671,
+      "PSOPrecacheTotalHit": 670,
+      "PSOPrecacheTotalMissed": 0,
+      "PSOPrecacheTotalUntracked": 0,
+      "PSOPrecacheTotalTooLate": 1,
+      "PSOPrecacheHitRate": 99.850967,
+      "PSOPrecacheMissedRate": 0.0,
+      "PSOPrecacheUntrackedRate": 0.0,
+      "PSOPrecacheTooLateRate": 0.149031,
+      "PSOPrecacheUsedRate": 6.20779
+    }
+  }
+]

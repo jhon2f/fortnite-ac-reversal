@@ -1,0 +1,70 @@
+WARNING: No libpcap provider available ! pcap won't be used
+[*] Scanning traces/EAC_Network_Trace.pcapng for TLS SNI and HTTP hosts...
+    packets: 100000
+    packets: 200000
+    packets: 300000
+    packets: 400000
+    packets: 500000
+    packets: 600000
+    packets: 700000
+[*] Total packets scanned: 798650
+
+=== TLS SNI hostnames ===
+    65 cdn2.unrealengine.com
+    22 fortnite-vod.akamaized.net
+    19 datarouter.ol.epicgames.com
+    17 api.epicgames.dev
+    16 mcp-gc.live.fngw.ol.epicgames.com
+    14 cdn-0001.qstv.on.epicgames.com
+    12 ngx.download.nvidia.com
+    11 links-public-service-live.ol.epicgames.com
+    11 cosmo.fdeb.live.use1a.on.epicgames.com
+    10 account-public-service-prod.ol.epicgames.com
+     9 fn-service-discovery-live-public.ogs.live.on.epicgames.com
+     8 fortnitecontent-website-prod07.ol.epicgames.com
+     8 gc.svc.live.fngw.ol.epicgames.com
+     7 launcher-public-service-prod06.ol.epicgames.com
+     7 cdn1.epicgames.com
+     7 cdn-0002.qstv.on.epicgames.com
+     7 telemetry-logs.kimi.ai
+     6 events-public-service-live.ol.epicgames.com
+     5 fn-service-habanero-live-public.ogs.live.on.epicgames.com
+     5 prm-dialogue-public-api-prod.edea.live.use1a.on.epicgames.com
+     4 account-public-service-prod03.ol.epicgames.com
+     4 statsigapi.net
+     4 data-asset-directory-public-service-prod.ol.epicgames.com
+     4 api.kimi.ai
+     3 th.bing.com
+     3 egs-cloudfront-chunks.epicgamescdn.com
+     3 v10.events.data.microsoft.com
+     3 global-profile-service.game-social.epicgames.com
+     3 party-service-prod.ol.epicgames.com
+     3 social-ban-public-service-prod.ol.epicgames.com
+     3 ds.svc.live.fngw.ol.epicgames.com
+     3 fngw-svc-ds-livefn.ol.epicgames.com
+     2 www.bing.com
+     2 connect.epicgames.dev
+     2 fortnite-storage-live.s3.amazonaws.com
+     2 followers-service-prod.social.live.on.epicgames.com
+     2 content-service.bfda.live.use1a.on.epicgames.com
+     2 ab.chatgpt.com
+     2 api.macdiscount.com
+     2 search.mac.bid
+     1 d9hrb6l2qyimt.cloudfront.net
+     1 tas01.cwsapp.update.microsoft.com
+     1 dual-s-ring.msedge.net
+     1 library-service.live.use1a.on.epicgames.com
+     1 friends-public-service-prod06.ol.epicgames.com
+     1 selective-download-egs.distro.on.epicgames.com
+     1 eulatracking-public-service-prod06.ol.epicgames.com
+     1 configrules-live.bbca.dev.use1a.on.epicgames.com
+     1 fn-hotconfigs.ogs.live.on.epicgames.com
+     1 optimizationguide-pa.googleapis.com
+
+=== HTTP Host headers ===
+     8 edgedl.me.gvt1.com
+     5 192.168.4.23:8060
+     3 192.168.4.97:7678
+     2 192.168.4.1:1900
+     2 192.168.4.97:8080
+     1 c.pki.goog

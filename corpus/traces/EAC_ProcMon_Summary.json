@@ -1,0 +1,2374 @@
+{
+  "total_rows": 3314487,
+  "filtered_rows": 504218,
+  "processes": [
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "events": 475700
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping_EAC_EOS.exe",
+      "events": 13187
+    },
+    {
+      "process": "EasyAntiCheat_EOS.exe",
+      "events": 7492
+    },
+    {
+      "process": "FortniteLauncher.exe",
+      "events": 6208
+    },
+    {
+      "process": "FortniteBootstrapper.exe",
+      "events": 1631
+    }
+  ],
+  "top_operations": [
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "RegQueryValue",
+      "count": 125004
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "ReadFile",
+      "count": 86938
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "TCP Receive",
+      "count": 65649
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "RegOpenKey",
+      "count": 44695
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "RegCloseKey",
+      "count": 28804
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "CreateFile",
+      "count": 20944
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "CloseFile",
+      "count": 14988
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "IRP_MJ_CLOSE",
+      "count": 13921
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "QueryStandardInformationFile",
+      "count": 12262
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "RegQueryKey",
+      "count": 10315
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "QueryOpen",
+      "count": 7937
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "TCP Send",
+      "count": 5884
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "WriteFile",
+      "count": 5798
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "CreateFileMapping",
+      "count": 4121
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "FASTIO_RELEASE_FOR_SECTION_SYNCHRONIZATION",
+      "count": 4121
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "UDP Send",
+      "count": 3192
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "UDP Receive",
+      "count": 3080
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping_EAC_EOS.exe",
+      "operation": "TCP Receive",
+      "count": 2783
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "QueryNameInformationFile",
+      "count": 2609
+    },
+    {
+      "process": "EasyAntiCheat_EOS.exe",
+      "operation": "RegQueryKey",
+      "count": 2068
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "RegEnumKey",
+      "count": 2055
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping_EAC_EOS.exe",
+      "operation": "RegQueryKey",
+      "count": 1987
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "QueryBasicInformationFile",
+      "count": 1958
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping_EAC_EOS.exe",
+      "operation": "RegQueryValue",
+      "count": 1594
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "QueryNetworkOpenInformationFile",
+      "count": 1445
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping_EAC_EOS.exe",
+      "operation": "RegOpenKey",
+      "count": 1409
+    },
+    {
+      "process": "FortniteLauncher.exe",
+      "operation": "RegQueryKey",
+      "count": 1331
+    },
+    {
+      "process": "FortniteLauncher.exe",
+      "operation": "RegQueryValue",
+      "count": 1322
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "RegSetInfoKey",
+      "count": 1285
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping_EAC_EOS.exe",
+      "operation": "RegCloseKey",
+      "count": 1245
+    },
+    {
+      "process": "EasyAntiCheat_EOS.exe",
+      "operation": "RegOpenKey",
+      "count": 1163
+    },
+    {
+      "process": "EasyAntiCheat_EOS.exe",
+      "operation": "RegQueryValue",
+      "count": 1154
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "FASTIO_ACQUIRE_FOR_CC_FLUSH",
+      "count": 1102
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "FASTIO_RELEASE_FOR_CC_FLUSH",
+      "count": 1102
+    },
+    {
+      "process": "FortniteLauncher.exe",
+      "operation": "RegOpenKey",
+      "count": 1009
+    },
+    {
+      "process": "EasyAntiCheat_EOS.exe",
+      "operation": "RegCloseKey",
+      "count": 998
+    },
+    {
+      "process": "FortniteLauncher.exe",
+      "operation": "RegCloseKey",
+      "count": 897
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "RegCreateKey",
+      "count": 748
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "FlushBuffersFile",
+      "count": 716
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "QueryDirectory",
+      "count": 671
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "QuerySecurityFile",
+      "count": 612
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "RegEnumValue",
+      "count": 538
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "Thread Create",
+      "count": 492
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping_EAC_EOS.exe",
+      "operation": "RegEnumKey",
+      "count": 463
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping_EAC_EOS.exe",
+      "operation": "CreateFile",
+      "count": 457
+    },
+    {
+      "process": "EasyAntiCheat_EOS.exe",
+      "operation": "RegEnumKey",
+      "count": 435
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping_EAC_EOS.exe",
+      "operation": "CloseFile",
+      "count": 422
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping_EAC_EOS.exe",
+      "operation": "IRP_MJ_CLOSE",
+      "count": 415
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping_EAC_EOS.exe",
+      "operation": "ReadFile",
+      "count": 412
+    },
+    {
+      "process": "FortniteClient-Win64-Shipping.exe",
+      "operation": "TCP Disconnect",
+      "count": 402
+    }
+  ],
+  "top_registry_keys": [
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\UnitedVideo\\CONTROL\\VIDEO\\{7697109F-BE18-11F1-8602-DABBC1301D6C}\\0000",
+      "count": 25278
+    },
+    {
+      "path": "HKLM\\HARDWARE\\DEVICEMAP\\VIDEO",
+      "count": 8868
+    },
+    {
+      "path": "HKLM\\Hardware\\DeviceMap\\Video",
+      "count": 8683
+    },
+    {
+      "path": "HKLM\\HARDWARE\\DEVICEMAP\\VIDEO\\\\Device\\Video0",
+      "count": 8545
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\UnitedVideo\\CONTROL\\VIDEO\\{7697109F-BE18-11F1-8602-DABBC1301D6C}\\0000\\DefaultSettings.BitsPerPel",
+      "count": 8426
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\UnitedVideo\\CONTROL\\VIDEO\\{7697109F-BE18-11F1-8602-DABBC1301D6C}\\0000\\DefaultSettings.XResolution",
+      "count": 8426
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\UnitedVideo\\CONTROL\\VIDEO\\{7697109F-BE18-11F1-8602-DABBC1301D6C}\\0000\\DefaultSettings.YResolution",
+      "count": 8426
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\UnitedVideo\\CONTROL\\VIDEO\\{7697109F-BE18-11F1-8602-DABBC1301D6C}\\0000\\DefaultSettings.VRefresh",
+      "count": 8426
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\UnitedVideo\\CONTROL\\VIDEO\\{7697109F-BE18-11F1-8602-DABBC1301D6C}\\0000\\DefaultSettings.Flags",
+      "count": 8426
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\UnitedVideo\\CONTROL\\VIDEO\\{7697109F-BE18-11F1-8602-DABBC1301D6C}\\0000\\DefaultSettings.XPanning",
+      "count": 8426
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\UnitedVideo\\CONTROL\\VIDEO\\{7697109F-BE18-11F1-8602-DABBC1301D6C}\\0000\\DefaultSettings.YPanning",
+      "count": 8426
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\UnitedVideo\\CONTROL\\VIDEO\\{7697109F-BE18-11F1-8602-DABBC1301D6C}\\0000\\DefaultSettings.Orientation",
+      "count": 8426
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\UnitedVideo\\CONTROL\\VIDEO\\{7697109F-BE18-11F1-8602-DABBC1301D6C}\\0000\\DefaultSettings.FixedOutput",
+      "count": 8426
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\UnitedVideo\\CONTROL\\VIDEO\\{7697109F-BE18-11F1-8602-DABBC1301D6C}\\0000\\Attach.RelativeX",
+      "count": 8426
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\UnitedVideo\\CONTROL\\VIDEO\\{7697109F-BE18-11F1-8602-DABBC1301D6C}\\0000\\Attach.RelativeY",
+      "count": 8426
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\UnitedVideo\\CONTROL\\VIDEO\\{7697109F-BE18-11F1-8602-DABBC1301D6C}\\0000\\Attach.ToDesktop",
+      "count": 8426
+    },
+    {
+      "path": "HKLM",
+      "count": 4508
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\Nls\\CustomLocale",
+      "count": 2594
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\Nls\\ExtendedLocale",
+      "count": 2592
+    },
+    {
+      "path": "HKCU",
+      "count": 1309
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Services\\WinSock2\\Parameters",
+      "count": 958
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot\\Certificates",
+      "count": 866
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Services",
+      "count": 809
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\DeviceClasses\\{4d1e55b2-f16f-11cf-88cb-001111000030}",
+      "count": 796
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\PCI\\VEN_10DE&DEV_1F06&SUBSYS_373C1462&REV_A1\\4&1fc990d7&0&0019",
+      "count": 607
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}\\0000",
+      "count": 572
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT\\Certificates",
+      "count": 552
+    },
+    {
+      "path": "HKU",
+      "count": 548
+    },
+    {
+      "path": "HKLM\\SYSTEM\\Setup",
+      "count": 518
+    },
+    {
+      "path": "HKLM\\System\\Setup",
+      "count": 514
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\CA\\Certificates",
+      "count": 502
+    },
+    {
+      "path": "HKLM\\Software\\Microsoft\\LanguageOverlay\\OverlayPackages\\en-US",
+      "count": 497
+    },
+    {
+      "path": "HKCU\\Software\\Classes",
+      "count": 463
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\DeviceClasses\\{4d1e55b2-f16f-11cf-88cb-001111000030}\\Properties",
+      "count": 398
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft",
+      "count": 396
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Services\\WinSock2\\Parameters\\WinSock_Registry_Version",
+      "count": 376
+    },
+    {
+      "path": "HKCU\\SOFTWARE\\Microsoft\\SystemCertificates\\CA\\Certificates",
+      "count": 372
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList\\S-1-5-21-2401236876-581039411-2963637160-1001\\ProfileImagePath",
+      "count": 372
+    },
+    {
+      "path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders\\Local AppData",
+      "count": 365
+    },
+    {
+      "path": "HKLM\\SOFTWARE",
+      "count": 326
+    },
+    {
+      "path": "HKU\\.DEFAULT",
+      "count": 310
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\DISPLAY\\ACR0959\\5&7f9927b&0&UID168195",
+      "count": 297
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Services\\nvlddmkm\\Parameters\\FTS",
+      "count": 278
+    },
+    {
+      "path": "HKLM\\SYSTEM\\Setup\\SystemSetupInProgress",
+      "count": 262
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render",
+      "count": 253
+    },
+    {
+      "path": "HKLM\\SYSTEM\\Setup\\PnpSetupInProgress",
+      "count": 248
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\Disallowed",
+      "count": 236
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\EnterpriseCertificates\\Disallowed",
+      "count": 236
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Cryptography\\OID",
+      "count": 234
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\PCI\\VEN_10DE&DEV_1F06&SUBSYS_373C1462&REV_A1\\4&1fc990d7&0&0019\\HardwareID",
+      "count": 234
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\ROOT\\ACPI_HAL\\0000",
+      "count": 226
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\ACPI_HAL\\PNP0C08\\0",
+      "count": 224
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\Disallowed\\CTLs",
+      "count": 216
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces",
+      "count": 210
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates",
+      "count": 204
+    },
+    {
+      "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders",
+      "count": 189
+    },
+    {
+      "path": "HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders",
+      "count": 189
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Services\\WinSock2\\Parameters\\AutodialDLL",
+      "count": 187
+    },
+    {
+      "path": "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList\\S-1-5-21-2401236876-581039411-2963637160-1001",
+      "count": 186
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList\\S-1-5-21-2401236876-581039411-2963637160-1001",
+      "count": 186
+    },
+    {
+      "path": "HKLM\\Hardware\\DeviceMap\\VIDEO",
+      "count": 185
+    },
+    {
+      "path": "HKLM\\HARDWARE\\DEVICEMAP\\VIDEO\\MaxObjectNumber",
+      "count": 185
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\EnterpriseCertificates",
+      "count": 180
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\Disallowed",
+      "count": 171
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\ACPI\\PNP0A08\\0",
+      "count": 170
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\TrustedPublisher\\Certificates",
+      "count": 168
+    },
+    {
+      "path": "HKLM\\Software",
+      "count": 163
+    },
+    {
+      "path": "HKCU\\SOFTWARE\\Microsoft\\SystemCertificates\\Disallowed",
+      "count": 162
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{142a4581-35a2-4aaf-b979-bc7c1cd1605c}",
+      "count": 156
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\DISPLAY\\ACR0959\\5&7f9927b&0&UID168195\\Device Parameters",
+      "count": 154
+    },
+    {
+      "path": "HKCR\\MediaFoundation\\Transforms",
+      "count": 154
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Cryptography\\OID\\EncodingType 1\\CryptDllDecodeObject",
+      "count": 150
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\Disallowed\\Certificates",
+      "count": 144
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\Disallowed\\CRLs",
+      "count": 144
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\Disallowed\\Certificates",
+      "count": 144
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\Disallowed\\CRLs",
+      "count": 144
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\Disallowed\\CTLs",
+      "count": 144
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\EnterpriseCertificates\\Disallowed\\Certificates",
+      "count": 144
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\EnterpriseCertificates\\Disallowed\\CRLs",
+      "count": 144
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\EnterpriseCertificates\\Disallowed\\CTLs",
+      "count": 144
+    },
+    {
+      "path": "HKCU\\Software\\Classes\\Local Settings\\MuiCache\\c6\\52C64B7E",
+      "count": 144
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\CONTROL\\VIDEO\\{7697109F-BE18-11F1-8602-DABBC1301D6C}\\0000",
+      "count": 142
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\NVIDIA Corporation\\Global\\NGXCore",
+      "count": 142
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\FontLink\\SystemLink",
+      "count": 141
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}\\0000\\PruningMode",
+      "count": 140
+    },
+    {
+      "path": "HKCU\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\Disallowed",
+      "count": 135
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\PCI\\VEN_10DE&DEV_1F06&SUBSYS_373C1462&REV_A1\\4&1FC990D7&0&0019",
+      "count": 129
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Services\\Tcpip\\Parameters",
+      "count": 123
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Cryptography\\OID\\EncodingType 0",
+      "count": 123
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Cryptography\\OID\\EncodingType 0\\CertDllCreateCertificateChainEngine\\Config",
+      "count": 123
+    },
+    {
+      "path": "HKCR\\CLSID\\{BCDE0395-E52F-467C-8E3D-C4579291692E}",
+      "count": 123
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\ROOT\\MEDIA\\0002",
+      "count": 122
+    },
+    {
+      "path": "HKCU\\SOFTWARE\\Microsoft\\SystemCertificates\\Disallowed\\Certificates",
+      "count": 120
+    },
+    {
+      "path": "HKCU\\SOFTWARE\\Microsoft\\SystemCertificates\\Disallowed\\CRLs",
+      "count": 120
+    },
+    {
+      "path": "HKCU\\SOFTWARE\\Microsoft\\SystemCertificates\\Disallowed\\CTLs",
+      "count": 120
+    },
+    {
+      "path": "HKCU\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\Disallowed\\Certificates",
+      "count": 120
+    },
+    {
+      "path": "HKCU\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\Disallowed\\CRLs",
+      "count": 120
+    },
+    {
+      "path": "HKCU\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates\\Disallowed\\CTLs",
+      "count": 120
+    },
+    {
+      "path": "HKCR\\CLSID\\{529A9E6B-6587-4F23-AB9E-9C7D683E3C50}",
+      "count": 120
+    },
+    {
+      "path": "HKCR\\CLSID\\{4590F811-1D3A-11D0-891F-00AA004B2E24}",
+      "count": 120
+    },
+    {
+      "path": "HKCR\\CLSID\\{7C857801-7381-11CF-884D-00AA004B2E24}",
+      "count": 120
+    },
+    {
+      "path": "HKCR\\CLSID\\{D68AF00A-29CB-43FA-8504-CE99A996D9EA}",
+      "count": 120
+    },
+    {
+      "path": "HKCR\\CLSID\\{E7D35CFA-348B-485E-B524-252725D697CA}",
+      "count": 120
+    },
+    {
+      "path": "HKCR\\CLSID\\{1B1CAD8C-2DAB-11D2-B604-00104B703EFD}",
+      "count": 120
+    },
+    {
+      "path": "HKCR\\CLSID\\{32d186a7-218f-4c75-8876-dd77273a8999}",
+      "count": 116
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Cryptography\\OID\\EncodingType 1",
+      "count": 114
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\PCI\\VEN_1022&DEV_1483&SUBSYS_12341022&REV_00\\3&11583659&0&0B",
+      "count": 112
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\ROOT\\ACPI_HAL\\0000\\UpperFilters",
+      "count": 111
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\ACPI_HAL\\PNP0C08\\0\\UpperFilters",
+      "count": 110
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\Disallowed\\CTLs\\27748148BBE67A43CDBFEC6C3784862CE134E6EA\\Blob",
+      "count": 108
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\MUI\\StringCacheSettings",
+      "count": 108
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\ROOT\\MEDIA\\0003",
+      "count": 108
+    },
+    {
+      "path": "HKCR\\CLSID\\{62CE7E72-4C71-4D20-B15D-452831A87D9D}",
+      "count": 102
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\PCI\\VEN_1022&DEV_1483&SUBSYS_12341022&REV_00\\3&11583659&0&19",
+      "count": 100
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\Cryptography\\Providers",
+      "count": 96
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\Cryptography\\Configuration",
+      "count": 96
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\DevQuery",
+      "count": 96
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Cryptography\\MachineGuid",
+      "count": 95
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates",
+      "count": 92
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\SWD\\MSRRAS\\MS_PPPOEMINIPORT",
+      "count": 92
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\SWD\\MSRRAS\\MS_PPTPMINIPORT",
+      "count": 92
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Policies",
+      "count": 90
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Policies\\Microsoft",
+      "count": 90
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\PCI\\VEN_1022&DEV_1483&SUBSYS_12341022&REV_00\\3&11583659&0&09",
+      "count": 90
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\Class\\{4d36e96e-e325-11ce-bfc1-08002be10318}\\0001",
+      "count": 88
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\Class\\{4d36e96e-e325-11ce-bfc1-08002be10318}\\0001\\MODES",
+      "count": 88
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\Cryptography\\OID",
+      "count": 87
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\PCI\\VEN_1022&DEV_1444&SUBSYS_00000000&REV_00\\3&11583659&0&C4",
+      "count": 86
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\ACPI\\AMDIF030\\0",
+      "count": 86
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\PCI\\VEN_1022&DEV_1441&SUBSYS_00000000&REV_00\\3&11583659&0&C1",
+      "count": 86
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\ACPI\\AMDI0030\\0",
+      "count": 86
+    },
+    {
+      "path": "HKLM\\System\\currentControlset\\Services\\nvlddmkm\\Parameters\\FTS",
+      "count": 86
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Services\\nvlddmkm\\Parameters\\FTS\\EnableRID74954",
+      "count": 85
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{e658ee8e-3c0e-452a-9256-eb1eaa591e70}",
+      "count": 84
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{f765bad0-8ae9-427d-8112-f725c56d0e14}",
+      "count": 84
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\ACPI\\PNP0A08\\0\\UpperFilters",
+      "count": 83
+    },
+    {
+      "path": "HKU\\.DEFAULT\\Software\\Microsoft\\SystemCertificates\\CA\\Certificates",
+      "count": 76
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Capture",
+      "count": 76
+    },
+    {
+      "path": "HKCU\\SOFTWARE\\Policies",
+      "count": 75
+    },
+    {
+      "path": "HKCU\\SOFTWARE\\Policies\\Microsoft",
+      "count": 75
+    },
+    {
+      "path": "HKCU\\SOFTWARE\\Policies\\Microsoft\\SystemCertificates",
+      "count": 75
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Cryptography\\OID\\EncodingType 0\\CryptDllFindOIDInfo",
+      "count": 75
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\Cryptography\\OID\\EncodingType 1\\CryptDllDecodeObject",
+      "count": 75
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Cryptography\\OID\\EncodingType 1\\CryptDllEncodeObject",
+      "count": 75
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\EnterpriseCertificates\\Root",
+      "count": 74
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Cryptography\\OID\\EncodingType 0\\CryptSIPDllPutSignedDataMsg",
+      "count": 74
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Cryptography\\OID\\EncodingType 0\\CryptSIPDllGetSignedDataMsg",
+      "count": 74
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Cryptography\\OID\\EncodingType 0\\CryptSIPDllVerifyIndirectData",
+      "count": 74
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\Disallowed\\CTLs\\27748148BBE67A43CDBFEC6C3784862CE134E6EA",
+      "count": 72
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\Session Manager",
+      "count": 70
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\DISPLAY\\ACR0959\\5&7F9927B&0&UID168195",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{06eb25a1-91d4-469f-b044-dc1c5543046a}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{0e8feba5-afb6-485d-844b-604edcd370ed}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{2f858256-d26e-4562-b66f-d4891481f517}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{3853ce66-f6f5-4b5d-bdc4-943baac61639}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{4e0b6da8-069f-428f-adce-c8aa881157bf}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{5f58b2c9-4f95-47b5-b784-6a7f506f7c65}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{60a56b47-a8c1-4719-a38d-947992808dc5}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{93c01ece-afa4-45ae-8f97-1b6b145b869e}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{9ddfbd64-6583-4037-9fb3-39aa98c27660}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{9f3c89d4-8e6c-48b8-9f50-88b97f7618b3}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{b7dc2dbf-2bad-453b-9c4d-5e2f055e223d}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{c3400757-14b2-447a-a9e6-e0acd8e44315}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{c9cf2695-f682-4375-81cc-23eaaf9a0360}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{cc086abb-697e-43de-8fc6-68c814ec7196}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{d4d4b81e-656e-435f-977b-b1a407ad12b8}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{dd513bb0-c242-4690-b1d0-31f5a8e36623}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\MMDevices\\Audio\\Render\\{eef8533c-3b42-4599-aca9-bd8ee351f879}",
+      "count": 69
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\Cryptography\\Defaults\\Provider\\Microsoft Enhanced RSA and AES Cryptographic Provider\\Image Path",
+      "count": 68
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\DISPLAY\\ACR0959\\5&7f9927b&0&UID168195\\Driver",
+      "count": 68
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\DISPLAY\\ACR0959\\5&7f9927b&0&UID168195\\HardwareID",
+      "count": 67
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\ROOT",
+      "count": 66
+    },
+    {
+      "path": "HKU\\S-1-5-18",
+      "count": 66
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\HDAUDIO\\FUNC_01&VEN_10EC&DEV_0892&SUBSYS_14629C52&REV_1003\\5&1B9D609A&0&0001",
+      "count": 66
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\HDAUDIO\\FUNC_01&VEN_10EC&DEV_0892&SUBSYS_14629C52&REV_1003\\5&1b9d609a&0&0001",
+      "count": 66
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\PCI\\VEN_10DE&DEV_1F06&SUBSYS_373C1462&REV_A1\\4&1fc990d7&0&0019\\Driver",
+      "count": 65
+    },
+    {
+      "path": "HKCU\\SOFTWARE",
+      "count": 64
+    },
+    {
+      "path": "HKLM\\Software\\Microsoft\\Cryptography\\OID\\EncodingType 0\\CertDllCreateCertificateChainEngine\\Config",
+      "count": 62
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\AuthRoot",
+      "count": 61
+    },
+    {
+      "path": "HKLM\\Software\\Microsoft\\SystemCertificates\\Disallowed",
+      "count": 60
+    },
+    {
+      "path": "HKLM\\Software\\Microsoft\\EnterpriseCertificates\\Disallowed",
+      "count": 60
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}\\0000\\UserModeDriverName",
+      "count": 60
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}\\0000\\OpenGLDriverName",
+      "count": 60
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}\\0000\\UserModeDListDriverName",
+      "count": 60
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}\\0000\\DriverSupportModules",
+      "count": 60
+    },
+    {
+      "path": "HKCR\\CLSID\\{DCB00C01-570F-4A9B-8D69-199FDBA5723B}",
+      "count": 60
+    },
+    {
+      "path": "HKCR\\CLSID\\{1299CF18-C4F5-4B6A-BB0F-2299F0398E27}",
+      "count": 60
+    },
+    {
+      "path": "HKCR\\CLSID\\{9A5EA990-3034-4D6F-9128-01F3C61022BC}",
+      "count": 60
+    },
+    {
+      "path": "HKCR\\CLSID\\{33C53A50-F456-4884-B049-85FD643ECFED}",
+      "count": 60
+    },
+    {
+      "path": "HKCR\\CLSID\\{6F64F9F3-42D4-4D3B-90D5-1FAFECB8D53B}",
+      "count": 60
+    },
+    {
+      "path": "HKCR\\CLSID\\{BCDE0395-E52F-467C-8E3D-C4579291692E}\\InprocServer32",
+      "count": 60
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\ROOT\\VOLMGR\\0000",
+      "count": 59
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\ROOT\\volmgr\\0000",
+      "count": 59
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\PCI\\VEN_1022&DEV_149C&SUBSYS_7C521462&REV_00\\4&1FDE7688&0&0341",
+      "count": 59
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\PCI\\VEN_1022&DEV_149C&SUBSYS_7C521462&REV_00\\4&1fde7688&0&0341",
+      "count": 59
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\CA",
+      "count": 58
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\PCI\\VEN_1022&DEV_1484&SUBSYS_14841022&REV_00\\3&11583659&0&41",
+      "count": 58
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\HDAUDIO\\FUNC_01&VEN_10EC&DEV_0892&SUBSYS_14629C52&REV_1003\\5&1b9d609a&0&0001\\Properties\\{d1885396-39d8-4777-bcff-5e3241483416}\\0000",
+      "count": 58
+    },
+    {
+      "path": "HKLM\\System\\CurrentControlSet\\Enum\\HDAUDIO\\FUNC_01&VEN_10EC&DEV_0892&SUBSYS_14629C52&REV_1003\\5&1b9d609a&0&0001\\Properties\\{b3f8fa53-0004-438e-9003-51a46e139bfc}\\0007",
+      "count": 58
+    },
+    {
+      "path": "HKLM\\SOFTWARE\\Microsoft\\SystemCertificates\\SmartCardRoot",
+      "count": 57
+    }
+  ],
+  "top_file_paths": [
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk30-WindowsClient.ucas",
+      "count": 18814
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk40-WindowsClient.ucas",
+      "count": 5967
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk0-WindowsClient.ucas",
+      "count": 5929
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Binaries\\Win64\\FortniteClient-Win64-Shipping.exe",
+      "count": 4393
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000000e.ucas",
+      "count": 3670
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk35-WindowsClient.ucas",
+      "count": 3499
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk50-WindowsClient.ucas",
+      "count": 3224
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000011.ucas",
+      "count": 2501
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000000f.ucas",
+      "count": 2480
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\ias\\ias.cache.0",
+      "count": 2336
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\cas.jrn",
+      "count": 2109
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\Logs\\FortniteGame.log",
+      "count": 2024
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000009.ucas",
+      "count": 1971
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000015.ucas",
+      "count": 1933
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000010.ucas",
+      "count": 1926
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000000d.ucas",
+      "count": 1682
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000016.ucas",
+      "count": 1679
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000004.ucas",
+      "count": 1633
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000003.ucas",
+      "count": 1548
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakChunkEarly-WindowsClient.pak",
+      "count": 1477
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000012.ucas",
+      "count": 1318
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk100iad-WindowsClient.uondemandtoc",
+      "count": 1280
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000017.ucas",
+      "count": 1252
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk32-WindowsClient.ucas",
+      "count": 1235
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk0-WindowsClient.pak",
+      "count": 1224
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000014.ucas",
+      "count": 1125
+    },
+    {
+      "path": "C:\\$LogFile",
+      "count": 1094
+    },
+    {
+      "path": "C:\\eac_capture\\sslkeys.log",
+      "count": 1070
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000013.ucas",
+      "count": 1045
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000019.ucas",
+      "count": 938
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000006.ucas",
+      "count": 807
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000001b.ucas",
+      "count": 755
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\LocalLow",
+      "count": 730
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000031.ucas",
+      "count": 725
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000008.ucas",
+      "count": 704
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000001a.ucas",
+      "count": 650
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000001.ucas",
+      "count": 637
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\NVIDIA\\DXCache\\0000a9c9a039d299.nvph",
+      "count": 626
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000003e.ucas",
+      "count": 593
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000018.ucas",
+      "count": 579
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000003b.ucas",
+      "count": 555
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk60-WindowsClient_s2.ucas",
+      "count": 545
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000001f.ucas",
+      "count": 494
+    },
+    {
+      "path": "C:\\$Mft",
+      "count": 486
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000000a.ucas",
+      "count": 468
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000003f.ucas",
+      "count": 464
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk40-WindowsClient.utoc",
+      "count": 463
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk100ondemand-WindowsClient.uondemandtoc",
+      "count": 461
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000005.ucas",
+      "count": 459
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk20-WindowsClient.ucas",
+      "count": 446
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000001d.ucas",
+      "count": 444
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\Epic Games\\Epic Online Services\\Bootstrapper\\Logs\\EOSBootstrapper.log",
+      "count": 440
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000023.ucas",
+      "count": 378
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Binaries\\Win64\\FortniteLauncher.exe",
+      "count": 375
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\NVIDIA\\DXCache\\0002a9c9a039d299.nvph",
+      "count": 368
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000025.ucas",
+      "count": 367
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk100-WindowsClient.pak",
+      "count": 350
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000000b.ucas",
+      "count": 344
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000001c.ucas",
+      "count": 341
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000003d.ucas",
+      "count": 335
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000026.ucas",
+      "count": 334
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000002f.ucas",
+      "count": 330
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000007.ucas",
+      "count": 327
+    },
+    {
+      "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nv_dispi.inf_amd64_20f49c6eb5c9b39b\\nvgpucomp64.dll",
+      "count": 325
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000042.ucas",
+      "count": 323
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000022.ucas",
+      "count": 306
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000001e.ucas",
+      "count": 287
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakChunkEarly-WindowsClient.ucas",
+      "count": 286
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk30-WindowsClient.utoc",
+      "count": 280
+    },
+    {
+      "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nv_dispi.inf_amd64_20f49c6eb5c9b39b\\nvwgf2umx.dll",
+      "count": 279
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Binaries\\ThirdParty\\NVIDIA\\NGX\\Win64\\nvngx_dlssd.dll",
+      "count": 275
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\ndis.sys",
+      "count": 272
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk100fatiad-WindowsClient.uondemandtoc",
+      "count": 269
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000021.ucas",
+      "count": 263
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Binaries\\Win64\\FortniteClient-Win64-Shipping_EAC_EOS.exe",
+      "count": 259
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk100-WindowsClient.ucas",
+      "count": 256
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk13-WindowsClient_s1.ucas",
+      "count": 249
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000037.ucas",
+      "count": 237
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000002c.ucas",
+      "count": 236
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000038.ucas",
+      "count": 236
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\dxgmms2.sys",
+      "count": 230
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk60-WindowsClient.utoc",
+      "count": 228
+    },
+    {
+      "path": "C:\\Windows\\System32\\advapi32res.dll",
+      "count": 222
+    },
+    {
+      "path": "C:\\Program Files (x86)\\EasyAntiCheat_EOS\\EasyAntiCheat_EOS.sys",
+      "count": 218
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk30-WindowsClient.pak",
+      "count": 218
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\Synth3dVsc.sys",
+      "count": 216
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk13-WindowsClient.utoc",
+      "count": 215
+    },
+    {
+      "path": "C:\\ProgramData\\NVIDIA Corporation\\ShadowPlay\\CaptureCore.log",
+      "count": 214
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000002.ucas",
+      "count": 209
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk10-WindowsClient.ucas",
+      "count": 207
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000039.ucas",
+      "count": 206
+    },
+    {
+      "path": "C:\\ProgramData\\NVIDIA Corporation\\Drs\\nvdrsdb0.bin",
+      "count": 204
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk35-WindowsClient.utoc",
+      "count": 204
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk40-WindowsClient_s2.ucas",
+      "count": 202
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Binaries\\ThirdParty\\NVIDIA\\NGX\\Win64\\nvngx_dlss.dll",
+      "count": 200
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\Engine\\Plugins\\Runtime\\ThirdParty\\XeSS\\Binaries\\ThirdParty\\Win64\\libxess.dll",
+      "count": 194
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000000c.ucas",
+      "count": 184
+    },
+    {
+      "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nv_dispi.inf_amd64_20f49c6eb5c9b39b\\ngx-builtins\\nvngx_dlssd.dll",
+      "count": 182
+    },
+    {
+      "path": "C:\\Windows\\System32\\iphlpsvc.dll",
+      "count": 180
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\en-US\\ndis.sys.mui",
+      "count": 180
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk32ondemand-WindowsClient.uondemandtoc",
+      "count": 160
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk40-WindowsClient_s1.ucas",
+      "count": 159
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000030.ucas",
+      "count": 158
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000020.ucas",
+      "count": 155
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\winnat.sys",
+      "count": 150
+    },
+    {
+      "path": "C:\\Windows\\System32\\en-US\\advapi32res.dll.mui",
+      "count": 148
+    },
+    {
+      "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nv_dispi.inf_amd64_20f49c6eb5c9b39b\\Display.NvContainer\\NvMessageBus.dll",
+      "count": 147
+    },
+    {
+      "path": "C:\\ProgramData\\NVIDIA Corporation\\Drs\\nvdrssel.bin",
+      "count": 145
+    },
+    {
+      "path": "C:\\ProgramData\\NVIDIA Corporation\\Drs",
+      "count": 140
+    },
+    {
+      "path": "C:\\Windows\\System32\\hvhostsvc.dll",
+      "count": 138
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000028.ucas",
+      "count": 137
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000043.ucas",
+      "count": 137
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000002a.ucas",
+      "count": 133
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000044.ucas",
+      "count": 129
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk50-WindowsClient.utoc",
+      "count": 129
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\spaceport.sys",
+      "count": 122
+    },
+    {
+      "path": "\\Device\\NamedPipe\\discord-ipc-0",
+      "count": 121
+    },
+    {
+      "path": "C:\\Windows\\System32\\en-US\\iphlpsvc.dll.mui",
+      "count": 120
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Roaming\\EasyAntiCheat\\0a7015e9-8a16-bd27-d27b-7fdca5f0e0e5",
+      "count": 116
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000003c.ucas",
+      "count": 113
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000002d.ucas",
+      "count": 112
+    },
+    {
+      "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nv_dispi.inf_amd64_20f49c6eb5c9b39b\\nvrtum64.dll",
+      "count": 111
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000002e.ucas",
+      "count": 109
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\CMS\\Files\\fortnite-game\\092EA03E2163885C780082EB2B4C74F3DC75D301.png",
+      "count": 108
+    },
+    {
+      "path": "C:\\ProgramData\\NVIDIA Corporation\\Drs\\nvAppTimestamps",
+      "count": 106
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk0-WindowsClient.utoc",
+      "count": 104
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\Logs\\FortniteGame-backup-2026.12.03-05.47.29.log",
+      "count": 102
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\en-US\\winnat.sys.mui",
+      "count": 100
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Binaries\\Win64\\EOSSDK-Win64-Shipping.dll",
+      "count": 96
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\tcpip.sys",
+      "count": 92
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\USBXHCI.SYS",
+      "count": 92
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\srv2.sys",
+      "count": 92
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\http.sys",
+      "count": 92
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\LocalLow\\Microsoft\\CryptnetUrlCache\\MetaData",
+      "count": 92
+    },
+    {
+      "path": "C:\\Windows\\System32\\en-US\\hvhostsvc.dll.mui",
+      "count": 92
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk40ondemand-high-WindowsClient.utoc",
+      "count": 91
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\ServiceModelPerformanceCounters.dll",
+      "count": 90
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk60-WindowsClient.ucas",
+      "count": 89
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk32-WindowsClient.utoc",
+      "count": 86
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\ias\\ias.cache.0.jrn",
+      "count": 84
+    },
+    {
+      "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nv_dispi.inf_amd64_20f49c6eb5c9b39b\\_nvngx.dll",
+      "count": 83
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk40ondemand-epic-WindowsClient.uondemandtoc",
+      "count": 80
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\en-US\\spaceport.sys.mui",
+      "count": 80
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Binaries\\Win64\\EasyAntiCheat\\SplashScreen.png",
+      "count": 79
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\Engine\\Plugins\\NNE\\NNERuntimeORT\\Binaries\\ThirdParty\\Onnxruntime\\Win64\\onnxruntime.dll",
+      "count": 79
+    },
+    {
+      "path": "C:\\Windows\\System32\\wdmaud.drv",
+      "count": 79
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000033.ucas",
+      "count": 78
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk60-WindowsClient.pak",
+      "count": 78
+    },
+    {
+      "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nv_dispi.inf_amd64_20f49c6eb5c9b39b\\NvMemMapStoragex.dll",
+      "count": 76
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\CMS\\Files\\fortnite-game\\F29B3E52C70F95117317CD81095F91632E520086.png",
+      "count": 76
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk30ondemand-WindowsClient.uondemandtoc",
+      "count": 75
+    },
+    {
+      "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nv_dispi.inf_amd64_20f49c6eb5c9b39b\\nvldumdx.dll",
+      "count": 74
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000003a.ucas",
+      "count": 72
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000024.ucas",
+      "count": 70
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\UnrealEngine\\Common\\Analytics\\7C4B76714BDE4C0751815C888A26E04B_20944_20944_0_Fortnite",
+      "count": 70
+    },
+    {
+      "path": "C:\\Windows\\System32\\dxilconv.dll",
+      "count": 69
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk40ondemand-high-WindowsClient.uondemandtoc",
+      "count": 68
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir",
+      "count": 67
+    },
+    {
+      "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nv_dispi.inf_amd64_20f49c6eb5c9b39b\\nvngx_dlssg.dll",
+      "count": 67
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Binaries\\Win64\\FortniteBootstrapper.exe",
+      "count": 66
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\CMS\\Files\\fortnite-game\\6B9B723E5256860DC0E004A767E2F23BA2F93C07.00_Reload_In-Game_Dtile_Jules_BR_VISID_DiscoverTile_-1280x1080-0da62205.png",
+      "count": 66
+    },
+    {
+      "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nv_dispi.inf_amd64_20f49c6eb5c9b39b\\nvcuda64.dll",
+      "count": 65
+    },
+    {
+      "path": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\MessageBus\\MessageBus.dll",
+      "count": 64
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\pacer.sys",
+      "count": 62
+    },
+    {
+      "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\nv_dispi.inf_amd64_20f49c6eb5c9b39b\\nvppex.dll",
+      "count": 62
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Binaries\\Win64\\DML\\x64\\DirectML.dll",
+      "count": 61
+    },
+    {
+      "path": "C:\\Windows\\System32\\GameInputRedist.dll",
+      "count": 61
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Binaries\\Win64",
+      "count": 60
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\LocalLow\\NVIDIA\\DXCache",
+      "count": 60
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk35-WindowsClient.pak",
+      "count": 60
+    },
+    {
+      "path": "C:\\Windows\\System32\\cscsvc.dll",
+      "count": 60
+    },
+    {
+      "path": "C:\\Windows\\System32\\bthserv.dll",
+      "count": 60
+    },
+    {
+      "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\en-US\\ServiceModelPerformanceCounters.dll.mui",
+      "count": 60
+    },
+    {
+      "path": "C:\\Windows\\System32\\umpoext.dll",
+      "count": 60
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\en-US\\tcpip.sys.mui",
+      "count": 60
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\en-US\\http.sys.mui",
+      "count": 60
+    },
+    {
+      "path": "C:\\Windows\\System32\\rdpcorets.dll",
+      "count": 60
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\en-US\\srv2.sys.mui",
+      "count": 60
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\en-US\\USBXHCI.SYS.mui",
+      "count": 60
+    },
+    {
+      "path": "C:\\ProgramData\\NVIDIA\\NGX\\models\\dlisp\\versions\\20316160\\files\\160_E658703.bin",
+      "count": 59
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000034.ucas",
+      "count": 58
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk100-WindowsClient.utoc",
+      "count": 58
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\Logs\\FortniteGame-backup-2026.12.02-08.11.44.log",
+      "count": 56
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\CMS\\Files\\fortnite-game\\0ECA08710F079EB736B07F3DA3E402670D7E7C5A.jpg",
+      "count": 56
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\00000036.ucas",
+      "count": 56
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Content\\Paks\\pakchunk13-WindowsClient.pak",
+      "count": 56
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\blocks\\0000002b.ucas",
+      "count": 55
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\Logs\\FortniteGame-backup-2026.12.04-19.12.02.log",
+      "count": 54
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\PersistentDownloadDir\\IoStore\\InstallCache\\cas.snp",
+      "count": 53
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\FortniteGame\\Binaries\\ThirdParty\\NVIDIA\\Win64\\GfeSDK.dll",
+      "count": 52
+    },
+    {
+      "path": "C:\\Program Files\\NVIDIA Corporation\\NvTelemetry\\NvTelemetryAPI64.dll",
+      "count": 52
+    },
+    {
+      "path": "\\Device\\NamedPipe\\NvMessageBusBroadcast",
+      "count": 52
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\Temp\\UECrashContext-20944.xml",
+      "count": 51
+    },
+    {
+      "path": "\\Device\\NamedPipe\\NvMessageBusBroadcastNVIDIA.Display.Driver",
+      "count": 51
+    },
+    {
+      "path": "C:\\Program Files\\NVIDIA Corporation\\NvTelemetry\\NvTelemetryBridge64.dll",
+      "count": 51
+    },
+    {
+      "path": "C:\\Windows\\apppatch\\sysmain.sdb",
+      "count": 50
+    },
+    {
+      "path": "C:\\Windows\\System32\\drivers\\vmbusr.sys",
+      "count": 48
+    },
+    {
+      "path": "C:\\Windows\\System32\\mswsock.dll",
+      "count": 47
+    },
+    {
+      "path": "C:\\Windows\\dxcompiler.dll",
+      "count": 47
+    },
+    {
+      "path": "C:\\Program Files\\Epic Games\\Fortnite\\Engine\\Binaries\\ThirdParty\\Windows\\XAudio2_9\\x64\\xaudio2_9redist.dll",
+      "count": 46
+    }
+  ],
+  "top_network_endpoints": [
+    {
+      "path": "[REDACTED]:50602 -> 199.232.213.133:https",
+      "count": 19501
+    },
+    {
+      "path": "[REDACTED]:50528 -> 199.232.209.133:https",
+      "count": 12605
+    },
+    {
+      "path": "[REDACTED]:50531 -> 199.232.209.133:https",
+      "count": 12470
+    },
+    {
+      "path": "[REDACTED]:50529 -> 199.232.209.133:https",
+      "count": 9090
+    },
+    {
+      "path": "[REDACTED]:50530 -> 199.232.209.133:https",
+      "count": 8988
+    },
+    {
+      "path": "[REDACTED]:49250 -> ec2-3-237-155-133.compute-1.amazonaws.com:9026",
+      "count": 4284
+    },
+    {
+      "path": "[REDACTED]:50356 -> server-13-35-78-13.iad61.r.cloudfront.net:https",
+      "count": 2745
+    },
+    {
+      "path": "[REDACTED]:62977 -> ec2-3-237-155-133.compute-1.amazonaws.com:15026",
+      "count": 1645
+    },
+    {
+      "path": "[REDACTED]:50679 -> a23-218-217-9.deploy.static.akamaitechnologies.com:https",
+      "count": 359
+    },
+    {
+      "path": "[REDACTED]:50701 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 308
+    },
+    {
+      "path": "[REDACTED]:50885 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 297
+    },
+    {
+      "path": "[REDACTED]:50882 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 286
+    },
+    {
+      "path": "[REDACTED]:50699 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 282
+    },
+    {
+      "path": "[REDACTED]:50662 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 274
+    },
+    {
+      "path": "[REDACTED]:50668 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 273
+    },
+    {
+      "path": "[REDACTED]:50639 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 251
+    },
+    {
+      "path": "[REDACTED]:50646 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 223
+    },
+    {
+      "path": "[REDACTED]:50889 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 193
+    },
+    {
+      "path": "[REDACTED]:50660 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 171
+    },
+    {
+      "path": "[REDACTED]:50879 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 162
+    },
+    {
+      "path": "[REDACTED]:50881 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 158
+    },
+    {
+      "path": "[REDACTED]:50884 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 157
+    },
+    {
+      "path": "[REDACTED]:50638 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 156
+    },
+    {
+      "path": "[REDACTED]:50698 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 152
+    },
+    {
+      "path": "[REDACTED]:50667 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 150
+    },
+    {
+      "path": "[REDACTED]:50700 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 150
+    },
+    {
+      "path": "[REDACTED]:50893 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 148
+    },
+    {
+      "path": "[REDACTED]:50664 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 138
+    },
+    {
+      "path": "[REDACTED]:50644 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 137
+    },
+    {
+      "path": "[REDACTED]:50392 -> 104.18.124.108:https",
+      "count": 129
+    },
+    {
+      "path": "[REDACTED]:50878 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 119
+    },
+    {
+      "path": "[REDACTED]:50888 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 111
+    },
+    {
+      "path": "[REDACTED]:50663 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 96
+    },
+    {
+      "path": "[REDACTED]:50720 -> 199.232.214.229:https",
+      "count": 89
+    },
+    {
+      "path": "[REDACTED]:50462 -> server-13-226-209-123.iad61.r.cloudfront.net:https",
+      "count": 84
+    },
+    {
+      "path": "[REDACTED]:50674 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 79
+    },
+    {
+      "path": "[REDACTED]:50812 -> server-3-167-88-41.iad55.r.cloudfront.net:https",
+      "count": 78
+    },
+    {
+      "path": "[REDACTED]:50721 -> 199.232.214.229:https",
+      "count": 73
+    },
+    {
+      "path": "[REDACTED]:50851 -> 199.232.210.229:https",
+      "count": 68
+    },
+    {
+      "path": "[REDACTED]:50690 -> ec2-32-194-225-18.compute-1.amazonaws.com:https",
+      "count": 67
+    },
+    {
+      "path": "[REDACTED]:50670 -> a23-218-217-9.deploy.static.akamaitechnologies.com:https",
+      "count": 66
+    },
+    {
+      "path": "[REDACTED]:50456 -> 104.18.13.166:https",
+      "count": 63
+    },
+    {
+      "path": "[REDACTED]:50600 -> ec2-32-194-225-18.compute-1.amazonaws.com:https",
+      "count": 63
+    },
+    {
+      "path": "[REDACTED]:50696 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 62
+    },
+    {
+      "path": "[REDACTED]:50599 -> 104.18.13.166:https",
+      "count": 60
+    },
+    {
+      "path": "[REDACTED]:50880 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 60
+    },
+    {
+      "path": "[REDACTED]:50648 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 57
+    },
+    {
+      "path": "[REDACTED]:50677 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 57
+    },
+    {
+      "path": "[REDACTED]:50498 -> server-18-160-18-66.iad12.r.cloudfront.net:https",
+      "count": 55
+    },
+    {
+      "path": "[REDACTED]:50657 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 55
+    },
+    {
+      "path": "[REDACTED]:50895 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 54
+    },
+    {
+      "path": "[REDACTED]:57468 -> ec2-3-237-155-133.compute-1.amazonaws.com:15026",
+      "count": 53
+    },
+    {
+      "path": "[REDACTED]:50887 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 52
+    },
+    {
+      "path": "[REDACTED]:50864 -> ec2-52-206-87-47.compute-1.amazonaws.com:https",
+      "count": 51
+    },
+    {
+      "path": "[REDACTED]:50894 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 50
+    },
+    {
+      "path": "[REDACTED]:50672 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 47
+    },
+    {
+      "path": "[REDACTED]:50627 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 45
+    },
+    {
+      "path": "[REDACTED]:50659 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 45
+    },
+    {
+      "path": "[REDACTED]:57469 -> ec2-3-237-155-133.compute-1.amazonaws.com:15026",
+      "count": 44
+    },
+    {
+      "path": "[REDACTED]:50626 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 43
+    },
+    {
+      "path": "[REDACTED]:50852 -> 199.232.210.229:https",
+      "count": 43
+    },
+    {
+      "path": "[REDACTED]:50658 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 42
+    },
+    {
+      "path": "[REDACTED]:50877 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 41
+    },
+    {
+      "path": "[REDACTED]:50883 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 41
+    },
+    {
+      "path": "[REDACTED]:50647 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 40
+    },
+    {
+      "path": "[REDACTED]:50643 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 39
+    },
+    {
+      "path": "[REDACTED]:50697 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 39
+    },
+    {
+      "path": "[REDACTED]:50642 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 38
+    },
+    {
+      "path": "[REDACTED]:50458 -> ec2-52-44-203-24.compute-1.amazonaws.com:https",
+      "count": 37
+    },
+    {
+      "path": "[REDACTED]:50669 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 36
+    },
+    {
+      "path": "[REDACTED]:50634 -> server-18-67-76-10.iad89.r.cloudfront.net:https",
+      "count": 35
+    },
+    {
+      "path": "[REDACTED]:50691 -> 104.18.6.216:https",
+      "count": 35
+    },
+    {
+      "path": "[REDACTED]:50886 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 34
+    },
+    {
+      "path": "[REDACTED]:50913 -> 199.232.210.229:https",
+      "count": 34
+    },
+    {
+      "path": "[REDACTED]:50463 -> ec2-34-199-225-88.compute-1.amazonaws.com:https",
+      "count": 32
+    },
+    {
+      "path": "[REDACTED]:50609 -> 104.18.6.216:https",
+      "count": 32
+    },
+    {
+      "path": "[REDACTED]:50613 -> ec2-54-204-201-121.compute-1.amazonaws.com:https",
+      "count": 31
+    },
+    {
+      "path": "[REDACTED]:50628 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 31
+    },
+    {
+      "path": "[REDACTED]:50868 -> 199.232.210.229:https",
+      "count": 31
+    },
+    {
+      "path": "[REDACTED]:50656 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 30
+    },
+    {
+      "path": "[REDACTED]:50832 -> 104.18.13.166:https",
+      "count": 30
+    },
+    {
+      "path": "[REDACTED]:50579 -> 104.18.13.166:https",
+      "count": 28
+    },
+    {
+      "path": "[REDACTED]:50629 -> a23-217-125-76.deploy.static.akamaitechnologies.com:https",
+      "count": 28
+    },
+    {
+      "path": "[REDACTED]:50845 -> 104.18.6.216:https",
+      "count": 28
+    },
+    {
+      "path": "[REDACTED]:50581 -> ec2-32-194-225-18.compute-1.amazonaws.com:https",
+      "count": 25
+    },
+    {
+      "path": "[REDACTED]:50635 -> server-18-67-76-10.iad89.r.cloudfront.net:https",
+      "count": 25
+    },
+    {
+      "path": "[REDACTED]:50637 -> server-18-67-76-10.iad89.r.cloudfront.net:https",
+      "count": 25
+    },
+    {
+      "path": "[REDACTED]:50722 -> 104.18.13.166:https",
+      "count": 24
+    },
+    {
+      "path": "[REDACTED]:50636 -> server-18-67-76-10.iad89.r.cloudfront.net:https",
+      "count": 23
+    },
+    {
+      "path": "[REDACTED]:50686 -> ec2-18-210-157-108.compute-1.amazonaws.com:https",
+      "count": 21
+    },
+    {
+      "path": "[REDACTED]:50689 -> 104.18.12.27:https",
+      "count": 21
+    },
+    {
+      "path": "[REDACTED]:50467 -> 104.18.124.108:https",
+      "count": 19
+    },
+    {
+      "path": "[REDACTED]:50580 -> ec2-32-194-225-18.compute-1.amazonaws.com:https",
+      "count": 19
+    },
+    {
+      "path": "[REDACTED]:50348 -> 104.18.7.39:https",
+      "count": 18
+    },
+    {
+      "path": "[REDACTED]:50457 -> 104.18.13.166:https",
+      "count": 18
+    },
+    {
+      "path": "[REDACTED]:50471 -> ec2-52-54-44-168.compute-1.amazonaws.com:https",
+      "count": 18
+    },
+    {
+      "path": "[REDACTED]:50695 -> 104.18.6.216:https",
+      "count": 18
+    },
+    {
+      "path": "[REDACTED]:50707 -> 104.18.13.27:https",
+      "count": 18
+    },
+    {
+      "path": "[REDACTED]:50723 -> 104.18.6.216:https",
+      "count": 18
+    },
+    {
+      "path": "[REDACTED]:50891 -> 199.232.210.229:https",
+      "count": 18
+    }
+  ],
+  "results": [
+    {
+      "result": "SUCCESS",
+      "count": 457011
+    },
+    {
+      "result": "NAME NOT FOUND",
+      "count": 13202
+    },
+    {
+      "result": "REPARSE",
+      "count": 11705
+    },
+    {
+      "result": "FAST IO DISALLOWED",
+      "count": 8634
+    },
+    {
+      "result": "BUFFER OVERFLOW",
+      "count": 5355
+    },
+    {
+      "result": "PATH NOT FOUND",
+      "count": 4594
+    },
+    {
+      "result": "FILE LOCKED WITH ONLY READERS",
+      "count": 2151
+    },
+    {
+      "result": "ACCESS DENIED",
+      "count": 769
+    },
+    {
+      "result": "NO MORE FILES",
+      "count": 246
+    },
+    {
+      "result": "NO MORE ENTRIES",
+      "count": 223
+    },
+    {
+      "result": "INVALID PARAMETER",
+      "count": 172
+    },
+    {
+      "result": "NAME COLLISION",
+      "count": 48
+    },
+    {
+      "result": "END OF FILE",
+      "count": 35
+    },
+    {
+      "result": "NO SUCH FILE",
+      "count": 18
+    },
+    {
+      "result": "SHARING VIOLATION",
+      "count": 18
+    },
+    {
+      "result": "IS DIRECTORY",
+      "count": 10
+    },
+    {
+      "result": "BUFFER TOO SMALL",
+      "count": 9
+    },
+    {
+      "result": "FILE LOCKED WITH WRITERS",
+      "count": 6
+    },
+    {
+      "result": "",
+      "count": 5
+    },
+    {
+      "result": "NOT REPARSE POINT",
+      "count": 4
+    },
+    {
+      "result": "NOT EMPTY",
+      "count": 2
+    },
+    {
+      "result": "CANCELLED",
+      "count": 1
+    }
+  ]
+}
