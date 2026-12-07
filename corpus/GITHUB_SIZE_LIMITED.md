@@ -50,7 +50,18 @@ cat devirt_chains/driver/DEVIRT_CHAIN_*.md \
     > DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md
 ```
 
-## Class B1 — kernel-locked LiveDump (one file, never readable from user mode)
+## Class B1 — kernel-locked LiveDump (NOW SHIPPED after elevated takeown)
+
+**Resolved.** Sam ran `takeown /F ... && icacls ... /grant Vblak:F`
+in elevated cmd; the file became readable. Shipped as 24 × 95 MB
+chunks under [`livedump_split/`](livedump_split/) with recombine
+recipe + original SHA256 `2f173e96ee9f3da85f61b134be72ee39d1f4ef50fe53cb1e5abfaff5dea9d6cb`
+in that directory's README.
+
+Below retained as the record of the unelevated-block attempts that
+preceded the elevated unlock.
+
+### Attempt log (unelevated session)
 
 `eac/traces/EAC_LiveDump.dmp` — 2,300,755,968 B (2.3 GB), mtime
 2026-12-05, Attributes = `Archive`. Every read attempt in this
