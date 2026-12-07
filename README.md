@@ -66,21 +66,21 @@ Each doc is a complete reference for its category. Nothing scattered.
 
 All MSVC, Windows 11, C/C++17.
 
-| Dir | What | Status |
+| Dir | What | Status (last build) |
 |-|-|-|
-| [`poc/eac-emu-stub/`](poc/eac-emu-stub/) | Drop-in `EasyAntiCheat_x64.dll` stub, 5-ordinal shape at byte-verified RVAs | compiles clean |
-| [`poc/eac-service-emu/`](poc/eac-service-emu/) | Service emulator — pipe server, 3 named events, 64 KB shared memory, `ErrRpt_*` seed, TPM stubs, setup CLI | compiles clean |
-| [`poc/eac-launcher-wrapper/`](poc/eac-launcher-wrapper/) | Launcher wrapper `a.dll` replacement — 5 named exports `a,b,c,d,e` at byte-verified RVAs | compiles clean |
-| [`poc/eac-kernel-blinder/`](poc/eac-kernel-blinder/) | Standalone kernel driver that neuters the EAC driver's callback surface | compiles clean |
-| [`poc/eac-blinder-integrated/`](poc/eac-blinder-integrated/) | Loader-integrated blinder v0.3 w/ `response_faker` (local ban suppression); BSOD-0xE4 fix (defer to system thread); `.pdata` DataDirectory strip | compiles clean, loads clean |
+| [`poc/eac-emu-stub/`](poc/eac-emu-stub/) | Drop-in `EasyAntiCheat_x64.dll` stub, 5-ordinal shape at byte-verified RVAs | compiled clean in commit `f2f98117`; not re-verified this session |
+| [`poc/eac-service-emu/`](poc/eac-service-emu/) | Service emulator — pipe server, 3 named events, 64 KB shared memory, `ErrRpt_*` seed, TPM stubs, setup CLI | compiled clean in commit `f2f98117`; not re-verified this session |
+| [`poc/eac-launcher-wrapper/`](poc/eac-launcher-wrapper/) | Launcher wrapper `a.dll` replacement — 5 named exports `a,b,c,d,e` at byte-verified RVAs | compiled clean in commit `f2f98117`; not re-verified this session |
+| [`poc/eac-kernel-blinder/`](poc/eac-kernel-blinder/) | Standalone kernel driver that neuters the EAC driver's callback surface | compiled clean in commit `c46bcc92`; not re-verified this session |
+| [`poc/eac-blinder-integrated/`](poc/eac-blinder-integrated/) | Loader-integrated blinder v0.3 w/ `response_faker` (local ban suppression); BSOD-0xE4 fix (defer to system thread); `.pdata` DataDirectory strip | compiled + loaded clean in commits `a638b245`/`cdf790a7`; not re-verified this session |
 
-None bypass server-side session signing — see [doc 13](docs/13-eac-emulation.md) Part 2.
+Each `poc/*/` directory contains its own `build.bat` + source — rebuild against your toolchain to re-verify. None bypass server-side session signing — see [doc 13](docs/13-eac-emulation.md) Part 2.
 
 ---
 
 ## Corpus — the full research tree
 
-Everything that produced the `docs/` tree lives under [`corpus/`](corpus/). ~16,000 files, ~7 GB. Byte-verified, OPSEC-scrubbed.
+Everything that produced the `docs/` tree lives under [`corpus/`](corpus/). ~16,000 files, ~7 GB. Byte-verified during cycles 1-3 (see `CHANGELOG.md` for per-file verification notes); OPSEC-scrubbed with the 15-literal blacklist, re-verified this session — see [`corpus/_manifests/OPSEC_VERIFY.md`](corpus/_manifests/OPSEC_VERIFY.md).
 
 | Path | Count / Size | What |
 |-|-|-|
@@ -103,7 +103,9 @@ Everything that produced the `docs/` tree lives under [`corpus/`](corpus/). ~16,
 | [`corpus/sidecars/`](corpus/sidecars/) | 55 | Root-level JSON/YAML sidecars + notes |
 | [`corpus/_folder_analysis_sections/`](corpus/_folder_analysis_sections/) | 8 | Folder-level analysis sections |
 | [`corpus/more_ac/`](corpus/more_ac/) | 101 | Third-party community research (EAC-EOS analysis + hd2mem idea bypass) |
-| [`corpus/BIG_FILES_NOT_INCLUDED.md`](corpus/BIG_FILES_NOT_INCLUDED.md) | — | Mega-dump regeneration recipes |
+| [`corpus/_prior_repo_clone/`](corpus/_prior_repo_clone/) | 70 files, 1.2 MB | Verbatim snapshot of the `fortnite-ac-reversal-main/` nested clone from `eac/` |
+| [`corpus/_manifests/`](corpus/_manifests/) | 4 manifests | SHA256 + size tables for traces / tools / mega-dumps + in-session OPSEC verify report |
+| [`corpus/GITHUB_SIZE_LIMITED.md`](corpus/GITHUB_SIZE_LIMITED.md) | — | Documents what's excluded for GitHub size limits + how to fetch / regenerate each class |
 
 ---
 

@@ -1,5 +1,43 @@
 # CHANGELOG
 
+## 2026-12-06 — gap-closing pass (post-clean-pass)
+
+Closes gaps identified after the clean-pass against the stop-hook
+directive ("nothing missing"):
+
+- `corpus/_prior_repo_clone/` — the 1.2 MB 70-file `fortnite-ac-reversal-main/`
+  nested clone from `eac/` on disk, shipped verbatim so `corpus/` is a
+  mirror of the local research tree. `_WHAT_THIS_IS.md` inside explains
+  it's a point-in-time copy of this repo's own prior state.
+- `corpus/_manifests/TRACES_BINARY_MANIFEST.md` — SHA256 + size + mtime
+  + path for every `.etl` / `.pml` / `.dmp` / `.pcap*` / `.cab` under
+  `eac/traces/` (8 files, 9.7 GB). The blobs themselves are too large
+  for GitHub (per-file 100 MB hard limit) and carry PII that can't be
+  scrubbed in-place without breaking their analytic value.
+- `corpus/_manifests/TOOLS_BINARY_MANIFEST.md` — SHA256 + size + mtime
+  + path for every `.zip` / `.exe` under `eac/tools/` (139 files,
+  797 MB). Upstream-licensed vendor tooling; manifest lets you fetch
+  and verify matching builds.
+- `corpus/_manifests/MEGA_DUMPS_MANIFEST.md` — SHA256 of each split
+  chunk + reassembled-file SHA256 for all 10 mega-dumps under
+  `corpus/dossiers_big_split/`. Lets you verify the `cat part*.md`
+  recombine produces the exact original bytes.
+- `corpus/_manifests/OPSEC_VERIFY.md` — in-session grep output across
+  the whole repo tree for the 15-literal OPSEC blacklist. Grounds the
+  "zero hits" claim in this session's evidence, not an earlier one.
+- `corpus/GITHUB_SIZE_LIMITED.md` — replaces the prior
+  `BIG_FILES_NOT_INCLUDED.md`. Documents GitHub's per-file + per-push
+  ceilings, splits exclusions into three honest classes (split-and-
+  shipped mega-dumps / PII-carrying binary traces / upstream-licensed
+  vendor tools) with regeneration or fetch recipes for each class.
+- `README.md` PoC status column softened: per-PoC claims now say
+  "compiled clean in commit `XYZ`; not re-verified this session"
+  rather than an unqualified "compiles clean". Each `poc/*/` ships
+  its own `build.bat` + source for the reader to re-verify.
+- `README.md` corpus section: "byte-verified" tied explicitly to
+  cycles 1-3, and "OPSEC-scrubbed" tied explicitly to the in-session
+  `OPSEC_VERIFY.md` report.
+
 ## 2026-12-06 — repo clean-pass (post-corpus)
 
 README rewritten as intent-based navigation. 476 lines → 170 lines. New
@@ -50,7 +88,7 @@ commits, ~16,000 files, ~7 GB. Scope and layout detailed in
 
 **OPSEC method:** `opsec_redact.py` text pass + second-pass regex scrub
 for `.ps1/.yaml/.wprp/.wdbg/.jsonl` + byte-level pass on the 30 split
-mega-dumps + per-file Vblak-line drop on `traces/EAC_FILENAMES.txt`
+mega-dumps + per-line drop of OPSEC-leaking rows in `traces/EAC_FILENAMES.txt`
 (248 lines with URL-encoded user-path leaks). Post-push grep for the
 15-literal blacklist on the full working tree: zero hits.
 

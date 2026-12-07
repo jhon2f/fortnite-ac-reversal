@@ -1,0 +1,113 @@
+# GitHub-size-limited artifacts
+
+Four classes of files from the local `eac/` research tree were not
+pushed as blobs because GitHub enforces hard limits:
+
+- Per-file hard limit: **100 MB**
+- Per-file warning: 50 MB
+- Per-push soft practical ceiling: ~2 GB
+- Repo soft recommendation: ~5 GB (we are at ~7 GB with `corpus/`)
+
+Nothing is hidden. Every excluded artifact is listed with SHA256 + size
++ mtime + path in the manifests under [`_manifests/`](_manifests/), and
+every mega-dump is either (a) uploaded split into ~90 MB chunks under
+[`dossiers_big_split/`](dossiers_big_split/), or (b) listed in
+[`_manifests/MEGA_DUMPS_MANIFEST.md`](_manifests/MEGA_DUMPS_MANIFEST.md)
+with a regeneration recipe.
+
+## Class A — split-and-shipped mega-dump aggregates
+
+Ten per-handler-chain aggregates (`DRIVER_ALL_CHAINS_LINE_BY_LINE_*`,
+`BDLL_*`, `ADLL_*`, etc.). Each exceeds 100 MB. All are **shipped**
+under `dossiers_big_split/` as ~90 MB parts with a recombine recipe
+in the same directory's `README.md`:
+
+```
+cat dossiers_big_split/<NAME>.part*.md > <NAME>.md
+```
+
+| Mega-dump | Size | Shipped as |
+|-|-:|-|
+| `DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md` | 1.11 GB | 12 parts |
+| `BDLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md` | 540 MB | 6 parts |
+| `DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_500.md` | 350 MB | 4 parts |
+| `BDLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_500.md` | 178 MB | 2 parts |
+| `DRIVER_ALL_CHAINS_PER_INSN_SEMANTIC.md` | 70 MB | 1 part |
+| `ADLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md` | 52 MB | 1 part |
+| `VMP_1000_CHAINS_DATAFLOW.md` | 43 MB | 1 part |
+| `DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED.md` | 38 MB | 1 part |
+| `BDLL_ALL_CHAINS_PER_INSN_SEMANTIC.md` | 30 MB | 1 part |
+| `DRIVER_LOOP_CHAINS_LINE_BY_LINE_INTERPRETED_500.md` | 28 MB | 1 part |
+
+Per-handler per-chain dumps that produced the aggregates are in
+[`devirt_chains/driver/`](devirt_chains/driver/) (8,406),
+[`devirt_chains/bdll/`](devirt_chains/bdll/) (4,741), and
+[`devirt_chains/adll/`](devirt_chains/adll/) (627). So an aggregate
+is reproducible locally:
+
+```
+cat devirt_chains/driver/DEVIRT_CHAIN_*.md \
+    > DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md
+```
+
+## Class B — binary traces (`traces/` on disk, ~9.7 GB, 8 files)
+
+ETW `.etl`, Process Monitor `.pml`, kernel `.dmp`, packet-capture
+`.pcapng`/`.cab`. These are raw forensic captures carrying:
+
+- COMPUTERNAME, environment blocks, loaded-module paths with usernames
+- Network addresses, TLS session keys, SNI hostnames
+- User-process command lines, token privileges, SIDs
+
+They cannot be scrubbed in-place without destroying the trace's own
+analytic value. SHA256 + size + mtime + filename per file is in
+[`_manifests/TRACES_BINARY_MANIFEST.md`](_manifests/TRACES_BINARY_MANIFEST.md).
+One blob (`EAC_LiveDump.dmp`) is locked by the kernel on the capture
+host and shows `**ACCESS_DENIED**` for SHA256 — size + mtime are
+still recorded.
+
+Any reader can regenerate equivalent captures by running the kits in
+[`dynamic_capture/`](dynamic_capture/) (103 kits, WPR profiles +
+WinDbg scripts + PowerShell drivers) against their own installed
+Fortnite / EAC. Text extracts of the current captures (byte-verified
+strings, event counts, pid tables) are in
+[`traces/`](traces/) (25 `.txt`/`.md` files, ~14 MB).
+
+## Class C — vendor tools (`tools/` on disk, ~797 MB of binaries + text extracts bringing total to ~2.3 GB; 139 binary files)
+
+Public-redistribution `.zip` / `.exe` from WinDbg, Process Hacker,
+Sysinternals, HxD, IDA Freeware, PE-bear, RWeverything, and the
+BYOVD-catalog drivers (total binary payload ~797 MB). These are
+upstream-licensed; redistributing them from this repo is a licensing
+problem, and all of them are freely available from their upstream
+maintainers.
+
+SHA256 + size + mtime per file is in
+[`_manifests/TOOLS_BINARY_MANIFEST.md`](_manifests/TOOLS_BINARY_MANIFEST.md),
+so you can verify you fetched the same build we worked against.
+
+Helper scripts and build notes we did write ourselves are in
+[`tools/`](tools/) (75 files, 21 MB, all pushed).
+
+## Not excluded, just reorganized
+
+- `fortnite-ac-reversal-main/` (1.2 MB, 70 files) — the old nested
+  clone of this repo. Shipped under
+  [`_prior_repo_clone/`](_prior_repo_clone/) so corpus/ is a verbatim
+  mirror of `eac/`.
+- `symbols/pingme.txt` (0 B) — removed as a dead-weight sentinel.
+- `binaries/EOSSDK-Win64-Shipping.dll` + `binaries/eossdk/EOSSDK-Win64-Shipping.dll`
+  — distinct versions (`7c3310...6811e2` vs `35d960...635b60`), both
+  retained.
+
+## Verification
+
+Run the OPSEC grep yourself:
+
+```
+cd corpus/_manifests
+grep -lrE '(okboomer1123r2|Vblak|2CC73A05-79DE-4138-A98C-9C4D675F74FC|bb430023e7044db7b7b6679536fc778a|DESKTOP-M95P3YM|sk-cvc-|sk-or-|ghp_|AKIA|AIza)' .. || echo "zero hits"
+```
+
+The in-session re-verification output is in
+[`_manifests/OPSEC_VERIFY.md`](_manifests/OPSEC_VERIFY.md).
