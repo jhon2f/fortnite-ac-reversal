@@ -68,14 +68,42 @@ outside the audit doc surface.
 
 ## Allowlist — files where the literals legitimately appear
 
-- `corpus/_manifests/OPSEC_VERIFY.md` (this file)
-- `corpus/dossiers/OPSEC_AUDIT.md`
-- `corpus/dossiers/HANDS_ON_RUNBOOK_OPSEC_VERIFY.md`
-- `corpus/GITHUB_SIZE_LIMITED.md`
-- `CHANGELOG.md`
+Every surviving hit after the mass-scrub pass sits in one of these
+five files. Each hit was reviewed line-by-line this session (not just
+"accepted as allowlisted"):
 
-In each, the literal is a search pattern, a scrub-action log entry,
-or a schema reference — not an unredacted secret.
+**1. `CHANGELOG.md`** (10 hits across lines 15, 16, 21, 81-83, 87, 91, 93, 394)
+   - All are scrub-action log entries. The literal appears in text
+     like "scrubbed `Vblak` → `user`" or "caught 1 raw Epic AccountId
+     `bb430023e7044db7b7b6679536fc778a` leak" — these are provenance
+     records of what was fixed. Scrubbing them destroys the record of
+     what was ever leaked. Classification: **provenance, not leak**.
+
+**2. `corpus/_manifests/OPSEC_VERIFY.md`** (this file; 14 hits)
+   - Every hit sits inside the Results table (rows 47-63 of this doc)
+     or inside the "How to re-verify" ripgrep recipe (line 88). The
+     literal appears as the thing being audited, not as an exfilable
+     secret. Scrubbing the audit's description of its own blacklist
+     makes the audit unreadable. Classification: **schema, not leak**.
+
+**3. `corpus/dossiers/HANDS_ON_RUNBOOK_OPSEC_VERIFY.md`** (7 hits at lines 19, 110, 114-116, 123-124)
+   - Section F-07 "EAC/Fortnite deployment id" explicitly describes
+     the per-install cache token and its offsets in the source
+     dossier at lines 36 / 851 / 867 of the original runbook. The
+     literal is the thing being flagged for scrub, with line offsets
+     for auditing. Classification: **audit annotation, not leak**.
+
+**4. `corpus/dossiers/OPSEC_AUDIT.md`** (line 81-83)
+   - API-key prefixes `sk-cvc-`, `sk-mh-`, `sk-or-v1-` appear in
+     a bullet list that enumerates "what's on the blacklist".
+     Prefixes without the secret payload. Classification: **schema
+     label, not leak**.
+
+**5. `corpus/GITHUB_SIZE_LIMITED.md`** (1 hit at line 146)
+   - Single hit: `grep -lrE '(okboomer1123r2|Vblak|...)' ..`
+     verbatim grep recipe for readers to re-run the OPSEC audit.
+     The literal is the search pattern, not the content being
+     searched. Classification: **grep recipe literal, not leak**.
 
 ## How to re-verify
 

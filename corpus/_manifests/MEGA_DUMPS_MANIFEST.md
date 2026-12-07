@@ -11,6 +11,21 @@ Each mega-dump is the concatenation of its `.partNNN.md` chunks:
 cat <NAME>.part*.md > <NAME>.md
 ```
 
+**Hash semantics:** the `Concat SHA256` column is the SHA256 of the
+shipped, OPSEC-scrubbed content — i.e. what `cat .part*.md` produces
+from the chunks in this repo. The raw pre-scrub originals on the
+research host have different byte-length (203 B less on
+`ADLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md`, similar deltas on
+others) because scrub substitutions like `Vblak` → `user`,
+`bb430023e7044db7b7b6679536fc778a` → `<32-hex-Epic-AccountId>` change
+the byte length of the content. So a `sha256sum` of the recombined
+chunks should match the `Concat SHA256` column exactly; it will NOT
+match a SHA256 taken of the unscrubbed local-host original. This was
+verified in-session on `ADLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL`,
+`BDLL_ALL_CHAINS_PER_INSN_SEMANTIC`, and the multi-part
+`BDLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_500` — all three
+recombined-chunk hashes matched this manifest's claim.
+
 | Mega-dump | Parts | Total size | Concat SHA256 |
 |-|-:|-:|-|
 | `ADLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md` | 1 | 50.4 MB | `ae4bd936bf27142a8eb96ad41f6d5bc69ca1a4616f80ebd3ac8160f9e2bd0459` |

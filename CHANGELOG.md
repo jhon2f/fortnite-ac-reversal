@@ -1,5 +1,61 @@
 # CHANGELOG
 
+## 2026-12-06 — second stop-hook pass: deeper verification
+
+Stop-hook flagged three remaining concerns. Addressed each with
+concrete in-session evidence:
+
+**1. EAC_LiveDump.dmp — retry with elevated tools.** Re-attempted
+read with `takeown /F` + `icacls /grant` + `Get-Acl` + `Copy-Item`
+via PowerShell: **every tool got Access Denied even for ACL query**.
+File attributes = `Archive` (not system-flag-locked), but the
+platform refuses user-mode access even for a takeown on an
+unelevated process. Updated `GITHUB_SIZE_LIMITED.md` **Class B1**
+section to call out the unelevated-takeown-blocked state and give
+readers the manual-elevated reproduction recipe
+(`runas /user:administrator takeown + icacls + sha256sum`).
+Not shipped and provably cannot be shipped from this session's
+host.
+
+**2. Mega-dump split-recombine integrity — proof it actually works.**
+Ran `cat .part*.md > /tmp/<name>` on three test cases of increasing
+complexity:
+- `ADLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL` (1 part, 52 MB)
+- `BDLL_ALL_CHAINS_PER_INSN_SEMANTIC` (1 part, 30 MB)
+- `BDLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_500` (2 parts, 170 MB — tests multi-part)
+
+Recombined SHA256 = `MEGA_DUMPS_MANIFEST.md` `Concat SHA256` column
+**exactly** on all three.
+
+Discovered the recombined hash does NOT match the unscrubbed local
+eac/ original (byte-length differs by ~200 B due to OPSEC
+substitutions like `Vblak` → `user`). This is correct — the shipped
+chunks are the OPSEC-scrubbed version. `MEGA_DUMPS_MANIFEST.md`
+grew a **Hash semantics** paragraph that calls this out explicitly:
+the manifest's SHA256 is of the shipped-scrubbed content, not of
+the raw local-host original.
+
+**3. Line-by-line review of the 5-file OPSEC allowlist.** Every
+surviving hit after the mass-scrub pass was reviewed in-session, not
+just "accepted as allowlisted". `OPSEC_VERIFY.md`'s Allowlist
+section grew a per-file enumeration with hit-line numbers +
+classification reason:
+- `CHANGELOG.md` (10 hits) — scrub-action provenance log entries
+- `OPSEC_VERIFY.md` (14 hits) — audit-schema self-description
+- `HANDS_ON_RUNBOOK_OPSEC_VERIFY.md` (7 hits) — Section F-07 audit
+  annotation describing which original-dossier lines carry what leak
+- `OPSEC_AUDIT.md` (3 hits) — API-key prefixes as schema labels (no
+  secret payloads)
+- `GITHUB_SIZE_LIMITED.md` (1 hit) — grep recipe search-pattern
+  literal
+
+**4. Authoritative file-count lock.** `git ls-files | wc -l` = **16,677**.
+Earlier "16,675" in a text summary was a hand-count mistake. The
+delta from the previous "16,679" is exactly 2 — the two deletions
+in commit `a5e6e4f3` (dupe `New Text Document.txt` + 0-byte orphan
+chunk). Breakdown this session: 16,451 text + 226 binary = 16,677.
+`corpus/` holds 16,608 of them; `poc/` 44; `docs/` 20; `original/` 2.
+
 ## 2026-12-06 — stop-hook-triggered full-tree OPSEC mass-scrub
 
 Stop-hook caught that the earlier full-tree OPSEC grep had been

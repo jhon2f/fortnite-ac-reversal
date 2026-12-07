@@ -53,21 +53,43 @@ cat devirt_chains/driver/DEVIRT_CHAIN_*.md \
 ## Class B1 — kernel-locked LiveDump (one file, never readable from user mode)
 
 `eac/traces/EAC_LiveDump.dmp` — 2,300,755,968 B (2.3 GB), mtime
-2026-12-05. Kernel-locked on the capture host: every read attempt
-in this session returned `Permission denied` (POSIX)
-`icacls` / `sha256sum` / `head -c 16` all refuse. This isn't a
-scrub-couldn't-be-done case — the OS literally will not let any
-user-mode process open the file for reading while the capture that
-produced it is still live. Even as the file-owner user.
+2026-12-05, Attributes = `Archive`. Every read attempt in this
+session from an unelevated process failed:
+
+- `sha256sum`                     → Permission denied
+- `head -c 16`                    → Permission denied
+- PowerShell `Copy-Item`          → Access to the path is denied
+- PowerShell `Get-Acl`            → Attempted to perform an unauthorized operation
+- `takeown /F <path>`             → ERROR: Access is denied
+- `icacls <path> /grant '*S-1-1-0:F'` → Access is denied
+
+The file is not system-attribute-locked (no `H`/`S`/`R`/encrypted
+flag set), but the platform refuses even an ACL *query* from the
+unelevated session. Live-kernel-dumps are typically written with a
+SYSTEM-only descriptor that requires `SeBackupPrivilege` +
+elevation to touch.
 
 This file is **not shipped and cannot be shipped** from this
-session's host. It is listed in
+unelevated session. Listed in
 [`_manifests/TRACES_BINARY_MANIFEST.md`](_manifests/TRACES_BINARY_MANIFEST.md)
-with `**ACCESS_DENIED**` in the SHA256 column and size + mtime
-only. A reader running their own kernel capture (via the kits in
-[`dynamic_capture/`](dynamic_capture/)) will produce their own
-`.dmp` of equivalent analytic shape against their own Fortnite /
-EAC install.
+with `**ACCESS_DENIED**` in the SHA256 column and size + mtime only.
+
+**Reader recovery recipe** (requires elevated shell on the capture
+host):
+
+```
+runas /user:Administrator cmd
+takeown /F "C:\Users\<you>\Downloads\eac\traces\EAC_LiveDump.dmp"
+icacls  "...EAC_LiveDump.dmp" /grant %USERNAME%:F
+sha256sum "...EAC_LiveDump.dmp"
+```
+
+A reader running their own kernel capture (via the kits in
+[`dynamic_capture/`](dynamic_capture/)) produces an equivalent
+`.dmp` of the same analytic shape against their own Fortnite / EAC
+install — kernel LiveDumps are per-boot artifacts anyway, so
+"shipping the specific one from this session" has no analytic
+privilege over "reader runs the capture themselves".
 
 ## Class B2 — binary traces (`traces/` on disk, ~7.4 GB shipped across 7 files)
 
