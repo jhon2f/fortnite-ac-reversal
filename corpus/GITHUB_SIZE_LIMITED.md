@@ -99,6 +99,24 @@ Helper scripts and build notes we did write ourselves are in
 - `binaries/EOSSDK-Win64-Shipping.dll` + `binaries/eossdk/EOSSDK-Win64-Shipping.dll`
   — distinct versions (`7c3310...6811e2` vs `35d960...635b60`), both
   retained.
+- `EasyAntiCheat.packed (1).dll` — renamed to `EasyAntiCheat.packed_1.dll`
+  under [`binaries/extra/`](binaries/extra/). The literal `(1)` in the
+  Windows-duplicate name breaks shell globbing and git path handling
+  across POSIX tools; the underscore form is the stable path and the
+  byte content is identical.
+- Research-root dirs mapped into `corpus/`:
+  `eac/__pycache__/` dropped (Python interpreter cache, no analytic
+  content); `eac/vms/` dropped (empty on disk); `eac/_folder_analysis_sections/`,
+  `eac/audit/`, `eac/binaries/`, `eac/devirt_chains/`, `eac/devirt_traces/`,
+  `eac/dynamic_capture/`, `eac/extract/`, `eac/fortnite_side/`,
+  `eac/runbook/`, `eac/symbols/`, `eac/tools/`, `eac/traces/`,
+  `eac/workflow_dossier/` → corpus/-rooted paths of the same name;
+  `eac/more ac/` → `corpus/more_ac/` (space removed for POSIX
+  compatibility); `eac/docs/` → repo-root `docs/` + `corpus/docs-source/`;
+  `eac/tools/` large `.zip`/`.exe` payload → `corpus/tools_binary_split/`
+  (144 chunks, ~95 MB each); `eac/traces/` large forensic payload →
+  `corpus/traces_binary_split/` (71 chunks); `eac/fortnite-ac-reversal-main/`
+  → `corpus/_prior_repo_clone/`.
 
 ## Verification
 
