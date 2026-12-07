@@ -14,7 +14,7 @@ gap into byte-verified territory.
   capture will confirm or refute.
 - Probe wiring (log path, provider GUIDs, SHA-256 of baseline
   artifacts) is byte-verified against this host at
-  `%APPDATA%\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\`.
+  `%APPDATA%\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\`.
 
 ---
 
@@ -81,9 +81,9 @@ Under `C:\Users\user\Downloads\eac\dynamic_capture\`:
    also drives auto-stop ~15 s later.
 
 Log-line format verified against live file on this host at
-`C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher.log`
+`C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher.log`
 (sample line: `[09:24:06:460] [Windows] [EAC Bootstrapper] [Info]
-Connecting to URL: https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/62a9473a2dca46b29ccf17577fcf42d7/win64`).
+Connecting to URL: https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/<32-hex-EAC-cache-token>/win64`).
 
 ## 4. Native-first toolchain
 
@@ -121,7 +121,7 @@ pktmon reset
   automatically.
 - EAC deployment on disk (game launched at least once). Auto-detected
   by enumerating `%APPDATA%\EasyAntiCheat\prod-fn\`. On this host:
-  single deployment `62a9473a2dca46b29ccf17577fcf42d7`.
+  single deployment `<32-hex-EAC-cache-token>`.
 - An EAC-protected title to launch during the capture window
   (Fortnite is the canonical test case).
 - Optional: tshark (for TLS decrypt + HTTP body export).
@@ -211,7 +211,7 @@ refresh only / readyup sanction fired).
   `anticheatlauncher.log` on this host (first 40 lines inspected,
   format matches exactly).
 - Live deployment GUID: byte-verified by enumerating
-  `%APPDATA%\EasyAntiCheat\prod-fn\` -> single child `62a9473a2dca46b29ccf17577fcf42d7`.
+  `%APPDATA%\EasyAntiCheat\prod-fn\` -> single child `<32-hex-EAC-cache-token>`.
 - Live cache artifact names: byte-verified
   (`easyanticheat_x64.eac`, `easyanticheat_x64.eac.metadata`,
   `anticheatlauncher.log`).

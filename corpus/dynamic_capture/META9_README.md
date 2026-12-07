@@ -116,7 +116,7 @@ to auto-close the capture window ~15 s later (controlled by
   game has been launched at least once, so
   `%APPDATA%\EasyAntiCheat\prod-fn\<deployment>\` is populated. On
   this host that is:
-  `%APPDATA%\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\`.
+  `%APPDATA%\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\`.
 - **An EAC-protected title** to launch during the capture window
   (Fortnite is the canonical test case). The probe is read-only — it
   does not modify, patch, hook, or inject into the game or EAC.
@@ -153,7 +153,7 @@ hooking, which is out of scope for a **capture** recipe.
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File ^
     "C:\Users\user\Downloads\eac\dynamic_capture\META9_capture_policy_probe.ps1" ^
-    -DeploymentId 62a9473a2dca46b29ccf17577fcf42d7 ^
+    -DeploymentId <32-hex-EAC-cache-token> ^
     -DurationSeconds 120 ^
     -NoAutoStop
 ```

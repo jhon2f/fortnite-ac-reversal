@@ -109,7 +109,7 @@ The orchestrator will:
 1. Pick the latest `eac_usermode_*.dll` (override with `-StubPath <full path>`).
 2. Resolve the active `anticheatlauncher.log`
    (currently at
-   `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher.log`)
+   `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher.log`)
    and snapshot its length.
 3. Back up original bytes, ACL, and owner.
 4. Install the patched stub.
@@ -170,7 +170,7 @@ dynamic_capture\
 ```
 
 Nothing leaves this directory. No network. No telemetry. No upload. The
-HWID, user name, deployment id (`62a9473a2dca46b29ccf17577fcf42d7`), launcher
+HWID, user name, deployment id (`<32-hex-EAC-cache-token>`), launcher
 log path, and any log lines are kept local in the result JSON.
 
 ---

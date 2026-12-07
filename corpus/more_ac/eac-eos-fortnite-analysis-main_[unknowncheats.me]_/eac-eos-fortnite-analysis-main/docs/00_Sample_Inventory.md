@@ -6,8 +6,8 @@ This directory contains all Fortnite-specific **Easy Anti-Cheat (Epic Online Ser
 - **Title:** Fortnite (`FortniteClient-Win64-Shipping.exe`)
 - **Product ID:** `prod-fn`
 - **Sandbox ID:** `fn`
-- **Deployment ID:** `62a9473a2dca46b29ccf17577fcf42d7`
-- **Module CDN:** `https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/62a9473a2dca46b29ccf17577fcf42d7/win64`
+- **Deployment ID:** `<32-hex-EAC-cache-token>`
+- **Module CDN:** `https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/<32-hex-EAC-cache-token>/win64`
 - **Bootstrapper Version:** `2.0.0` (x86-64)
 
 ---
@@ -67,7 +67,7 @@ Per-title configuration, setup helper, embedded certificates, splash UI, and loc
 | File / Subfolder | Size (bytes) | SHA-256 (prefix) | Role |
 | :--- | ---: | :--- | :--- |
 | `EasyAntiCheat_EOS_Setup.exe` | 985,896 | `B8F03456397D455A` | Installer/repair utility for the `EasyAntiCheat_EOS` service. |
-| `Settings.json` | 352 | `F14B14F41880553C` | Active title config (`productid: prod-fn`, `sandboxid: fn`, `deploymentid: 62a9473a2dca46b29ccf17577fcf42d7`, `allow_null_client: false`). |
+| `Settings.json` | 352 | `F14B14F41880553C` | Active title config (`productid: prod-fn`, `sandboxid: fn`, `deploymentid: <32-hex-EAC-cache-token>`, `allow_null_client: false`). |
 | `DefaultSettings.json` | 453 | `0AED03ECF15955E2` | Default fallback copy of `Settings.json`. |
 | `SplashScreen.png` | 624,669 | `CFF726438EE986B6` | Splash graphic displayed by the bootstrapper during initialization. |
 | `Certificates\base.bin` | 62,825 | `C61662AB602C0EFE` | Binary certificate/trust blob used to verify EAC module signatures. |
@@ -79,9 +79,9 @@ Per-title configuration, setup helper, embedded certificates, splash UI, and loc
 ---
 
 ## 4. `04_Cached_Runtime_Module_prod-fn\`
-**Original Path:** `%APPDATA%\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\`
+**Original Path:** `%APPDATA%\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\`
 
-The dynamic usermode anti-cheat payload fetched from Epic's CDN at game launch (`prod-fn` / `62a9473a2dca46b29ccf17577fcf42d7`).
+The dynamic usermode anti-cheat payload fetched from Epic's CDN at game launch (`prod-fn` / `<32-hex-EAC-cache-token>`).
 
 | File | Size (bytes) | SHA-256 (prefix) | Role |
 | :--- | ---: | :--- | :--- |

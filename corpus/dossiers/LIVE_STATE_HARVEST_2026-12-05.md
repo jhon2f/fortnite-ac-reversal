@@ -83,7 +83,7 @@ byte-compared).
 
 ### 1.4 `LIVE_LAUNCHER_LOG_SESSION_TIMELINE.md`
 - Sole log root:
-  `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\`.
+  `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\`.
   No logs in `Program Files (x86)\EasyAntiCheat_EOS\Logs\`,
   `ProgramData\EasyAntiCheat\`, or the per-game dir.
 - 62 files / 1,760 lines / **0 malformed** under the cycle-1 regex.

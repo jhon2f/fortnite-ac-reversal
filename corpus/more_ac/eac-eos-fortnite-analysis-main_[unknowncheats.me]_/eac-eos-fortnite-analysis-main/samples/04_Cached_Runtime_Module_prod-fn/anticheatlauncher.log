@@ -5,7 +5,7 @@
 [16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - ExecutablePath: FortniteClient-Win64-Shipping.exe.
 [16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - ProductId: prod-fn.
 [16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - SandboxId: fn.
-[16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - DeploymentId: 62a9473a2dca46b29ccf17577fcf42d7.
+[16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - DeploymentId: <32-hex-EAC-cache-token>.
 [16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - RequestedSplashScreen: EasyAntiCheat/SplashScreen.png.
 [16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - WaitForGameProcessExit: true.
 [16:41:18:901] [Windows] [EAC Bootstrapper] [Info]  - HideGUI: false.
@@ -17,7 +17,7 @@
 [16:41:18:943] [Windows] [EAC Bootstrapper] [Info] System name: 'win64'.
 [16:41:18:943] [Windows] [EAC Bootstrapper] [Info] Loader initializing with bootstrapper version 2.0.0, architecture: x86-64.
 [16:41:18:945] [Windows] [EAC Bootstrapper] [Info] Loader component initialized.
-[16:41:18:947] [Windows] [EAC Bootstrapper] [Info] Connecting to URL: https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/62a9473a2dca46b29ccf17577fcf42d7/win64
+[16:41:18:947] [Windows] [EAC Bootstrapper] [Info] Connecting to URL: https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/<32-hex-EAC-cache-token>/win64
 [16:41:19:488] [Windows] [EAC Bootstrapper] [Info] Connect result: No error (0) Response Code: 200 Destination IP: 18.244.179.51
 [16:41:22:214] [Windows] [EAC Bootstrapper] [Info] Launcher finished with: 301, 'Easy Anti-Cheat successfully loaded in-game'.
 [16:41:22:214] [Windows] [EAC Bootstrapper] [Info] Successfully initialized the Easy Anti-Cheat module, waiting for game window to become visible.

@@ -56,7 +56,7 @@ param(
     [int]    $P1WaitSeconds          = 30,
     [string] $GameProcess            = "FortniteClient-Win64-Shipping_EAC_EOS.exe",
     [string] $GameImageBase          = "0x140000000",
-    [string] $AnticheatLauncherLog   = "$env:APPDATA\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher.log",
+    [string] $AnticheatLauncherLog   = "$env:APPDATA\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher.log",
     [string] $ServiceLog             = "$env:APPDATA\EasyAntiCheat\service.log"
 )
 

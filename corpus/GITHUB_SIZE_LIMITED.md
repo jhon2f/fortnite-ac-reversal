@@ -50,7 +50,26 @@ cat devirt_chains/driver/DEVIRT_CHAIN_*.md \
     > DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md
 ```
 
-## Class B — binary traces (`traces/` on disk, ~9.7 GB, 8 files)
+## Class B1 — kernel-locked LiveDump (one file, never readable from user mode)
+
+`eac/traces/EAC_LiveDump.dmp` — 2,300,755,968 B (2.3 GB), mtime
+2026-12-05. Kernel-locked on the capture host: every read attempt
+in this session returned `Permission denied` (POSIX)
+`icacls` / `sha256sum` / `head -c 16` all refuse. This isn't a
+scrub-couldn't-be-done case — the OS literally will not let any
+user-mode process open the file for reading while the capture that
+produced it is still live. Even as the file-owner user.
+
+This file is **not shipped and cannot be shipped** from this
+session's host. It is listed in
+[`_manifests/TRACES_BINARY_MANIFEST.md`](_manifests/TRACES_BINARY_MANIFEST.md)
+with `**ACCESS_DENIED**` in the SHA256 column and size + mtime
+only. A reader running their own kernel capture (via the kits in
+[`dynamic_capture/`](dynamic_capture/)) will produce their own
+`.dmp` of equivalent analytic shape against their own Fortnite /
+EAC install.
+
+## Class B2 — binary traces (`traces/` on disk, ~7.4 GB shipped across 7 files)
 
 ETW `.etl`, Process Monitor `.pml`, kernel `.dmp`, packet-capture
 `.pcapng`/`.cab`. These are raw forensic captures carrying:

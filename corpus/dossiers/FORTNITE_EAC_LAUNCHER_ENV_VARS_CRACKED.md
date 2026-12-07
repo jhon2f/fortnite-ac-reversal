@@ -112,7 +112,7 @@ Three platform tags observed:
 
 ```
 https://modules-cdn.eac-prod.on.epicgames.com/modules/
-  prod-fn/62a9473a2dca46b29ccf17577fcf42d7/{windows_x64|linux_x64_x86|linux_x86_x64}
+  prod-fn/<32-hex-EAC-cache-token>/{windows_x64|linux_x64_x86|linux_x86_x64}
 ```
 
 This is the EAC-prod CDN endpoint that the launcher hits at startup

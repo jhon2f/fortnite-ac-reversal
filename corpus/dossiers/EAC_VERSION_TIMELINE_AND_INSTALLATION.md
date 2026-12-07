@@ -61,7 +61,7 @@ Player launches again (after service is 1.5.9 in Program Files):
   ├── Service already running → launcher talks to it via IPC
   ├── Launcher fetches EAC modules from:
   │     https://modules-cdn.eac-prod.on.epicgames.com/modules/
-  │       prod-fn/62a9473a2dca46b29ccf17577fcf42d7/windows_x64
+  │       prod-fn/<32-hex-EAC-cache-token>/windows_x64
   ├── Modules verified via base.cer (CN=prod-fn signed by Epic PKI)
   ├── Launcher launches FortniteClient-Win64-Shipping.exe
   └── EAC modules manual-mapped into game process

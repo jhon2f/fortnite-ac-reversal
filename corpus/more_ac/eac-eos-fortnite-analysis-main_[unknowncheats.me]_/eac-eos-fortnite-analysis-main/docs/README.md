@@ -1,6 +1,6 @@
 # Easy Anti-Cheat (EOS / Fortnite `prod-fn`) — Master Technical Index
 
-> **Target Build:** Fortnite `prod-fn` (`deploymentid: 62a9473a2dca46b29ccf17577fcf42d7`) | **Driver:** `EasyAntiCheat_EOS.sys` v3.2.0 (`2026-11-11 08:25:16 UTC`, `39,930,520` B) | **Usermode Module:** `easyanticheat_x64.eac` (`2026-11-11 09:13:53 UTC`, `32,524,216` B).
+> **Target Build:** Fortnite `prod-fn` (`deploymentid: <32-hex-EAC-cache-token>`) | **Driver:** `EasyAntiCheat_EOS.sys` v3.2.0 (`2026-11-11 08:25:16 UTC`, `39,930,520` B) | **Usermode Module:** `easyanticheat_x64.eac` (`2026-11-11 09:13:53 UTC`, `32,524,216` B).
 
 ---
 

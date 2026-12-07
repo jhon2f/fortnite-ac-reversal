@@ -167,7 +167,7 @@ report context here. All values below are live at capture.
 | ErrRpt_LastInitInfo2         | REG_DWORD | 46493696 (0x02c57000)                   | Size or offset paired with Info1 — matches a plausible image size |
 | ErrRpt_LastInitProductId     | REG_SZ    | `prod-fn`                             | Product slug |
 | ErrRpt_LastInitSandboxId     | REG_SZ    | `fn`                                  | Sandbox tag |
-| ErrRpt_LastInitDeploymentId  | REG_SZ    | `62a9473a2dca46b29ccf17577fcf42d7`    | EOS deployment GUID (no hyphens) — same GUID as `%APPDATA%\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\` |
+| ErrRpt_LastInitDeploymentId  | REG_SZ    | `<32-hex-EAC-cache-token>`    | EOS deployment GUID (no hyphens) — same GUID as `%APPDATA%\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\` |
 | ErrRpt_LastInitBuildId       | REG_DWORD | 14280 (0x000037c8)                    | EAC backend build id of last init |
 | ErrRpt_LastProductId         | REG_SZ    | `prod-fn`                             | — |
 | ErrRpt_LastUnloadDuration    | REG_DWORD | 3455 (0x00000d7f)                     | ms spent in last driver unload path |
@@ -421,7 +421,7 @@ in the transient driver service that only exists while the game runs.
 | Attestation `QuoteKeyStatus` DWORD         | `0x00000002` | line 66-67 |
 | `ErrRpt_LastInitInfo1` QWORD (driver base) | `0xfffff80674450000` | line 173-174 |
 | `ErrRpt_LastInitInfo2` DWORD (image size)  | `0x02c57000` (46,493,696) | line 179-180 |
-| `ErrRpt_LastInitDeploymentId`              | `62a9473a2dca46b29ccf17577fcf42d7` | line 194-196 |
+| `ErrRpt_LastInitDeploymentId`              | `<32-hex-EAC-cache-token>` | line 194-196 |
 | `ErrRpt_LastInitBuildId` DWORD             | `0x000037c8` (14,280) | line 200-201 |
 | HKCU EOS loopback `Port`                   | `0x00008bc7` (35,783) | line 476-478 |
 | Unreal `MachineId` GUID                    | `<REDACTED-MACHINE-GUID>`             | line 557-559 |

@@ -150,7 +150,7 @@ contradictions found".
 - **MISMATCH (fixed)**: claimed the settings JSONs carry `"DeploymentId"`.
   The pinned `fortnite_side/Settings.json` carries lowercase keys
   (`productid` = `prod-fn`, `sandboxid` = `fn`, `deploymentid` =
-  `62a9473a2dca46b29ccf17577fcf42d7`); the capitalized `"DeploymentId":"`
+  `<32-hex-EAC-cache-token>`); the capitalized `"DeploymentId":"`
   is the launcher's format-string template (`LAUNCHER_STRINGS.md`
   `0x35cc30`). Action: claim rewritten with the byte-exact lowercase keys
   and the launcher-template distinction.

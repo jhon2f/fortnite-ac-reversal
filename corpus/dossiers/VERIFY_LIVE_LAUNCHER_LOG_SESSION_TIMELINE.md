@@ -3,7 +3,7 @@
 **Target dossier:** `C:\Users\user\Downloads\eac\LIVE_LAUNCHER_LOG_SESSION_TIMELINE.md`
 **Lens:** live-truth (re-run live checks from scratch; verify byte claims)
 **Scope:** `anticheatlauncher*.log` under
-`C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\`
+`C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\`
 plus the three alternative log roots the dossier claimed empty/absent.
 **Status:** CONFIRMED — every re-checked claim reproduced byte-for-byte.
 **Date:** 2026-12-05.
@@ -16,7 +16,7 @@ the log corpus (re-verified by grep) and is **not** carried into this file.
 
 | # | Claim in target dossier | Re-check method | Observed value | Match |
 |---|-------------------------|-----------------|----------------|-------|
-| 1 | Sole log root is AppData\Roaming\…\prod-fn\62a9473a2dca46b29ccf17577fcf42d7 | `ls` all 4 candidate roots | PF86\EasyAntiCheat_EOS\Logs absent, ProgramData\EasyAntiCheat absent, FortniteGame\…\EasyAntiCheat has 0 `anticheatlauncher*` files, AppData path has 62 | OK |
+| 1 | Sole log root is AppData\Roaming\…\prod-fn\<32-hex-EAC-cache-token> | `ls` all 4 candidate roots | PF86\EasyAntiCheat_EOS\Logs absent, ProgramData\EasyAntiCheat absent, FortniteGame\…\EasyAntiCheat has 0 `anticheatlauncher*` files, AppData path has 62 | OK |
 | 2 | 62 `anticheatlauncher*.log` files | `ls anticheatlauncher*.log \| wc -l` | **62** | OK |
 | 3 | 1,760 parsed lines across corpus | `cat anticheatlauncher*.log \| wc -l` | **1,760** | OK |
 | 4 | `Err!` x2 | `grep -c '] [Err!] ' …` | **2** | OK |
@@ -94,7 +94,7 @@ corpus-wide 7 — correct, because the 48h slice happens to miss
 ### 2.3 Live binary hash
 
 ```text
-path     C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\easyanticheat_x64.eac
+path     C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\easyanticheat_x64.eac
 bytes    36,403,128
 SHA1     C3A7405AE8CA5D05D17B0A1F81A0626FD4ADFC7A
 ```

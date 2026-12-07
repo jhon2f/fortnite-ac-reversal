@@ -114,7 +114,7 @@
           "sha256": "10da33d9d092be1dab4d10777905fba0cca20c5e266721692ae582e4a0d5c9e7",
           "size": 36403128,
           "basename": "easyanticheat_x64.eac",
-          "src_path": "C:\\Users\\user\\AppData\\Roaming\\EasyAntiCheat\\prod-fn\\62a9473a2dca46b29ccf17577fcf42d7\\easyanticheat_x64.eac",
+          "src_path": "C:\\Users\\user\\AppData\\Roaming\\EasyAntiCheat\\prod-fn\\<32-hex-EAC-cache-token>\\easyanticheat_x64.eac",
           "mtime": "2026-12-05T12:03:37.606976Z",
           "source": "local"
         },
@@ -250,7 +250,7 @@
         }
       },
       "cdn_urls": [
-        "https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/62a9473a2dca46b29ccf17577fcf42d7/win64"
+        "https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/<32-hex-EAC-cache-token>/win64"
       ],
       "redacted_lines_total": 0
     },

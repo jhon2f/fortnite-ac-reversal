@@ -63,10 +63,10 @@
 
     Verified on this host (2026-12-05):
       - EasyAntiCheat deployment:
-          %APPDATA%\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\
+          %APPDATA%\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\
       - Live launcher log line format (sample from this host):
           [09:24:06:460] [Windows] [EAC Bootstrapper] [Info]
-          Connecting to URL: https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/62a9473a2dca46b29ccf17577fcf42d7/win64
+          Connecting to URL: https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/<32-hex-EAC-cache-token>/win64
       - tshark :  C:\Program Files\Wireshark\tshark.exe
       - pktmon :  %SystemRoot%\System32\pktmon.exe  (native)
       - netsh  :  %SystemRoot%\System32\netsh.exe    (native)

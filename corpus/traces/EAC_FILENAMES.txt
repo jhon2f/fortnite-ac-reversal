@@ -1654,7 +1654,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d5e10c940, C:\Users\user\AppData\Local\Spotify\Users\31e2ozlta6h45laofabimbrqptiq-user\primary.ldb\012643.ldb
        MIN,        MAX, ffffa00d5e107690, C:\Users\user\AppData\Local\Spotify\Users\31e2ozlta6h45laofabimbrqptiq-user\primary.ldb\012644.ldb
        MIN,        MAX, ffffa00d5e102800, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-23-f99304
-       MIN,        MAX, ffffa00d5e1021b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.04-19.06.57.log
+       MIN,        MAX, ffffa00d5e1021b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.04-19.06.57.log
        MIN,        MAX, ffffa00d5e035740, C:\Users\user\AppData\Local\temp\a5dvydd2.zqw\Resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\VsixInstaller\System.Net.Http.Formatting.dll
        MIN,        MAX, ffffa00d5e0351b0, C:\Users\user\AppData\Local\temp\a5dvydd2.zqw\Resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\VsixInstaller\System.Numerics.Vectors.dll
        MIN,   62008082, ffffa00d5dfba740, C:\Users\user\AppData\Roaming\discord\Local Storage\leveldb\000250.log
@@ -2839,9 +2839,9 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d56d0b7c0, C:\Program Files (x86)\Microsoft Visual Studio\Installer\Resources\app\ServiceHub
        MIN,        MAX, ffffa00d56d0b170, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache\js\538996263154fd56_0
        MIN,        MAX, ffffa00d56d0a7c0, C:\Program Files (x86)\Microsoft Visual Studio\Installer\Resources\app
-       MIN,        MAX, ffffa00d56d097c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-02.30.56.log
+       MIN,        MAX, ffffa00d56d097c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-02.30.56.log
        MIN,        MAX, ffffa00d56d09170, C:\Program Files (x86)\Microsoft Visual Studio\Installer\Resources
-       MIN,        MAX, ffffa00d56d03700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-07.32.30.log
+       MIN,        MAX, ffffa00d56d03700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-07.32.30.log
        MIN,        MAX, ffffa00d56d03170, C:\Windows\System32\fsutilext.dll
        MIN,        MAX, ffffa00d56d02740, C:\Users\user\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\x86_64-w64-mingw32\include\basetsd.h
        MIN,        MAX, ffffa00d56d021b0, C:\Users\user\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\x86_64-w64-mingw32\include\psdk_inc\intrin-impl.h
@@ -5154,7 +5154,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d4e8131b0, C:\ProgramData\Microsoft\VisualStudio\Packages\Microsoft.VisualCpp.CA.Ext.Hostx86.Targetx86,version=14.51.36244\payload.vsix
        MIN,        MAX, ffffa00d4e811a00, C:\Users\user\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Telegram Desktop\Telegram.lnk
        MIN,        MAX, ffffa00d4e80fbb0, C:\Users\user\AppData\Local\temp\node-compile-cache\v24.16.0-x64-cf738c9d\64506dd0
-       MIN,        MAX, ffffa00d4e80d700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.05-07.26.23.log
+       MIN,        MAX, ffffa00d4e80d700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.05-07.26.23.log
        MIN,        MAX, ffffa00d4e80d170, C:\Users\user\AppData\Roaming\Codex\web\Codex\codex-browser-app\Extension State\000003.log
        MIN,        MAX, ffffa00d4e80c930, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache\js\17e001277c84a81c_0
        MIN,        MAX, ffffa00d4e802800, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\cache\Cache_Data\f_0006e9
@@ -6483,7 +6483,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d4d99d7c0, C:\Users\user\chrome-debug\w3\SSLErrorAssistant\7
        MIN,        MAX, ffffa00d4d99d170, C:\Program Files (x86)\Microsoft\Copilot\Application\undocked_copilot\cs-CZ
        MIN,        MAX, ffffa00d4d99b800, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-23-d4f1a4
-       MIN,        MAX, ffffa00d4d99b1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.04-19.04.40.log
+       MIN,        MAX, ffffa00d4d99b1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.04-19.04.40.log
        MIN,        MAX, ffffa00d4d986b70, C:\Windows\System32\DriverStore\FileRepository\nv_dispi.inf_amd64_20f49c6eb5c9b39b\ucodes_ga10x.bin
        MIN,        MAX, ffffa00d4d96d170, C:\Users\user\selenium-chrome-profile\extensions_crx_cache
        MIN,        MAX, ffffa00d4d9657c0, C:\Users\user\Downloads\eac\traces\EAC_Runtime_Trace.etl.NGENPDB\System.DirectoryServices.ni.pdb\f843c983199095d64a7fe442f96111b51
@@ -6496,7 +6496,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d4d95c170, C:\Windows\Fonts\seguisbi.ttf
        MIN,        MAX, ffffa00d4d95b700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\libcxx\test\std\thread\thread.threads\thread.thread.class\thread.thread.id
        MIN,        MAX, ffffa00d4d95b170, C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\runtime.json
-       MIN,        MAX, ffffa00d4d950700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-02.53.54.log
+       MIN,        MAX, ffffa00d4d950700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-02.53.54.log
        MIN,        MAX, ffffa00d4d950170, C:\Users\user\AppData\Roaming\Codex\web\Codex\codex-browser-app\History
        MIN,        MAX, ffffa00d4d94c170, C:\Users\user\.codex\sessions\2026\10\12
        MIN,        MAX, ffffa00d4d94b700, C:\Users\user\AppData\Roaming\discord\Code Cache\js\966d5492bd43d564_0
@@ -6933,7 +6933,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d4d2ec170, C:\Program Files\nodejs\node_modules\npm\node_modules\isexe
        MIN,        MAX, ffffa00d4d2eb9f0, C:\Users\user\AppData\Local\go-build\B4
        MIN,        MAX, ffffa00d4d2e7680, C:\Users\user\re-tools\venv\LIB\site-packages\ordlookup\__pycache__
-       MIN,        MAX, ffffa00d4d2e6170, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-02.59.33.log
+       MIN,        MAX, ffffa00d4d2e6170, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-02.59.33.log
        MIN,        MAX, ffffa00d4d2e5680, C:\Users\user\re-tools\venv\LIB\site-packages\httpx\_transports
        MIN,        MAX, ffffa00d4d2e3170, C:\Users\user\AppData\LocalLow\Microsoft\CryptnetUrlCache\MetaData\357F04AD41BCF5FE18FCB69F60C6680F_404F547FADD89256058DFD507D3E069A
        MIN,        MAX, ffffa00d4d2e2170, C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\chrome_200_percent.pak
@@ -7493,7 +7493,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d4ccae170, C:\Users\user\AppData\Local\Malwarebytes\Logs\MBAMSI.alt6.log
        MIN,        MAX, ffffa00d4cca47c0, C:\Users\user\node_modules\dunder-proto
        MIN,        MAX, ffffa00d4cca37c0, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache\js\5d77851fb2aeb1b5_0
-       MIN,        MAX, ffffa00d4cc9eb40, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-02.31.40.log
+       MIN,        MAX, ffffa00d4cc9eb40, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-02.31.40.log
        MIN,        MAX, ffffa00d4cc999e0, C:\Users\user\AppData\Roaming\discord\cache\Cache_Data\f_00018c
        MIN,        MAX, ffffa00d4cc95170, C:\Windows\INF\hal.PNF
        MIN,        MAX, ffffa00d4cc94170, C:\Program Files\nodejs\node_modules\npm\node_modules\semver\Classes
@@ -8090,7 +8090,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d4c394700, C:\Users\user\AppData\Local\Packages\Microsoft.Windows.Search_cw5n1h2txyewy\LocalState\AppIconCache\100\Microsoft_MicrosoftOfficeHub_8wekyb3d8bbwe!Microsoft_MicrosoftOfficeHub
        MIN,        MAX, ffffa00d4c394170, C:\Program Files\Wireshark\plugins\4.6\epan\wimaxmacphy.dll
        MIN,        MAX, ffffa00d4c393700, C:\Windows\System32\WindowsPowerShell\v1.0\Modules\iSCSI\iSCSI.psd1
-       MIN,        MAX, ffffa00d4c392700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.02-08.02.42.log
+       MIN,        MAX, ffffa00d4c392700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.02-08.02.42.log
        MIN,        MAX, ffffa00d4c392170, C:\ProgramData\Malwarebytes\MBAMService\Quarantine\50a1f534-da7a-11f1-a53b-dabbc150038c.quar
        MIN,        MAX, ffffa00d4c391700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\libcxx\test\std\thread\thread.stoptoken\stoptoken
        MIN,        MAX, ffffa00d4c391170, C:\Windows\Logs\waasmedic\waasmedic.20261204_195618_852.etl
@@ -9352,7 +9352,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d457cb800, C:\Users\user\Documents\Codex\2026-08-20
        MIN,        MAX, ffffa00d457cb1b0, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache\js\88850c723246d766_0
        MIN,        MAX, ffffa00d4578a700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\llvm\test\MC\Xtensa\core
-       MIN,        MAX, ffffa00d4578a170, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-02.30.50.log
+       MIN,        MAX, ffffa00d4578a170, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-02.30.50.log
        MIN,        MAX, ffffa00d45789460, C:\Windows\servicing\Packages\Microsoft-Windows-Notepad-FoD-Package~31bf3856ad364e35~amd64~~10.0.19041.5794.mum
        MIN,        MAX, ffffa00d45788170, C:\Users\user\AppData\Roaming\Python\Python311\site-packages\scapy\layers\__pycache__\bluetooth.cpython-311.pyc
        MIN,        MAX, ffffa00d45787740, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\clang\test\driver\Inputs\basic_fuchsia_tree\LIB
@@ -10038,7 +10038,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d41292700, C:\Users\user\AppData\Local\Packages\Microsoft.Windows.Search_cw5n1h2txyewy\AC\TokenBroker\cache\3f8b4bc191e895a9cf16b386e26b37eabaed73f6.tbres
        MIN,        MAX, ffffa00d41292170, C:\Windows\System32\Config\systemprofile\AppData\LocalLow\Microsoft\CryptnetUrlCache\Content\B039FEA45CB4CC4BBACFC013C7C55604_50385F8EB1F713E33924A830D7A2A41C
        MIN,   39290184, ffffa00d41287800, C:\Windows\System32\LogFiles\WMI\RtBackup\EtwRT{8AD975E0-40B3-6097-8B72-789E2FBC86B8}.etl
-  43697208,        MAX, ffffa00d41287800, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher.log
+  43697208,        MAX, ffffa00d41287800, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher.log
        MIN,        MAX, ffffa00d412871b0, C:\ProgramData\Microsoft\VisualStudio\Packages\Microsoft.VC.14.51.CRT.x86.OneCore.Desktop.base,version=14.51.36254\payload.vsix
        MIN,        MAX, ffffa00d41285170, C:\Users\user\.codex\sessions\2026\09\27
        MIN,        MAX, ffffa00d412847c0, C:\Program Files\Malwarebytes\Anti-Malware\shared\Microsoft.NETCore.App\10.0.8\System.Threading.Thread.dll
@@ -12220,7 +12220,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d3caa2170, E:\Spoofers\pastedspooferx\blueberry spoofer\Obsidium_Sdk\Obsidium Sdk\obsidium64.dll
        MIN,        MAX, ffffa00d3caa1700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\libcxx\test\std\strings\basic.string\string.ops\string_find
        MIN,        MAX, ffffa00d3caa1170, E:\Spoofers\pastedspooferx\blueberry spoofer\Obsidium_Sdk\Obsidium Sdk\obsidium64.h
-       MIN,        MAX, ffffa00d3ca9a700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.02-07.17.40.log
+       MIN,        MAX, ffffa00d3ca9a700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.02-07.17.40.log
        MIN,        MAX, ffffa00d3ca9a170, E:\Spoofers\pastedspooferx\blueberry spoofer\favicon (11).ico
        MIN,        MAX, ffffa00d3ca99700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\libcxx\test\std\strings\basic.string\string.ops\string_find.first.not.of
        MIN,        MAX, ffffa00d3ca99170, E:\Spoofers\pastedspooferx\blueberry spoofer\lazy.h
@@ -13257,7 +13257,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d3a3bb700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\llvm\test\tools\obj2yaml\MachO
        MIN,        MAX, ffffa00d3a3bb170, E:\SilverBullet 1.1.4\configs2\Bitdefender Web API [@YashvirGaming0388].anom
        MIN,        MAX, ffffa00d3a377a80, E:\telegram bot\node_modules\psl\browserstack-logo.svg
-       MIN,        MAX, ffffa00d3a374700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.02-08.58.37.log
+       MIN,        MAX, ffffa00d3a374700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.02-08.58.37.log
        MIN,        MAX, ffffa00d3a374170, E:\SilverBullet 1.1.4\configs2\BiteSquad.com @YashvirGamingConfigs.anom
        MIN,        MAX, ffffa00d3a372700, C:\Users\user\AppData\Local\Epic Games\EOSOverlay\BrowserCache\10\Default\Extension Scripts\LOCK
  176266895,  177868022, ffffa00d3a3681b0, C:\ProgramData\Malwarebytes\MBAMService\tmp\ad9f7586f08211f1ba68d85ed3d40198
@@ -14907,7 +14907,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d36ff0170, C:\Users\user\.claude\Projects\C--Users-user-AppData-Local-Claude-Data-claude-pzs8sxrjxfjjc-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-30-2f92a7\32adb3ff-ad3d-4495-bf44-9f4d6d01c815.jsonl
        MIN,        MAX, ffffa00d36fef7c0, E:\SilverBullet 1.1.4\configs2\Epicon API [@YashvirGaming0388].anom
        MIN,        MAX, ffffa00d36fed800, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-22-9aadab
-       MIN,        MAX, ffffa00d36fed1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.04-19.14.42.log
+       MIN,        MAX, ffffa00d36fed1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.04-19.14.42.log
        MIN,        MAX, ffffa00d36f997c0, E:\SilverBullet 1.1.4\configs2\KeepSolid VPN @YashvirGamingConfigs.anom
        MIN,        MAX, ffffa00d36f95170, E:\telegram bot\node_modules\ajv\LIB\dot
        MIN,        MAX, ffffa00d36f927c0, C:\Users\user\AppData\Local\npm-cache\_npx\9833c18b2d85bc59\node_modules\playwright-core\browsers.json
@@ -15104,7 +15104,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d36b047c0, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\llvm\cmake\Modules
        MIN,        MAX, ffffa00d36b04170, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Service Worker\CacheStorage\579544fd7d0441717f082c9eb123588966aa57ac\c2b39a30-c6d1-4377-81b4-3aeadc37638d\index-dir
        MIN,        MAX, ffffa00d36b03170, E:\tele test\node_modules\raw-body
-       MIN,        MAX, ffffa00d36b02800, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.05-02.02.58.log
+       MIN,        MAX, ffffa00d36b02800, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.05-02.02.58.log
        MIN,        MAX, ffffa00d36b021b0, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-22-e5adc0
        MIN,        MAX, ffffa00d36adb700, C:\Users\user\.bun\install\cache\socks-proxy-agent@8.0.5@@@1\dist
        MIN,        MAX, ffffa00d36adb170, E:\Spoofers\old gui spoofer\spoofer rebrand\kittyclub ( og )\cool imgui loader\imgui_widgets.cpp
@@ -17027,12 +17027,12 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d321147c0, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache\js\aab5bef305f84564_0
        MIN,        MAX, ffffa00d32114170, E:\Spoofers\old gui spoofer\spoofer rebrand\Precision\cool imgui loader\examples\physmeme
        MIN,        MAX, ffffa00d32113800, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-12-5c55d0
-       MIN,        MAX, ffffa00d321131b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.04-03.49.54.log
+       MIN,        MAX, ffffa00d321131b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.04-03.49.54.log
        MIN,        MAX, ffffa00d320e9700, C:\Users\user\.claude\Projects\C--Users-user-AppData-Local-Claude-Data-claude-pzs8sxrjxfjjc-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-11-26-1e77d3
        MIN,        MAX, ffffa00d320e9170, E:\SilverBullet 1.1.4\configs2\Wendy's by @King_Cracked.anom
        MIN,        MAX, ffffa00d320e0170, E:\Spoofers\old gui spoofer\spoofer rebrand\Precision\cool imgui loader\mapper
        MIN,        MAX, ffffa00d320df800, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-11-0055f1
-       MIN,        MAX, ffffa00d320df1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-08.56.11.log
+       MIN,        MAX, ffffa00d320df1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-08.56.11.log
        MIN,        MAX, ffffa00d320dc700, C:\Users\user\AppData\Local\FortniteGame\Saved\cloud
        MIN,        MAX, ffffa00d320dc170, E:\SilverBullet 1.1.4\configs2\Wendy's Fc by @King_Cracked.svb
        MIN,        MAX, ffffa00d320ce740, C:\Users\user\AppData\Local\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\mingw64\LIB\gcc\x86_64-w64-mingw32\16.2.0\include\avx512cdintrin.h
@@ -17343,7 +17343,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d311de1b0, E:\SilverBullet 1.1.4\configs2\Discord Mailacess [YASHVIRGAMING].anom
        MIN,        MAX, ffffa00d311d9170, C:\Program Files\Malwarebytes\Anti-Malware\shared\Microsoft.NETCore.App\10.0.8\System.Private.CoreLib.dll
        MIN,        MAX, ffffa00d311cd800, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-13-beaf31
-       MIN,        MAX, ffffa00d311cd1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-08.34.52.log
+       MIN,        MAX, ffffa00d311cd1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-08.34.52.log
        MIN,        MAX, ffffa00d311be700, C:\Users\user\AppData\Local\temp\2iy4ywll\Microsoft.VisualStudio.VC.ExternalBuildFramework.F51DEEC186CEC20F4E2C
        MIN,        MAX, ffffa00d311be170, E:\Spoofers\old gui spoofer\spoofer rebrand\Marii's Spoofer\kittyclub spoofer loading lul\ConsoleApplication2\curl\x64-Release\include\curl\system.h
        MIN,        MAX, ffffa00d311bd170, E:\tele test\node_modules\math-intrinsics
@@ -17588,7 +17588,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d3058d170, E:\tele test\node_modules\function-bind\changelog.md
        MIN,        MAX, ffffa00d3058b700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\libcxx\test\std\iterators\iterator.requirements\iterator.cust
        MIN,        MAX, ffffa00d3058b170, E:\tele test\node_modules\destroy\index.js
-       MIN,        MAX, ffffa00d3058a700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-03.11.26.log
+       MIN,        MAX, ffffa00d3058a700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-03.11.26.log
        MIN,        MAX, ffffa00d3058a170, E:\tele test\node_modules\depd\README.md
        MIN,        MAX, ffffa00d30587800, C:\Users\user\AppData\Local\FortniteGame\Saved\Logs\FortniteGame-backup-2026.12.04-19.08.57.log
        MIN,        MAX, ffffa00d305871b0, C:\Users\user\AppData\Roaming\Python\Python311\site-packages\scapy\layers\all.py
@@ -17644,7 +17644,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d303ae700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm-build\LIB\ObjectYAML
        MIN,        MAX, ffffa00d303ae170, E:\Spoofers\old gui spoofer\spoofer rebrand\Marii's Spoofer\cool imgui loader\examples\example_win32_directx9\include\d2d1_3helper.h
        MIN,        MAX, ffffa00d303ac800, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-13-2337a3
-       MIN,        MAX, ffffa00d303ac1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.04-04.51.38.log
+       MIN,        MAX, ffffa00d303ac1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.04-04.51.38.log
        MIN,        MAX, ffffa00d303a5170, E:\SilverBullet 1.1.4\configs2\Vrbo.com-Hagasoo.svb
        MIN,        MAX, ffffa00d303a4170, E:\SilverBullet 1.1.4\configs2\VRV PREMIUM.anom
        MIN,        MAX, ffffa00d3039b740, C:\Users\user\AppData\Local\Programs\Microsoft VS Code\bin\code-tunnel.exe
@@ -17697,7 +17697,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d30281170, E:\Spoofers\VAS-SPOOF\util
        MIN,        MAX, ffffa00d3027b700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm-build\LIB\LineEditor\CMakeFiles
        MIN,        MAX, ffffa00d3027b170, E:\Spoofers\weedVM\weed spoofer src\.vs\example\v17\Browse.VC.db-shm
-       MIN,        MAX, ffffa00d30279800, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-08.40.57.log
+       MIN,        MAX, ffffa00d30279800, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-08.40.57.log
        MIN,        MAX, ffffa00d302791b0, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-14-732357
        MIN,        MAX, ffffa00d302737c0, E:\SilverBullet 1.1.4\configs2\Expopass.com.svb
        MIN,        MAX, ffffa00d3026c170, E:\Spoofers\old gui spoofer\spoofer rebrand\Marii's Spoofer\cool imgui loader\examples\example_win32_directx9\physmeme
@@ -18977,7 +18977,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d2c6b0700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\libcxx\test\std\Utilities\variant\variant.get
        MIN,        MAX, ffffa00d2c6b0170, E:\SilverBullet 1.1.4\configs2\BitcoinBlast.com + Capture.anom
        MIN,        MAX, ffffa00d2c6ac800, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-24-18286e
-       MIN,        MAX, ffffa00d2c6ac1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.04-19.11.30.log
+       MIN,        MAX, ffffa00d2c6ac1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.04-19.11.30.log
        MIN,        MAX, ffffa00d2c6337c0, E:\SilverBullet 1.1.4\configs2\cyberproxies.io @YashvirGaming0388.anom
        MIN,        MAX, ffffa00d2c626700, C:\Users\user\AppData\Local\FortniteGame\Saved\Config\CrashReportClient\UECC-Windows-BDAD75BE4C7FFF6BFBC883A4201685FE\CrashReportClient.ini
        MIN,        MAX, ffffa00d2c626170, E:\Spoofers\old gui spoofer\spoofer rebrand\PASTOSPOOFY\cool imgui loader\examples\mapper\kdmapper.cpp
@@ -19171,7 +19171,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d2bedc1b0, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-26-339775
        MIN,        MAX, ffffa00d2bed97c0, E:\SilverBullet 1.1.4\configs2\fortnite_hotmail(1).svb
        MIN,        MAX, ffffa00d2becb800, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-28-1b9c45
-       MIN,        MAX, ffffa00d2becb1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.04-18.58.39.log
+       MIN,        MAX, ffffa00d2becb1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.04-18.58.39.log
        MIN,        MAX, ffffa00d2bec8170, E:\Spoofers\old gui spoofer\spoofer rebrand\Marii's Spoofer - Copy\kittyclub spoofer loading lul\ConsoleApplication2\curl\x86-release\LIB
        MIN,        MAX, ffffa00d2bec5700, C:\Users\user\Downloads\eacemu_unz\eac-emulator\dependencies\libhv\Base
        MIN,        MAX, ffffa00d2bec5170, E:\SilverBullet 1.1.4\configs2\Zalando.de.svb
@@ -19235,7 +19235,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d2bbdb700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm-build\LIB\Target\ARM\CMakeFiles\LLVMARMCodeGen.dir
        MIN,        MAX, ffffa00d2bbdb170, E:\SilverBullet 1.1.4\configs2\zetservers.com.svb
        MIN,        MAX, ffffa00d2bbce800, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-26-228d65
-       MIN,        MAX, ffffa00d2bbce1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.04-19.02.21.log
+       MIN,        MAX, ffffa00d2bbce1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.04-19.02.21.log
        MIN,        MAX, ffffa00d2bbb97c0, E:\SilverBullet 1.1.4\configs2\Cymaths Web API [@YashvirGaming0388].anom
        MIN,        MAX, ffffa00d2bbb6700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\llvm\LIB\support\Windows
        MIN,        MAX, ffffa00d2bbb6170, E:\Spoofers\old gui spoofer\spoofer rebrand\PASTOSPOOFY\cool imgui loader\examples\faprolight.hpp
@@ -19470,7 +19470,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d2b19d700, C:\Users\user\PawWork\browser-agent\.venv\LIB\site-packages\tenacity-9.1.4.dist-info
        MIN,        MAX, ffffa00d2b19d170, E:\SilverBullet 1.1.4\configs2\TOD TV FULL CAP @Gem_Ofc.svb
        MIN,        MAX, ffffa00d2b198800, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-26-749987
-       MIN,        MAX, ffffa00d2b1981b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.04-19.03.06.log
+       MIN,        MAX, ffffa00d2b1981b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.04-19.03.06.log
        MIN,        MAX, ffffa00d2b196700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\llvm\test\tools\llvm-dwarfdump
        MIN,        MAX, ffffa00d2b196170, E:\SilverBullet 1.1.4\configs2\yahoo [Craxpro.io - Crax.Tube].svb
        MIN,        MAX, ffffa00d2b195700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm-build\LIB\IR\CMakeFiles\LLVMCore.dir
@@ -21414,7 +21414,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d1abce800, E:\SilverBullet 1.1.4\bin\ExCSS.dll
        MIN,        MAX, ffffa00d1abce1b0, C:\Users\user\AppData\Local\temp\node-compile-cache\v24.16.0-x64-cf738c9d\fec5a12f
        MIN,        MAX, ffffa00d1aba17c0, E:\SilverBullet 1.1.4\bin\EO.WebBrowser.dll
-       MIN,        MAX, ffffa00d1ab9b800, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.04-19.01.48.log
+       MIN,        MAX, ffffa00d1ab9b800, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.04-19.01.48.log
        MIN,        MAX, ffffa00d1ab9b1b0, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-24-d16939
        MIN,        MAX, ffffa00d1ab99170, E:\SilverBullet 1.1.4
        MIN,        MAX, ffffa00d1ab98170, E:\SilverBullet 1.1.4\amd64
@@ -22338,7 +22338,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d1723d170, E:\SilverBullet 1.1.4\configs2\Wish.com Full Capture{YashvirGaming#0388}.anom
        MIN,        MAX, ffffa00d17237700, C:\Users\user\AppData\Roaming\discord\Code Cache\js\627b40482708086c_0
        MIN,        MAX, ffffa00d17237170, E:\SilverBullet 1.1.4\configs2\origins.anom
-       MIN,        MAX, ffffa00d17236700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.02-14.45.25.log
+       MIN,        MAX, ffffa00d17236700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.02-14.45.25.log
        MIN,        MAX, ffffa00d17236170, E:\SilverBullet 1.1.4\configs2\wnba.com v2.svb
        MIN,        MAX, ffffa00d1722e7c0, C:\Users\user\AppData\Local\discord\app-1.0.9271\Modules\discord_notifications-1\discord_notifications\index.js
        MIN,        MAX, ffffa00d1722e170, C:\ProgramData\Microsoft\VisualStudio\Packages\Microsoft.DiagnosticsHub.CpuSampling.Targeted,version=18.10.37531.1,productarch=neutral,machinearch=x64\_package.json
@@ -22581,7 +22581,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d15d79740, C:\Program Files\Windows Defender Advanced Threat Protection\MsSense.exe
        MIN,        MAX, ffffa00d15d791b0, C:\Program Files\Windows Defender Advanced Threat Protection\en-US\MsSense.exe.mui
        MIN,        MAX, ffffa00d15d35800, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-27-a1700c
-       MIN,        MAX, ffffa00d15d351b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.04-18.57.26.log
+       MIN,        MAX, ffffa00d15d351b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.04-18.57.26.log
        MIN,        MAX, ffffa00d15d17700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\libcxx\test\std\diagnostics
        MIN,        MAX, ffffa00d15d17170, E:\SilverBullet 1.1.4\configs2\shutterstock.anom
        MIN,        MAX, ffffa00d15d15700, C:\Program Files\Epic Games\Launcher\Engine\Content\Slate\Docking
@@ -24865,7 +24865,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d10fcb740, C:\Users\user\AppData\Local\temp\a5dvydd2.zqw\Resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\VsixInstaller\Microsoft.NET.StringTools.dll
        MIN,        MAX, ffffa00d10fcb1b0, C:\Users\user\AppData\Local\temp\a5dvydd2.zqw\Resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\VsixInstaller\Microsoft.IO.Redist.dll
        MIN,        MAX, ffffa00d10fc8700, C:\Users\user\fn-dll-hunt\dxc\LIB\tablegen
-       MIN,        MAX, ffffa00d10fc8170, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.05-07.27.03.log
+       MIN,        MAX, ffffa00d10fc8170, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.05-07.27.03.log
        MIN,        MAX, ffffa00d10fb7170, C:\Users\user\AppData\Local\Epic Games\Epic Online Services\MainService\Logs\2026-12-05_07-26-29_mainService_0_fec3e399-469f-42de-acaf-44a2fb83aae6.log
        MIN,        MAX, ffffa00d10fa3170, C:\Program Files\Epic Games\Fortnite\FortniteGame\Content\Paks\pakchunk60ondemand-high-WindowsClient.pak
        MIN,        MAX, ffffa00d10fa2170, C:\Users\user\AppData\LocalLow\Microsoft\CryptnetUrlCache\Content\66AE3BFDF94A732B262342AD2154B86E_CC00AF3154306E6B69A4FBB7F83684D1
@@ -25831,7 +25831,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d0f317170, E:\SilverBullet 1.1.4\configs2\Adobe.com @YashvirGaming.anom
        MIN,        MAX, ffffa00d0f315700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\libcxx\test\std\containers\sequences\vector\vector.cons
        MIN,        MAX, ffffa00d0f315170, E:\SilverBullet 1.1.4\configs\hotmail LINKED Roblox By @CNF_MKG (2).svb
-       MIN,        MAX, ffffa00d0f314700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-07.59.56.log
+       MIN,        MAX, ffffa00d0f314700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-07.59.56.log
        MIN,        MAX, ffffa00d0f314170, E:\SilverBullet 1.1.4\configs2\Aceelitecard.com By XcrackZ.svb
  112208549,  112209372, ffffa00d0f3131b0, C:\Users\user\AppData\Local\Packages\Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe\LocalCache\Local\Microsoft\Copilot\User Data\CopilotBreadcrumbs\a6553e52-ee7c-4b26-8f64-216ba002530b.tmp
  112351333,  112351498, ffffa00d0f3131b0, C:\Users\user\AppData\Roaming\Microsoft\Windows\Recent\players (2).lnk
@@ -27896,7 +27896,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d0b7e3700, C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\agent\LIB\agents.js
        MIN,        MAX, ffffa00d0b7e3170, E:\shinyhunters\fortnite_data\verdicts_v2\drop\QksCpAebdhw.json
        MIN,        MAX, ffffa00d0b7df800, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-23-0657bd
-       MIN,        MAX, ffffa00d0b7df1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.05-07.34.51.log
+       MIN,        MAX, ffffa00d0b7df1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.05-07.34.51.log
        MIN,        MAX, ffffa00d0b7d1700, C:\Users\user\.bun\install\cache\iconv-lite@0.7.3@@@1\encodings
        MIN,        MAX, ffffa00d0b7d1170, C:\Program Files\Epic Games\Fortnite\FortniteGame\Content\Paks\pakchunk0-WindowsClient.sig
        MIN,        MAX, ffffa00d0b7d0170, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\xed-prefix\src\xed\tests\tests-base\test-00235
@@ -29695,7 +29695,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d0851c170, E:\shinyhunters\fortnite_data\verdicts\negatives\XokVvLdB_Xg.json
        MIN,        MAX, ffffa00d0851a700, C:\Users\user\Downloads\_ref_extras\UI\amphetaminehaxx\vendor\imgui\Misc
        MIN,        MAX, ffffa00d0851a170, E:\SilverBullet 1.1.4\configs2\spidergiftcards.com.anom
-       MIN,        MAX, ffffa00d08519700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-02.00.55.log
+       MIN,        MAX, ffffa00d08519700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-02.00.55.log
        MIN,        MAX, ffffa00d08519170, E:\shinyhunters\fortnite_data\verdicts\negatives\ZjCXBY2aR5s.json
        MIN,        MAX, ffffa00d08514700, C:\Users\user\AppData\Roaming\discord\Code Cache\js\e1297d8c86b280d5_0
        MIN,        MAX, ffffa00d08514170, E:\shinyhunters\fortnite_data\verdicts\negatives\_czzlW3Aqfw.json
@@ -31129,7 +31129,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d05a9c700, C:\Program Files (x86)\Microsoft\Copilot\Application\158.0.4370.61\ResiliencyLinks\VisualElements\resources.officehub.pri.DATA
        MIN,        MAX, ffffa00d05a9c170, E:\shinyhunters\fortnite_data\verdicts\harvest\T4mm1XrHZ78.json
        MIN,        MAX, ffffa00d05a9b800, C:\Users\user\AppData\Local\claude-cli-nodejs\cache\C--Users-user-AppData-Roaming-Claude-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-28-037408
-       MIN,        MAX, ffffa00d05a9b1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.04-18.58.17.log
+       MIN,        MAX, ffffa00d05a9b1b0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.04-18.58.17.log
        MIN,        MAX, ffffa00d05a97700, C:\Users\user\.bun\install\cache\statuses@2.0.2@@@1
        MIN,        MAX, ffffa00d05a97170, E:\shinyhunters\fortnite_data\verdicts\harvest\_gVbBZethTU.json
        MIN,        MAX, ffffa00d05a96700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\libc\spec
@@ -31242,7 +31242,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d05638170, E:\Spoofers\old gui spoofer\spoofer rebrand\kittyclub ( og )\cool imgui loader\examples\example_win32_directx9\include\D3D12.H
        MIN,        MAX, ffffa00d05632700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\clang\test\Modules\Inputs\libc-libcxx\sysroot\usr
        MIN,        MAX, ffffa00d05632170, E:\shinyhunters\fortnite_data\verdicts\far\v2ACUz8i8yQ.json
-       MIN,        MAX, ffffa00d0562f700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7
+       MIN,        MAX, ffffa00d0562f700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>
        MIN,        MAX, ffffa00d0562d700, C:\Users\user\AppData\Local\temp\bunx-2219069277-mcp-unknowncheatz@latest\node_modules\entities\LIB\esm\encode.js
        MIN,        MAX, ffffa00d0562d170, E:\SilverBullet 1.1.4\configs2\Netflix _ Full Capture.svb
        MIN,        MAX, ffffa00d056257c0, C:\Users\user\AppData\Roaming\discord\cache\Cache_Data\f_000114
@@ -31810,7 +31810,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d046a6700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\clang-tools-extra\pseudo\LIB\grammar
        MIN,        MAX, ffffa00d046a6170, E:\shinyhunters\fortnite_data\verdicts_v2\current\KKfkFZRwpyo.json
        MIN,        MAX, ffffa00d0469b700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\lldb\test\Shell\expr\Inputs
-       MIN,        MAX, ffffa00d04699700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.02-03.29.27.log
+       MIN,        MAX, ffffa00d04699700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.02-03.29.27.log
        MIN,        MAX, ffffa00d04699170, E:\shinyhunters\fortnite_data\verdicts\modes\u1OQ-FQzUYw.json
        MIN,        MAX, ffffa00d04698800, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache\js\de42ba6ba4593fc6_0
        MIN,        MAX, ffffa00d046981b0, C:\Users\user\Documents\Codex\2026-11-04\how\work
@@ -33498,7 +33498,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00d0028a1b0, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Service Worker\CacheStorage\379f1cbab5b08b6fc9e08681e42d8be311441c88\b217a59c-b47f-4428-91a0-7f5032f438fc\21d60d8d92bf19bf_0
        MIN,        MAX, ffffa00d00288170, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\llvm\unittests\ADT
        MIN,        MAX, ffffa00d00287640, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\llvm\utils\gn\secondary\compiler-rt\LIB
-       MIN,        MAX, ffffa00d0026f700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-07.48.36.log
+       MIN,        MAX, ffffa00d0026f700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-07.48.36.log
        MIN,        MAX, ffffa00d0026f170, E:\SilverBullet 1.1.4\configs2\Vk.com.svb
        MIN,        MAX, ffffa00d0026a700, C:\ProgramData\USOShared\Logs\SYSTEM\WuProvider.031d0e46-0b13-4870-abba-431b1d610936.1.etl
        MIN,        MAX, ffffa00d0026a170, E:\SilverBullet 1.1.4\configs2\nobitrade by @Config_list_1.svb
@@ -34333,7 +34333,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00cfd9cd930, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Service Worker\CacheStorage\579544fd7d0441717f082c9eb123588966aa57ac\97df4e65-ccaa-45af-817d-707efe50ae67\index
        MIN,        MAX, ffffa00cfd9cc9b0, E:\Windows10Repair\ESD\Windows\sources\replacementmanifests\powermanagement-powerpolicy-definitions-replacement-v5rs1.man
        MIN,        MAX, ffffa00cfd9cc170, C:\Users\user\Downloads\eac\extract\tools\unicorn-src\qemu\include\hw
-       MIN,        MAX, ffffa00cfd999700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.05-07.19.36.log
+       MIN,        MAX, ffffa00cfd999700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.05-07.19.36.log
        MIN,        MAX, ffffa00cfd999170, C:\Users\user\AppData\Local\temp\bunx-2219069277-mcp-unknowncheatz@latest\node_modules\zod-to-json-schema\dist\esm\package.json
        MIN,        MAX, ffffa00cfd98c700, C:\Program Files\WindowsApps\Microsoft.XboxGamingOverlay_7.326.11042.0_neutral_split.scale-100_8wekyb3d8bbwe\assets
        MIN,        MAX, ffffa00cfd987800, C:\Users\user\Documents\Codex\2026-09-21
@@ -35874,7 +35874,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00cf95c97c0, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\clang\test\driver\Inputs\aix_ppc_tree
        MIN,        MAX, ffffa00cf95c77c0, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\clang\test\analysis\scan-build\rebuild_index
        MIN,        MAX, ffffa00cf95c7170, E:\SilverBullet 1.1.4\bin\ja
-       MIN,        MAX, ffffa00cf95c0700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-02.28.27.log
+       MIN,        MAX, ffffa00cf95c0700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-02.28.27.log
        MIN,        MAX, ffffa00cf95c0170, E:\Spoofers\old gui spoofer\spoofer rebrand\Marii's Spoofer\cool imgui loader\examples\example_win32_directx9\include\d3dx10math.inl
        MIN,        MAX, ffffa00cf95ba800, C:\Users\user\.claude\Projects\C--Users-user-AppData-Local-Claude-Data-claude-pzs8sxrjxfjjc-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-11-10-e143e1\583288c7-ce46-47ad-840f-06fb66353d76.jsonl
        MIN,        MAX, ffffa00cf95ba1b0, C:\Users\user\.claude\Projects\C--Users-user-AppData-Local-Claude-Data-claude-pzs8sxrjxfjjc-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-11-10-e143e1\583288c7-ce46-47ad-840f-06fb66353d76
@@ -37938,7 +37938,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00cf2c9e170, E:\SilverBullet 1.1.4\configs2\Ottplayer.tv By @MRCOMBO1.svb
        MIN,        MAX, ffffa00cf2c917c0, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\clang\test\codegen\RISCV\rvv-intrinsics-autogenerated\non-policy\non-overloaded
        MIN,   29295221, ffffa00cf2c8a740, C:\Users\user\AppData\Roaming\kimi-code-app\Local Storage\leveldb\001222.ldb
-  36927673,   45645039, ffffa00cf2c8a740, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\easyanticheat_x64.eac.metadata
+  36927673,   45645039, ffffa00cf2c8a740, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\easyanticheat_x64.eac.metadata
   45845126,        MAX, ffffa00cf2c8a740, C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\FortniteClient-Win64-Shipping.exe.local
        MIN,        MAX, ffffa00cf2c889b0, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\xed-prefix\src\xed\tests\tests-base\test-00338
        MIN,        MAX, ffffa00cf2c7d700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\libcxx\test\std\depr\depr.auto.ptr\auto.ptr\auto.ptr.members
@@ -38857,7 +38857,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00cef8ec700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm-build\LIB\debuginfo\GSYM\CMakeFiles
        MIN,        MAX, ffffa00cef8ec170, E:\Windows10Repair\ESD\Windows\boot\bootsect.exe
        MIN,        MAX, ffffa00cef8e29b0, E:\Windows10Repair\ESD\Windows\sources\replacementmanifests\microsoft-windows-network-setup\NetSetupApi.dll
-       MIN,        MAX, ffffa00cef8e23a0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-02.27.44.log
+       MIN,        MAX, ffffa00cef8e23a0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-02.27.44.log
        MIN,        MAX, ffffa00cef8e1170, E:\Windows10Repair\ESD\Windows\boot\boot.sdi
        MIN,        MAX, ffffa00cef8e0390, C:\Users\user\Documents\Codex\2026-08-04\i-have-an-asterisk-server-running
        MIN,        MAX, ffffa00cef8ccbd0, E:\shinyhunters\fortnite_data\verdicts_v2\drop\eW-Sm_eoO2I.json
@@ -42311,7 +42311,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00ce5324880, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Service Worker\CacheStorage\379f1cbab5b08b6fc9e08681e42d8be311441c88\b217a59c-b47f-4428-91a0-7f5032f438fc\40a9bd45a75375db_0
        MIN,        MAX, ffffa00ce53241b0, C:\Users\user\Downloads\Claude\Claude\Workspace\tools\unlicense\unlicense\Resources
        MIN,        MAX, ffffa00ce52ba1b0, C:\Users\user\.codex\sessions\2026\06\22
-       MIN,        MAX, ffffa00ce52947c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.02-05.44.32.log
+       MIN,        MAX, ffffa00ce52947c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.02-05.44.32.log
        MIN,        MAX, ffffa00ce5294170, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\lldb\test\Shell\SymbolFile\PDB
        MIN,        MAX, ffffa00ce528d700, C:\Program Files\WindowsApps\Microsoft.UI.Xaml.2.8_8.2501.31001.0_x64__8wekyb3d8bbwe\Microsoft.UI.Xaml\assets\NoiseAsset_256x256_PNG.png
        MIN,        MAX, ffffa00ce5287800, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache\js\4761476efdbc58ad_0
@@ -52653,7 +52653,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00cde38d7c0, C:\Program Files\nodejs\node_modules\npm\LIB\commands\install.js
        MIN,        MAX, ffffa00cde38d170, D:\moved from c\Documents\Codex\2026-09-30\[REDACTED_KEY]\outputs\profile_proxy4\segmentation_platform
        MIN,        MAX, ffffa00cde38c7c0, D:\moved from c\Documents\Codex\2026-09-30\[REDACTED_KEY]\outputs\profile_proxy4\ShaderCache
-       MIN,        MAX, ffffa00cde38a800, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.02-03.31.44.log
+       MIN,        MAX, ffffa00cde38a800, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.02-03.31.44.log
        MIN,        MAX, ffffa00cde38a1b0, C:\Users\user\chrome-debug\p0\Default\AutofillStrikeDatabase
        MIN,        MAX, ffffa00cde3777c0, C:\Users\user\AppData\Local\Packages\Microsoft.Windows.Search_cw5n1h2txyewy\LocalState\AppIconCache\100\Microsoft_AutoGenerated_{6F12E9ED-04D3-873E-8BD0-C3274E04DA5E}
        MIN,        MAX, ffffa00cde377170, C:\Users\user\Downloads\eac\tools\ghidra_12.2_PUBLIC\ghidra\Processors\TriCore\data\languages
@@ -63927,7 +63927,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00cce08b170, C:\Users\user\.kimi-code\privacy_ids.cpp
        MIN,        MAX, ffffa00cce08a700, C:\Users\user\AppData\Local\dbg
        MIN,        MAX, ffffa00cce08a170, C:\Windows\System32\en-US\XAudio2_9.dll.mui
-       MIN,        MAX, ffffa00cce089700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-08.06.15.log
+       MIN,        MAX, ffffa00cce089700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-08.06.15.log
        MIN,        MAX, ffffa00cce089170, C:\Windows\SystemTemp\chrome_Unpacker_BeginUnzipping6496_904460532\bf
        MIN,        MAX, ffffa00cce088700, C:\Windows\servicing\Packages\Microsoft-Windows-UpdateTargeting-ClientOS-22h2-EKB-Wrapper-Package~31bf3856ad364e35~amd64~~10.0.19041.6466.mum
        MIN,        MAX, ffffa00cce088170, C:\Windows\SystemTemp\chrome_Unpacker_BeginUnzipping6496_904460532\AF
@@ -65613,7 +65613,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00cc88e3170, C:\Windows\SystemTemp\chrome_Unpacker_BeginUnzipping6496_2050143713\surnames.txt
        MIN,        MAX, ffffa00cc88e17c0, D:\moved from c\Documents\Codex\2026-09-30\[REDACTED_KEY]\outputs\profile_proxy1\Default\Extensions\jelniggicmclhfgnlapbkgfibmgelfnp\0.1.2_0\_metadata\verified_contents.json
        MIN,        MAX, ffffa00cc88e1170, C:\Users\user\Downloads\eac\extract\tools\VMPLift\build\CMakeFiles\4.4.4\CompilerIdCXX
-       MIN,        MAX, ffffa00cc88d9750, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.02-07.50.49.log
+       MIN,        MAX, ffffa00cc88d9750, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.02-07.50.49.log
        MIN,        MAX, ffffa00cc88d87c0, D:\moved from c\Documents\Codex\2026-09-30\[REDACTED_KEY]\outputs\profile_proxy1\Default\Favicons
        MIN,        MAX, ffffa00cc88d3700, C:\Users\user\Downloads\eac\extract\tools\capstone-src\build\CMakeFiles\capstone.dir\arch\XCore
        MIN,        MAX, ffffa00cc88cc7c0, C:\Users\user\AppData\Local\FortniteGame\Saved\Config\CrashReportClient\UECC-Windows-1F7B1F884555F49113ADF58095858A33\CrashReportClient.ini
@@ -66254,7 +66254,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00cc6f57800, C:\Users\user\AppData\Roaming\discord\GrShaderCache\f_000015
        MIN,        MAX, ffffa00cc6f571b0, C:\ProgramData\Microsoft\VisualStudio\Packages\Microsoft.CodeAnalysis.ExpressionEvaluator,version=5.10.0.2638003,productarch=Neutral\payload.vsix
        MIN,        MAX, ffffa00cc6f3a170, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\WebStorage\2234
-       MIN,        MAX, ffffa00cc6f377c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-05.47.29.log
+       MIN,        MAX, ffffa00cc6f377c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-05.47.29.log
        MIN,        MAX, ffffa00cc6f37170, C:\Users\user\Downloads\New folder (2)\_extracted\[paste-co.de] Fn p2c ext\Crisis-main\Packages\include\openssl
        MIN,        MAX, ffffa00cc6f36700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\llvm\test\codegen\SPIRV\opencl\Basic
        MIN,        MAX, ffffa00cc6f36170, C:\Windows\SystemTemp\chrome_Unpacker_BeginUnzipping6496_251349043\hyph-sl.hyb
@@ -67563,7 +67563,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00cc4be57c0, D:\moved from c\Documents\Codex\2026-09-30\[REDACTED_KEY]\outputs\profile_proxy1\Default\Extensions\jelniggicmclhfgnlapbkgfibmgelfnp\0.1.2_0\logo-qingyan.png
        MIN,        MAX, ffffa00cc4bde700, C:\Users\user\AppData\Roaming\discord\Code Cache\js\61f610e928f7d5e8_0
        MIN,        MAX, ffffa00cc4bde170, D:\moved from c\Documents\Codex\2026-09-30\[REDACTED_KEY]\outputs\profile_proxy1\Default\Extensions\jelniggicmclhfgnlapbkgfibmgelfnp\0.1.2_0\static\media\KaTeX_SansSerif-Regular.cd5e231e0cc53b2cb2c0.woff2
-       MIN,        MAX, ffffa00cc4bdb700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.02-05.47.16.log
+       MIN,        MAX, ffffa00cc4bdb700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.02-05.47.16.log
        MIN,        MAX, ffffa00cc4bdb170, D:\moved from c\Documents\Codex\2026-09-30\[REDACTED_KEY]\outputs\profile_proxy1\Default\Extensions\jelniggicmclhfgnlapbkgfibmgelfnp\0.1.2_0\static\media\KaTeX_SansSerif-Regular.2f7bc363fc5424ebda59.ttf
        MIN,        MAX, ffffa00cc4bd9740, C:\ProgramData\Microsoft\VisualStudio\Packages\Microsoft.NuGet.Build.Tasks.Setup,version=18.0.0.2530202
        MIN,        MAX, ffffa00cc4bd91b0, C:\ProgramData\Microsoft\VisualStudio\Packages\Microsoft.NuGet.Build.Tasks.Setup,version=18.0.0.2530202\_package.json
@@ -68134,7 +68134,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00cc38a63a0, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Service Worker\CacheStorage\579544fd7d0441717f082c9eb123588966aa57ac\4948c3a4-9250-44ff-91e5-0c3c8d1bb236\3a45eb408a7d9681_0
        MIN,        MAX, ffffa00cc389a1b0, C:\Users\user\re-tools\venv\LIB\site-packages\term_background-1.0.5.dist-info
        MIN,        MAX, ffffa00cc383f700, C:\Users\user\Downloads\kdmapper\.git\hooks
-       MIN,        MAX, ffffa00cc383f170, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.02-07.56.07.log
+       MIN,        MAX, ffffa00cc383f170, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.02-07.56.07.log
        MIN,        MAX, ffffa00cc383e7c0, C:\Users\user\chrome-debug\w3\Default\ClientCertificates
        MIN,        MAX, ffffa00cc383e170, C:\Users\user\chrome-debug\w3\Default\Code Cache
        MIN,        MAX, ffffa00cc3825170, C:\Users\user\selenium-chrome-profile\Default\shared_proto_db\MetaData
@@ -69012,7 +69012,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00cc08d4700, C:\Users\user\Downloads\_extract_quvlu\P2C\CodeCS\include private VM\CAT_BLACK\Delphi
        MIN,        MAX, ffffa00cc08d4170, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\EdgeOptimizationGuideModelsManifest\2026.11.6.1\variants\webgpu-fp32-prerelease\configs\proofreader_api.binarypb
        MIN,        MAX, ffffa00cc08b81b0, C:\Users\user\.codex\sessions\2026\05\23
-       MIN,        MAX, ffffa00cc0894700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-08.08.04.log
+       MIN,        MAX, ffffa00cc0894700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-08.08.04.log
        MIN,        MAX, ffffa00cc0894170, C:\Users\user\AppData\Roaming\Python\Python311\site-packages\scapy\layers\__pycache__\dot15d4.cpython-311.pyc
        MIN,        MAX, ffffa00cc0893700, C:\ProgramData\USOShared\Logs\SYSTEM\MoUsoCoreWorker.bd1a8882-cba8-4afd-b1b3-060ae73ce388.1.etl
        MIN,        MAX, ffffa00cc0893170, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\EdgeOptimizationGuideModelsManifest\2026.11.6.1\variants\webgpu-fp16-prerelease\manifest.binarypb
@@ -69723,7 +69723,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00cbbfbb170, C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\bin
        MIN,        MAX, ffffa00cbbfba740, C:\Users\user\AppData\Local\temp\a5dvydd2.zqw\Resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\de
        MIN,        MAX, ffffa00cbbfba1b0, C:\Users\user\AppData\Local\temp\a5dvydd2.zqw\Resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\cs\StreamJsonRpc.resources.dll
-       MIN,        MAX, ffffa00cbbfab700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-02.14.29.log
+       MIN,        MAX, ffffa00cbbfab700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-02.14.29.log
        MIN,        MAX, ffffa00cbbfab170, C:\Windows\System32\en-US\mprddm.dll.mui
        MIN,        MAX, ffffa00cbbf98740, C:\Users\user\AppData\Local\temp\a5dvydd2.zqw\Resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\VsixInstaller\de\Microsoft.VisualStudio.Extensibility.resources.dll
        MIN,        MAX, ffffa00cbbf981b0, C:\Users\user\AppData\Local\temp\a5dvydd2.zqw\Resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\VsixInstaller\de\Microsoft.VisualStudio.Extensibility.Framework.resources.dll
@@ -71167,7 +71167,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00cb9d35740, C:\Users\user\AppData\Local\temp\a5dvydd2.zqw\Resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\fr\Microsoft.VisualStudio.Imaging.resources.dll
        MIN,        MAX, ffffa00cb9d351b0, C:\Users\user\AppData\Local\temp\a5dvydd2.zqw\Resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\fr\Microsoft.VisualStudio.Composition.resources.dll
        MIN,        MAX, ffffa00cb9d33170, C:\Users\user\AppData\Local\Packages\Microsoft.Windows.Search_cw5n1h2txyewy\LocalState\AppIconCache\100\Microsoft_AutoGenerated_{29591C0F-7C09-B655-C0EB-8544FCA7D1DE}
-       MIN,        MAX, ffffa00cb9d30700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-04.52.40.log
+       MIN,        MAX, ffffa00cb9d30700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-04.52.40.log
        MIN,        MAX, ffffa00cb9d30170, C:\Users\user\AppData\Local\Packages\Microsoft.Windows.Search_cw5n1h2txyewy\LocalState\AppIconCache\100\{6D809377-6AF0-444B-8957-A3773F02200E}_Epic Games_Launcher_Portal_Binaries_Win64_EpicGamesLauncher_exe
        MIN,        MAX, ffffa00cb9d2c700, C:\Users\user\AppData\Local\temp\RPT2DDE.tmp\CabFolder\Config\serviceinfo.log
        MIN,        MAX, ffffa00cb9d2c170, C:\Windows\System32\convert.exe
@@ -71637,7 +71637,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00cb83b8170, C:\Users\user\AppData\Local\Packages\cr.sb.odmB460D13500D71D5DE1F6BB5624022D26A745605E\AC
        MIN,        MAX, ffffa00cb83b7700, C:\Program Files (x86)\Epic Games\Epic Online Services\managedArtifacts\98bc04bc842e4906993fd6d6644ffb8d\.egstore\overlay.manifest
        MIN,        MAX, ffffa00cb83b3700, C:\ProgramData\Epic\EpicOnlineServices\InstallHelper\Logs\InstallHelper-2026.12.05-02.03.25-5d3f4ce5d5b423ba-44de25d9-4b86-4dce-ac4c-2f9c0e7e6cf1.log
-       MIN,        MAX, ffffa00cb83b3170, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.02-07.06.55.log
+       MIN,        MAX, ffffa00cb83b3170, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.02-07.06.55.log
        MIN,        MAX, ffffa00cb83b2930, C:\Users\user\SoundboardSounds
        MIN,        MAX, ffffa00cb83af700, C:\ProgramData\MeldaProduction\data\GUI
        MIN,        MAX, ffffa00cb83af170, C:\Program Files\Malwarebytes\Anti-Malware\shared\Microsoft.WindowsDesktop.App\10.0.8\System.Windows.Controls.Ribbon.dll
@@ -72795,7 +72795,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00cb5acf700, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache\js\0499d746600af6a0_0
        MIN,        MAX, ffffa00cb5acf170, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache\js\0efae4bf99330802_0
        MIN,        MAX, ffffa00cb5ac2170, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\xed-prefix\src\xed\datafiles\glm
-       MIN,        MAX, ffffa00cb5abe700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-04.01.56.log
+       MIN,        MAX, ffffa00cb5abe700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-04.01.56.log
        MIN,        MAX, ffffa00cb5abe170, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Local Storage\leveldb\002489.ldb
        MIN,        MAX, ffffa00cb5abb700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\llvm\test\Transforms\PhaseOrdering\X86
        MIN,        MAX, ffffa00cb5ab8840, C:\ProgramData\Malwarebytes\MBAMService\RtpDetections\cf1b0500-ec6c-11f1-8c36-00142212e879.json
@@ -74211,7 +74211,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00caecc9170, C:\Users\user\.vscode
        MIN,        MAX, ffffa00caecc8170, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\xed-prefix\src\xed\tests\tests-base\test-00023
        MIN,        MAX, ffffa00caecc77c0, C:\Windows\WinSxS\amd64_microsoft-windows-directx-dxilconv_31bf3856ad364e35_10.0.19041.1_none_e6766cc6afd8bc54\dxilconv.dll
-       MIN,        MAX, ffffa00caecc5740, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.02-04.55.23.log
+       MIN,        MAX, ffffa00caecc5740, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.02-04.55.23.log
        MIN,        MAX, ffffa00caebfb7c0, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Code Cache\js\index-dir\the-real-index
        MIN,        MAX, ffffa00caebfb170, C:\Windows\WinSxS\amd64_netfx4-mscorrc_dll_b03f5f7f11d50a3a_4.0.15840.3_none_e41d08c4d77a1795
        MIN,        MAX, ffffa00caebed800, C:\Users\user\AppData\Roaming\discord\Code Cache\js\55e543f97792074c_0
@@ -76330,7 +76330,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00c97f4a700, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm\OpenMP\cmake
        MIN,        MAX, ffffa00c97f4a170, C:\Windows\Prefetch\SVCHOST.EXE-18C5C6E4.pf
        MIN,        MAX, ffffa00c97f49700, C:\Users\user\.claude\Projects\C--Users-user-AppData-Local-Claude-Data-claude-pzs8sxrjxfjjc-scratch-workspaces-d8b23dfc-5f69-414f-99e3-9975b4f486c0-770c512d-7563-456d-8e7c-fa4ba1b797e9-scratch-2026-10-30-d6c232
-       MIN,        MAX, ffffa00c97f49170, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-02.00.49.log
+       MIN,        MAX, ffffa00c97f49170, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-02.00.49.log
        MIN,   29295224, ffffa00c97f46880, C:\Users\user\AppData\Roaming\kimi-code-app\Local Storage\leveldb\001220.ldb
   35760934,        MAX, ffffa00c97f46880, C:\Users\user\AppData\Local\temp\8a7ab23b-db0e-4dfd-b958-f61e4edd3123.tmp
        MIN,        MAX, ffffa00c97f351b0, C:\Users\user\Downloads\eac\extract\tools\Dna\Dna.LLVMInterop\dependencies\build\llvm-prefix\src\llvm-build\tools\llvm-strings\CMakeFiles\llvm-strings.dir\__
@@ -76524,7 +76524,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00c94a351b0, C:\Users\user\AppData\Local\Packages\Microsoft.Windows.SecHealthUI_cw5n1h2txyewy\Settings
        MIN,        MAX, ffffa00c94a24800, C:\Users\user\AppData\Roaming\discord\Local Storage\leveldb\000005.ldb
        MIN,        MAX, ffffa00c94a241b0, C:\ProgramData\Microsoft\VisualStudio\Packages\Microsoft.VisualStudio.Debugger.Remote,version=18.10.12216.281,chip=x86,productarch=neutral\payload.vsix
-       MIN,        MAX, ffffa00c94954700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.02-00.53.13.log
+       MIN,        MAX, ffffa00c94954700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.02-00.53.13.log
        MIN,        MAX, ffffa00c94954170, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\Service Worker\CacheStorage\3cedfb74d44f2e84198d23075aef16c34a668ceb\ea1bbd5a-b15e-4845-85a2-d78e37e2273f\21079852b36d74e9_0
        MIN,        MAX, ffffa00c94946800, C:\Users\user\AppData\Roaming\discord\Code Cache\js\26415609323022c7_0
        MIN,        MAX, ffffa00c94936170, C:\Users\user\Downloads\eac\extract\tools\Dna\LLVMSharp\Scripts
@@ -79359,7 +79359,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00c86f19170, C:\Users\user\.claude\file-history\ae7c1d09-5626-443d-acaa-2b417aa9dbc5
        MIN,        MAX, ffffa00c86f187c0, C:\Users\user\AppData\Local\Packages\Microsoft.Windows.Search_cw5n1h2txyewy\LocalState\AppIconCache\100\{6D809377-6AF0-444B-8957-A3773F02200E}_Python311_Doc_html_index_html
        MIN,        MAX, ffffa00c86f18170, C:\Users\user\Downloads\eac\tools\ghidra_12.2_PUBLIC\docs\ghidra_stubs\typestubs\ghidra-stubs\formats
-       MIN,        MAX, ffffa00c86f177c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-07.59.21.log
+       MIN,        MAX, ffffa00c86f177c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-07.59.21.log
        MIN,        MAX, ffffa00c86f17170, C:\Users\user\Downloads\eac\tools\ghidra_12.2_PUBLIC\ghidra\Framework\graph
        MIN,        MAX, ffffa00c86f167c0, C:\Users\user\AppData\Local\Microsoft\Windows\INetCache\IE\T07WYX8G\W36_MostlyCloudyNight_14[1].svg
        MIN,        MAX, ffffa00c86f16170, C:\Users\user\Downloads\eac\tools\ghidra_12.2_PUBLIC\ghidra\Processors\Mips
@@ -80578,7 +80578,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00c82086170, C:\Users\user\AppData\Local\Microsoft\Edge\User Data\Default\WebStorage\2219\FileSystem
        MIN,        MAX, ffffa00c8207f7c0, C:\Users\user\AppData\Roaming\discord\Code Cache\js\8615d4b0d4116f3f_0
        MIN,        MAX, ffffa00c8207f170, C:\Users\user\chrome-debug\p2\Default\GCM Store
-       MIN,        MAX, ffffa00c820697c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.02-08.11.33.log
+       MIN,        MAX, ffffa00c820697c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.02-08.11.33.log
        MIN,        MAX, ffffa00c82069170, C:\Users\user\Downloads\eac\tools\ghidra_12.2_PUBLIC\ghidra\debug\debugger\ghidra_scripts
        MIN,        MAX, ffffa00c82068740, C:\Users\user\AppData\Local\temp\a5dvydd2.zqw\Resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\VsixInstaller\zh-Hant\Microsoft.VisualStudio.Shell.15.0.resources.dll
        MIN,        MAX, ffffa00c820681b0, C:\Users\user\AppData\Local\temp\a5dvydd2.zqw\Resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\VsixInstaller\zh-Hant\Microsoft.VisualStudio.Shell.Framework.resources.dll
@@ -81763,7 +81763,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00c7d779170, C:\Users\user\.codex\.tmp\plugins\plugins\expo
        MIN,        MAX, ffffa00c7d76a7c0, C:\Windows\SystemTemp\.net\Husk\nmL+rLxhaagXM4n0G8wJWVIh0s1yXwY=\ko
        MIN,        MAX, ffffa00c7d76a170, C:\Users\user\.codex\.tmp\plugins\plugins\dropbox
-       MIN,        MAX, ffffa00c7d766700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.02-07.58.39.log
+       MIN,        MAX, ffffa00c7d766700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.02-07.58.39.log
        MIN,        MAX, ffffa00c7d766170, C:\Users\user\AppData\Local\temp\bunx-2219069277-mcp-unknowncheatz@latest\node_modules\domelementtype\LIB\esm\package.json
        MIN,        MAX, ffffa00c7d6cb800, C:\Users\user\AppData\Roaming\discord\Code Cache\js\ff55a420ca8c45f7_0
        MIN,        MAX, ffffa00c7d6c97c0, C:\Users\user\AppData\Local\temp\i45ae2ji.nlj\Resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\cs
@@ -84695,7 +84695,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00c72c127c0, C:\Users\user\AppData\Local\Microsoft\Windows\Caches\cversions.3.db
        MIN,        MAX, ffffa00c72c10700, C:\Users\user\AppData\Roaming\Microsoft\SystemCertificates\My\Certificates\9BEF3BEBB4ABEF089C78B91F2596C8772BA1E2D6
        MIN,        MAX, ffffa00c72c10170, C:\Users\user\AppData\Roaming\Microsoft\SystemCertificates\My\Certificates\518F32E0E1401884A0D368964EB8484A63B27DC5
-       MIN,        MAX, ffffa00c72c0f700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-02.29.08.log
+       MIN,        MAX, ffffa00c72c0f700, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-02.29.08.log
        MIN,        MAX, ffffa00c72c0f170, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\resources.pri
        MIN,        MAX, ffffa00c72c0e700, C:\Windows\System32\d3d9.dll
        MIN,        MAX, ffffa00c72c0e170, C:\ProgramData\Microsoft\Windows\AppRepository\Packages\Microsoft.Windows.Search_1.14.18.19041_neutral_neutral_cw5n1h2txyewy\S-1-5-21-2401236876-581039411-2963637160-1001.pckgdep
@@ -86941,7 +86941,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00c6f205170, C:\Windows\WinSxS\amd64_microsoft.windows.gdiplus_6595b64144ccf1df_1.1.19041.6456_none_91a399b0cc88bc24
        MIN,        MAX, ffffa00c6f204740, C:\Windows\Fonts\timesi.ttf
        MIN,   36667292, ffffa00c6f204170, C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\FortniteClient-Win64-Shipping.exe.local
-  36822426,   45644964, ffffa00c6f204170, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\easyanticheat_x64.eac
+  36822426,   45644964, ffffa00c6f204170, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\easyanticheat_x64.eac
   46236357,   46241094, ffffa00c6f204170, C:\Users\user\AppData\Local\Packages\Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe\LocalCache\Local\Microsoft\Copilot\User Data\CopilotBreadcrumbs\ask_copilot_verb.binb1f102a2-0fc9-440e-ad1a-b506869fb7fe.tmp
   46241095,   53634712, ffffa00c6f204170, C:\Users\user\AppData\Local\Packages\Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe\LocalCache\Local\Microsoft\Copilot\User Data\CopilotBreadcrumbs\ask_copilot_verb.bin
   53634713,   53829480, ffffa00c6f204170, C:\Users\user\AppData\Local\Packages\Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe\LocalCache\Local\Microsoft\Copilot\User Data\CopilotBreadcrumbs\2aac4bfd-1854-4a47-95bf-6227b1cc8fb4.tmp
@@ -87831,8 +87831,8 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00c6dc32170, C:\Users\user\chrome-debug\w0\Default\Site Characteristics Database
        MIN,        MAX, ffffa00c6dc31170, C:\Windows\System32\FXSRESM.dll
        MIN,        MAX, ffffa00c6dc30170, C:\Users\user\AppData\Roaming\Microsoft\Crypto\Keys\de7cf8a7901d2ad13e5c67c29e5d1662_{cdbfa1e4-5cf1-d139-c348-e433ffd33db0}
-       MIN,   43694453, ffffa00c6dc2f7c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher.log
-  43694453,        MAX, ffffa00c6dc2f7c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.05-08.03.28.log
+       MIN,   43694453, ffffa00c6dc2f7c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher.log
+  43694453,        MAX, ffffa00c6dc2f7c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.05-08.03.28.log
        MIN,        MAX, ffffa00c6dc2f170, C:\Users\user\chrome-debug\w0\Subresource Filter\Indexed Rules
        MIN,        MAX, ffffa00c6dc2e7c0, C:\Users\user\AppData\Roaming\discord\Code Cache\js\e84d20628486dcd0_0
        MIN,        MAX, ffffa00c6dc2e170, C:\Users\user\chrome-debug\p1\Default\Segmentation Platform
@@ -87996,7 +87996,7 @@ Start Time,   End Time, FileObject, FileName
        MIN,        MAX, ffffa00c6db847c0, C:\Program Files\nodejs\node_modules\npm\node_modules\@npmcli\Git\LIB\opts.js
        MIN,        MAX, ffffa00c6db84170, C:\Users\user\.codex\vendor_imports\skills\skills\.curated\notion-meeting-intelligence
        MIN,        MAX, ffffa00c6db83170, C:\Program Files\WindowsApps\Microsoft.XboxGamingOverlay_7.326.11042.0_x64__8wekyb3d8bbwe\gamingtelemetrynuget.dll
-       MIN,        MAX, ffffa00c6db827c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher-backup-2026.12.03-04.22.01.log
+       MIN,        MAX, ffffa00c6db827c0, C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher-backup-2026.12.03-04.22.01.log
        MIN,        MAX, ffffa00c6db82170, C:\Users\user\Downloads\eac\tools\ghidra_12.2_PUBLIC\ghidra\debug\Debugger-agent-drgn\pypkg\src\ghidradrgn
        MIN,        MAX, ffffa00c6db72170, C:\ProgramData\Microsoft\VisualStudio\Packages\Microsoft.VisualCpp.CRT.x86.Store,version=14.51.36254
        MIN,        MAX, ffffa00c6db6f170, C:\Users\user\AppData\Local\EpicGamesLauncher\Saved\webcache_4430\Service Worker\CacheStorage\379f1cbab5b08b6fc9e08681e42d8be311441c88\e8789b3a-8fe9-40cc-98e1-bab9c515b866

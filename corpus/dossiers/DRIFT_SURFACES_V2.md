@@ -292,7 +292,7 @@ signature carried alongside the blob (per
 ### 3.1 On-disk location reality
 
 The task's suggested path
-`%AppData%\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\`
+`%AppData%\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\`
 does **not** contain a `Settings.json` on this machine. That directory
 holds only the service's runtime state:
 
@@ -328,7 +328,7 @@ sub-directory:
 	"executable": "FortniteClient-Win64-Shipping.exe",
 	"productid": "prod-fn",
 	"sandboxid": "fn",
-	"deploymentid": "62a9473a2dca46b29ccf17577fcf42d7",
+	"deploymentid": "<32-hex-EAC-cache-token>",
 	"requested_splash": "EasyAntiCheat/SplashScreen.png",
 	"wait_for_game_process_exit": "true",
 	"hide_bootstrapper": "false",
@@ -345,7 +345,7 @@ sub-directory:
 | `executable` | string | PE basename the service monitors as "the game" | **policy** | changes per game |
 | `productid` | string | tenant slug | **policy** | `"prod-<n>"` convention; `"prod-fn"` for Fortnite |
 | `sandboxid` | string | sandbox slug | **policy** | smaller granularity under tenant (`"fn"`) |
-| `deploymentid` | string hex32 | GUID without hyphens, binds to leaf `base.cer` Subject CN | **policy** | `62a9473a2dca46b29ccf17577fcf42d7` — identical to the per-tenant leaf chain root path in `%AppData%\Roaming\EasyAntiCheat\prod-fn\<deploymentid>\` |
+| `deploymentid` | string hex32 | GUID without hyphens, binds to leaf `base.cer` Subject CN | **policy** | `<32-hex-EAC-cache-token>` — identical to the per-tenant leaf chain root path in `%AppData%\Roaming\EasyAntiCheat\prod-fn\<deploymentid>\` |
 | `requested_splash` | string | relative path, launcher-side asset | **policy** | `"EasyAntiCheat/SplashScreen.png"` |
 | `wait_for_game_process_exit` | **string** `"true"`/`"false"` | boolean-as-string | **policy** | custom parser — NOT real JSON boolean |
 | `hide_bootstrapper` | string `"true"`/`"false"` | boolean-as-string | **policy** | same |

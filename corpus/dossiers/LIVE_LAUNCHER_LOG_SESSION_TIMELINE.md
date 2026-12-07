@@ -8,7 +8,7 @@ corpus against the cycle-1 grammar, and reports drift versus
 **Date:** 2026-12-05.
 **Redactions:** EpicSessionGUID, host/user name, and account email do **not**
 appear in `anticheatlauncher.log` and therefore require no redaction here.
-The DeploymentId (`62a9473a2dca46b29ccf17577fcf42d7`) is a product-level
+The DeploymentId (`<32-hex-EAC-cache-token>`) is a product-level
 EOS identifier shared by every Fortnite installation and is not user-scoped,
 so it is left in place as in cycle 1.
 
@@ -24,7 +24,7 @@ so it is left in place as in cycle 1.
 | `C:\ProgramData\EasyAntiCheat\` | directory absent (0 files) |
 | `C:\Users\user\AppData\Local\EasyAntiCheat\` | directory absent (0 files) |
 | `C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EasyAntiCheat\` | 0 `anticheatlauncher*` files (only `Settings.json`, `EasyAntiCheat_EOS_Setup.exe`, no logs) |
-| `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\` | **62 files**, all `anticheatlauncher*` variants |
+| `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\` | **62 files**, all `anticheatlauncher*` variants |
 
 The AppData\Roaming path is the sole live log root on this host. No
 secondary logging target exists; the bootstrapper writes exactly one file

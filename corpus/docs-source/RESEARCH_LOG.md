@@ -23,7 +23,7 @@ Updated continuously as work progresses.
 | EAC service | `C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe` |
 | EAC driver | `C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.sys` |
 | Game EAC dir | `C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EasyAntiCheat\` |
-| User EAC data | `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\` |
+| User EAC data | `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\` |
 | Analysis dir | `C:\Users\user\Downloads\eac` |
 | Local IP | `[REDACTED]` |
 
@@ -213,7 +213,7 @@ EpicGamesLauncher.exe
 - `EasyAntiCheat_EOS.exe` runs as a service under `services.exe`.
 
 ### 6.2 EAC CDN
-- URL: `https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/62a9473a2dca46b29ccf17577fcf42d7/win64`
+- URL: `https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/<32-hex-EAC-cache-token>/win64`
 - Response 304 (not modified) on this run.
 
 ### 6.3 Key network endpoints

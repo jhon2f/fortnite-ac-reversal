@@ -89,7 +89,7 @@ Byte-verified configuration from `EasyAntiCheat/DefaultSettings.json`:
   "executable"         : "FortniteClient-Win64-Shipping.exe",
   "productid"          : "prod-fn",
   "sandboxid"          : "fn",
-  "deploymentid"       : "62a9473a2dca46b29ccf17577fcf42d7",
+  "deploymentid"       : "<32-hex-EAC-cache-token>",
   "requested_splash"   : "EasyAntiCheat/SplashScreen.png",
   "wait_for_game_process_exit": "true",
   "hide_bootstrapper"  : "false",
@@ -106,7 +106,7 @@ EAC module CDN endpoints (from launcher string tables):
 Fortnite's prod URL resolves to:
 
 ```
-https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/62a9473a2dca46b29ccf17577fcf42d7/windows_x64
+https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/<32-hex-EAC-cache-token>/windows_x64
 ```
 
 System tags observed: `windows_x64`, `linux_x64_x86`, `linux_x86_x64`.

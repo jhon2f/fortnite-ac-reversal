@@ -53,7 +53,7 @@ event lands in a per-probe delta file.
   Python packages -- only `ctypes` + stdlib. Override with
   `-Python "<absolute path>"`.
 - **EAC log paths exist at defaults**:
-  - `%APPDATA%\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher.log`
+  - `%APPDATA%\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher.log`
   - `%APPDATA%\EasyAntiCheat\service.log`
 
   If yours differ (different EOS product / deployment ID), override
@@ -236,7 +236,7 @@ reversal).
 | `-P1WaitSeconds <int>` | 30 | How long to leave the planted service entries in place before diffing logs + cleanup. Raise to ~120 if you plan to launch Fortnite by hand during the wait. |
 | `-GameProcess <name>` | `FortniteClient-Win64-Shipping_EAC_EOS.exe` | Target process for P2/P4. |
 | `-GameImageBase <hex>` | `0x140000000` | Base VA for P4 to read from. Overridden if you see `raw_read_nonzero_noMZ` in P4 (the actual image base may differ for your build). |
-| `-AnticheatLauncherLog <path>` | `%APPDATA%\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\anticheatlauncher.log` | Log file to diff. |
+| `-AnticheatLauncherLog <path>` | `%APPDATA%\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\anticheatlauncher.log` | Log file to diff. |
 | `-ServiceLog <path>` | `%APPDATA%\EasyAntiCheat\service.log` | Second log file to diff. |
 
 ---

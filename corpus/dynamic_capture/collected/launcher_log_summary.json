@@ -8,7 +8,7 @@
     }
   },
   "cdn_urls": [
-    "https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/62a9473a2dca46b29ccf17577fcf42d7/win64"
+    "https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/<32-hex-EAC-cache-token>/win64"
   ],
   "redacted_lines_total": 0
 }

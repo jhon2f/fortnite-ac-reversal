@@ -32,7 +32,7 @@ EpicGamesLauncher.exe
   - `Certificates\runtime.conf`
 
 ### Runtime/user data
-- `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\`
+- `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\`
   - `anticheatlauncher.log`
   - `anticheatlauncher-backup-*.log`
   - `easyanticheat_x64.eac.metadata`
@@ -44,7 +44,7 @@ EpicGamesLauncher.exe
 ## Bootstrapper log excerpt
 From `anticheatlauncher.log`:
 ```
-[07:31:51:630] Connecting to URL: https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/62a9473a2dca46b29ccf17577fcf42d7/win64
+[07:31:51:630] Connecting to URL: https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/<32-hex-EAC-cache-token>/win64
 [07:31:51:716] Connect result: No error (0) Response Code: 304 Destination IP: 13.35.78.67
 [07:31:51:716] No update needed.
 [07:31:53:844] Launcher finished with: 301, 'Easy Anti-Cheat successfully loaded in-game'.

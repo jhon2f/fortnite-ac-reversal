@@ -360,7 +360,7 @@ communicates with the game, which is 64-bit itself.
 No `Parameters`, no `Enum`, no `Linkage`, no `Instances`, no
 `Config`. The service carries essentially nothing custom in its
 registry footprint — all heavy state lives in
-`C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\`
+`C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\`
 (per-user token/config) and
 `C:\Program Files (x86)\EasyAntiCheat_EOS\` (the binaries + certs).
 The registry is just enough to let SCM find the binary and the

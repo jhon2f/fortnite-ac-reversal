@@ -42,7 +42,7 @@ Anti-Cheat Integrity Root CA (not in this file; issued the intermediate)
 **Each EAC-protected game gets its own CN cert** (prod-fn for Fortnite,
 prod-xxx for other games). The cert is used to sign anti-cheat modules
 downloaded from `https://modules-cdn.eac-prod.on.epicgames.com/modules/
-prod-fn/62a9473a2dca46b29ccf17577fcf42d7/{system}`.
+prod-fn/<32-hex-EAC-cache-token>/{system}`.
 
 The launcher verifies module signatures with this cert chain before
 loading them into the game process.

@@ -12,7 +12,7 @@ encrypted at rest).
 
 | Property                  | Value |
 | ------------------------- | ----- |
-| Log directory             | `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\` |
+| Log directory             | `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\` |
 | Current log               | `anticheatlauncher.log` (3,033 bytes, last written 2026-12-05 07:03) |
 | Rotated backups           | `anticheatlauncher-backup-YYYY.MM.DD-HH.MM.SS.log` (x62) |
 | Date range of backups     | 2026-12-02 00:53 .. 2026-12-05 09:17 |
@@ -72,7 +72,7 @@ timestamp. Counts across all 63 files.
 | 5 | Info  | config   | ` - ExecutablePath: <STR>.` | 63 | `FortniteClient-Win64-Shipping.exe` in every observed run. | info |
 | 6 | Info  | config   | ` - ProductId: <STR>.` | 63 | `prod-fn` — EOS product slug. | info |
 | 7 | Info  | config   | ` - SandboxId: <STR>.` | 63 | `fn` — EOS sandbox. | info |
-| 8 | Info  | config   | ` - DeploymentId: <STR>.` | 63 | `62a9473a2dca46b29ccf17577fcf42d7` — matches runtime-module CDN path. | info |
+| 8 | Info  | config   | ` - DeploymentId: <STR>.` | 63 | `<32-hex-EAC-cache-token>` — matches runtime-module CDN path. | info |
 | 9 | Info  | config   | ` - RequestedSplashScreen: <STR>.` | 63 | `EasyAntiCheat/SplashScreen.png`. | info |
 | 10 | Info | config   | ` - WaitForGameProcessExit: <bool>.` | 63 | `true` — bootstrapper stays alive to capture game exit code. | info |
 | 11 | Info | config   | ` - HideGUI: <bool>.` | 63 | `false` in every observed run. | info |
@@ -222,7 +222,7 @@ distinct log-template string prefixes:
 | ------ | ---- | ------------- | ---- |
 | `C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EasyAntiCheat\EasyAntiCheat_EOS_Setup.exe` | 985,896 B | 2 / 36 | Found: `Connecting to URL: ` @ 0x000B7ED4, `Connect result: ` @ 0x000B7EF8. Rest absent. |
 | `C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe` | 1,041,336 B | 2 / 36 | Found: `Connecting to URL: ` @ 0x000BB0EF, `Connect result: ` @ 0x000BB0B2. Rest absent. |
-| `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\easyanticheat_x64.eac` | 36,403,128 B | 0 / 36 | Entire module is packed/encrypted at rest — zero plaintext matches. Strings decrypt at load into the Fortnite process. |
+| `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\easyanticheat_x64.eac` | 36,403,128 B | 0 / 36 | Entire module is packed/encrypted at rest — zero plaintext matches. Strings decrypt at load into the Fortnite process. |
 
 Both standalone .exe files share one HTTP helper that owns the two `Connect*`
 format strings — that helper is byte-verified in both PEs. Context adjacent to

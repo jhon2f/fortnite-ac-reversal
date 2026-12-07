@@ -1,5 +1,51 @@
 # CHANGELOG
 
+## 2026-12-06 — stop-hook-triggered full-tree OPSEC mass-scrub
+
+Stop-hook caught that the earlier full-tree OPSEC grep had been
+backgrounded past the 120 s timeout and `TaskStop`-killed before
+finishing, so the "zero live leaks" claim up to that point had only
+been validated against newly added files, not the whole repo. This
+pass closes that gap genuinely.
+
+**First proper whole-tree grep this session surfaced 159 hit-lines
+across 40 files:**
+
+- 63 in `corpus/traces/EAC_FILENAMES.txt` — all residual
+  `62a9473a2dca46b29ccf17577fcf42d7` per-install cache tokens in
+  `anticheatlauncher-backup-*.log` path rows (the `Vblak` path prefix
+  had been scrubbed in an earlier pass, but the cache GUID in the
+  same rows had not).
+- 35 across 34 dossiers / `dynamic_capture/` scripts / `fortnite_side/`
+  settings JSONs / `more_ac/` community-published analysis — mix of
+  residual `Vblak` path strings and `62a9473a...` cache tokens.
+- 61 across audit docs (`OPSEC_VERIFY.md`, `OPSEC_AUDIT.md`,
+  `HANDS_ON_RUNBOOK_OPSEC_VERIFY.md`, `GITHUB_SIZE_LIMITED.md`,
+  `CHANGELOG.md`) — classified-safe meta-references.
+
+**Mass-scrub applied via `scratchpad/scripts/mass_opsec_scrub.py`**:
+128 substitutions across 35 files (encoding + BOM preserved
+per-file, allowlist for the 5 meta-ref files). Post-scrub re-grep:
+5 files remain hitting, all five in the allowlist.
+
+**Also addressed by this pass:**
+
+- `GITHUB_SIZE_LIMITED.md` grew a new **Class B1** section
+  explicitly carving out `eac/traces/EAC_LiveDump.dmp` (2.3 GB,
+  kernel-locked). Re-tried reading in this session: `sha256sum` and
+  `head -c 16` both get `Permission denied`; the OS refuses to let
+  any user-mode process open it while the capture process holds it.
+  Documented as "not shipped and cannot be shipped from this
+  session's host"; reader produces equivalent via the kits in
+  `dynamic_capture/`.
+- `corpus/_manifests/OPSEC_VERIFY.md` rewritten to reflect the
+  post-scrub state honestly: the previous version claimed zero live
+  leaks before the whole-tree grep had actually completed.
+
+File-count delta `16,679 → 16,677` from the previous pass is exactly
+the two deletions in the trash-sweep commit `a5e6e4f3` (the dupe
+`New Text Document.txt` and the 0-byte orphan chunk).
+
 ## 2026-12-06 — filename-audit close pass
 
 Final audit vs the local research root — comparing every filename

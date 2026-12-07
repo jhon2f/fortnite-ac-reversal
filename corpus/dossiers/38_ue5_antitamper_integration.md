@@ -31,7 +31,7 @@ not in the pinned sample set — engine-internal call sites are therefore
 2. **EOS platform initialization** — the game initializes EOS with
    product/sandbox/deployment IDs (the settings JSON in `fortnite_side/`
    carries lowercase keys `productid` = `prod-fn`, `sandboxid` = `fn`,
-   `deploymentid` = `62a9473a2dca46b29ccf17577fcf42d7`; the launcher's
+   `deploymentid` = `<32-hex-EAC-cache-token>`; the launcher's
    format-string template uses `"DeploymentId":"` — `LAUNCHER_STRINGS.md`
    `0x35cc30`), then obtains the
    AntiCheatClient interface via `EOS_Platform_GetAntiCheatClientInterface`

@@ -3,7 +3,7 @@
 	"executable": "FortniteClient-Win64-Shipping.exe",
 	"productid": "prod-fn",
 	"sandboxid": "fn",
-	"deploymentid": "62a9473a2dca46b29ccf17577fcf42d7",
+	"deploymentid": "<32-hex-EAC-cache-token>",
 	"requested_splash": "EasyAntiCheat/SplashScreen.png",
 	"wait_for_game_process_exit": "true",
 	"hide_bootstrapper": "false",

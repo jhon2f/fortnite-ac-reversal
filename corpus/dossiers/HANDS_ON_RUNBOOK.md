@@ -33,7 +33,7 @@ whoami /groups | Select-String "S-1-5-32-544"   # expect: Mandatory group
 Test-Path 'C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.sys'
 Test-Path 'C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe'
 Test-Path 'C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EasyAntiCheat\'
-Test-Path 'C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\'
+Test-Path 'C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\'
 # All four must be True.
 
 # 0.3 Scratchpad clean (per-session; safe to wipe between runs).
@@ -846,7 +846,7 @@ Each page below:
   - **Fortnite must NOT be running at start.** The kit anchors on the
     launcher's first `module_loaded` event.
   - Python 3.9+. `pktmon`, `tshark` (as G026).
-  - Deployment id `62a9473a2dca46b29ccf17577fcf42d7` already resolved on
+  - Deployment id `<32-hex-EAC-cache-token>` already resolved on
     this machine (confirmed by §0.2).
 - **Run (one-click):**
   ```cmd
@@ -864,7 +864,7 @@ Each page below:
   ```powershell
   powershell -NoProfile -ExecutionPolicy Bypass -File ^
       "C:\Users\user\Downloads\eac\dynamic_capture\META9_capture_policy_probe.ps1" ^
-      -DeploymentId 62a9473a2dca46b29ccf17577fcf42d7 ^
+      -DeploymentId <32-hex-EAC-cache-token> ^
       -DurationSeconds 120 ^
       -NoAutoStop
   ```
