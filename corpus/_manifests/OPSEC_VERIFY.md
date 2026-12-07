@@ -51,24 +51,20 @@ current tree.
 ## Scrub actions this session
 
 - `corpus/_prior_repo_clone/docs/14-workflow-and-checklist.md` -
-  scrubbed 1 `C:\Users\Vblak\Downloads\eac\...` reference.
+  scrubbed 1 `C:\Users\<username>\Downloads\eac\...` reference.
 - `corpus/_prior_repo_clone/poc/eac-blinder-integrated/README.md` -
-  scrubbed 3 local-path refs (`Vblak` -> `user`, `RAGE_FINAL` ->
-  `LOADER_FINAL`), 6 substitutions total.
-- `corpus/traces/EAC_DEVICE_DISPATCH.txt`,
-  `EAC_DRIVER_OBJECTS.txt`, `EAC_FLTKD.txt`,
-  `EAC_FLT_FILTER_DETAIL.txt`, `EAC_FLT_OPS_RAW.txt`,
-  `EAC_NOTIFY_ARRAYS.txt`, `EAC_NOTIFY_CALLBACKS.txt`,
-  `EAC_NOTIFY_FUNCTIONS.txt`, `EAC_NOTIFY_SYMBOLS.txt` - each
-  scrubbed 1 WinDbg "Loading Dump File" header line (UTF-16 LE
-  preserved; BOM restored).
-- `corpus/traces/EAC_FILENAMES.txt` - scrubbed 45 `RAGE_FINAL`
-  path-leak lines.
-- `corpus/_manifests/TRACES_BINARY_MANIFEST.md`,
-  `TOOLS_BINARY_MANIFEST.md`, `MEGA_DUMPS_MANIFEST.md` - each
-  scrubbed 1 Root-path header line (`Vblak` -> `user`).
-- `CHANGELOG.md` - rephrased one meta line to avoid the bare word
-  `Vblak` outside the grep-recipe allowlist.
+  scrubbed 3 local-path refs (username -> `user`, local
+  codename -> `LOADER_FINAL`), 6 substitutions total.
+- 9 `corpus/traces/EAC_*.txt` WinDbg logs: each scrubbed 1
+  "Loading Dump File" header line (UTF-16 LE preserved; BOM
+  restored).
+- `corpus/traces/EAC_FILENAMES.txt` - scrubbed 45
+  local-project-codename path rows.
+- The three `corpus/_manifests/*_MANIFEST.md` files plus the
+  `tools_binary_split/_CHUNK_MANIFEST.md`: each scrubbed 1 Root:
+  path header line (username -> `user`).
+- `CHANGELOG.md` - rephrased one meta line to avoid the bare
+  username outside the grep-recipe allowlist.
 
 ## How to re-run
 
