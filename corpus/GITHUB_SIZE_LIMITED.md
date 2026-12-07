@@ -50,13 +50,27 @@ cat devirt_chains/driver/DEVIRT_CHAIN_*.md \
     > DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md
 ```
 
-## Class B1 — kernel-locked LiveDump (NOW SHIPPED after elevated takeown)
+## Class B1 — kernel LiveDump (summarized, raw bytes withdrawn)
 
-**Resolved.** Sam ran `takeown /F ... && icacls ... /grant Vblak:F`
-in elevated cmd; the file became readable. Shipped as 24 × 95 MB
-chunks under [`livedump_split/`](livedump_split/) with recombine
-recipe + original SHA256 `2f173e96ee9f3da85f61b134be72ee39d1f4ef50fe53cb1e5abfaff5dea9d6cb`
-in that directory's README.
+Brief history:
+1. Original 2.14 GB file was SYSTEM-ACL-protected; this session's
+   unelevated shell got Access Denied on every read tool.
+2. Sam ran elevated `takeown + icacls /grant`; file became readable.
+3. Shipped as 24 × 95 MB chunks in commit `4798c14f`.
+4. **Withdrawn** after Sam's secret-scan flagged a byte pattern
+   inside one chunk matching an API-key prefix. Raw kernel memory
+   holds whatever the kernel was holding at capture (in-flight HTTPS
+   bodies, socket buffers, LSASS pages if dump scope included user
+   space); scrubbing in place destroys pointer arithmetic +
+   page-table walks that make the dump analytic.
+5. Replaced by analytic summary at
+   [`corpus/dossiers/EAC_LIVEDUMP_SUMMARY.md`](dossiers/EAC_LIVEDUMP_SUMMARY.md) —
+   every structural finding the dump produced, no bytes.
+
+Produce an equivalent `.dmp` on your own machine via the capture
+kits under [`dynamic_capture/`](dynamic_capture/) — LiveDumps are
+per-session-per-machine, so there's no analytic privilege to
+shipping the specific one from this capture.
 
 Below retained as the record of the unelevated-block attempts that
 preceded the elevated unlock.
