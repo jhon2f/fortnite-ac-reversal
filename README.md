@@ -66,13 +66,13 @@ Each doc is a complete reference for its category. Nothing scattered.
 
 All MSVC, Windows 11, C/C++17.
 
-| Dir | What | Status (last build) |
+| Dir | What | Build status (this session) |
 |-|-|-|
-| [`poc/eac-emu-stub/`](poc/eac-emu-stub/) | Drop-in `EasyAntiCheat_x64.dll` stub, 5-ordinal shape at byte-verified RVAs | compiled clean in commit `f2f98117`; not re-verified this session |
-| [`poc/eac-service-emu/`](poc/eac-service-emu/) | Service emulator — pipe server, 3 named events, 64 KB shared memory, `ErrRpt_*` seed, TPM stubs, setup CLI | compiled clean in commit `f2f98117`; not re-verified this session |
-| [`poc/eac-launcher-wrapper/`](poc/eac-launcher-wrapper/) | Launcher wrapper `a.dll` replacement — 5 named exports `a,b,c,d,e` at byte-verified RVAs | compiled clean in commit `f2f98117`; not re-verified this session |
-| [`poc/eac-kernel-blinder/`](poc/eac-kernel-blinder/) | Standalone kernel driver that neuters the EAC driver's callback surface | compiled clean in commit `c46bcc92`; not re-verified this session |
-| [`poc/eac-blinder-integrated/`](poc/eac-blinder-integrated/) | Loader-integrated blinder v0.3 w/ `response_faker` (local ban suppression); BSOD-0xE4 fix (defer to system thread); `.pdata` DataDirectory strip | compiled + loaded clean in commits `a638b245`/`cdf790a7`; not re-verified this session |
+| [`poc/eac-emu-stub/`](poc/eac-emu-stub/) | Drop-in `EasyAntiCheat_x64.dll` stub, 5-ordinal shape at byte-verified RVAs | rebuilt clean 2026-12-06 under MSVC 14.51.36231 — [`corpus/_manifests/POC_BUILD_VERIFY.md`](corpus/_manifests/POC_BUILD_VERIFY.md) |
+| [`poc/eac-service-emu/`](poc/eac-service-emu/) | Service emulator — pipe server, 3 named events, 64 KB shared memory, `ErrRpt_*` seed, TPM stubs, setup CLI | rebuilt clean 2026-12-06 under MSVC 14.51.36231 |
+| [`poc/eac-launcher-wrapper/`](poc/eac-launcher-wrapper/) | Launcher wrapper `a.dll` replacement — 5 named exports `a,b,c,d,e` at byte-verified RVAs | rebuilt clean 2026-12-06 under MSVC 14.51.36231 (build.bat now ships `/MD` + `legacy_stdio_definitions.lib`) |
+| [`poc/eac-kernel-blinder/`](poc/eac-kernel-blinder/) | Standalone kernel driver that neuters the EAC driver's callback surface | rebuilt clean 2026-12-06 under MSVC 14.51.36231 + WDK 10.0.26100.0 (ob_callback.c now defines `PROCESS_VM_*` constants inline for kernel builds) |
+| [`poc/eac-blinder-integrated/`](poc/eac-blinder-integrated/) | Loader-integrated blinder v0.3 w/ `response_faker` (local ban suppression); BSOD-0xE4 fix (defer to system thread); `.pdata` DataDirectory strip | rebuilt clean 2026-12-06 under MSVC 14.51.36231 + WDK 10.0.26100.0 |
 
 Each `poc/*/` directory contains its own `build.bat` + source — rebuild against your toolchain to re-verify. None bypass server-side session signing — see [doc 13](docs/13-eac-emulation.md) Part 2.
 
@@ -104,8 +104,10 @@ Everything that produced the `docs/` tree lives under [`corpus/`](corpus/). ~16,
 | [`corpus/_folder_analysis_sections/`](corpus/_folder_analysis_sections/) | 8 | Folder-level analysis sections |
 | [`corpus/more_ac/`](corpus/more_ac/) | 101 | Third-party community research (EAC-EOS analysis + hd2mem idea bypass) |
 | [`corpus/_prior_repo_clone/`](corpus/_prior_repo_clone/) | 70 files, 1.2 MB | Verbatim snapshot of the `fortnite-ac-reversal-main/` nested clone from `eac/` |
-| [`corpus/_manifests/`](corpus/_manifests/) | 4 manifests | SHA256 + size tables for traces / tools / mega-dumps + in-session OPSEC verify report |
-| [`corpus/GITHUB_SIZE_LIMITED.md`](corpus/GITHUB_SIZE_LIMITED.md) | — | Documents what's excluded for GitHub size limits + how to fetch / regenerate each class |
+| [`corpus/_manifests/`](corpus/_manifests/) | 5 manifests | SHA256 + size tables for traces / tools / mega-dumps + in-session OPSEC verify + PoC build verify |
+| [`corpus/traces_binary_split/`](corpus/traces_binary_split/) | 71 chunks, 6.4 GB | Raw `.etl`/`.pml`/`.pcap*`/`.cab` from `eac/traces/`, split into ≤95 MB chunks; `cat *.part*.bin` recombines originals |
+| [`corpus/tools_binary_split/`](corpus/tools_binary_split/) | 144 chunks, 798 MB | Raw vendor `.zip`/`.exe` from `eac/tools/` (WinDbg, Process Hacker, Sysinternals, HxD, IDA Freeware, HyperDbg, pe-sieve, NoVmp, MemProcFS, LiveKd, mal_unpack, etc.) |
+| [`corpus/GITHUB_SIZE_LIMITED.md`](corpus/GITHUB_SIZE_LIMITED.md) | — | Documents what remains excluded (access-denied kernel dump + repo-size boundaries) + fetch recipes |
 
 ---
 

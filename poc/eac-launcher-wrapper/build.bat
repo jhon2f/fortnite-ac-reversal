@@ -1,8 +1,8 @@
 @echo off
 rem Build from "x64 Native Tools Command Prompt for VS" (MSVC)
 rem Produces EasyAntiCheat.dll — drop-in replacement for the launcher wrapper
-cl /LD /O2 /DUNICODE /D_UNICODE eac_launcher_wrapper.c /Fe:EasyAntiCheat.dll ^
-   /link /DEF:eac_launcher_wrapper.def kernel32.lib
+cl /LD /MD /O2 /DUNICODE /D_UNICODE eac_launcher_wrapper.c /Fe:EasyAntiCheat.dll ^
+   /link /DEF:eac_launcher_wrapper.def kernel32.lib legacy_stdio_definitions.lib
 if errorlevel 1 (
     echo BUILD FAILED
     exit /b 1

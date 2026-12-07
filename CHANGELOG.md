@@ -1,5 +1,42 @@
 # CHANGELOG
 
+## 2026-12-06 — true-verbatim pass (post-gap-close)
+
+Second-round close against the stop-hook: ship the raw binary blobs
+from `eac/traces/` and `eac/tools/` as split chunks and re-verify
+PoC builds in-session.
+
+**Binary blobs now shipped as raw byte chunks:**
+
+- `corpus/tools_binary_split/` — 139 vendor `.zip`/`.exe` from
+  `eac/tools/`, 144 chunks (each ≤95 MB, below GitHub's 100 MB
+  hard limit), 798 MB total. SHA256 of each chunk + original
+  file in `_CHUNK_MANIFEST.md`. Recombine recipe (POSIX + PS).
+- `corpus/traces_binary_split/` — 7 of the 8 forensic capture
+  blobs from `eac/traces/` (ETW `.etl`, Process Monitor `.pml`,
+  packet-capture `.pcapng`/`.cab`), 71 chunks, 6.4 GB total.
+  `EAC_LiveDump.dmp` was access-denied on the capture host
+  (kernel-locked) and is listed with mtime + size only in the
+  chunk manifest. PII warning + recombine recipe in README.
+
+**PoC builds re-verified this session (not carry-over claims):**
+
+- All five PoCs (`eac-emu-stub`, `eac-service-emu`,
+  `eac-launcher-wrapper`, `eac-kernel-blinder`,
+  `eac-blinder-integrated`) rebuilt from source under
+  VS 2026 (MSVC 14.51.36231) + WDK 10.0.26100.0. Live SHA256
+  of each built artifact + export/ordinal verification in
+  `corpus/_manifests/POC_BUILD_VERIFY.md`.
+- Source corrections applied so a reader following the README
+  can reproduce the clean build:
+  - `poc/eac-kernel-blinder/ob_callback.c` — added `#ifndef`
+    fallbacks for `PROCESS_VM_READ`/`_WRITE`/`_OPERATION`/
+    `QUERY_INFORMATION` (kernel-mode compile doesn't pull them
+    from `winnt.h`).
+  - `poc/eac-launcher-wrapper/build.bat` — added `/MD` +
+    `legacy_stdio_definitions.lib` so `_snwprintf_s` resolves
+    under UCRT.
+
 ## 2026-12-06 — gap-closing pass (post-clean-pass)
 
 Closes gaps identified after the clean-pass against the stop-hook

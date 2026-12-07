@@ -20,6 +20,21 @@
 
 #include "blinder.h"
 
+/* Kernel-mode compile doesn't pull user-mode PROCESS_* access rights
+ * from winnt.h. Values are Win32 API constants (PROCESS_ACCESS_RIGHTS). */
+#ifndef PROCESS_VM_READ
+#define PROCESS_VM_READ            0x0010
+#endif
+#ifndef PROCESS_VM_WRITE
+#define PROCESS_VM_WRITE           0x0020
+#endif
+#ifndef PROCESS_VM_OPERATION
+#define PROCESS_VM_OPERATION       0x0008
+#endif
+#ifndef PROCESS_QUERY_INFORMATION
+#define PROCESS_QUERY_INFORMATION  0x0400
+#endif
+
 /* Rights EAC's callback is known to strip. We restore exactly these,
  * no more — so we don't accidentally hand out rights the OS itself
  * refused upstream. */
