@@ -35,7 +35,7 @@ the log corpus (re-verified by grep) and is **not** carried into this file.
 | 17 | 48h fatal/Err! events = 0 | python scan Level column in 48h files | 0 | OK |
 | 18 | `easyanticheat_x64.eac` = 36,403,128 bytes | `ls -la` | **36,403,128** | OK |
 | 19 | On-disk SHA1 `c3a7405ae8ca5d05d17b0a1f81a0626fd4adfc7a` | `Get-FileHash -Algorithm SHA1` | **C3A7405AE8CA5D05D17B0A1F81A0626FD4ADFC7A** (case-insensitive match) | OK |
-| 20 | Log surface HWID-free (no MachineGuid, EpicAccountId, EpicSessionGUID, username, email) | corpus-wide case-insensitive grep | 0 hits total; 0 files contain `@gmail.com` or `okboomer1123r2` | OK |
+| 20 | Log surface HWID-free (no MachineGuid, EpicAccountId, EpicSessionGUID, username, email) | corpus-wide case-insensitive grep | 0 hits total; 0 files contain `@gmail.com` or `<redacted-user>` | OK |
 
 All 20 spot checks: **CONFIRMED**.
 
@@ -115,9 +115,9 @@ Consistent with §1.1 of the target dossier.
 ### 2.5 HWID-field negative scan
 
 ```text
-grep -c -i -E 'MachineGuid|EpicAccountId|EpicSessionGUID|okboomer|user'
+grep -c -i -E 'MachineGuid|EpicAccountId|EpicSessionGUID|<redacted-user>|user'
    anticheatlauncher*.log   =>   0 total hits across 62 files
-grep -l -i -E 'okboomer1123r2|@gmail\.com'
+grep -l -i -E '<redacted-user>|@gmail\.com'
    anticheatlauncher*.log   =>   (empty)
 ```
 

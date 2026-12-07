@@ -34,7 +34,7 @@
 - **Why it is a leak:** The computed task text explicitly forbids exfiltrating `[REDACTED]` and bans it from unredacted artifacts. The runbook is an "unredacted artifact": any share of this `.md` to Discord, GitHub Gist, forum paste, or screenshot carries Sam's live Epic email in clear ASCII.
 - **Redaction suggestion:**
   ```
-  Line 899:  `[REDACTED]`        →  `<USER_EMAIL>` or `okboom[REDACTED]@gmail.com`
+  Line 899:  `[REDACTED]`        →  `<USER_EMAIL>` or `<redacted-email>`
   Line 912:  `[REDACTED]`        →  `<USER_EMAIL>`
   ```
   Keep the operational guidance ("redact every artifact before sharing"), strip the exemplar. The redactor doc can carry the literal value in a separate file that is explicitly marked `.gitignore`/`do-not-share`.
