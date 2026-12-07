@@ -99,11 +99,14 @@ Everything that produced the `docs/` tree lives under [`corpus/`](corpus/). ~16,
 | [`corpus/tools/`](corpus/tools/) | 75 | Helper scripts + build notes |
 | [`corpus/traces/`](corpus/traces/) | 25 | Text-extract trace outputs |
 | [`corpus/binaries/`](corpus/binaries/) | 103 MB | Reference PEs (EOSSDK, launcher, service, usermode stub, eac_config) |
+| [`corpus/binaries/extra/`](corpus/binaries/extra/) | 106 MB | Three variant EAC binaries direct-shipped (`EasyAntiCheat.packed_1.dll`, `EasyAntiCheat_EOS.dll`, `EasyAntiCheat_EOS.sys` — all <100 MB, no chunk split) |
+| [`corpus/binaries/certs/`](corpus/binaries/certs/) | 2 .der | X.509 certs pulled from EAC binary bundle: `embedded_launcher_cert.der`, `epic_games_cert.der` |
 | [`corpus/symbols/`](corpus/symbols/) | `securekernel.pdb` | Public MS symbol for SKCI resolution |
 | [`corpus/sidecars/`](corpus/sidecars/) | 55 | Root-level JSON/YAML sidecars + notes |
 | [`corpus/_folder_analysis_sections/`](corpus/_folder_analysis_sections/) | 8 | Folder-level analysis sections |
 | [`corpus/more_ac/`](corpus/more_ac/) | 101 | Third-party community research (EAC-EOS analysis + hd2mem idea bypass) |
 | [`corpus/_prior_repo_clone/`](corpus/_prior_repo_clone/) | 70 files, 1.2 MB | Verbatim snapshot of the `fortnite-ac-reversal-main/` nested clone from `eac/` |
+| [`corpus/root_extra/`](corpus/root_extra/) | ~110 files | Loose research-root stragglers grouped by theme: `callbacks/` (7 .md), `svc/` (4 .md), `sections/` (2 .md), `live_sessions/` (2 .md), `network/` (1 .md), `driver_sig/` (4 .md), `misc/` (2 .md), `obj/` (11 build intermediates) + existing CSV/JSON/log inventories |
 | [`corpus/_manifests/`](corpus/_manifests/) | 5 manifests | SHA256 + size tables for traces / tools / mega-dumps + in-session OPSEC verify + PoC build verify |
 | [`corpus/traces_binary_split/`](corpus/traces_binary_split/) | 71 chunks, 6.4 GB | Raw `.etl`/`.pml`/`.pcap*`/`.cab` from `eac/traces/`, split into ≤95 MB chunks; `cat *.part*.bin` recombines originals |
 | [`corpus/tools_binary_split/`](corpus/tools_binary_split/) | 144 chunks, 798 MB | Raw vendor `.zip`/`.exe` from `eac/tools/` (WinDbg, Process Hacker, Sysinternals, HxD, IDA Freeware, HyperDbg, pe-sieve, NoVmp, MemProcFS, LiveKd, mal_unpack, etc.) |

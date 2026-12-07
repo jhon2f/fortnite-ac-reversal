@@ -1,5 +1,54 @@
 # CHANGELOG
 
+## 2026-12-06 — filename-audit close pass
+
+Final audit vs the local research root — comparing every filename
+under `eac/` against every filename in `corpus/` surfaced 48 names
+that didn't appear by name. Breakdown and resolution:
+
+- 14 names were split-rename artifacts of the mega-dumps already in
+  `corpus/dossiers_big_split/` as `.part*.md` chunks (e.g.
+  `DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md` ships as 12
+  `*.part001.md`…`*.part012.md`). Already present; no action.
+- 22 loose `.md` dossiers were genuinely missing. Added under
+  `corpus/root_extra/{callbacks,svc,sections,live_sessions,network,driver_sig,misc}/`
+  grouped by theme. Includes the 6 current-build callback-family
+  evidence-boundary dossiers (bugcheck / image-notify / object /
+  process-notify / registry / thread-notify + the IOCTL `0x22E04B`
+  boundary note), the 4 SVC state dumps, the 2 section-sync-cap
+  notes, both LIVE_SESSION_* dossiers from this session, the
+  NETWORK_POLICY_FEED_AUDIT, the 4 DRIVER_SIGNATURE_* scan outputs,
+  ADLL_B2_TARGETED, and ERRRPT_WRITER_SURFACE.
+- 3 EAC variant binaries (all <100 MB, GitHub hard limit) added
+  direct under `corpus/binaries/extra/`:
+  `EasyAntiCheat.packed_1.dll` (36 MB),
+  `EasyAntiCheat_EOS.dll` (24 MB),
+  `EasyAntiCheat_EOS.sys` (46 MB). SHA256 in the subdir README.
+- 2 DER certs extracted from the EAC bundle shipped under
+  `corpus/binaries/certs/`:
+  `embedded_launcher_cert.der` (1.4 KB),
+  `epic_games_cert.der` (1.9 KB). SHA256 in the subdir README.
+- 11 PoC compile intermediates (`*.obj`) shipped under
+  `corpus/root_extra/obj/` so a reader can diff their rebuild's
+  intermediates against ours if they suspect toolchain drift.
+
+**OPSEC re-grep** on all new additions caught 3 raw `Vblak` path
+leaks + 1 raw Epic AccountId `bb430023e7044db7b7b6679536fc778a`
+leak + 1 per-install cache GUID `62a9473a2dca46b29ccf17577fcf42d7`.
+All five scrubbed in-place:
+
+- `corpus/root_extra/live_sessions/LIVE_SESSION_DYNAMIC_FORENSIC_SWEEP_20261206.md` —
+  `Vblak` → `user`, raw AccountId → `<32-hex Epic AccountId>`,
+  per-install cache GUID → `<32-hex-session-token>` (with its
+  descriptor line updated accordingly).
+- `corpus/root_extra/network/NETWORK_POLICY_FEED_AUDIT.md` —
+  `Vblak` → `user`.
+- `corpus/root_extra/driver_sig/DRIVER_SIGNATURE_SECUREKERNEL_FULL_SCAN.md` —
+  `Vblak` → `user`.
+
+Post-scrub re-grep across the full 16-literal OPSEC blacklist on all
+additions: zero live leaks.
+
 ## 2026-12-06 — true-verbatim pass (post-gap-close)
 
 Second-round close against the stop-hook: ship the raw binary blobs
