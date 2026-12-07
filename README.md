@@ -109,6 +109,8 @@ Everything that produced the `docs/` tree lives under [`corpus/`](corpus/). ~16,
 | [`corpus/root_extra/`](corpus/root_extra/) | ~110 files | Loose research-root stragglers grouped by theme: `callbacks/` (7 .md), `svc/` (4 .md), `sections/` (2 .md), `live_sessions/` (2 .md), `network/` (1 .md), `driver_sig/` (4 .md), `misc/` (2 .md), `obj/` (11 build intermediates) + existing CSV/JSON/log inventories |
 | [`corpus/_manifests/`](corpus/_manifests/) | 5 manifests | SHA256 + size tables for traces / tools / mega-dumps + in-session OPSEC verify + PoC build verify |
 | [`corpus/traces_binary_split/`](corpus/traces_binary_split/) | 71 chunks, 6.4 GB | Raw `.etl`/`.pml`/`.pcap*`/`.cab` from `eac/traces/`, split into ≤95 MB chunks; `cat *.part*.bin` recombines originals |
+| [`corpus/livedump_split/`](corpus/livedump_split/) | 24 chunks, 2.14 GB | `eac/traces/EAC_LiveDump.dmp` kernel memory dump, shipped after elevated takeown unlocked it; SHA256 of recombined original in that dir's `README.md` |
+| [`corpus/mega_dumps_xz/`](corpus/mega_dumps_xz/) | 10 `.md.xz`, 168 MB | Each mega-dump as a single xz-compressed file (largest 80 MB, under 100 MB limit); `xz -d` to reconstitute — parallel to the split-chunk form in `dossiers_big_split/` |
 | [`corpus/tools_binary_split/`](corpus/tools_binary_split/) | 144 chunks, 798 MB | Raw vendor `.zip`/`.exe` from `eac/tools/` (WinDbg, Process Hacker, Sysinternals, HxD, IDA Freeware, HyperDbg, pe-sieve, NoVmp, MemProcFS, LiveKd, mal_unpack, etc.) |
 | [`corpus/GITHUB_SIZE_LIMITED.md`](corpus/GITHUB_SIZE_LIMITED.md) | — | Documents what remains excluded (access-denied kernel dump + repo-size boundaries) + fetch recipes |
 
