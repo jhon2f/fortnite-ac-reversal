@@ -1,8 +1,8 @@
 # Binary chunk manifest - traces_binary_split/
 
 - Source: (reconstructed from chunks on disk)
-- Chunks: 76 across 7 blobs
-- Generated: 2026-12-06T19:18:25
+- Chunks: 75 across 7 blobs
+- Generated: 2026-12-06T22:30:23
 
 To rebuild each original blob:
 
@@ -17,7 +17,7 @@ sha256sum <orig_name>  # compare against 'Original SHA256' column
 | `EAC_Network_Trace.etl` | 404.5 MB | `a6332c1dd6e3abe91f841b83a53a784c0ad746eeda1c2111bf81d3bbc96d414d` | 5 |
 | `EAC_Network_Trace.pcapng` | 983.3 MB | `b20d19928cdca891ca5f0bdc278534b9020460ebc7ca4cda4ca91380c7e29c0c` | 11 |
 | `EAC_ProcMon.pml` | 1.4 GB | `e6a491cf92a5b5ca30170b5129751e9a9fe4d3a0561a80da672e44c4bd7d4c0b` | 15 |
-| `EAC_Runtime_Trace.etl` | 2.7 GB | `cb980fd119b99d31b8ae4726ed39b9958ded900d23dedb33bc5195f8529fdb76` | 30 |
+| `EAC_Runtime_Trace.etl` | 2.7 GB | `cb980fd119b99d31b8ae4726ed39b9958ded900d23dedb33bc5195f8529fdb76` | 29 |
 | `EAC_Runtime_Trace_Focused.etl` | 337.9 MB | `d2509706cd7bd572eb361528e242b08f3b7f5dbca0edee48743579726728a002` | 4 |
 | `test.etl` | 13.4 MB | `6c5dc625b6d66d61fa7e43befc43866d20ba68462a3ed26645af460a786127dd` | 1 |
 
@@ -95,7 +95,6 @@ sha256sum <orig_name>  # compare against 'Original SHA256' column
 | `EAC_Runtime_Trace.etl.part027.bin` | `a59dee7b150b300705af9ca83f36cdd7f6ca258403e1809b8dac4a74bc1d8472` | 95.0 MB |
 | `EAC_Runtime_Trace.etl.part028.bin` | `d6e23883449b0fab10f09cbad866667d95396d3e6f3e44b6e8c8a9087c060ae1` | 95.0 MB |
 | `EAC_Runtime_Trace.etl.part029.bin` | `6b22422f2f575b1d96ad75a6e86cf38fc48250d808503ca7924b660ee45e316a` | 95.0 MB |
-| `EAC_Runtime_Trace.etl.part030.bin` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | 0 B |
 | `EAC_Runtime_Trace_Focused.etl.part001.bin` | `e643d64afcd17aed114090e6b0253944a538e2ce331777f723e4179b370d8c61` | 95.0 MB |
 | `EAC_Runtime_Trace_Focused.etl.part002.bin` | `bcc7443b7e335ce9025a6cc0673586d47074697944f0da3ee2219ea7dd45bcb0` | 95.0 MB |
 | `EAC_Runtime_Trace_Focused.etl.part003.bin` | `e7426e9e59d575d30ccf9d4620bb66696ad4d8cdb12836ff2a4277dffbfb20d3` | 95.0 MB |
