@@ -13,7 +13,7 @@ Pick your goal. The row points at the doc or directory that actually covers it.
 | I want to… | Start here | Then |
 |-|-|-|
 | **Emulate real hardware** (CPUID, SMBIOS, ACPI, EDID, TPM, PCIe DSN, disk/MAC, firmware) | [`docs/11-hwid-spoofing.md`](docs/11-hwid-spoofing.md) | `docs/analysis/01-desire-market-emulator.md` (real spoof.sys deep dive) |
-| **Bypass a ban / dodge a ban wave** | [`docs/10-cleaner-ban-traces.md`](docs/10-cleaner-ban-traces.md) + [`docs/11-hwid-spoofing.md`](docs/11-hwid-spoofing.md) | TPM clear + HWID rotation + BYOVD catalog in `11` Part 3 |
+| **Bypass a ban / dodge a ban wave** | [`docs/10-cleaner-ban-traces.md`](docs/10-cleaner-ban-traces.md) + [`docs/11-hwid-spoofing.md`](docs/11-hwid-spoofing.md) | TPM clear + HWID rotation + BYOVD catalog in `11` Part 3; full 6-stage loader forensic-scrub walkthrough in [`corpus/root_extra/BYOVD_LOADER_FORENSIC_SCRUB_STAGES.md`](corpus/root_extra/BYOVD_LOADER_FORENSIC_SCRUB_STAGES.md) |
 | **Remove every on-disk trace EAC/Windows leaves** | [`docs/10-cleaner-ban-traces.md`](docs/10-cleaner-ban-traces.md) | Prefetch, Amcache, Shimcache, BAM, MUICache, SRUM, USN, VSS, WER, Timeline, Shellbags, Thumbcache, UserAssist, DPAPI, LSA, DriverStore, NTFS low-level, kernel dumps |
 | **Emulate EAC on-host (service + launcher + agent stubs)** | [`docs/13-eac-emulation.md`](docs/13-eac-emulation.md) | [`poc/eac-emu-stub/`](poc/eac-emu-stub/), [`poc/eac-service-emu/`](poc/eac-service-emu/), [`poc/eac-launcher-wrapper/`](poc/eac-launcher-wrapper/) |
 | **Blind the EAC kernel driver** (local ban suppression) | [`poc/eac-kernel-blinder/`](poc/eac-kernel-blinder/) | [`poc/eac-blinder-integrated/`](poc/eac-blinder-integrated/) (loader-integrated v0.3 w/ response faker) |
