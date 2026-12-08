@@ -5,8 +5,23 @@ the real EAC-EOS stack, or blind the real one from inside the kernel. Plus
 three helper kits — a named-object decrypt, a hash-dispatch call-site
 enumerator, and the TLS pin static-xref harness.
 
-Every PoC below rebuilds against the pinned Nov 20 2026 driver + Feb 2026
-`b.dll` + Nov 20 2026 `a.dll`. Offsets rotate per build; re-derive from
+### Sample-pin reconciliation (2026-12-05 review round 3)
+
+The dates on the pinned samples come from three different sources and
+earlier drafts of this doc mixed them silently. Explicit mapping:
+
+| Sample | PE `TimeDateStamp` (authoritative) | File-system mtime | Source used in PoC |
+|-|-|-|-|
+| `EasyAntiCheat_EOS.sys` | `0x6AFBE7DD` = **2026-11-17 05:36:29 UTC** | ~2026-11-20 22:26 | **Nov 17 2026 build** (TDS is the ground truth) |
+| `a.dll` | **2026-11-17 13:34:50 UTC** | 2026-11-20 | Nov 17 2026 build |
+| `b.dll` | **2026-11-17 13:40:14 UTC** | 2026-11-20 | Nov 17 2026 build **for the Nov pin**; a **Feb 2026 b.dll** sample was also used by `pocs/eac-emu-stub/b_dll_ordinals.c` for the ordinal-RVA layout anchor, since the five NONAME exports have been structurally stable since Feb 2026 and were first validated against the Feb sample — the Nov-17 PE re-validates the same five RVAs. |
+
+Prior drafts that said "Nov 20 2026 driver / b.dll / a.dll" conflated
+the file-system mtime with the PE timestamp; the PE TimeDateStamp is
+ground truth. **The current pin for every PoC below is the Nov 17 2026
+PE build** (file-system mtime ~Nov 20 2026). The Feb 2026 b.dll is a
+secondary historical reference used only to establish RVA-layout
+stability across builds. Offsets rotate per build; re-derive from
 your own sample before trusting any claim.
 
 | Dir | What | Build toolchain |
@@ -72,4 +87,4 @@ record of the decision is not touched.
 
 Offset tuning: every PoC has at least one byte-pattern or RVA constant
 that must be re-derived per EAC build. Current pins in source are the
-Nov 20 2026 driver + Feb 2026 `b.dll` + Nov 20 2026 `a.dll`.
+Nov 17 2026 PE-build driver + a.dll + b.dll (see Sample-pin reconciliation above).

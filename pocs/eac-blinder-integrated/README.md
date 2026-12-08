@@ -18,11 +18,27 @@ This is the **v0.3 blinder**: `v0.1 eac-kernel-blinder` (4 counter-hooks) + manu
 
 | Side-effect | Interception |
 |-|-|
-| Telemetry POST to `api.epicgames.dev` | `NtDeviceIoControlFile` hook drops AFD sends matching `/sdkevents`, `/eteventstream`, `AppID=EOSSDK.AntiCheatExt.*`, `AppID=easyanticheat` |
+| Telemetry POST to `api.epicgames.dev` | `NtDeviceIoControlFile` hook on AFD send IOCTLs matching `/sdkevents`, `/eteventstream`, `AppID=EOSSDK.AntiCheatExt.*`, `AppID=easyanticheat` — **BUT see "AFD-layer telemetry match is unreliable" below. The live EAC telemetry path goes through Schannel/TLS before reaching AFD; at the AFD-layer the URL and AppID strings are inside the encrypted TLS record and will not match. This hook only catches the fallback plaintext path (retries, dev builds, non-TLS targets) and must not be presented as a primary mute.** The byte-anchored TLS pin is in docs/19 §Public Authenticode / Schannel. |
 | `OnClientIntegrityViolated` callback → game disconnect | Pattern-scan EAC agent dispatch, inline-hook to short-circuit when violation flag set |
 | `EOS_AntiCheatClient_PollStatus` returning ban msg | Deferred user-mode patch of EOS SDK export in Fortnite (PsCreateProcess notify) → always returns EOS_NOT_FOUND |
-| `ErrRpt_*` registry writes recording violation | `NtSetValueKey` hook rewrites violation-flavored values to clean (QuoteKeyStatus→1, ErrRpt_GameState→0, GameCrash→0) |
+| `ErrRpt_*` registry writes recording violation | `NtSetValueKey` hook rewrites violation-flavored values to clean (QuoteKeyStatus→2, ErrRpt_GameState→0, GameCrash→0) |
 | TPM quote request | Documented in README; faker stub ready to extend |
+
+> **AFD-layer telemetry match is unreliable (review round 3).** The URL/AppID
+> needle match in `response_faker.c` lives at the `NtDeviceIoControlFile` hook
+> intercepting AFD send IOCTLs (`0x0001201F`, `0x00012023`, `0x0001203F`). The
+> live EAC/EOS telemetry path is **HTTPS over Schannel against
+> `api.epicgames.dev`** (TLS 1.2, RSA-only cipher-suite allowlist per
+> docs/62 §24.6). By the time the send buffer reaches AFD it is a TLS record,
+> not an HTTP request — the URL path, the `AppID=` query string, and the JSON
+> body are encrypted and will not substring-match the plaintext needles.
+> `response_faker.c` line 73 acknowledges this ("we see plaintext when
+> schannel is NOT in the way"). To reliably mute telemetry you need **either**
+> an SSPI/Schannel pre-encrypt hook (hook `EncryptMessage` / `InitializeSecurityContext`
+> and inspect the plaintext buffer before it goes to the TLS record builder)
+> **or** a WinHTTP/libcurl-layer hook above the TLS boundary in the EAC
+> service process. This directory ships neither. The AFD hook is kept as a
+> defensive backstop for plaintext fallback paths only.
 
 Active bitmask bit 6 (0x40) reports response_faker installed.
 
@@ -32,7 +48,7 @@ Active bitmask bit 6 (0x40) reports response_faker installed.
 
 ## Why this version
 
-The standalone `eac-kernel-blinder` had two gaps that the manual-map loader notes (`./New Text Document.txt`) expose:
+The standalone `eac-kernel-blinder` had two gaps that an external manual-map loader design (referenced here as `./MANUAL_MAP_LOADER_NOTES.txt` — not published in this repo; was formerly `New Text Document.txt` in the author's local tree) exposes:
 
 1. **Load traces** — even if you blind EAC post-load, PiDDBCacheTable + MmUnloadedDrivers + ci.dll hash bucket + ETW ring buffer all keep records of LnvMSRIO's load/unload cycle. If EAC's service ever starts and scans these, the game's up.
 
@@ -45,7 +61,7 @@ This integrated version fixes both. The manual-map loader's `blinder.sys` archit
 ## File layout (5,100+ total lines)
 
 ```
-poc/eac-blinder-integrated/
+pocs/eac-blinder-integrated/
 ├── blinder.h           240+ shared types, EAC targets, 8-needle scrub list
 ├── main.c              515+ DriverEntry orchestration + IOCTL dispatch
 ├── forensic_scrub.c    762  PiDDB/MmUnloaded/ci-hash/ETW-ring scrub
@@ -107,7 +123,7 @@ poc/eac-blinder-integrated/
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│ STAGE 0-3 (manual-map loader side, from New Text Document.txt)            │
+│ STAGE 0-3 (manual-map loader side — external design, not published)       │
 │                                                                     │
 │ launcher.exe:                                                       │
 │   • Pre-flight scrub: stop+delete known BYOVD services from SCM     │
@@ -245,7 +261,7 @@ Output: `blinder.sys` (unsigned, meant to be manual-mapped — NOT `sc create`'d
 
 ### Byte-verified complete
 
-- manual-map loader flow (from your `New Text Document.txt`)
+- manual-map loader flow (external design — see "external dependencies" at bottom of this README)
 - Forensic scrub technique (standard PiDDB/MmUnloaded/ci-hash patterns from public rootkit research)
 - DKOM self-hide pattern with inverted function table (manual-map loader technique, documented)
 - ETW-TI provider GUID (from doc 02 Part 6)
@@ -298,8 +314,18 @@ Use v0.2 (`eac-blinder-integrated`) for Fortnite. Keep v0.1 (`eac-kernel-blinder
 - [`../eac-kernel-blinder/`](../eac-kernel-blinder/) — v0.1 counter-hooks only
 - [`docs/10_architecture_overview.md`](../../docs/10_architecture_overview.md) — EAC driver internals
 - [`docs/42_hwid_fingerprinting.md`](../../docs/42_hwid_fingerprinting.md) — ETW-TI constraint
-- manual-map loader: `./New Text Document.txt` — the architecture this integrates against
-- manual-map mapper source: `<the mapper's build tree>/` — the MSR-LSTAR hijack implementation
+- manual-map loader: external design notes (not in this repo; local-only in the author's build tree). The relevant public primitive is any WHQL-signed MSR-write BYOVD plus an MSR-LSTAR syscall-stub relocator — see the `ntoskrnl.exe`/`KiSystemCall64` MSR-hijack literature. **This repo does not ship that loader.**
+- manual-map mapper source: external (`<the mapper's build tree>/`) — the MSR-LSTAR hijack implementation. Not published here.
+
+## External dependencies
+
+Reproducing the integrated blinder end-to-end from a fresh public checkout requires:
+
+1. **A WHQL-signed MSR-write-capable BYOVD** (Lenovo `LnvMSRIO.sys`, AMD `AMDRyzenMasterDriver.sys`, Intel-equivalents) to install the kernel-mode mapping primitive. Not shipped. Not recommended.
+2. **A manual-map loader that uses `MSR_LSTAR` hijack** to relocate the syscall entry through the mapped payload. Not shipped (external design the author maintains separately). The layout this integrates against is sketched in the ASCII diagram above as STAGE 0-3.
+3. **An `ntoskrnl.exe` symbol harvest** (public `.pdb` from Microsoft Symbol Server) so the blinder can resolve `PiDDBCacheTable`, `MiLocateVad`, `MmUnloadedDrivers`, and the ETW ring-buffer root. **Not byte-anchored against the current Windows 11 build in this repo** — the patterns in `forensic_scrub.c` and `vad_filter.c` come from pre-2026 public rootkit research and will drift against newer Windows builds. See the "unverified kernel patterns" banner at the top of this README.
+
+**Without all three, this directory builds but does not produce a working end-to-end blinder.**
 
 ---
 

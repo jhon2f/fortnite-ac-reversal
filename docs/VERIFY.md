@@ -59,13 +59,29 @@ The script emits a CSV of every site. The dossier's count is the
 
 ## 3. Pipe-protocol claims
 
-Any claim about pipe framing / opcodes / handshake is reproducible via
-the pipe tracer in [`../pocs/eac-service-emu/`](../pocs/eac-service-emu/).
-Cross-reference against the live pipe captures under `corpus/captures/`.
+**Not reproducible from this repo alone.** This repository does **not**
+ship a live-protocol tracer. The [`../pocs/eac-service-emu/`](../pocs/eac-service-emu/)
+directory is a **server-side stub** that implements its own four-32-bit-field
+wire format against anonymous test clients — it is not an EAC pipe tracer
+and does not demonstrate the real service's framing. The `corpus/captures/`
+path referenced in earlier drafts of this doc is not populated.
 
-The service exposes `\\.\pipe\EasyAntiCheat_EOS`; attach with the
-tracer during a Fortnite launch, capture the handshake, diff against
-`docs/56_pipe_protocol.md`.
+To reproduce a pipe-framing claim against the current build you need an
+out-of-tree tracer (e.g. an RPCView / IPC-tracing frame hook on
+`NtWriteFile` against the EAC service pipe handle, or an attached
+WinDbg kernel-mode session logging `FltCreate`/`ZwWriteFile` on the
+pipe FO). The authoritative pipe name for the current build is itself
+unresolved — three variants appear across the corpus:
+
+- `\\.\pipe\EasyAntiCheat_EOS` (service-emu PoC default)
+- `\\.\pipe\EasyAntiCheat_<session-guid>` (docs/56, historical note)
+- `\\.\pipe\EOS_EAC_<session>` (docs/62, cross-referenced from the
+  EOS SDK convention)
+
+None of the three is byte-anchored against the Nov-26-2026 FortniteClient
+sample as of this audit. Treat every pipe-framing claim in this repo as
+**reconstructed, not byte-verified**, and tag it `[inf]` or `[ext]`
+rather than `[byte]` when citing.
 
 ## 4. Backend endpoint claims
 

@@ -156,9 +156,14 @@ static void seed_registry_baseline(void)
         set_dword(HKEY_LOCAL_MACHINE, REG_ROOT, name, 0);
     }
 
-    /* TPM attestation stubs */
-    set_dword(HKEY_LOCAL_MACHINE, REG_ATTEST, L"QuoteKeyStatus",     1);  /* 1=ok */
-    set_dword(HKEY_LOCAL_MACHINE, REG_ATTEST, L"QuoteKeyStatusCode", 0);  /* 0=no error */
+    /* TPM attestation stubs.
+       Live-reference value per docs/60 and protocol dossier §B.7: the service
+       writes `QuoteKeyStatus = 0x2` for a provisioned AIK (status enum, not a
+       boolean). Prior emulator drafts wrote `1` with a "/* 1=ok */" comment
+       which is wrong — 1 is "key present but not yet quoted"; 2 is the
+       "AIK provisioned + quote ready" state the launcher polls for. */
+    set_dword(HKEY_LOCAL_MACHINE, REG_ATTEST, L"QuoteKeyStatus",     2);  /* 2 = provisioned AIK */
+    set_dword(HKEY_LOCAL_MACHINE, REG_ATTEST, L"QuoteKeyStatusCode", 0);  /* 0 = no error */
 }
 
 /* -------------------------- IPC primitives ------------------------------- */
@@ -167,15 +172,29 @@ static int create_ipc_objects(void)
 {
     SECURITY_ATTRIBUTES sa = { sizeof(sa), NULL, FALSE };
     PSECURITY_DESCRIPTOR psd = NULL;
-    /* Build a permissive DACL so a game running as a standard, non-elevated
-       user can open these Global\ named objects. Without this the service
-       (running as SYSTEM) would stamp the default DACL on the kernel objects
-       and OpenFileMappingW / OpenEventW from the game would fail with
-       ERROR_ACCESS_DENIED. "D:(A;;GA;;;WD)" = DACL, allow GENERIC_ALL to
-       Everyone — matches the real EAC service's grant for these objects.
-       Replace with a tighter ACE (e.g. per-SID grant) for production use. */
+    /* DACL design (tightened 2026-12-05 after external review round 3):
+         O:SY       owner = LocalSystem
+         G:SY       group = LocalSystem
+         D:         DACL
+           (A;;GA;;;SY)                  LocalSystem    : GENERIC_ALL
+           (A;;GA;;;BA)                  BUILTIN\Admins : GENERIC_ALL
+           (A;;GRGWSYNC;;;IU)            Interactive    : GenericRead + GenericWrite + SYNCHRONIZE
+           (A;;GRGWSYNC;;;AC)            AppContainer   : GenericRead + GenericWrite + SYNCHRONIZE
+       Prior drafts used "D:(A;;GA;;;WD)" (GENERIC_ALL to Everyone / World),
+       which is unsafe when the service runs as SYSTEM — any local user,
+       including unprivileged sandbox processes, could open the shared memory
+       and events and tamper with the emulator's state. The real EAC service
+       grants the game process (running as the interactive user) just enough
+       rights to open and map/signal the objects; we approximate that by
+       limiting non-SYSTEM/non-admin access to the Interactive logon SID
+       with explicit GR|GW|SYNC bits (no DELETE, no WRITE_DAC, no CHANGE_NOTIFY
+       on the SACL). AppContainer is included so a sandboxed EAC agent
+       (WIN32_OWN_PROCESS running as LocalService in low-integrity containers)
+       can still connect. */
+    static const wchar_t SDDL_IPC_DACL[] =
+        L"O:SYG:SYD:(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGWSYNC;;;IU)(A;;GRGWSYNC;;;AC)";
     if (!ConvertStringSecurityDescriptorToSecurityDescriptorW(
-            L"D:(A;;GA;;;WD)", SDDL_REVISION_1, &psd, NULL)) {
+            SDDL_IPC_DACL, SDDL_REVISION_1, &psd, NULL)) {
         fprintf(stderr, "ConvertStringSecurityDescriptor failed: %lu\n",
                 GetLastError());
         return 0;

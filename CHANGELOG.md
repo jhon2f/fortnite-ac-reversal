@@ -23,7 +23,7 @@ repo root.
   pulled from `modules-cdn.eac-prod.on.epicgames.com`, the keyless
   byte-transform, the local cache layout).
 - Numbered 51 — EAC-EOS binary internals, fresh reversal pinned against
-  the Nov 20 2026 driver + Feb 2026 `b.dll` + Nov 20 2026 `a.dll`.
+  the Nov 17 2026 PE-build driver + a.dll + b.dll (file-system mtimes ~Nov 20 2026).
 - Numbered 52 — Linux EAC v2 port surface (BPF LSM hook set, systemd
   socket activation, the `/proc/kcore` + pagemap gap class that
   hendev75-style external readers exploit).
@@ -65,7 +65,7 @@ arc / honest-gaps / master-index meta files.
   ban-return, `ErrRpt_*` registry writes, TPM quote stub).
 - `eac-emu-stub/` + `eac-service-emu/` + `eac-launcher-wrapper/` +
   `eac-kernel-blinder/` — carried forward with byte-verified ordinals
-  pinned to the Nov 20 2026 builds.
+  pinned to the Nov 17 2026 PE builds (file-system mtime ~Nov 20 2026).
 - `adll_namedobj/` — decrypt kit for the launcher's named-object table.
 - `hash_dispatch/` — call-site enumerator for the murmur fmix64 /
   splitmix64 dispatch sites.
@@ -83,6 +83,17 @@ Zero remaining live-value hits for the personal-identifier set
 local tool names, host IP, COMPUTERNAMEs, API key prefixes,
 `AUTH_PASSWORD`). Rewrite rules applied via a staging-only redactor
 script; source tree untouched.
+
+> **Scope limitation (acknowledged 2026-12-08, review round 3):** the
+> December 8 pass's zero-match result **excluded `corpus/` and
+> `original/`** (both pre-redacted in earlier rounds via `scratchpad/
+> corpus_scrub_fast.py` with a 500 KB per-file cap). The "clean" result
+> therefore applies to the **published-doc + PoC surface only**, not to
+> every byte under version control. Sensitive-identifier re-verification
+> of `corpus/*` and `original/*` uses a generic OPSEC scanner
+> (TruffleHog / Gitleaks / detect-secrets) against the published tree
+> on GitHub rather than a byte-identical repeat of the custom redactor.
+> See `corpus/GITHUB_SIZE_LIMITED.md` and `corpus/_manifests/OPSEC_VERIFY.md`.
 
 ---
 

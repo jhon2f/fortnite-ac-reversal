@@ -1789,8 +1789,9 @@ MinaMeow, MichButChina, yardiuu, Hug (Dread admin), Alex Ionescu, vmcall (secret
 - Roles: A = image/page hashing (SELF_CHECK), B = HWID + session nonce
 
 ## 24.4 Symmetric
-- **AES-128/256-GCM** — pipe transport, session key material at `+0x2c035b6` in driver `.rdata`; 32B key + 12B nonce; derived per-session via `BCryptKeyDerivation` SP800-108 HMAC-SHA256
-- No ChaCha20, no Poly1305
+- **AES-128/256-GCM** — pipe transport; 32B key + 12B nonce; derived per-session via `BCryptKeyDerivation` SP800-108 HMAC-SHA256. The AES primitives (NI paths, SHA-256 K-constants, mode strings) are byte-present in the agent DLL; **exact AEAD mode is not statically attributable** (the decryptor sits behind VMP at `a.dll + 0x18221a000`). "GCM" is carried forward from prior community notes.
+- No ChaCha20, no Poly1305 (0 occurrences across all binaries)
+- **Note on `0x2C035B6`:** prior drafts labelled this file offset "session key material in driver `.rdata`." It is not. `0x2C035B6` is the file offset of the first **RSA SPKI OID** (`06 09 2A 86 48 86 F7 0D 01 01 01`) in the driver image — i.e. a public-key material anchor, not a symmetric-key field. It falls near, but outside, the Authenticode security directory (which begins at file `0x2C03400` with size `0x52A0`, so ends at `0x2C086A0`) — meaning the historical `0x2C035B6` RSA anchor **does** lie inside that Authenticode blob, which is a signed hash of the image + certificate chain and legitimately contains RSA OIDs for the signer certs. **Whether this OID hit is in `.rdata` proper or in the Authenticode signing blob is unresolved and both prior labels ("RSA OID in `.rdata`" and the newer "inside security directory") can be reconciled only by re-anchoring against the raw PE section/directory table of the Nov 2026 driver sample.** Flagged as "carry-over, unresolved" in §25 residuals.
 
 ## 24.5 Asymmetric
 - RSA-2048/3072/4096 (24 service, 12 driver, 8 launcher, 1 agent — 12 RSA SPKI blobs in driver `.rdata` at `0x14260f9b8..0x142613d17`)
@@ -1817,7 +1818,7 @@ MinaMeow, MichButChina, yardiuu, Hug (Dread admin), Alex Ionescu, vmcall (secret
 
 ## 24.9 Driver signing offsets
 - secp256r1 `.sys 0x303F8E`
-- RSA `.sys 0x2C035B6`
+- RSA OID anchor `.sys 0x2C035B6` *(see §24.4 note — unresolved whether in `.rdata` proper or inside the Authenticode security directory at `0x2C03400 .. 0x2C086A0`; both prior labels carried over, neither re-anchored vs current PE section table)*
 - Authenticode SHA-256 `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8`
 
 ---
@@ -1833,7 +1834,7 @@ MinaMeow, MichButChina, yardiuu, Hug (Dread admin), Alex Ionescu, vmcall (secret
 - Prior reference build: MinaMeow v3.2.0.0 (UC #781475, Nov 14 2026)
 
 ### Confirmed vs refuted hypotheses
-- **CONFIRMED:** 3 user-mode pieces (not 2); Private PKI CA11+CA1+CA10 hierarchy; per-game `game.bin` hash catalogue; b.dll zero-import designed for manual-mapping; TPM attestation service-side; mbedTLS statically linked (NOT BoringSSL)
+- **CONFIRMED:** 3 user-mode pieces (not 2); Private PKI — `Anti-Cheat Integrity Intermediate CA1` + `Anti-Cheat Integrity Intermediate CA10` embedded, SPKI-hash-pinned root (exact root CN pending byte-anchor; `CA11` from upstream analysis is an ASN.1 adjacency artifact — see §14); per-game `game.bin` hash catalogue; b.dll zero-import designed for manual-mapping; TPM attestation service-side; mbedTLS statically linked (NOT BoringSSL)
 - **REFUTED:** Ed25519 crypto (not present); ChaCha20-Poly1305 upgrade (not present); splitmix64 driver dispatch (actually MurmurHash3 finalizer); "IZ" manifest tag (removed); 46 manifest tags (now 45); 16-byte hash blob per module (hash table bleeds into code bytes)
 
 ### Attack-surface summary

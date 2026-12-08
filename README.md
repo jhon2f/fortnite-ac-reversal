@@ -12,7 +12,8 @@ Fortnite client signed 2026-11-26.
 Full per-file diary: [`CHANGELOG.md`](CHANGELOG.md).
 
 ```
-      driver  (.sys, 46 MB, VMP 3.x, 18,844 VMENTER sites)
+      driver  (.sys, 46 MB, VMP 3.x, 12,056 driver VMENTER sites —
+              18,844 is the cross-binary total across .sys + a.dll + b.dll)
          │
          │  NtDeviceIoControl / 15 IOCTLs 0x22E007 – 0x22E06B
          │

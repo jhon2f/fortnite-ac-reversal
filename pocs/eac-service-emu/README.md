@@ -2,7 +2,19 @@
 
 Companion to [`eac-emu-stub`](../eac-emu-stub) (the agent DLL replacement). That one replaces the client-side scanner; this one stands up the on-host service stack that the agent and game expect to be present.
 
-> **Research-only. Not safe as a trusted service.** The default IPC ACL is `D:(A;;GA;;;WD)` — GENERIC_ALL to Everyone (local) — chosen so an unprivileged test client can connect to the shared memory and named events. If this emulator is installed as a real Windows service running as `LocalSystem` or `NetworkService`, every local user can read, modify, or signal its IPC objects. Tighten the ACL to a service-SID allowlist before running it anywhere outside a clean lab VM. The source comment above `g_sd_everyone` already flags this.
+> **Research-only.** The IPC DACL was tightened (2026-12-05, review round 3) from the old
+> `D:(A;;GA;;;WD)` (GENERIC_ALL to Everyone) to:
+>
+> ```
+> O:SYG:SYD:(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGWSYNC;;;IU)(A;;GRGWSYNC;;;AC)
+> ```
+>
+> owner/group **LocalSystem**, GENERIC_ALL for **LocalSystem + Built-in Admins**, and the
+> minimum bits an interactive-user game process (or an AppContainer-sandboxed agent)
+> needs to open the shared memory and signal/wait on the events: `GENERIC_READ |
+> GENERIC_WRITE | SYNCHRONIZE`. No `WRITE_DAC`, no `DELETE`, no world access. If you
+> redeploy this outside a lab VM, replace the Interactive-user ACE with the specific
+> service-SID the game actually runs under.
 
 ## What it provides
 

@@ -140,7 +140,9 @@ The `GameCrashInfoNN` slots are sequential 32-bit integers storing register / ex
 
 ---
 
-## Part 3 — IPC surface (full, byte-verified)
+## Part 3 — IPC surface (partially byte-verified — pipe name and framing reconstructed)
+
+> **Scope clarification (2026-12-05 review round 3):** the heading used to read "full, byte-verified." It isn't. Byte-verified in §3 is: the agent-DLL AES primitives, the RSA pubkey OID pin counts in the driver `.rdata`, and the `\Device\EasyAntiCheat_EOS` IOCTL surface (15 codes 0x22E007..0x22E06B — see docs/21). **Reconstructed, not byte-verified:** the pipe name `\\.\pipe\EOS_EAC_<session>` (prior community notes also report `\\.\pipe\EasyAntiCheat_<session-guid>` and the service-emu PoC uses the fixed `\\.\pipe\EasyAntiCheat_EOS` — these are **three independent pipe-name claims**, not three verified build variants, and the authoritative name for the current Nov-26-2026 build is unresolved), the framing grammar (`EACP` magic, 16-bit opcode + 16-bit flags, CRC32 — docs/56), the shared-memory header layout (§3.4 below is explicitly reconstructed), and the `REMOTE_MODULE_LOAD` transport surface. The service-emulator PoC implements a **different** wire format (four 32-bit fields: length, sequence, opcode, flags — no `EACP` magic, no CRC); it is a shape to run tests against, not a faithful reconstruction of the current protocol.
 
 ### 3.1 Named kernel objects (`Global\` namespace)
 
