@@ -5,7 +5,7 @@ from unicorn.x86_const import *
 import pefile, re, random
 import json
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 def off_to_va(off):
@@ -132,12 +132,12 @@ natural = [r for r in results if r['reached_ret']]
 print(f'\nTotal chains: {len(results)}')
 print(f'Reached natural VMEXIT: {len(natural)} ({100.0*len(natural)/len(results):.1f}%)')
 
-OUT_JSON = r'C:\Users\user\Downloads\eac\extract\bulk_full_traces.json'
+OUT_JSON = r'./extract\bulk_full_traces.json'
 with open(OUT_JSON, 'w') as f:
     json.dump(results, f, indent=2)
 print(f'-> {OUT_JSON}')
 
-OUT_MD = r'C:\Users\user\Downloads\eac\VMP_500_COMPLETE_TRACES.md'
+OUT_MD = r'./VMP_500_COMPLETE_TRACES.md'
 with open(OUT_MD, 'w') as f:
     f.write(f'# EAC driver — 500 VMENTER chains fully traced\n\n')
     f.write(f'Each chain dynamically executed via unicorn until natural VMEXIT or 50K-step limit.\n\n')

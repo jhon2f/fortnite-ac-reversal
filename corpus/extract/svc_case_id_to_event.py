@@ -16,8 +16,8 @@ import os, struct, sys
 import pefile
 import capstone
 
-SVC = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\SVC_CASE_ID_TO_EVENT_MAP.md"
+SVC = r"./EasyAntiCheat_EOS.exe"
+OUT = r"./SVC_CASE_ID_TO_EVENT_MAP.md"
 
 DISPATCHER = 0x00413440
 DISPATCHER_SIZE = 0x400      # body fits in <0x400 bytes (last producer site is at +0x38b)

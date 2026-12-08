@@ -53,7 +53,7 @@ before its logging hook; the shared-row comparison is unaffected.
 ## Reproduction
 
 ```powershell
-cd C:\Users\user\Downloads\eac
+cd ./
 python extract/lift_captured_handler.py `
   --entry 0x140725A60 --final-jmp 0x140726D7D --next-reg rcx `
   --state extract/driverentry_handler127_trace_state.bin `

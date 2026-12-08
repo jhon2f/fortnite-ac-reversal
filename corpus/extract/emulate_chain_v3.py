@@ -4,7 +4,7 @@ from unicorn import *
 from unicorn.x86_const import *
 import pefile
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 
@@ -89,7 +89,7 @@ print(f'Handler transitions: {len(trace)}')
 print(f'Unique handlers visited: {len(unique_handlers)}')
 
 # Write final doc
-OUT = r'C:\Users\user\Downloads\eac\DRIVER_ENTRY_FULL_HANDLER_SET.md'
+OUT = r'./DRIVER_ENTRY_FULL_HANDLER_SET.md'
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write('# DriverEntry VM program — ALL reachable handlers (dynamic emulation)\n\n')
     f.write(f'- Instructions executed: {step_count:,}\n')

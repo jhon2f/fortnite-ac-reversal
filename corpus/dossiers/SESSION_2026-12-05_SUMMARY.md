@@ -1,6 +1,6 @@
 # EAC gap-close session summary — 2026-12-05
 
-**Audience:** Sam.
+**Audience:** the maintainer.
 **Scope:** everything the gap-close cycle executed against
 `AUDIT_2026-12-05_MASTER_GAP_REPORT.md`. The master report + `AI_STATE.md`
 carry the authoritative per-gap record; this file is the readable version.
@@ -11,20 +11,20 @@ carry the authoritative per-gap record; this file is the readable version.
 
 - **36 of 45 live gaps touched this cycle** (4 critical/high closed, 5 partial,
   15 blocked-dynamic but with runnable capture kits, 9 still open).
-- **21 new dossier markdowns written** under `C:\Users\user\Downloads\eac\`.
+- **21 new dossier markdowns written** under `./`.
 - **15 live-game capture kits parked** under `dynamic_capture\` — each is a
   complete runnable recipe, pick one next time the game is loaded.
 - **Canonical TOC** (`TABLE_OF_CONTENTS.md`) is now the single entry point;
   the 15 legacy INDEX/MASTER/MEGA/FINAL files are marked deprecated.
 - **No dynamic captures fired this cycle** — all closure is static or
   recipe-only. Nothing touched the live game, driver, service, or filesystem
-  outside of `C:\Users\user\Downloads\eac\`.
+  outside of `./`.
 
 ---
 
 ## What closed cleanly (16 `confirmed`)
 
-Dossier paths are relative to `C:\Users\user\Downloads\eac\`.
+Dossier paths are relative to `./`.
 
 ### Infrastructure wins
 
@@ -140,7 +140,7 @@ documents exactly what's `byte-verified` vs what remains `inferred`.
 ## What's blocked on a live game (15 — recipes shipped)
 
 Static reversal hit its ceiling for these. Each one has a complete, runnable
-capture kit under `C:\Users\user\Downloads\eac\dynamic_capture\`. Fire the
+capture kit under `./dynamic_capture\`. Fire the
 kit next time Fortnite is launched; it writes evidence back into
 `dynamic_capture\` and closes the gap.
 
@@ -206,7 +206,7 @@ Prioritized by severity. These are the next things to point work at.
 
 ## Where to look next session
 
-- **Priority call for Sam:** fire `dynamic_capture\G005_README.md` first —
+- **Priority call for the maintainer:** fire `dynamic_capture\G005_README.md` first —
   biggest leverage per hour (resolves 13 IOCTL handler shapes in one game
   session). Needs host kernel debug set up; see
   `G005_setup_target_debug.ps1`.

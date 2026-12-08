@@ -43,11 +43,11 @@ that cost mid-session.
 | G017 EOS SDK trace | EOSSDK exports | exports resolved by name (`Module.getExportByName`), not RVA | safe |
 | G024 procmon | system-wide filesystem/registry | 0 | safe |
 
-## Execute block (Sam — one elevated PowerShell window)
+## Execute block (the maintainer — one elevated PowerShell window)
 
 ```powershell
 # One-time setup
-cd 'C:\Users\user\Downloads\eac\dynamic_capture'
+cd './dynamic_capture'
 
 # --- Tier A (kernel-passive, zero EAC-visible surface) -----------------------
 
@@ -83,7 +83,7 @@ it (expected signer: `O=Microsoft Corporation`). If the burner is air-gapped
 or you prefer to pre-cache the binary so B1 skips the network call forever:
 
 ```powershell
-cd 'C:\Users\user\Downloads\eac\dynamic_capture'
+cd './dynamic_capture'
 New-Item -ItemType Directory -Path tools -Force | Out-Null
 Invoke-WebRequest -Uri 'https://download.sysinternals.com/files/Procdump.zip' `
     -OutFile tools\Procdump.zip
@@ -100,7 +100,7 @@ run uses the cached copy. Zero network calls, zero re-fetching.
 ## G002 reference decision rule (live-vs-Nov-20)
 
 The default `-OnDiskReference` for G002 is
-`C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll` — mtime Nov 20,
+`./EasyAntiCheat.packed (1).dll` — mtime Nov 20,
 5 days older than the Nov-25 pin. The extended `probe_live_state.ps1` prints
 the live a.dll hash and a MATCH/DRIFT verdict in its
 `=== Live hash of driver + service + b.dll + a.dll ===` section.
@@ -125,9 +125,9 @@ the live a.dll hash and a MATCH/DRIFT verdict in its
       -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
   if ($live) {
       $stamp = Get-Date -Format 'yyyyMMdd'
-      Copy-Item $live "C:\Users\user\Downloads\eac\binaries\EasyAntiCheat.packed_live_$stamp.dll"
+      Copy-Item $live "./binaries\EasyAntiCheat.packed_live_$stamp.dll"
       .\G002_capture_adll_live.ps1 -OnDiskReference `
-          "C:\Users\user\Downloads\eac\binaries\EasyAntiCheat.packed_live_$stamp.dll"
+          "./binaries\EasyAntiCheat.packed_live_$stamp.dll"
   }
   ```
 
@@ -146,17 +146,17 @@ is the right place for it, but kick-on-attach is possible.
 ```powershell
 # B2. Frida: hook stub resolver + the 8 Nt* trampolines, record allow/deny
 #     Requires frida 17.26.x in the project venv.
-cd 'C:\Users\user\Downloads\eac\dynamic_capture'
+cd './dynamic_capture'
 python G020_hook_resolver_frida.py --pid 13792
 
 # B3. Frida: EOS-SDK AntiCheat API trace (55 exports resolved by name)
 .\G017_capture.ps1 -Pid 13792
 ```
 
-## Verification (Sam runs, shortest form)
+## Verification (the maintainer runs, shortest form)
 
 ```powershell
-cd 'C:\Users\user\Downloads\eac\dynamic_capture'
+cd './dynamic_capture'
 Get-ChildItem captures\ -Filter '*.csv' | Sort LastWriteTime -desc | Select -First 8 | Format-Table Name,Length,LastWriteTime
 Get-ChildItem captures\ -Filter '*.json' | Sort LastWriteTime -desc | Select -First 8 | Format-Table Name,Length,LastWriteTime
 Get-Content captures\stub_rotation_*.txt | Select -First 60
@@ -176,7 +176,7 @@ Expected after Tier B:
 
 ## My side (lead, no admin needed) — runs on completion
 
-Once Sam says "done", I ingest the CSVs/JSONs into the numbered docs:
+Once the maintainer says "done", I ingest the CSVs/JSONs into the numbered docs:
 
 | Gap | Harness output | Numbered doc updated |
 |---|---|---|

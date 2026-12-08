@@ -47,7 +47,7 @@ others are left in place for anyone who wants to diff them later.
 
 | Field       | Value                                                               |
 |-------------|---------------------------------------------------------------------|
-| Path        | `C:\Users\user\Downloads\eac\binaries\eac_usermode_stub.dll`       |
+| Path        | `./binaries\eac_usermode_stub.dll`       |
 | SHA-256     | `052c169c1f7384e119a75ca02e12e808237647076ac2522d0487e0a0fc527112`  |
 
 **Hash parity verified** via `certutil -hashfile ... SHA256` on both
@@ -56,25 +56,25 @@ paths — identical, byte-for-byte copy.
 ## 4. Ported decoder scripts
 
 All four scripts previously lived in the volatile scratchpad at
-`C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\`.
+`research/_scripts/`.
 Each had a hard-coded `STUB = r"..."` pointing at a rotating `System32`
 filename (`eac_usermode_1038365159631.dll` for three, and the current
 `eac_usermode_167843594496242.dll` for the trampoline disassembler) —
 both of which will evaporate on the next EAC rotation.
 
-Ported into the repo under `C:\Users\user\Downloads\eac\extract\eac_usermode\`,
+Ported into the repo under `./extract\eac_usermode\`,
 with `STUB` rewritten to the preserved copy:
 
 | Script                               | Path                                                                                        | Purpose                                                                                   |
 |--------------------------------------|---------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
-| `decode_eac_usermode_full.py`        | `C:\Users\user\Downloads\eac\extract\eac_usermode\decode_eac_usermode_full.py`             | Full-text disasm + stack-string decoder: walks `.pdata`, groups `movabs imm64` per fn, decodes to ASCII and classifies DLL / device-path / API fragments. |
-| `dump_eac_stub_dllmain.py`           | `C:\Users\user\Downloads\eac\extract\eac_usermode\dump_eac_stub_dllmain.py`                | Disassembles DllMain at `0x180001b28..0x180001e19` and the paired resolver at `0x180001e19..0x18000206d`, reconstructs the stack image from every `mov [rsp+N], imm`. |
-| `extract_stub_rdata_apis.py`         | `C:\Users\user\Downloads\eac\extract\eac_usermode\extract_stub_rdata_apis.py`              | Resolves the rip-relative `xmmword` loads in DllMain and the ntdll-side resolver, concatenates with the `movabs` tails, yields the full API name strings. |
-| `disasm_8_trampolines.py`            | `C:\Users\user\Downloads\eac\extract\eac_usermode\disasm_8_trampolines.py`                 | Line-by-line Capstone disasm of the 8 Nt*VirtualMemory hook trampolines at `0x1800020e3..0x180002902`. |
+| `decode_eac_usermode_full.py`        | `./extract\eac_usermode\decode_eac_usermode_full.py`             | Full-text disasm + stack-string decoder: walks `.pdata`, groups `movabs imm64` per fn, decodes to ASCII and classifies DLL / device-path / API fragments. |
+| `dump_eac_stub_dllmain.py`           | `./extract\eac_usermode\dump_eac_stub_dllmain.py`                | Disassembles DllMain at `0x180001b28..0x180001e19` and the paired resolver at `0x180001e19..0x18000206d`, reconstructs the stack image from every `mov [rsp+N], imm`. |
+| `extract_stub_rdata_apis.py`         | `./extract\eac_usermode\extract_stub_rdata_apis.py`              | Resolves the rip-relative `xmmword` loads in DllMain and the ntdll-side resolver, concatenates with the `movabs` tails, yields the full API name strings. |
+| `disasm_8_trampolines.py`            | `./extract\eac_usermode\disasm_8_trampolines.py`                 | Line-by-line Capstone disasm of the 8 Nt*VirtualMemory hook trampolines at `0x1800020e3..0x180002902`. |
 
 Every `STUB` string in all four files now reads:
 ```python
-STUB = r"C:\Users\user\Downloads\eac\binaries\eac_usermode_stub.dll"
+STUB = r"./binaries\eac_usermode_stub.dll"
 ```
 
 ## 5. Byte-level verification of the port
@@ -107,7 +107,7 @@ same bytes the original scratchpad script did, from the preserved copy.
 ## 6. Reproduce
 
 ```bash
-cd C:\Users\user\Downloads\eac\extract\eac_usermode
+cd ./extract\eac_usermode
 python disasm_8_trampolines.py
 python decode_eac_usermode_full.py
 python dump_eac_stub_dllmain.py

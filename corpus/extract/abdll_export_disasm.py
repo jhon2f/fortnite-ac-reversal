@@ -15,8 +15,8 @@ EACDIR = os.path.dirname(HERE)
 OUT_MD = os.path.join(EACDIR, "ABDLL_EXPORT_DISASM.md")
 
 TARGETS = [
-    ("bdll", r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll"),
-    ("adll", r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll"),
+    ("bdll", r"./EasyAntiCheat_EOS.dll"),
+    ("adll", r"./EasyAntiCheat.packed (1).dll"),
 ]
 
 

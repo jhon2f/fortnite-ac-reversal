@@ -89,7 +89,7 @@ from typing import Dict, List, Optional, Tuple
 import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64, CS_OP_IMM, CS_OP_MEM, CS_OP_REG
 
-DRIVER_PATH = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRIVER_PATH = r"./EasyAntiCheat_EOS.sys"
 EAC_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_MD = os.path.join(EAC_DIR, "DRIVER_FLT_PREOP_DISPATCHER.md")
 

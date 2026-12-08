@@ -1,6 +1,6 @@
-# HANDS_ON_RUNBOOK — 15 dynamic-capture kits Potato can't fire on its own
+# HANDS_ON_RUNBOOK — 15 dynamic-capture kits the researcher can't fire on its own
 
-> Sole operator doc for the kits under `C:\Users\user\Downloads\eac\dynamic_capture\`.
+> Sole operator doc for the kits under `./dynamic_capture\`.
 > Each kit's full README is the source of truth for internals; this runbook is the
 > firing order, pre-flight checklist, copy-paste command, and revert steps.
 >
@@ -42,7 +42,7 @@ New-Item -ItemType Directory -Force -Path $sp | Out-Null
 Get-ChildItem $sp -Force | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
 
 # 0.4 Byte-pin check: binaries under extract/ match the dossier claims.
-Set-Location C:\Users\user\Downloads\eac
+Set-Location ./
 py -3 extract\verify_harness.py --no-run
 # Expect final line: "PASS=15 FAIL=0 STALE=0 INDET=8 ERR=0 rc=0"
 # INDET=8 is script-claims skipped under --no-run — normal.
@@ -52,7 +52,7 @@ $live = Get-ChildItem C:\Windows\System32\eac_usermode_*.dll |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1
 $live_h = (Get-FileHash -Algorithm SHA256 -LiteralPath $live.FullName).Hash
 $pin_h  = (Get-FileHash -Algorithm SHA256 `
-             -LiteralPath C:\Users\user\Downloads\eac\binaries\eac_usermode_stub.dll).Hash
+             -LiteralPath ./binaries\eac_usermode_stub.dll).Hash
 "live=$($live.Name) sha256=$live_h"
 "pin =eac_usermode_stub.dll sha256=$pin_h"
 if ($live_h -ne $pin_h) { Write-Warning "STUB DRIFT — pin is stale; refresh binaries/ before META7." }
@@ -60,7 +60,7 @@ if ($live_h -ne $pin_h) { Write-Warning "STUB DRIFT — pin is stale; refresh bi
 # 0.6 OPSEC redactor path (per OPSEC_AUDIT.md §redactor, line 371).
 #     Materialize the redactor from OPSEC_AUDIT.md before publishing any
 #     artifact outside this machine. Target path (kits reference it by name):
-'C:\Users\user\Downloads\eac\opsec_redact.py'
+'./opsec_redact.py'
 # Not present yet on disk — copy the script block from OPSEC_AUDIT.md the
 # first time you need to redact a capture before sharing.
 ```
@@ -151,7 +151,7 @@ Each page below:
   - `pywin32` optional — the kit falls back to a pure-ctypes dumper.
 - **Run (copy-paste):**
   ```powershell
-  cd C:\Users\user\Downloads\eac\dynamic_capture
+  cd ./dynamic_capture
   .\G028_wait_and_capture.ps1 -TimeoutSec 600 -PollMs 1000
   ```
 - **Runtime:** 2-5 min (10 min hard cap waiting for driver RUNNING).
@@ -194,7 +194,7 @@ Each page below:
     trip signal regardless of what it reads.
 - **Run (copy-paste):**
   ```powershell
-  cd C:\Users\user\Downloads\eac\dynamic_capture
+  cd ./dynamic_capture
   powershell -ExecutionPolicy Bypass -File .\G017_capture.ps1
   # waits up to 5 min for Fortnite, injects, streams .jsonl
   # Ctrl+C in the controller to unload hooks cleanly (bytes restored).
@@ -241,7 +241,7 @@ Each page below:
     resolver hook; the ETW half alone is Python-free.
 - **Run — dry-run (no game):**
   ```powershell
-  cd C:\Users\user\Downloads\eac\dynamic_capture
+  cd ./dynamic_capture
   .\G020_capture_image_load_etw.ps1 -Action Start
   # in a second elevated shell:
   python .\G020_hook_resolver_frida.py --test-harness --duration 15
@@ -290,7 +290,7 @@ Each page below:
     cap).
 - **Run:**
   ```cmd
-  cd C:\Users\user\Downloads\eac\dynamic_capture
+  cd ./dynamic_capture
   G021_run.bat start
   :: ---- launch Fortnite, play / idle for 15-60 minutes ----
   G021_run.bat stop
@@ -334,7 +334,7 @@ Each page below:
     `G024_eac_filters.pmc` works as-is without this dependency.
 - **Run (standard 30 min capture):**
   ```powershell
-  cd C:\Users\user\Downloads\eac\dynamic_capture
+  cd ./dynamic_capture
   .\G024_capture_procmon.ps1
   ```
 - **Run (5 min smoke test):**
@@ -376,7 +376,7 @@ Each page below:
   - ≥ 3 GB free under `dynamic_capture\` (the unpacked image is large).
 - **Run:**
   ```cmd
-  cd C:\Users\user\Downloads\eac\dynamic_capture
+  cd ./dynamic_capture
   META2_capture.bat
   ```
   Or granular:
@@ -428,7 +428,7 @@ Each page below:
 - **Run (target first, host second):**
   ```powershell
   # TARGET (this machine), one-shot:
-  cd C:\Users\user\Downloads\eac\dynamic_capture
+  cd ./dynamic_capture
   .\G005_capture.bat setup-target
   # -> enables bcdedit /debug on + net transport, backs up BCD, prompts reboot.
 
@@ -490,7 +490,7 @@ Each page below:
   - Disk: 4 GB free for ETL ring buffer + evtx exports.
 - **Run (per state):**
   ```powershell
-  cd C:\Users\user\Downloads\eac\dynamic_capture
+  cd ./dynamic_capture
   .\G027_toggle_hvci.ps1 -Action Status        # record starting state
   # (optional) .\G027_toggle_hvci.ps1 -Action Disable ; reboot
   .\G027_capture_run.ps1 -RunLabel HVCI_ON     # or HVCI_OFF
@@ -540,7 +540,7 @@ Each page below:
 - **Pre-flight:**
   - Elevated PS.
   - **Private or offline Epic account** — the `-IAmInPrivateOrOffline`
-    switch is a required confirmation. Do not run while logged in to Sam's
+    switch is a required confirmation. Do not run while logged in to the repo's
     primary account.
   - Default run skips the P5 reboot-opt-in; use `-EnableDebugOptIn` only
     on a throwaway target you can afford to reboot.
@@ -548,7 +548,7 @@ Each page below:
     during its wait window (`-P1WaitSeconds 120`).
 - **Run (safe default):**
   ```cmd
-  C:\Users\user\Downloads\eac\dynamic_capture\G023_run.bat -IAmInPrivateOrOffline
+  ./dynamic_capture\G023_run.bat -IAmInPrivateOrOffline
   ```
   Full matrix with P5 mutation (requires reboot):
   ```cmd
@@ -589,7 +589,7 @@ Each page below:
     launch to classify the verdict.
   - Dry-run FIRST, always:
     ```powershell
-    cd C:\Users\user\Downloads\eac\dynamic_capture
+    cd ./dynamic_capture
     powershell -NoProfile -ExecutionPolicy Bypass -File .\META7_run.ps1 -DryRun
     ```
     Confirms the patched copy's Authenticode flips to `HashMismatch`
@@ -600,7 +600,7 @@ Each page below:
 - **Run (real probe):**
   ```powershell
   # elevated PowerShell, Fortnite closed
-  cd C:\Users\user\Downloads\eac\dynamic_capture
+  cd ./dynamic_capture
   powershell -NoProfile -ExecutionPolicy Bypass -File .\META7_run.ps1 -WaitSeconds 180
   # launch Fortnite normally within the wait window.
   ```
@@ -624,12 +624,12 @@ Each page below:
   ```powershell
   # manual emergency restore (if auto-revert failed):
   powershell -NoProfile -ExecutionPolicy Bypass -File .\META7_restore_from_backup.ps1 `
-      -BackupDir "C:\Users\user\Downloads\eac\dynamic_capture\backups\<ts>"
+      -BackupDir "./dynamic_capture\backups\<ts>"
   # re-writes original bytes, re-applies ACL via icacls /restore,
   # sets owner back to NT SERVICE\TrustedInstaller.
   ```
 - **Ban-risk:** **HIGH** — modifies a live anti-cheat binary on disk, even
-  briefly. Always burner account. Never run on Sam's primary account.
+  briefly. Always burner account. Never run on the repo's primary account.
 - **README:** `dynamic_capture\META7_README.md`
 
 ---
@@ -648,10 +648,10 @@ Each page below:
   - Fortnite running (lobby OK) — the adll must be mapped into the live
     process at probe time.
   - On-disk reference `EasyAntiCheat.packed (1).dll` exists at
-    `C:\Users\user\Downloads\eac\` (confirmed by `verify_harness`).
+    `./` (confirmed by `verify_harness`).
 - **Run:**
   ```powershell
-  cd C:\Users\user\Downloads\eac\dynamic_capture
+  cd ./dynamic_capture
   .\G002_capture_adll_live.ps1
   ```
   Explicit args:
@@ -659,7 +659,7 @@ Each page below:
   .\G002_capture_adll_live.ps1 `
     -ProcessNames 'FortniteClient-Win64-Shipping.exe' `
     -ModuleName 'EasyAntiCheat.packed.dll' `
-    -OnDiskReference 'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll' `
+    -OnDiskReference './EasyAntiCheat.packed (1).dll' `
     -TimeoutSec 1200
   ```
 - **Runtime:** ~1 min end-to-end once the target process is up; procdump
@@ -701,7 +701,7 @@ Each page below:
   - ~500 MB disk for two ETL ring buffers.
 - **Run:**
   ```powershell
-  cd C:\Users\user\Downloads\eac\dynamic_capture
+  cd ./dynamic_capture
   .\G006_capture_etw.ps1
   # script prompts: "Launch the game NOW"; launch Fortnite.
   # waits 3 min, post-processes automatically.
@@ -747,7 +747,7 @@ Each page below:
   - ≥ 2 GB disk under `dynamic_capture\collected\`.
 - **Run:**
   ```powershell
-  cd C:\Users\user\Downloads\eac\dynamic_capture
+  cd ./dynamic_capture
   .\META3_run.ps1
   ```
   Or manual:
@@ -802,7 +802,7 @@ Each page below:
     session.
 - **Run (Path A, launcher):**
   ```powershell
-  cd C:\Users\user\Downloads\eac\dynamic_capture
+  cd ./dynamic_capture
   .\G026_capture_tls.ps1 -Target launcher
   ```
   Or capture the Fortnite EAC-protected binary directly:
@@ -850,20 +850,20 @@ Each page below:
     this machine (confirmed by §0.2).
 - **Run (one-click):**
   ```cmd
-  cd C:\Users\user\Downloads\eac\dynamic_capture
+  cd ./dynamic_capture
   META9_run.bat
   :: click PLAY on Fortnite from Epic Games Launcher.
   :: capture auto-stops ~15 s after "successfully loaded in-game".
   ```
   Then extract:
   ```powershell
-  python C:\Users\user\Downloads\eac\dynamic_capture\META9_extract_policy_blob.py `
-      --session "C:\Users\user\Downloads\eac\dynamic_capture\captures\<session_id>_META9"
+  python ./dynamic_capture\META9_extract_policy_blob.py `
+      --session "./dynamic_capture\captures\<session_id>_META9"
   ```
   Manual control:
   ```powershell
   powershell -NoProfile -ExecutionPolicy Bypass -File ^
-      "C:\Users\user\Downloads\eac\dynamic_capture\META9_capture_policy_probe.ps1" ^
+      "./dynamic_capture\META9_capture_policy_probe.ps1" ^
       -DeploymentId <32-hex-EAC-cache-token> ^
       -DurationSeconds 120 ^
       -NoAutoStop
@@ -902,11 +902,11 @@ Redact every artifact before any outward share:
 
 ```powershell
 # materialize the redactor from OPSEC_AUDIT.md §redactor (line 371+)
-#   target path: C:\Users\user\Downloads\eac\opsec_redact.py
+#   target path: ./opsec_redact.py
 # then over any capture bundle:
-python C:\Users\user\Downloads\eac\opsec_redact.py `
-    --in  C:\Users\user\Downloads\eac\dynamic_capture\captures\<session_id> `
-    --out C:\Users\user\Downloads\eac\dynamic_capture\captures\<session_id>_redacted
+python ./opsec_redact.py `
+    --in  ./dynamic_capture\captures\<session_id> `
+    --out ./dynamic_capture\captures\<session_id>_redacted
 ```
 
 **Hard rule:** the P1 banned strings in `OPSEC_AUDIT.md` (email, HWID

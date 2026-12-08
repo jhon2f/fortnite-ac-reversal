@@ -1,5 +1,5 @@
 # svc stager retry-loop rationale (Stage 92)
-- Binary: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe`
+- Binary: `./EasyAntiCheat_EOS.exe`
 - Function: `0x004246f0`  size `0xcc4`  (3268 bytes, 878 insns)
 - IAT slots found: CloseHandle=0x4cbf30, CreateFileW=0x4cbf48, DeleteFileW=0x4cbf58, GetFileAttributesW=0x4cbff0, GetLastError=0x4cc008, MoveFileExW=0x4cc0cc, MoveFileW=0x4cc0d0, SetFileAttributesW=0x4cc114, Sleep=0x4cc128
 

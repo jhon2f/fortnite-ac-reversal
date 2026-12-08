@@ -7,7 +7,7 @@
 
     Strategy:
       1. Download mitmproxy (official release, pinned major version).
-      2. Print the user-verifiable SHA-256 so Sam confirms before launch.
+      2. Print the user-verifiable SHA-256 so the maintainer confirms before launch.
       3. Launch mitmdump bound to 127.0.0.1:8088 recording all flows.
       4. Install mitmproxy's root CA into LocalMachine Root store.
       5. Set a per-process WinHTTP / WinINet proxy override for target PIDs.
@@ -21,7 +21,7 @@
       * Nothing persists beyond the session directory + flow file.
 
     Writes only under:
-      C:\Users\user\Downloads\eac\dynamic_capture\captures\<session_id>\
+      ./dynamic_capture\captures\<session_id>\
 
     Requires: Administrator (certutil root-store write + WinHTTP proxy).
 #>
@@ -29,7 +29,7 @@
 [CmdletBinding()]
 param(
     [string]$MitmVersion  = '11.0.2',
-    [string]$CaptureRoot  = 'C:\Users\user\Downloads\eac\dynamic_capture\captures',
+    [string]$CaptureRoot  = './dynamic_capture\captures',
     [int]$Port            = 8088,
     [switch]$SkipCertInstall
 )
@@ -55,7 +55,7 @@ $toolsDir = Join-Path $sessionDir 'tools'
 
 $zipUrl   = "https://downloads.mitmproxy.org/$MitmVersion/mitmproxy-$MitmVersion-windows-x86_64.zip"
 $zipPath  = Join-Path $toolsDir "mitmproxy-$MitmVersion.zip"
-# ASSUME: Sam verifies sha256 against https://mitmproxy.org/downloads/ release page.
+# ASSUME: the maintainer verifies sha256 against https://mitmproxy.org/downloads/ release page.
 # This script computes and prints the hash; it does NOT trust a pre-baked value.
 
 Write-Host "[G026/mitm] Downloading mitmproxy $MitmVersion..."

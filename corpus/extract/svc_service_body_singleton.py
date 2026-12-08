@@ -8,8 +8,8 @@ offset accesses via [reg_after_singleton + N] to infer struct layout.
 import pefile, capstone, struct, re, json
 from collections import defaultdict, Counter
 
-P      = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
-OUT_MD = r'C:\Users\user\Downloads\eac\SVC_SERVICE_BODY_SINGLETON.md'
+P      = r'./EasyAntiCheat_EOS.exe'
+OUT_MD = r'./SVC_SERVICE_BODY_SINGLETON.md'
 SING   = 0x4d45e0
 
 pe  = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase

@@ -4,11 +4,11 @@ from unicorn import *
 from unicorn.x86_const import *
 import pefile, capstone, re, json
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 
-all_chains = json.load(open(r'C:\Users\user\Downloads\eac\extract\all_driver_chains.json'))
+all_chains = json.load(open(r'./extract\all_driver_chains.json'))
 natural = [c for c in all_chains if c['natural_exit']]
 natural.sort(key=lambda c: c['insns'])
 selected = natural[:500]
@@ -67,7 +67,7 @@ def classify_insn(ins_text):
     if m == 'mul': return 'unsigned_multiply'
     return m
 
-OUT = r'C:\Users\user\Downloads\eac\VMP_500_CHAINS_PER_INSN_SEMANTIC.md'
+OUT = r'./VMP_500_CHAINS_PER_INSN_SEMANTIC.md'
 total_insns = 0
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(f'# EAC driver — 500 chains with per-instruction SEMANTIC walkthroughs\n\n')

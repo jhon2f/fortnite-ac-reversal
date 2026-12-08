@@ -133,7 +133,7 @@ dynamic_capture/
 PowerShell (recommended):
 
 ```powershell
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 .\META3_run.ps1
 ```
 

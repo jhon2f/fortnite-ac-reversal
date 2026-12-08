@@ -20,7 +20,7 @@ for this audit.
 - Machine report: `extract/network_policy_audit.json`
 
 ```powershell
-cd C:\Users\user\Downloads\eac
+cd ./
 python extract/audit_network_policy.py --self-test
 python extract/audit_network_policy.py
 ```

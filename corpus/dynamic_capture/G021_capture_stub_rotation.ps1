@@ -5,7 +5,7 @@
     Purpose
       Measure how often the eac_usermode_* stub filename rotates, which
       process creates each new copy, and which process deletes the old
-      ones. Results give Sam:
+      ones. Results give the maintainer:
         * inter-birth interval stats (mean / median / stdev / min / max)
         * per-filename timeline with creator PID + deleter PID resolved
           to process image name

@@ -20,7 +20,7 @@ The handler is classified by its EARLIEST exit mnemonic.  Tail-call (E9)
 targets are resolved to a VA and checked against the handler-start set to
 distinguish chain continuations from chain terminators.
 
-Output: C:/Users/user/Downloads/eac/VMP_ORPHAN_EXIT_CLASSIFIED.md
+Output: ./VMP_ORPHAN_EXIT_CLASSIFIED.md
 """
 from __future__ import annotations
 
@@ -33,8 +33,8 @@ from pathlib import Path
 
 import pefile
 
-PE_PATH = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-OUT_MD = r"C:/Users/user/Downloads/eac/VMP_ORPHAN_EXIT_CLASSIFIED.md"
+PE_PATH = r"./EasyAntiCheat_EOS.sys"
+OUT_MD = r"./VMP_ORPHAN_EXIT_CLASSIFIED.md"
 
 IMAGE_SCN_MEM_EXECUTE = 0x20000000
 IMAGE_SCN_CNT_CODE = 0x00000020

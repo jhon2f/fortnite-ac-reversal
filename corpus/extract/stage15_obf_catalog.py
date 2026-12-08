@@ -10,13 +10,13 @@ each site to its real string/import pointer.
 import pefile, capstone, struct, re, json
 from pathlib import Path
 
-OUT = Path(r'C:\Users\user\Downloads\eac\extract\obf_catalog')
+OUT = Path(r'./extract\obf_catalog')
 OUT.mkdir(parents=True, exist_ok=True)
 
 BINS = [
-    (r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll', 'adll'),
-    (r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll',        'bdll'),
-    (r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys',        'driver'),
+    (r'./EasyAntiCheat.packed (1).dll', 'adll'),
+    (r'./EasyAntiCheat_EOS.dll',        'bdll'),
+    (r'./EasyAntiCheat_EOS.sys',        'driver'),
 ]
 
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)

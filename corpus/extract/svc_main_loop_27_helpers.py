@@ -28,9 +28,9 @@ from collections import Counter, OrderedDict
 import pefile
 import capstone
 
-EXE    = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
-OUT_MD = r'C:\Users\user\Downloads\eac\SVC_MAIN_LOOP_27_HELPERS.md'
-FN_IDX = r'C:\Users\user\Downloads\eac\extract\svc_all_functions.json'
+EXE    = r'./EasyAntiCheat_EOS.exe'
+OUT_MD = r'./SVC_MAIN_LOOP_27_HELPERS.md'
+FN_IDX = r'./extract\svc_all_functions.json'
 
 BODY_BEG = 0x425570
 BODY_END = 0x428150

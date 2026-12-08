@@ -28,7 +28,7 @@ param(
     [ValidateSet("Net","Local","Revert")] [string] $Mode = "Net",
     [string] $HostIp = "10.0.0.10",
     [int]    $Port   = 50000,
-    [string] $KeyOut = "C:\Users\user\Downloads\eac\dynamic_capture\G005_debug_key.txt"
+    [string] $KeyOut = "./dynamic_capture\G005_debug_key.txt"
 )
 
 $ErrorActionPreference = "Stop"
@@ -65,7 +65,7 @@ switch ($Mode) {
         $key | Out-File -FilePath $KeyOut -Encoding ascii -Force
         Write-Host "[G005] Key saved to $KeyOut"
         Write-Host "[G005] Backing up current BCD..." -ForegroundColor Cyan
-        $bcdBackup = "C:\Users\user\Downloads\eac\dynamic_capture\G005_bcd_backup.bcd"
+        $bcdBackup = "./dynamic_capture\G005_bcd_backup.bcd"
         bcdedit /export $bcdBackup | Out-Null
         Write-Host "[G005] BCD backup saved: $bcdBackup (restore with: bcdedit /import $bcdBackup)"
         Write-Host "[G005] Configuring net kernel debug..." -ForegroundColor Cyan
@@ -86,7 +86,7 @@ switch ($Mode) {
         Write-Host "    kd.exe -kl"
     }
     "Revert" {
-        $bcdBackup = "C:\Users\user\Downloads\eac\dynamic_capture\G005_bcd_backup.bcd"
+        $bcdBackup = "./dynamic_capture\G005_bcd_backup.bcd"
         if (Test-Path $bcdBackup) {
             Write-Host "[G005] Restoring BCD from $bcdBackup" -ForegroundColor Cyan
             bcdedit /import $bcdBackup | Write-Host

@@ -11,9 +11,9 @@ for component names and findings consistency.
 
 ### 0.1 Target binary (shared ground truth for all trees)
 
-Driver path (internal copy): `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`
+Driver path (internal copy): `./EasyAntiCheat_EOS.sys`
 Byte-verified (pefile + raw byte search, see
-`C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\verify_G012_components.py`):
+`research/_scripts/verify_G012_components.py`):
 
 - **Size:** `46,171,808` bytes
 - **SHA-256:** `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b`
@@ -33,15 +33,15 @@ Byte-verified (pefile + raw byte search, see
 
 ### 0.2 External trees in scope
 
-Enumerated via `Glob C:\Users\user\Downloads\eac\more ac\**\*.md`
-and `Glob C:\Users\user\Downloads\eac\fortnite-ac-reversal-main\**\*.md`.
+Enumerated via `Glob ./more ac\**\*.md`
+and `Glob ./fortnite-ac-reversal-main\**\*.md`.
 
 | Tree ID | Root path | .md files | Build they describe |
 |---|---|---:|---|
-| **T1** | `C:\Users\user\Downloads\eac\more ac\eac-eos-fortnite-analysis-main_[unknowncheats.me]_\eac-eos-fortnite-analysis-main\` | 9 (docs/00..06 + 2 READMEs) | **v3.2.0.0, 39,930,520 B, PE 2026-11-11** |
-| **T2** | `C:\Users\user\Downloads\eac\fortnite-ac-reversal-main\` | 26 (docs/00..15 + analysis/00..03 + poc READMEs + top README) | **Nov-20 2026, 46,171,808 B, PE 2026-11-17** |
-| **S1** | `C:\Users\user\Downloads\eac\more ac\idea bypass\` | 0 md (zip + read.txt only) | not applicable |
-| **S2** | `C:\Users\user\Downloads\eac\more ac\` | 1 md (`read.txt` only) | not applicable |
+| **T1** | `./more ac\eac-eos-fortnite-analysis-main_[unknowncheats.me]_\eac-eos-fortnite-analysis-main\` | 9 (docs/00..06 + 2 READMEs) | **v3.2.0.0, 39,930,520 B, PE 2026-11-11** |
+| **T2** | `./fortnite-ac-reversal-main\` | 26 (docs/00..15 + analysis/00..03 + poc READMEs + top README) | **Nov-20 2026, 46,171,808 B, PE 2026-11-17** |
+| **S1** | `./more ac\idea bypass\` | 0 md (zip + read.txt only) | not applicable |
+| **S2** | `./more ac\` | 1 md (`read.txt` only) | not applicable |
 
 **Fundamental caveat:** T1 describes the *previous* driver version (v3.2.0.0,
 ~40 MB). T2 describes the *current* build (Nov-17-2026, ~46 MB) which is the
@@ -51,20 +51,20 @@ not the current one.
 
 ### 0.3 Internal corpus in scope
 
-Enumerated via `Glob C:\Users\user\Downloads\eac\*.md` = **601** top-level
+Enumerated via `Glob ./*.md` = **601** top-level
 dossiers. Primary reconciliation sources (grepped):
 
-- `C:\Users\user\Downloads\eac\FINAL_DOSSIER.md`
-- `C:\Users\user\Downloads\eac\EAC_COMPLETE_DETECTION_MAP.md`
-- `C:\Users\user\Downloads\eac\DRIVER_DETECTION_CALLBACKS.md`
-- `C:\Users\user\Downloads\eac\CORRECTIONS.md`
-- `C:\Users\user\Downloads\eac\OBF_LAYER_MAP.md`
-- `C:\Users\user\Downloads\eac\FMIX64_PREIMAGES_RECOVERED.md`
-- `C:\Users\user\Downloads\eac\VMP_ALT_K_SEMANTIC_CLASSIFY.md`
-- `C:\Users\user\Downloads\eac\DETECTION_ioctl_semantics.md`
-- `C:\Users\user\Downloads\eac\DETECTION_hardware_fingerprint.md`
-- `C:\Users\user\Downloads\eac\DRIVER_FLTREGFILTER_CALLBACKS.md`
-- `C:\Users\user\Downloads\eac\EAC_MASTER_DOSSIER.md`
+- `./FINAL_DOSSIER.md`
+- `./EAC_COMPLETE_DETECTION_MAP.md`
+- `./DRIVER_DETECTION_CALLBACKS.md`
+- `./CORRECTIONS.md`
+- `./OBF_LAYER_MAP.md`
+- `./FMIX64_PREIMAGES_RECOVERED.md`
+- `./VMP_ALT_K_SEMANTIC_CLASSIFY.md`
+- `./DETECTION_ioctl_semantics.md`
+- `./DETECTION_hardware_fingerprint.md`
+- `./DRIVER_FLTREGFILTER_CALLBACKS.md`
+- `./EAC_MASTER_DOSSIER.md`
 
 ---
 
@@ -197,12 +197,12 @@ Legend:
 
 ---
 
-## 4. Sanity scan of other external siblings under `C:\Users\user\Downloads\eac\more ac\`
+## 4. Sanity scan of other external siblings under `./more ac\`
 
-- `C:\Users\user\Downloads\eac\more ac\idea bypass\read.txt` and
+- `./more ac\idea bypass\read.txt` and
   `.../hd2mem(1)_[unknowncheats.me]_.zip` — HELLDIVERS 2 bypass archive;
   **no EAC content**; ignored.
-- `C:\Users\user\Downloads\eac\more ac\read.txt` — small forum excerpt,
+- `./more ac\read.txt` — small forum excerpt,
   no reconciliation material.
 
 ---
@@ -231,9 +231,9 @@ Legend:
 ## 6. Scripts and byte evidence
 
 Byte-verification script (reproducible, pefile-based):
-`C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\verify_G012_components.py`
+`research/_scripts/verify_G012_components.py`
 
-Headline numbers it emitted against `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`:
+Headline numbers it emitted against `./EasyAntiCheat_EOS.sys`:
 
 ```
 [driver] size=46,171,808 bytes

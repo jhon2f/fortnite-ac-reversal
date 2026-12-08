@@ -24,7 +24,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 DLL_PATH   = r"C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"
 VTABLE_VA  = 0x181cdf888
 NUM_SLOTS  = 64
-OUT_MD     = r"C:/Users/user/Downloads/eac/EOSSDK_NOTIFY_VTABLE_FULL.md"
+OUT_MD     = r"./EOSSDK_NOTIFY_VTABLE_FULL.md"
 FIRE_FN    = 0x180a305b0  # slot 4 (0x20) from Stage 40
 DISASM_LEN = 0x60
 

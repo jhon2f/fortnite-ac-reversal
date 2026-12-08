@@ -16,7 +16,7 @@ try:
 except Exception as e:
     print("need capstone", e); sys.exit(1)
 
-PATH = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
+PATH = r"./EasyAntiCheat_EOS.sys"
 
 pe = pefile.PE(PATH, fast_load=True)
 image_base = pe.OPTIONAL_HEADER.ImageBase
@@ -140,6 +140,6 @@ out = {
         for i, (s, c) in enumerate(mn_counter.most_common())
     ],
 }
-with open(r"C:/Users/user/Downloads/eac/extract/driver_exit_signatures.json", "w") as f:
+with open(r"./extract/driver_exit_signatures.json", "w") as f:
     json.dump(out, f, indent=2)
 print(f"\nSaved to driver_exit_signatures.json")

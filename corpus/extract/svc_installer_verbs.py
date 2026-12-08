@@ -7,13 +7,13 @@ it runs as the anti-cheat service; in CLI-mode (as `EasyAntiCheat_EOS_Setup.exe`
 it runs its installer verbs. This stage enumerates the installer verb table,
 the argv parser, per-verb handlers, and the SCM-API fan-out from each handler.
 
-Emits:   C:/Users/user/Downloads/eac/SVC_INSTALLER_VERBS.md
+Emits:   ./SVC_INSTALLER_VERBS.md
 """
 import pefile, capstone, struct, re, os, json, bisect, csv
 
-EXE     = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
-OUT_MD  = r'C:\Users\user\Downloads\eac\SVC_INSTALLER_VERBS.md'
-FN_CSV  = r'C:\Users\user\Downloads\eac\SVC_EVERY_FN_LABELED.csv'
+EXE     = r'./EasyAntiCheat_EOS.exe'
+OUT_MD  = r'./SVC_INSTALLER_VERBS.md'
+FN_CSV  = r'./SVC_EVERY_FN_LABELED.csv'
 PRODUCT_ID = b'95e760e6a6a447c28dc50db3e78d060f'
 
 # ----------------------------------------------------------------- Load PE

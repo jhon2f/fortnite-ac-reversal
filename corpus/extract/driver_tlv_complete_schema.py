@@ -24,7 +24,7 @@ For each of the 13 serializer class_ids this script:
      header_byte (type_code) + length cap.
 
 Outputs:
-  - C:/Users/user/Downloads/eac/DRIVER_TLV_SCHEMA.md  (the dossier)
+  - ./DRIVER_TLV_SCHEMA.md  (the dossier)
   - returns StructuredOutput counts to the caller.
 
 The script is self-contained and uses only pefile + capstone.
@@ -50,8 +50,8 @@ from capstone.x86 import (
 # ----------------------------------------------------------------------
 # Paths / anchors
 # ----------------------------------------------------------------------
-PE_PATH = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
-OUT_MD  = r"C:\Users\user\Downloads\eac\DRIVER_TLV_SCHEMA.md"
+PE_PATH = r"./EasyAntiCheat_EOS.sys"
+OUT_MD  = r"./DRIVER_TLV_SCHEMA.md"
 
 IMAGE_BASE       = 0x140000000
 TYPE_TABLE_VA    = 0x1402CF710   # Stage 17: 23 rows x 5 triplets

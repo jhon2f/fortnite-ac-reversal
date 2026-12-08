@@ -51,8 +51,8 @@ import os, struct, sys
 import pefile
 import capstone
 
-SVC = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\SVC_VTABLE_INDIRECT_CALLERS.md"
+SVC = r"./EasyAntiCheat_EOS.exe"
+OUT = r"./SVC_VTABLE_INDIRECT_CALLERS.md"
 
 # Target writer fn + inferred pointer slot + inferred table head
 TARGET_FN         = 0x0042b650

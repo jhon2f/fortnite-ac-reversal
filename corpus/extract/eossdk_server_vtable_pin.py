@@ -5,7 +5,7 @@ Resolves EOS_Platform_GetAntiCheatServerInterface, traces through Platform's
 vtable slot +0xE8, pins the AntiCheatServer interface vtable base in .rdata,
 dumps vtable slots, and digs into the impls for slots 0x10 / 0x50 / 0x80.
 
-Outputs: C:/Users/user/Downloads/eac/EOSSDK_ANTICHEAT_SERVER_VTABLE.md
+Outputs: ./EOSSDK_ANTICHEAT_SERVER_VTABLE.md
 """
 from __future__ import annotations
 
@@ -19,10 +19,10 @@ import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
 DLL_CANDIDATES = [
-    Path("C:/Users/user/Downloads/eac/EOSSDK-Win64-Shipping.dll"),
+    Path("./EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
 ]
-OUTPUT_MD = Path("C:/Users/user/Downloads/eac/EOSSDK_ANTICHEAT_SERVER_VTABLE.md")
+OUTPUT_MD = Path("./EOSSDK_ANTICHEAT_SERVER_VTABLE.md")
 
 CRYPTO_KEYWORDS = (
     "crypt", "bcrypt", "ssl", "rsa", "aes", "sign", "hash", "rand",

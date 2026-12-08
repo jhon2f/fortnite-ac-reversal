@@ -11,7 +11,7 @@ from unicorn.x86_const import *
 import pefile, re, json
 from collections import defaultdict
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 def off_to_va(off):
@@ -129,13 +129,13 @@ for idx, (vmenter_va, seed, first_h) in enumerate(sample):
 
 # Save results
 import json
-OUT_JSON = r'C:\Users\user\Downloads\eac\extract\bulk_vmenter_trace_results.json'
+OUT_JSON = r'./extract\bulk_vmenter_trace_results.json'
 with open(OUT_JSON, 'w') as f:
     json.dump(results, f, indent=2)
 print(f'-> {OUT_JSON}')
 
 # Summary stats
-OUT_MD = r'C:\Users\user\Downloads\eac\VMP_BULK_DYNAMIC_TRACE.md'
+OUT_MD = r'./VMP_BULK_DYNAMIC_TRACE.md'
 total_insns = sum(r['insns_executed'] for r in results)
 total_transitions = sum(r['transitions'] for r in results)
 all_handlers = set()

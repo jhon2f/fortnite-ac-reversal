@@ -30,8 +30,8 @@ This stage:
      string (if any) the fn or its callers reference.
 
 Emits:
-  C:/Users/user/Downloads/eac/EOSSDK_REAL_FIRE_DEEP.md
-  C:/Users/user/Downloads/eac/extract/eossdk_real_fire_deep.json
+  ./EOSSDK_REAL_FIRE_DEEP.md
+  ./extract/eossdk_real_fire_deep.json
 """
 
 from __future__ import annotations
@@ -95,14 +95,14 @@ AC_EVENT_STRINGS = [
 
 DLL_CANDIDATES = [
     Path("C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
-    Path("C:/Users/user/Downloads/eac/EOSSDK-Win64-Shipping.dll"),
+    Path("./EOSSDK-Win64-Shipping.dll"),
     Path("C:/Users/user/Downloads/Claude/Claude/Workspace/eac-analysis/desire_market/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Users/user/Downloads/desire_market_emu_extract/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Launcher/Portal/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
 ]
 
-OUTPUT_MD = Path("C:/Users/user/Downloads/eac/EOSSDK_REAL_FIRE_DEEP.md")
-OUTPUT_JSON = Path("C:/Users/user/Downloads/eac/extract/eossdk_real_fire_deep.json")
+OUTPUT_MD = Path("./EOSSDK_REAL_FIRE_DEEP.md")
+OUTPUT_JSON = Path("./extract/eossdk_real_fire_deep.json")
 
 MD = Cs(CS_ARCH_X86, CS_MODE_64)
 MD.detail = True

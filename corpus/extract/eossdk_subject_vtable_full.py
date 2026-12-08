@@ -11,7 +11,7 @@ Context:
   setter / allocator / destructor / rtti / stub / other).
 
 Outputs:
-  C:/Users/user/Downloads/eac/EOSSDK_SUBJECT_VTABLE_FULL.md
+  ./EOSSDK_SUBJECT_VTABLE_FULL.md
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ NUM_SLOTS  = 128
 DISASM_LEN = 0x40
 ADD_SLOT   = 0x260                       # known AddHolder slot (Stage 56)
 ADD_SLOT_IDX = ADD_SLOT // 8             # 76
-OUT_MD     = r"C:/Users/user/Downloads/eac/EOSSDK_SUBJECT_VTABLE_FULL.md"
+OUT_MD     = r"./EOSSDK_SUBJECT_VTABLE_FULL.md"
 
 # --------------------------------------------------------------------------
 # PE helpers

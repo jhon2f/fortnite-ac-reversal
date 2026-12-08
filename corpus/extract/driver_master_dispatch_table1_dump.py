@@ -38,9 +38,9 @@ from collections import Counter, defaultdict
 import pefile
 import capstone
 
-BIN        = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-PDATA_JSON = r"C:/Users/user/Downloads/eac/extract/driver/pdata_funcs.json"
-OUT_MD     = r"C:/Users/user/Downloads/eac/DRIVER_MASTER_DISPATCH_TABLE_1.md"
+BIN        = r"./EasyAntiCheat_EOS.sys"
+PDATA_JSON = r"./extract/driver/pdata_funcs.json"
+OUT_MD     = r"./DRIVER_MASTER_DISPATCH_TABLE_1.md"
 
 TABLE_START = 0x1403137f8
 TABLE_SPAN  = 0x4a30

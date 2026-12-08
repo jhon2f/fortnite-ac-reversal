@@ -31,7 +31,7 @@ full Platform-level interface tree:
      AntiCheat* sub-interfaces against their public export sets).
 
 Output:
-  C:/Users/user/Downloads/eac/EOS_PLATFORM_INTERFACE_TREE.md
+  ./EOS_PLATFORM_INTERFACE_TREE.md
 
 Return (for the harness):
   counts.platform_exports
@@ -53,10 +53,10 @@ import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
 DLL_CANDIDATES = [
-    Path("C:/Users/user/Downloads/eac/EOSSDK-Win64-Shipping.dll"),
+    Path("./EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
 ]
-OUTPUT_MD = Path("C:/Users/user/Downloads/eac/EOS_PLATFORM_INTERFACE_TREE.md")
+OUTPUT_MD = Path("./EOS_PLATFORM_INTERFACE_TREE.md")
 
 
 def locate_dll() -> Path | None:

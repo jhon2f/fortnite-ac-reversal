@@ -20,7 +20,7 @@ from __future__ import annotations
 import os, struct, sys, time
 import pefile
 
-DRIVER_PATH = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRIVER_PATH = r"./EasyAntiCheat_EOS.sys"
 EACDIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_MD = os.path.join(EACDIR, "FLT_CALLBACKS.md")
 

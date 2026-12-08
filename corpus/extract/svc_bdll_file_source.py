@@ -31,7 +31,7 @@ CreateFileW signature (stdcall, 7 args):
         DWORD   dwFlagsAndAttributes,           // arg 6
         HANDLE  hTemplateFile);                 // arg 7 - LAST push (closest to call)
 
-Output: C:/Users/user/Downloads/eac/SVC_BDLL_FILE_SOURCE.md
+Output: ./SVC_BDLL_FILE_SOURCE.md
 """
 from __future__ import annotations
 import os, struct, sys, re, json, math
@@ -39,9 +39,9 @@ from collections import defaultdict
 import pefile
 import capstone
 
-SVC = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\SVC_BDLL_FILE_SOURCE.md"
-FN_JSON = r"C:\Users\user\Downloads\eac\extract\svc_all_functions.json"
+SVC = r"./EasyAntiCheat_EOS.exe"
+OUT = r"./SVC_BDLL_FILE_SOURCE.md"
+FN_JSON = r"./extract\svc_all_functions.json"
 
 SECTION_CREATOR_VA = 0x004243c0
 SERVICE_MAIN_VA    = 0x0042b650

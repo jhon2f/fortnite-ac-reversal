@@ -23,8 +23,8 @@ initializers, and ranks each combination by how many chains reach a VMP LONG
 handler.
 
 Outputs:
-    C:/Users/user/Downloads/eac/VMP_ALT_ADD_CHAIN_SIMULATION.md
-    C:/Users/user/Downloads/eac/VMP_ALT_ADD_CHAIN_SIMULATION.summary.json
+    ./VMP_ALT_ADD_CHAIN_SIMULATION.md
+    ./VMP_ALT_ADD_CHAIN_SIMULATION.summary.json
 """
 import json
 import re
@@ -36,10 +36,10 @@ import pefile
 import capstone
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
-PE_PATH   = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-OUT_PATH  = r"C:/Users/user/Downloads/eac/VMP_ALT_ADD_CHAIN_SIMULATION.md"
-SUM_PATH  = r"C:/Users/user/Downloads/eac/VMP_ALT_ADD_CHAIN_SIMULATION.summary.json"
-LONG_MD   = r"C:/Users/user/Downloads/eac/VMP_LONG_HANDLERS_CLASSIFIED.md"
+PE_PATH   = r"./EasyAntiCheat_EOS.sys"
+OUT_PATH  = r"./VMP_ALT_ADD_CHAIN_SIMULATION.md"
+SUM_PATH  = r"./VMP_ALT_ADD_CHAIN_SIMULATION.summary.json"
+LONG_MD   = r"./VMP_LONG_HANDLERS_CLASSIFIED.md"
 
 IMAGE_BASE = 0x140000000
 ANCHOR     = bytes.fromhex("4883e4f04883ec08e9")

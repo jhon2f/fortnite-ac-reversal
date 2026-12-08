@@ -2,7 +2,7 @@
 
 ## Headline findings
 
-- Binary: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll` (24,245,760 bytes, Win64 PE, ImageBase `0x180000000`).
+- Binary: `./EasyAntiCheat_EOS.dll` (24,245,760 bytes, Win64 PE, ImageBase `0x180000000`).
 - **265 `0F 05` syscall-opcode byte-pairs** in the whole file.
   - **237** fall inside executable sections (real `syscall` instructions):
     - **106** in named section `.text` (VA `0x180001000` -- `0x180292C00`).

@@ -44,14 +44,14 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from typing import Any, Dict, List, Optional, Tuple
 
 HERE   = os.path.dirname(os.path.abspath(__file__))
-EACDIR = os.path.dirname(HERE)   # C:\Users\user\Downloads\eac
+EACDIR = os.path.dirname(HERE)   # ./
 TRACE_ROOT = os.path.join(EACDIR, "devirt_traces")
 MD_ROOT    = os.path.join(EACDIR, "devirt_chains")
 
 BIN_PATHS = {
-    "driver": r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys",
-    "bdll":   r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll",
-    "adll":   r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll",
+    "driver": r"./EasyAntiCheat_EOS.sys",
+    "bdll":   r"./EasyAntiCheat_EOS.dll",
+    "adll":   r"./EasyAntiCheat.packed (1).dll",
 }
 
 CHAIN_JSONS = {

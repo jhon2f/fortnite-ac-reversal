@@ -28,7 +28,7 @@
     attach provider taps.
 
     Writes only under:
-      C:\Users\user\Downloads\eac\dynamic_capture\captures\<session_id>\
+      ./dynamic_capture\captures\<session_id>\
 
     Requires: Administrator.
     Reversibility: netsh trace stop fully removes the ETW session; no persistent
@@ -39,7 +39,7 @@
 [CmdletBinding()]
 param(
     [int]$DurationSeconds = 0,
-    [string]$CaptureRoot  = 'C:\Users\user\Downloads\eac\dynamic_capture\captures'
+    [string]$CaptureRoot  = './dynamic_capture\captures'
 )
 
 $ErrorActionPreference = 'Stop'

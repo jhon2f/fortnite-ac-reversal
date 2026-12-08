@@ -13,7 +13,7 @@ from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EACDIR = os.path.dirname(HERE)
-P = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll"
+P = r"./EasyAntiCheat_EOS.dll"
 OUT = os.path.join(EACDIR, "BDLL_GLOBAL_DISPATCHERS.md")
 
 

@@ -1,6 +1,6 @@
 # Binary blob manifest - traces/
 
-- Root: `C:\Users\user\Downloads\eac\traces`
+- Root: `./traces`
 - Patterns: `*.etl, *.pml, *.dmp, *.pcap*, *.cab`
 - Files: 8
 - Total size: 9.7 GB (10,391,382,817 B)

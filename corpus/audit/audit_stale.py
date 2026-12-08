@@ -7,7 +7,7 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\user\Downloads\eac")
+ROOT = Path(r"./")
 OUT = ROOT / "audit"
 CHUNK = 100_000
 OVERLAP = 256

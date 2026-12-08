@@ -31,7 +31,10 @@ Fortnite's server-side acceptance of your session depends on EAC producing signe
 
 1. **Launcher → EAC** — `FortniteLauncher.exe` signs a session token with a private key baked into the launcher's signed binary + rotated per Epic build.
 2. **EAC Driver → Service** — Driver SELF_CHECK IOCTL signs (hash || nonce || bootCookie) with a private key material embedded in / derived inside the driver. Exact asymmetric primitive and in-image offsets [unverified against current corpus — carried over from prior community notes]; the current driver (`EasyAntiCheat_EOS.sys`, SHA256 `3eabcfe9…c5d2b`, TDS 2026-11-20) has only one static import (`FLTMGR.SYS!FltRegisterFilter`) with all crypto surface unpacked post-VMP, so OID-table scans of the on-disk image are not a reliable primitive identifier.
-3. **EAC Agent → Fortnite Shipping** — Agent's init callback produces an RSA signature over session state. Private key for this is session-ephemeral and derived via ECDH with Epic's backend.
+3. **EAC Agent → Fortnite Shipping** — Two separate crypto roles sit at this link, and prior public writeups frequently conflate them:
+   - *Identity signature.* The agent's init callback produces a **long-term asymmetric signature** over session-setup state (agent build hash, driver attestation, launcher-provided session token). The long-term keypair is Epic-issued and rotates per build; master dossier §25 pinned the on-disk OID evidence as **RSA (12 pubkey OIDs in `.rdata`, first at `0x2C035B6`)** and specifically refuted the earlier "Ed25519" label.
+   - *Per-session symmetric MAC key.* The agent and backend separately run an **ECDH key agreement** at session-setup to derive a short-lived symmetric key. That symmetric key is what MACs the steady-state telemetry / heartbeat / verdict messages — not an RSA signature per message.
+   - The two roles compose as in TLS ECDHE-RSA: the long-term RSA key signs the ECDH ephemeral public key the agent sends at setup, binding the symmetric channel to the agent's long-term identity. Breaking "link 3" therefore means *both* forging the RSA identity signature *and* completing an ECDH exchange whose agent-side ephemeral public key is signed by that RSA key.
 4. **EAC Service → Epic Datarouter** — Service posts telemetry signed by an authenticated TLS session, cert pinned.
 5. **EAC Backend → Game Server** — Epic's backend returns session-attestation tokens the game server verifies.
 
@@ -43,7 +46,8 @@ Fortnite's server-side acceptance of your session depends on EAC producing signe
 |-|-|-|
 | 1 — Launcher session token | Steal launcher signing key OR patch Launcher to use your key | **Infeasible.** Launcher binary is signed with Epic's cert; patching it breaks its own signature check. |
 | 2 — Driver SELF_CHECK signing | Extract the signing private key from the signed `.sys` OR find a reversal path to leak it during runtime | **Infeasible.** Driver ships with only `FLTMGR.SYS!FltRegisterFilter` statically imported; all crypto primitives are behind the VMP unpack stub and only materialize at runtime. Even if extracted, backend verifies (hash matches public key record) so you'd need to rotate your driver's hash and get it on Epic's whitelist. |
-| 3 — Agent init RSA | Compromise the ECDH key agreement OR extract ephemeral key from memory before use | **Hard.** ECDH exchange is with Epic's backend over TLS with pin. |
+| 3a — Agent init RSA identity signature | Extract the long-term RSA private key from the agent image, or forge a signed ECDH ephemeral public key the backend will accept | **Infeasible.** Long-term key is Epic-controlled and the agent only holds / uses the public half for verification. Private half signs new agent builds at Epic, not on the client. |
+| 3b — Agent ↔ backend ECDH symmetric key | Observe both sides of the ephemeral ECDH exchange and recover the shared secret | **Hard-to-infeasible.** The ECDH is carried inside the TLS 1.2 channel that pins Epic's leaf. MITM of the pin requires link 4 compromise first; even a successful MITM only yields the ECDH shared secret for *that one session*, not the long-term RSA identity signature link 3a still needs. |
 | 4 — Service → Datarouter TLS | MITM the pinned TLS connection | **Doable for observation** (Kaspersky SSL trick). **Not doable for forgery.** |
 | 5 — Backend session attestation | Impersonate Epic's backend to your own game server | **Possible only in a private-server context.** Not possible against Epic's own game servers. |
 
@@ -73,20 +77,20 @@ Blockers:
 
 ### Attack 3.2 — Compromise ECDH session key during negotiation
 
-Agent and backend do ECDH during session setup. If you can observe both sides:
+Agent and backend do ECDH during session setup to derive a short-lived symmetric MAC key. If you can observe both sides:
 
 Steps:
 1. Patch EAC's pin check to allow MITM with your CA.
-2. MITM the ECDH exchange.
-3. Capture shared secret.
-4. Use shared secret to sign subsequent messages as the agent.
+2. MITM the TLS channel carrying the ECDH key exchange.
+3. Capture both ephemeral public halves and the shared secret.
+4. Use the recovered symmetric key to MAC subsequent telemetry / heartbeat messages as the agent.
 
 Blockers:
-- ECDH is ephemeral per session — key dies at session end.
-- Backend verifies signatures against the agent's ECDH public key.
-- There's an implicit authentication binding — Epic's backend expects the ECDH to be signed by the driver's RSA key (link 2). Without link 2, link 3 is rejected.
+- The symmetric key is per-session — it dies at session end, so a compromise doesn't buy anything persistent.
+- The agent's ephemeral ECDH public key is **signed by the agent's long-term RSA identity key** (link 3a) before the backend will complete the handshake. An attacker who doesn't also hold that RSA signing capability can't present a valid ephemeral pubkey; the backend aborts before the shared secret matters.
+- Even with a working MITM of the TLS, the handshake still requires the backend's own acceptance of the agent-side RSA-signed ephemeral — which an attacker without link 3a can't produce.
 
-**Chain-break:** need link 2 + link 3 together.
+**Chain-break:** link 3b alone is not a breach. It needs link 3a (RSA identity key compromise) and link 4 (TLS pin bypass) *together*.
 
 ### Attack 3.3 — Compromise Epic's HSM
 

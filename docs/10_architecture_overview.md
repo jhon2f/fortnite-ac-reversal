@@ -159,6 +159,20 @@ for the per-component surface.
 
 ## Part 2 — Full kernel driver walkthrough
 
+> **Read this header first.** Part 2 was written against the 40.2 MB
+> v3.2.0.0 reference driver and absorbs a mix of current-build and
+> older byte evidence. Specific offsets and disassembly details inside
+> Part 2 that pre-date 2026-11-20 have **not** all been re-verified
+> against the current 46.2 MB `EasyAntiCheat_EOS.sys` sample
+> (TimeDateStamp `0x6AFBE7DD`, SHA256 `3eabcfe9…c5d2b`). The structural
+> claims (DriverEntry orchestration, callback inventory, IOCTL
+> surface, ETW-TI role, VAD walker role, module-manifest tag scheme,
+> hash-dispatch pattern, minifilter altitude) hold across both
+> builds; the exact RVAs and instruction sequences inside each
+> handler are a per-build re-derive job. Part 1 above is the
+> current-pin architectural view; the master dossier
+> (`../FORTNITE_EAC_COMPLETE.md`) is the current-pin byte reference.
+
 *Comprehensive deep dive — PE layout, DriverEntry, callbacks, IOCTLs, ETW-TI, VAD walker, 45-tag module manifest, hash dispatch, minifilter.*
 
 

@@ -3,8 +3,8 @@
 **Gap ID:** META1
 **Generated:** 2026-12-05
 **Scope:** systematic diff of the UnknownCheats sibling analysis tree
-(`C:\Users\user\Downloads\eac\more ac\eac-eos-fortnite-analysis-main_[unknowncheats.me]_\eac-eos-fortnite-analysis-main\`)
-against the internal 700+-file corpus at `C:\Users\user\Downloads\eac\`.
+(`./more ac\eac-eos-fortnite-analysis-main_[unknowncheats.me]_\eac-eos-fortnite-analysis-main\`)
+against the internal 700+-file corpus at `./`.
 Every verifiable byte-level claim was re-checked against the current internal
 copy of `EasyAntiCheat_EOS.sys` (46,171,808 B, sha256
 `3eabcfe9…5d2b`), `EasyAntiCheat_EOS.dll` (24,245,760 B), `EasyAntiCheat.packed (1).dll`
@@ -17,7 +17,7 @@ copy of `EasyAntiCheat_EOS.sys` (46,171,808 B, sha256
 
 ## 0. Setup and build-version caveat
 
-- **UC tree root:** `C:\Users\user\Downloads\eac\more ac\eac-eos-fortnite-analysis-main_[unknowncheats.me]_\eac-eos-fortnite-analysis-main\`
+- **UC tree root:** `./more ac\eac-eos-fortnite-analysis-main_[unknowncheats.me]_\eac-eos-fortnite-analysis-main\`
   - 2 top-level READMEs + 7 numbered chapters under `docs/` (00..06)
   - 39 Python scripts under `scripts/{unpacking,static,emulation,output}/` (2,753 LoC)
   - 1 output file: `scripts/output/unpacked_dll_strings.txt` (659 lines).
@@ -39,7 +39,7 @@ internal bytes. Structural / behavioural claims carry; absolute VAs don't.
 ### 0.1 Prior art inside this repo
 
 An earlier gap-close (`G012`) already produced
-`C:\Users\user\Downloads\eac\EXTERNAL_TREES_RECONCILIATION.md` on 2026-12-05
+`./EXTERNAL_TREES_RECONCILIATION.md` on 2026-12-05
 that diffs **both** external trees (T1 = this UC sibling, T2 =
 `fortnite-ac-reversal-main`) against internal with 32 rows and a byte-verified
 headline block. This new file **sharpens the T1-only view**, pulls in the
@@ -213,7 +213,7 @@ Ranked by value × actionability:
 
 Run against current internal copies, `python -I verify_uc_claims.py` and
 `verify_uc_claims_part2.py` in
-`C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\`:
+`research/_scripts/`:
 
 ```
 [driver sha256] 3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b
@@ -295,9 +295,9 @@ re-derived against the current driver before promotion from "inferred" to
 
 ## 8. File manifest
 
-- `C:\Users\user\Downloads\eac\UC_SIBLING_REPO_CROSSCHECK.md` — this file.
+- `./UC_SIBLING_REPO_CROSSCHECK.md` — this file.
 - Byte-verification scripts:
-  - `C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\verify_uc_claims.py`
-  - `C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\verify_uc_claims_part2.py`
-- UC tree root: `C:\Users\user\Downloads\eac\more ac\eac-eos-fortnite-analysis-main_[unknowncheats.me]_\eac-eos-fortnite-analysis-main\`
-- Prior partial reconciliation (T1 + T2 together): `C:\Users\user\Downloads\eac\EXTERNAL_TREES_RECONCILIATION.md`.
+  - `research/_scripts/verify_uc_claims.py`
+  - `research/_scripts/verify_uc_claims_part2.py`
+- UC tree root: `./more ac\eac-eos-fortnite-analysis-main_[unknowncheats.me]_\eac-eos-fortnite-analysis-main\`
+- Prior partial reconciliation (T1 + T2 together): `./EXTERNAL_TREES_RECONCILIATION.md`.

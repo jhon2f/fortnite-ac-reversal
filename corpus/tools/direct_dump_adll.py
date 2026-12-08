@@ -9,8 +9,8 @@ import os
 import struct
 import pefile
 
-DLL   = r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll"
-OUT   = r"C:\Users\user\Downloads\eac\tools\dumps"
+DLL   = r"./EasyAntiCheat.packed (1).dll"
+OUT   = r"./tools\dumps"
 os.makedirs(OUT, exist_ok=True)
 
 # Parse the on-disk PE to know section layout

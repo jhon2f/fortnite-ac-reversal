@@ -13,13 +13,13 @@ Discovers:
   6. The real anti-cheat entry VA (where pipe handling + event dispatching is
      first wired up).
 
-Emits:  C:/Users/user/Downloads/eac/SVC_SCM_DISPATCH_TABLE.md
+Emits:  ./SVC_SCM_DISPATCH_TABLE.md
 """
 import pefile, capstone, struct, re, os, json
 from collections import OrderedDict
 
-EXE = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
-OUT_MD = r'C:\Users\user\Downloads\eac\SVC_SCM_DISPATCH_TABLE.md'
+EXE = r'./EasyAntiCheat_EOS.exe'
+OUT_MD = r'./SVC_SCM_DISPATCH_TABLE.md'
 
 pe = pefile.PE(EXE, fast_load=True)
 pe.parse_data_directories()

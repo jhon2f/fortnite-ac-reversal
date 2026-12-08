@@ -16,7 +16,7 @@ Also:
       of that function via x-ref scan (these are the AddNotify entry points).
 
 Outputs:
-    C:/Users/user/Downloads/eac/EOSSDK_ON_ACTION_HOLDER_FANOUT.md
+    ./EOSSDK_ON_ACTION_HOLDER_FANOUT.md
 """
 from __future__ import annotations
 
@@ -36,12 +36,12 @@ HOLDER_VTABLE_VA = 0x181bb55e8
 
 DLL_CANDIDATES = [
     Path("C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
-    Path("C:/Users/user/Downloads/eac/EOSSDK-Win64-Shipping.dll"),
+    Path("./EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Launcher/Portal/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Users/user/Downloads/Claude/Claude/Workspace/eac-analysis/desire_market/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Users/user/Downloads/desire_market_emu_extract/EOSSDK-Win64-Shipping.dll"),
 ]
-OUTPUT_MD = Path("C:/Users/user/Downloads/eac/EOSSDK_ON_ACTION_HOLDER_FANOUT.md")
+OUTPUT_MD = Path("./EOSSDK_ON_ACTION_HOLDER_FANOUT.md")
 
 # ---------------------------------------------------------------------------
 # PE helpers

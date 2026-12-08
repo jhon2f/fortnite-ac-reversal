@@ -35,8 +35,8 @@ import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 from capstone.x86 import X86_OP_REG, X86_OP_MEM, X86_OP_IMM
 
-SYS_PATH = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
-OUT_MD = r"C:\Users\user\Downloads\eac\DRIVER_VMP_PRIMARY_DISPATCHER_DEEP.md"
+SYS_PATH = r"./EasyAntiCheat_EOS.sys"
+OUT_MD = r"./DRIVER_VMP_PRIMARY_DISPATCHER_DEEP.md"
 
 DISPATCHER_VA = 0x14038d063
 DISASM_LEN = 0x300

@@ -40,11 +40,11 @@ import pefile
 HERE = os.path.dirname(os.path.abspath(__file__))
 EACDIR = os.path.dirname(HERE)
 
-SVC_PATH = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
+SVC_PATH = r"./EasyAntiCheat_EOS.exe"
 PE_PATHS = {
-    "driver": r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys",
-    "bdll":   r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll",
-    "adll":   r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll",
+    "driver": r"./EasyAntiCheat_EOS.sys",
+    "bdll":   r"./EasyAntiCheat_EOS.dll",
+    "adll":   r"./EasyAntiCheat.packed (1).dll",
     "svc":    SVC_PATH,
 }
 

@@ -287,7 +287,7 @@ POST https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data?AppVersio
 ## 9. Artifact inventory (5.3 GB total)
 
 ```
-C:\Users\user\Downloads\eac\
+./
 ├── EAC_FULL_ANALYSIS_FINAL.md             (this file)
 ├── VMPROTECT_DEVIRT_COMPLETE.md           (VMPLift devirt output across 3 binaries)
 ├── VMPROTECT_DEVIRT_FINAL.md              (earlier VMPLift output)
@@ -333,7 +333,7 @@ C:\Users\user\Downloads\eac\
 
 ## 11. What's DEFINITIVELY proven and repo-safe
 
-Everything in Section 1-6 is byte-level verified against the 4 files on disk at `C:\Users\user\Downloads\eac\`. Every RVA, VA, byte sequence, SHA256, or cert attribute can be re-checked by running the extraction scripts at `C:\Users\user\Downloads\eac\extract\*.py` against the same binaries.
+Everything in Section 1-6 is byte-level verified against the 4 files on disk at `./`. Every RVA, VA, byte sequence, SHA256, or cert attribute can be re-checked by running the extraction scripts at `./extract\*.py` against the same binaries.
 
 Any claim in this document can be re-verified by reading the corresponding artifact file. Section 2's VMPLift output is reproducible by running:
 

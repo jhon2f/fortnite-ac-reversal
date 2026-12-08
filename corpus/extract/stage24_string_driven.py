@@ -3,8 +3,8 @@
 import json, os
 from collections import defaultdict
 
-DEEP_DIR = r'C:\Users\user\Downloads\eac\extract\fn_dossier'
-OUT = r'C:\Users\user\Downloads\eac\STRING_DRIVEN_FNS.md'
+DEEP_DIR = r'./extract\fn_dossier'
+OUT = r'./STRING_DRIVEN_FNS.md'
 
 KEYWORDS = {
     'blacklist': ['Cheat Engine', 'Xenos', 'HideToolz', 'WinDbg', 'LiveKD',

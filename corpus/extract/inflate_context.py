@@ -2,7 +2,7 @@
 """Dig deeper: pdata entry for inflate fn, imports (RtlDecompressBuffer etc), and search for IOCTL/dispatch tables holding fn ptr."""
 import struct, os, json
 
-DRV = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRV = r"./EasyAntiCheat_EOS.sys"
 IMG_BASE = 0x140000000
 
 with open(DRV,"rb") as f:
@@ -10,7 +10,7 @@ with open(DRV,"rb") as f:
 
 # pdata section
 # load pdata from pe.json
-with open(r"C:\Users\user\Downloads\eac\extract\driver\pe.json") as f:
+with open(r"./extract\driver\pe.json") as f:
     pe = json.load(f)
 
 # find pdata
@@ -20,7 +20,7 @@ for s in pe["sections"]:
         pdata_sec = s
 # not present - look at exception-dir via NT headers; check the 4th unnamed section
 # Actually pdata info is in a json already:
-pdfile = r"C:\Users\user\Downloads\eac\extract\driver\pdata_funcs.json"
+pdfile = r"./extract\driver\pdata_funcs.json"
 with open(pdfile) as f:
     pd = json.load(f)
 # find entry that contains 0x14000bb97

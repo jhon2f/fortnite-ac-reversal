@@ -30,7 +30,7 @@ Approach (I386, cdecl/stdcall, ImageBase 0x400000):
      the backward branch (cmp reg,imm; dec/inc; sub reg,1).
 
 Output:
-  C:/Users/user/Downloads/eac/SVC_STAGER_RETRY_RATIONALE.md
+  ./SVC_STAGER_RETRY_RATIONALE.md
 """
 from __future__ import annotations
 import os, re, json, struct, sys
@@ -39,8 +39,8 @@ from collections import defaultdict
 import pefile
 import capstone
 
-SVC = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\SVC_STAGER_RETRY_RATIONALE.md"
+SVC = r"./EasyAntiCheat_EOS.exe"
+OUT = r"./SVC_STAGER_RETRY_RATIONALE.md"
 
 FN_VA   = 0x004246f0
 FN_SIZE = 0xcc4

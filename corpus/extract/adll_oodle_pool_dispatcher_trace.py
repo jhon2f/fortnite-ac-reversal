@@ -25,9 +25,9 @@ from collections import Counter, defaultdict
 
 import pefile
 
-ADLL = r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll"
-RUNTIME_DATA = r"C:\Users\user\Downloads\eac\tools\dumps\adll__data_runtime.bin"
-OUT = r"C:\Users\user\Downloads\eac\ADLL_OODLE_POOL_FULL.md"
+ADLL = r"./EasyAntiCheat.packed (1).dll"
+RUNTIME_DATA = r"./tools\dumps\adll__data_runtime.bin"
+OUT = r"./ADLL_OODLE_POOL_FULL.md"
 
 POOL_OFFSET_IN_DATA = 0x20CD500
 POOL_MAX_SCAN_SLOTS = 6000  # scan ~48 KB — covers the known 1,625 adll-internal pool slots through idx 3559

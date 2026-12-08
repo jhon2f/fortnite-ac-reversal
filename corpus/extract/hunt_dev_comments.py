@@ -4,7 +4,7 @@ import re
 PES = {
     "launcher": r"C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\FortniteClient-Win64-Shipping_EAC_EOS.exe",
     "svc":    r"C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe",
-    "adll":   r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll",
+    "adll":   r"./EasyAntiCheat.packed (1).dll",
 }
 # Lines starting with '# ' followed by alpha
 RE = re.compile(rb"# [A-Za-z][A-Za-z0-9 .,:/\'()@&-]{15,200}")

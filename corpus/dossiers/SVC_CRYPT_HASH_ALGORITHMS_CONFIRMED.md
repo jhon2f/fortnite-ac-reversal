@@ -112,7 +112,7 @@ SHA-256 (CALG_SHA_256=0x800c) depending on caller.
 
 ```python
 import pefile
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
+P = r'./EasyAntiCheat_EOS.exe'
 raw = open(P,'rb').read()
 # .text starts at raw 0x400, .text VA 0x401000
 # For VA 0x465585, raw offset = 0x465585 - 0x401000 + 0x400 = 0x64985

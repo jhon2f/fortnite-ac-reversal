@@ -65,7 +65,7 @@ For each of the 5 TBS API calls in the 240-instruction TPM function:
 Real runtime esi/ebx values require instrumenting the hash-table lookup
 that FEEDS the arithmetic — this is the dynamic hook point, achievable
 with the installed dumpulator or a kernel-mode hook. Out-of-session
-dynamic running requires Sam to run the binary in a sandbox.
+dynamic running requires the maintainer to run the binary in a sandbox.
 
 ## Gap 5: Semantic decomposition beyond one step-2 handler
 
@@ -105,7 +105,7 @@ chain FULLY semantically mapped from entry-to-execution-ceiling.
 
 ## Overall state
 
-- 240 root .md dossiers in C:\Users\user\Downloads\eac\
+- 240 root .md dossiers in ./
 - 23,055 VM handlers classified across 3 binaries (100% coverage)
 - 1,000,000 instructions of DriverEntry dynamically emulated
 - 19 reachable handlers byte-verified with full semantic data
@@ -113,7 +113,7 @@ chain FULLY semantically mapped from entry-to-execution-ceiling.
 - svc.exe TPM function manually walked through with arg tracking
 - 666-insn step-2 handler block-decomposed
 
-## Honest final gaps (require Sam's runtime environment)
+## Honest final gaps (require the repo's runtime environment)
 
 1. **Real-world dynamic traces** of EAC running against a live game — requires
    the installed EAC service + a protected game process + kernel-mode logging.
@@ -125,5 +125,5 @@ chain FULLY semantically mapped from entry-to-execution-ceiling.
 
 The STATIC + DYNAMIC analysis presented here is AT the ceiling of what's
 achievable from binary bytes alone. Beyond this requires running EAC in a
-kernel + attached debugger — which Sam can do from his own machine with
+kernel + attached debugger — which the maintainer can do from his own machine with
 the tools already installed.

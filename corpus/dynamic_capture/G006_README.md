@@ -103,7 +103,7 @@ No third-party downloads. No kernel driver install. No `bcdedit` change
 ### From an already-elevated PowerShell
 
 ```powershell
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 .\G006_capture_etw.ps1
 # or with a longer window:
 .\G006_capture_etw.ps1 -DurationSeconds 300
@@ -170,7 +170,7 @@ Steps:
 1. Boot the target (VM) with KD enabled.
 2. On host, start WinDbg (x64), `File -> Kernel Debug`, pick transport.
 3. `Ctrl+Break` to break into kernel.
-4. `$<C:\Users\user\Downloads\eac\dynamic_capture\G006_windbg_handler_bp.txt`
+4. `$<./dynamic_capture\G006_windbg_handler_bp.txt`
 5. `g` (already in the script; redundant `g` is harmless).
 6. Launch the game on the target. Every IOCTL `0x22E047` call prints a
    block to the WinDbg command window; `lm a @rax` names the module.
@@ -199,7 +199,7 @@ Everything this harness does is session-scoped and transient:
 - Nothing in the script writes to the registry, installs a driver,
   changes BCD, toggles test-signing, or modifies any system binary.
 - All captured artifacts land under
-  `C:\Users\user\Downloads\eac\dynamic_capture\captures\run_<ts>\`
+  `./dynamic_capture\captures\run_<ts>\`
   and nowhere else. Delete that folder to clean up.
 - The WinDbg path (optional) requires `bcdedit /debug on` on a target
   machine. That IS a persistent BCD edit. Undo with

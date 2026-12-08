@@ -23,7 +23,7 @@ Method
 5. Verify each candidate: writer pattern (enqueue: inc tail + store) vs
    reader pattern (dequeue: inc head + load).
 
-Output: C:\Users\user\Downloads\eac\SVC_PIPE_QUEUE_GLOBAL.md
+Output: ./SVC_PIPE_QUEUE_GLOBAL.md
 """
 from __future__ import annotations
 import os
@@ -35,8 +35,8 @@ from collections import defaultdict
 import pefile
 import capstone
 
-SVC = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\SVC_PIPE_QUEUE_GLOBAL.md"
+SVC = r"./EasyAntiCheat_EOS.exe"
+OUT = r"./SVC_PIPE_QUEUE_GLOBAL.md"
 
 READER_FNS = [
     0x004329C0, 0x00480940, 0x00496341,

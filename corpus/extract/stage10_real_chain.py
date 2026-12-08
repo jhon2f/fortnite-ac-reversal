@@ -16,8 +16,8 @@ import re, struct, pefile, json, bisect
 from pathlib import Path
 from collections import defaultdict
 
-BIN = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
-OUT = Path(r'C:\Users\user\Downloads\eac\extract\driver\stage10')
+BIN = r'./EasyAntiCheat_EOS.sys'
+OUT = Path(r'./extract\driver\stage10')
 OUT.mkdir(parents=True, exist_ok=True)
 
 raw = open(BIN,'rb').read()

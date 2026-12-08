@@ -5,11 +5,11 @@ from unicorn import *
 from unicorn.x86_const import *
 import pefile, capstone, re, json
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 
-all_chains = json.load(open(r'C:\Users\user\Downloads\eac\extract\all_driver_chains.json'))
+all_chains = json.load(open(r'./extract\all_driver_chains.json'))
 natural = [c for c in all_chains if c['natural_exit']]
 natural.sort(key=lambda c: c['insns'])
 
@@ -90,7 +90,7 @@ def run_chain_with_perturbation(first_h, seed, perturb_rsp=None):
 # Pick 20 chains and verify their hash property:
 # - run twice with same seed → same output (determinism)
 # - run with different seeds → different output (sensitivity)
-OUT = r'C:\Users\user\Downloads\eac\VMP_HASH_HYPOTHESIS_VERIFIED.md'
+OUT = r'./VMP_HASH_HYPOTHESIS_VERIFIED.md'
 verified_count = 0
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write('# VMP MEM_HASH_SCAN hypothesis — EMPIRICAL VERIFICATION\n\n')

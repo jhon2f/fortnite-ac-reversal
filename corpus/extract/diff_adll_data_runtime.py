@@ -10,9 +10,9 @@ import os, sys, struct
 from collections import Counter
 import pefile
 
-ADLL = r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll"
-RUNTIME_DATA = r"C:\Users\user\Downloads\eac\tools\dumps\adll__data_runtime.bin"
-OUT = r"C:\Users\user\Downloads\eac\DIFF_ADLL_DATA_RUNTIME.md"
+ADLL = r"./EasyAntiCheat.packed (1).dll"
+RUNTIME_DATA = r"./tools\dumps\adll__data_runtime.bin"
+OUT = r"./DIFF_ADLL_DATA_RUNTIME.md"
 
 
 def main() -> int:

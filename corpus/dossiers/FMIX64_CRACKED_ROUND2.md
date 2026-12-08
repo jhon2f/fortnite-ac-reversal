@@ -306,7 +306,7 @@ Replace, in `AUDIT_2026-12-05_MASTER_GAP_REPORT.md`, the G022 row:
 
 ## Section 9 — Files Produced
 
-- `C:\Users\user\Downloads\eac\FMIX64_CRACKED_ROUND2.md` (this file)
+- `./FMIX64_CRACKED_ROUND2.md` (this file)
 - Intermediate: `scratchpad/fmix64_crack.py`,
   `scratchpad/fmix64_crack2.py`, `scratchpad/fmix64_crack3.py`,
   `scratchpad/fmix64_crack4.py`, and their `.txt` result dumps.

@@ -7,7 +7,7 @@
 #
 # What it does NOT do: suspend the game, patch Fortnite's code, load drivers,
 # hook APIs, send any network traffic. All artifacts land in
-# C:\Users\user\Downloads\eac\dynamic_capture\.
+# ./dynamic_capture\.
 #
 # Phase this script expects: LIVE -- Fortnite running with EOSSDK loaded.
 # If OpenProcess fails with ERROR_ACCESS_DENIED (EAC process protection),

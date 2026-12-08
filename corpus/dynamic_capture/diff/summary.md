@@ -1,6 +1,6 @@
 # META3 build-drift summary
 Generated: 2026-12-05T19:25:04.060856Z
-Collected corpus: C:\Users\user\Downloads\eac\dynamic_capture\collected
+Collected corpus: ./dynamic_capture\collected
 Total PE files: 8
 
 - **adll**: 1 build(s) — 28b0756d2be2

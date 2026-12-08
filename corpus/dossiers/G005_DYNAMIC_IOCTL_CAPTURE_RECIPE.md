@@ -7,11 +7,11 @@
 **Verification level of the artifact itself**:
 
 - Handler VA set: **byte-verified**, cross-referenced from
-  `C:\Users\user\Downloads\eac\DRIVER_IOCTL_HANDLER_STRUCTS.md` and
+  `./DRIVER_IOCTL_HANDLER_STRUCTS.md` and
   confirmed to sit in `.text` of
-  `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys` (PE ImageBase
+  `./EasyAntiCheat_EOS.sys` (PE ImageBase
   `0x140000000`, `.text` sec lookup via pefile). See
-  `C:\Users\user\Downloads\eac\dynamic_capture\G005_handlers.json`.
+  `./dynamic_capture\G005_handlers.json`.
 - WinDbg script generator output: **syntactically regenerated and
   inspected**; single-line BP actions, flat command chains, MASM
   expression mode, `j (cond) 'true' ; 'false'` for conditionals,
@@ -71,7 +71,7 @@ G005_summary.{json,md}           <-- byte-verified field shapes per IOCTL
 
 ## Files delivered
 
-All under `C:\Users\user\Downloads\eac\dynamic_capture\`:
+All under `./dynamic_capture\`:
 
 | File | Kind | Lines (gen) | Purpose |
 |------|------|------------:|---------|

@@ -3,7 +3,7 @@
 import pefile, capstone, re, json
 from collections import Counter, defaultdict
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
+P = r'./EasyAntiCheat_EOS.exe'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 def va_to_off(va):
@@ -13,7 +13,7 @@ def va_to_off(va):
             return rva - s.VirtualAddress + s.PointerToRawData
 
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-fn_data = json.load(open(r'C:\Users\user\Downloads\eac\extract\svc_all_functions.json'))
+fn_data = json.load(open(r'./extract\svc_all_functions.json'))
 
 # IAT map
 iat_map = {}
@@ -109,7 +109,7 @@ print(f'Classified {len(fn_semantics)} svc.exe functions')
 for sc, c in semantic_classes.most_common():
     print(f'  {sc}: {c}')
 
-OUT = r'C:\Users\user\Downloads\eac\SVC_ALL_1341_FUNCTIONS_SEMANTIC.md'
+OUT = r'./SVC_ALL_1341_FUNCTIONS_SEMANTIC.md'
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(f'# svc.exe — ALL 1,341 functions SEMANTICALLY classified\n\n')
     f.write(f'Byte-verified via IAT-call analysis per function.\n\n')
@@ -124,5 +124,5 @@ with open(OUT, 'w', encoding='utf-8') as f:
         f.write(f'| `{info["va"]}` | {info["insns"]} | **{info["semantic"]}** | {apis} |\n')
 
 print(f'-> {OUT}')
-with open(r'C:\Users\user\Downloads\eac\extract\svc_fn_semantic.json', 'w') as f:
+with open(r'./extract\svc_fn_semantic.json', 'w') as f:
     json.dump(fn_semantics, f)

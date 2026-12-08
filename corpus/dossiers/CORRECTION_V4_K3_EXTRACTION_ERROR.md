@@ -14,7 +14,7 @@ In `extract/primary_handler_full_keys.json`:
 
 ```python
 import pefile
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); raw = open(P,'rb').read()
 IB = pe.OPTIONAL_HEADER.ImageBase
 def va_to_off(va):

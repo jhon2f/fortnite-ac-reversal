@@ -3,7 +3,7 @@
 import pefile, capstone, re, json
 from collections import Counter
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
+P = r'./EasyAntiCheat_EOS.exe'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 def va_to_off(va):
@@ -13,7 +13,7 @@ def va_to_off(va):
             return rva - s.VirtualAddress + s.PointerToRawData
 
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-fn_data = json.load(open(r'C:\Users\user\Downloads\eac\extract\svc_all_functions.json'))
+fn_data = json.load(open(r'./extract\svc_all_functions.json'))
 fn_data.sort(key=lambda x: -x['insns'])
 top50 = fn_data[:50]
 
@@ -41,7 +41,7 @@ for m in re.finditer(b'\xff\x25', raw):
 
 print(f'IAT trampolines mapped: {len(tramp_map)}')
 
-OUT = r'C:\Users\user\Downloads\eac\SVC_TOP_50_FUNCTIONS_FULL_DISASM.md'
+OUT = r'./SVC_TOP_50_FUNCTIONS_FULL_DISASM.md'
 total_insns = 0
 
 with open(OUT, 'w', encoding='utf-8') as f:

@@ -55,9 +55,9 @@ cat devirt_chains/driver/DEVIRT_CHAIN_*.md \
 Brief history:
 1. Original 2.14 GB file was SYSTEM-ACL-protected; this session's
    unelevated shell got Access Denied on every read tool.
-2. Sam ran elevated `takeown + icacls /grant`; file became readable.
+2. the maintainer ran elevated `takeown + icacls /grant`; file became readable.
 3. Shipped as 24 × 95 MB chunks in commit `4798c14f`.
-4. **Withdrawn** after Sam's secret-scan flagged a byte pattern
+4. **Withdrawn** after the repo's secret-scan flagged a byte pattern
    inside one chunk matching an API-key prefix. Raw kernel memory
    holds whatever the kernel was holding at capture (in-flight HTTPS
    bodies, socket buffers, LSASS pages if dump scope included user
@@ -104,7 +104,7 @@ host):
 
 ```
 runas /user:Administrator cmd
-takeown /F "C:\Users\<you>\Downloads\eac\traces\EAC_LiveDump.dmp"
+takeown /F "./traces\EAC_LiveDump.dmp"
 icacls  "...EAC_LiveDump.dmp" /grant %USERNAME%:F
 sha256sum "...EAC_LiveDump.dmp"
 ```
@@ -186,12 +186,10 @@ Helper scripts and build notes we did write ourselves are in
 
 ## Verification
 
-Run the OPSEC grep yourself:
-
-```
-cd corpus/_manifests
-grep -lrE '(okboomer1123r2|Vblak|2CC73A05-79DE-4138-A98C-9C4D675F74FC|bb430023e7044db7b7b6679536fc778a|DESKTOP-M95P3YM|sk-cvc-|sk-or-|ghp_|AKIA|AIza)' .. || echo "zero hits"
-```
-
-The in-session re-verification output is in
-[`_manifests/OPSEC_VERIFY.md`](_manifests/OPSEC_VERIFY.md).
+Run a generic OPSEC scanner against the tree (TruffleHog, Gitleaks,
+`detect-secrets`). Any hit outside `corpus/_prior_repo_clone/`
+(deleted) or the audit allowlist described in
+[`_manifests/OPSEC_VERIFY.md`](_manifests/OPSEC_VERIFY.md) should be
+reported as a regression. The audit doc is the authoritative scope
+record — including the family-level rule set and the final
+verification state across the repo.

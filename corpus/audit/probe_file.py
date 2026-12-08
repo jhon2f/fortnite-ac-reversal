@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 faulthandler.enable()
-p = Path(r"C:\Users\user\Downloads\eac\BDLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md")
+p = Path(r"./BDLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md")
 st = p.stat()
 print("size", st.st_size, flush=True)
 n = 0

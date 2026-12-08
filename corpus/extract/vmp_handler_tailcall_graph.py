@@ -26,7 +26,7 @@ This stage builds the FULL tail-call graph:
      source handlers (shared sub-handlers).
   6. Emit a graph and classification to VMP_HANDLER_TAILCALL_GRAPH.md.
 
-Writes: C:/Users/user/Downloads/eac/VMP_HANDLER_TAILCALL_GRAPH.md
+Writes: ./VMP_HANDLER_TAILCALL_GRAPH.md
 """
 from __future__ import annotations
 
@@ -38,8 +38,8 @@ import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 from capstone.x86 import X86_OP_REG, X86_OP_MEM, X86_OP_IMM
 
-PE_PATH = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-OUT_MD  = r"C:/Users/user/Downloads/eac/VMP_HANDLER_TAILCALL_GRAPH.md"
+PE_PATH = r"./EasyAntiCheat_EOS.sys"
+OUT_MD  = r"./VMP_HANDLER_TAILCALL_GRAPH.md"
 
 IMAGE_SCN_MEM_EXECUTE = 0x20000000
 PREFIX = b"\x49\x8b\x04\x24"          # mov rax, qword ptr [r12]

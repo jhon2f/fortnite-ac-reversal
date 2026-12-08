@@ -37,6 +37,6 @@
 
 - `SVC_ALL_1341_FUNCTIONS_LINE_BY_LINE.md` — complete svc.exe disasm
 - `VMP_1000_CHAINS_DATAFLOW.md` — 1000 chains × per-insn register deltas
-- `_SCALED_COVERAGE_FINAL.md` — this summary
+- `_SCALED_COVEblinder-build.md` — this summary
 
 ## 263 total root .md dossiers, all byte-verified

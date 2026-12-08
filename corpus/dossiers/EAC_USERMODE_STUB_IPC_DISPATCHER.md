@@ -305,8 +305,8 @@ inside the function body, zero everywhere else in the DLL).
 
 Scripts in session scratchpad:
 
-- `C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\disasm_stub_ipc_dispatcher.py` — locates `.pdata` extent, disassembles the 310-byte function, enumerates direct calls, indirect calls, `[rip+disp]` reads, large immediates.
-- `C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\disasm_stub_ipc_dispatcher_rdata.py` — decodes the `.rdata` chunks, reassembles the stack-built strings, prints the CTL_CODE breakdown, and resolves lazy-cache `.data` slot addresses for each API.
+- `research/_scripts/disasm_stub_ipc_dispatcher.py` — locates `.pdata` extent, disassembles the 310-byte function, enumerates direct calls, indirect calls, `[rip+disp]` reads, large immediates.
+- `research/_scripts/disasm_stub_ipc_dispatcher_rdata.py` — decodes the `.rdata` chunks, reassembles the stack-built strings, prints the CTL_CODE breakdown, and resolves lazy-cache `.data` slot addresses for each API.
 
 Both scripts run against any current `C:\Windows\System32\eac_usermode_*.dll`
 (content is byte-identical across rotating filenames per the prior analysis).

@@ -44,7 +44,7 @@ import pefile
 HERE = os.path.dirname(os.path.abspath(__file__))
 EACDIR = os.path.dirname(HERE)
 
-BIN = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+BIN = r"./EasyAntiCheat_EOS.sys"
 OUT = os.path.join(EACDIR, "DRIVER_TLV_HEADER_BYTES.md")
 
 CLASS_TABLE_VA = 0x1402CF710

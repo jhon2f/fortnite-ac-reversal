@@ -1,6 +1,6 @@
 # EAC-EOS RE Session — Final Status Snapshot
 
-**All counts byte-verified against sample files at `C:\Users\user\Downloads\eac\`.**
+**All counts byte-verified against sample files at `./`.**
 
 ## Coverage
 

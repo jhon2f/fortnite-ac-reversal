@@ -23,12 +23,12 @@ from collections import Counter
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 
 BINS = [
-    (r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys',        'driver'),
-    (r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll',        'bdll'),
-    (r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll', 'adll'),
-    (r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe',        'svc'),
+    (r'./EasyAntiCheat_EOS.sys',        'driver'),
+    (r'./EasyAntiCheat_EOS.dll',        'bdll'),
+    (r'./EasyAntiCheat.packed (1).dll', 'adll'),
+    (r'./EasyAntiCheat_EOS.exe',        'svc'),
 ]
-OUT = r'C:\Users\user\Downloads\eac\extract\fn_dossier'
+OUT = r'./extract\fn_dossier'
 os.makedirs(OUT, exist_ok=True)
 
 # Known semantic anchors (from prior analysis)

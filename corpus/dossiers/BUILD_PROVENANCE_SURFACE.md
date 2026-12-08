@@ -353,7 +353,7 @@ The ONLY structural fingerprint that identifies VMProtect in these images is:
    `VMPROTECT_STRUCTURE.md` / `VMP_HANDLER_TAILCALL_GRAPH.md`.
 3. The `DRIVER_VMP_PRIMARY_DISPATCHER_DEEP.md` recovered dispatcher spine.
 
-**No VMProtect license fingerprint is recoverable from the binary surface.** If Sam
+**No VMProtect license fingerprint is recoverable from the binary surface.** If the maintainer
 wants Epic's VMProtect license serial, that will require either (a) extracting from a
 live-dump of the running driver (the license blob is kept in-memory during
 initialization) or (b) a VMProtect internal-structure tear-down from the recovered

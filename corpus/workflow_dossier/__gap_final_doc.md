@@ -1,4 +1,4 @@
-Final dossier written to `C:\Users\user\Downloads\eac\EAC_MASTER_DOSSIER_FINAL.md` (sections §19 – §35 appended after §18 of `EAC_MASTER_DOSSIER.md`).
+Final dossier written to `./EAC_MASTER_DOSSIER_FINAL.md` (sections §19 – §35 appended after §18 of `EAC_MASTER_DOSSIER.md`).
 
 Tally of this gap-closing pass:
 

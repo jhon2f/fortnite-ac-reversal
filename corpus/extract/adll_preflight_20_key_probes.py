@@ -32,9 +32,9 @@ import capstone
 import capstone.x86 as cx
 import pefile
 
-BIN  = Path(r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll")
-RT_TXT = Path(r"C:\Users\user\Downloads\eac\RUNTIME_FUNCTIONS_adll.txt")
-OUT_MD = Path(r"C:\Users\user\Downloads\eac\ADLL_PREFLIGHT_20_KEY_PROBES.md")
+BIN  = Path(r"./EasyAntiCheat.packed (1).dll")
+RT_TXT = Path(r"./RUNTIME_FUNCTIONS_adll.txt")
+OUT_MD = Path(r"./ADLL_PREFLIGHT_20_KEY_PROBES.md")
 
 IB   = 0x180000000
 ORCH = 0x18008F1B6

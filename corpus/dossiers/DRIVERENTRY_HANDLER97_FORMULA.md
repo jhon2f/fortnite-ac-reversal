@@ -56,7 +56,7 @@ It needs no separate semantic lift.
 ## Reproduction
 
 ```powershell
-cd C:\Users\user\Downloads\eac
+cd ./
 python extract/lift_captured_handler.py `
   --entry 0x1401145A2 --final-jmp 0x1401145E1 --next-reg rax `
   --state extract/driverentry_handler97_full_state.bin `

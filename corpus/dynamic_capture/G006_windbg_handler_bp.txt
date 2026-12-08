@@ -22,16 +22,16 @@
 ;
 ; Usage (host-side WinDbg command window):
 ;   Break into kernel, then:
-;     .scriptrun C:\Users\user\Downloads\eac\dynamic_capture\G006_windbg_handler_bp.txt
+;     .scriptrun ./dynamic_capture\G006_windbg_handler_bp.txt
 ;   OR paste the block below line-by-line.
 ;
 ; Tip: if `.scriptrun` complains, use `$<` instead:
-;     $<C:\Users\user\Downloads\eac\dynamic_capture\G006_windbg_handler_bp.txt
+;     $<./dynamic_capture\G006_windbg_handler_bp.txt
 ;
 ; Output goes to WinDbg command window; capture with `.logopen <path>`.
 
 ; ---- 1. Logging & symbols --------------------------------------------
-.logopen C:\Users\user\Downloads\eac\dynamic_capture\captures\windbg_G006.log
+.logopen ./dynamic_capture\captures\windbg_G006.log
 .sympath cache*c:\symcache;srv*https://msdl.microsoft.com/download/symbols
 .reload /f
 

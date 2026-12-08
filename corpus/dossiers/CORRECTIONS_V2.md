@@ -134,7 +134,7 @@ import ctypes, ctypes.wintypes as wt
 k32 = ctypes.windll.kernel32
 k32.LoadLibraryW.restype = wt.HMODULE
 k32.LoadLibraryW.argtypes = [wt.LPCWSTR]
-h = k32.LoadLibraryW(r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll")
+h = k32.LoadLibraryW(r"./EasyAntiCheat.packed (1).dll")
 assert h, f"load failed: {ctypes.get_last_error()}"
 # Dump 32 bytes at export d
 proc_d = k32.GetProcAddress(h, b'd')

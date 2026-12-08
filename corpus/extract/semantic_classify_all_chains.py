@@ -165,10 +165,10 @@ def run_binary(lbl, path, primary_disp, base, base_slot):
     for sc, c in semantic_classes.most_common():
         print(f'  {sc}: {c}')
 
-    OUT_JSON = rf'C:\Users\user\Downloads\eac\extract\{lbl}_chains_semantic.json'
+    OUT_JSON = rf'./extract\{lbl}_chains_semantic.json'
     with open(OUT_JSON, 'w') as f:
         json.dump(results, f, indent=1)
-    OUT = rf'C:\Users\user\Downloads\eac\{lbl.upper()}_ALL_CHAINS_SEMANTIC.md'
+    OUT = rf'./{lbl.upper()}_ALL_CHAINS_SEMANTIC.md'
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(f'# {lbl} — ALL {len(vmenter_sites)} primary chains with SEMANTIC classification\n\n')
         f.write(f'Byte-verified via dynamic execution + instruction-mix classification.\n\n')
@@ -185,13 +185,13 @@ def run_binary(lbl, path, primary_disp, base, base_slot):
     return semantic_classes
 
 print('=== Classifying driver chains ===')
-d_classes = run_binary('driver', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys',
+d_classes = run_binary('driver', r'./EasyAntiCheat_EOS.sys',
                         0x14038d063, 0x140003DC3, 0xc0)
 print('\n=== Classifying b.dll chains ===')
-b_classes = run_binary('bdll', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll',
+b_classes = run_binary('bdll', r'./EasyAntiCheat_EOS.dll',
                         0x180390136, 0x17fffb669, 0x50)
 print('\n=== Classifying a.dll chains ===')
-a_classes = run_binary('adll', r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll',
+a_classes = run_binary('adll', r'./EasyAntiCheat.packed (1).dll',
                         0x18221a000, 0x17fffbd3d, 0x190)
 
 print('\n=== GRAND TOTAL ===')

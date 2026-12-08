@@ -21,7 +21,7 @@ that resolves to 0x181bb4930, pairs it with the next `mov [reg+0],rN`
 
 Outputs
 =======
-  C:/Users/user/Downloads/eac/EOSSDK_SUBJECT_CONSTRUCTORS.md
+  ./EOSSDK_SUBJECT_CONSTRUCTORS.md
 """
 from __future__ import annotations
 
@@ -52,8 +52,8 @@ DLL_PATH = Path(
 )
 VTABLE_VA   = 0x181bb4930
 HOLDER_VT   = 0x181bb55e8
-OUT_MD      = Path("C:/Users/user/Downloads/eac/EOSSDK_SUBJECT_CONSTRUCTORS.md")
-STAGE61_MD  = Path("C:/Users/user/Downloads/eac/EOSSDK_38_SUBJECT_SITES.md")
+OUT_MD      = Path("./EOSSDK_SUBJECT_CONSTRUCTORS.md")
+STAGE61_MD  = Path("./EOSSDK_38_SUBJECT_SITES.md")
 
 # Window inside which the `lea` + `mov [reg],rN` must co-occur.
 PAIR_WIN   = 0x30

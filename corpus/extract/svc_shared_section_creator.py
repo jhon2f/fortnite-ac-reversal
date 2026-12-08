@@ -36,8 +36,8 @@ import os, struct, sys, re
 import pefile
 import capstone
 
-SVC = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\SVC_SHARED_SECTION_CREATOR.md"
+SVC = r"./EasyAntiCheat_EOS.exe"
+OUT = r"./SVC_SHARED_SECTION_CREATOR.md"
 
 NAME_ASCII = b"EasyAntiCheat_EOSBin"
 NAME_W = NAME_ASCII.decode("ascii").encode("utf-16-le")

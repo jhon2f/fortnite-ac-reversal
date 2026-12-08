@@ -46,10 +46,10 @@ from capstone.x86 import (
     X86_REG_RIP,
 )
 
-DRIVER = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
-HASH_LIST_TXT = r"C:\Users\user\Downloads\eac\FMIX64_NAME_HASHES.txt"
-HASH_LIST_MD  = r"C:\Users\user\Downloads\eac\FMIX64_NAME_HASHES.md"
-OUT_MD = r"C:\Users\user\Downloads\eac\FMIX64_CALLER_CONSTANT_ARGS.md"
+DRIVER = r"./EasyAntiCheat_EOS.sys"
+HASH_LIST_TXT = r"./FMIX64_NAME_HASHES.txt"
+HASH_LIST_MD  = r"./FMIX64_NAME_HASHES.md"
+OUT_MD = r"./FMIX64_CALLER_CONSTANT_ARGS.md"
 
 IMAGE_SCN_MEM_EXECUTE = 0x20000000
 

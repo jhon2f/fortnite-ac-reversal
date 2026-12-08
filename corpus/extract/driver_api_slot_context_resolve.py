@@ -10,7 +10,7 @@ narrow each slot down to a small set of candidate NT/kernel APIs.
 Pipeline
 --------
   1. Load EasyAntiCheat_EOS.sys (AMD64).
-  2. Parse C:/Users/user/Downloads/eac/DRIVER_NATIVE_API_CALLERS.md to
+  2. Parse ./DRIVER_NATIVE_API_CALLERS.md to
      retrieve the Top-40 dyn-resolved API-slot table.  Keep the top 20.
   3. Re-walk native (non-VMP) executable sections, for each top-20 slot enumerate
      its caller indirect-call sites (same rip-rel-load -> call reg heuristic as
@@ -41,10 +41,10 @@ from collections import Counter, defaultdict
 import pefile
 import capstone
 
-BIN      = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-IN_MD    = r"C:/Users/user/Downloads/eac/DRIVER_NATIVE_API_CALLERS.md"
-OUT_MD   = r"C:/Users/user/Downloads/eac/DRIVER_TOP20_API_SLOTS.md"
-PDATA_JSON = r"C:/Users/user/Downloads/eac/extract/driver/pdata_funcs.json"
+BIN      = r"./EasyAntiCheat_EOS.sys"
+IN_MD    = r"./DRIVER_NATIVE_API_CALLERS.md"
+OUT_MD   = r"./DRIVER_TOP20_API_SLOTS.md"
+PDATA_JSON = r"./extract/driver/pdata_funcs.json"
 
 IMAGE_BASE  = 0x140000000
 VMP_BLOB_VA = 0x14038d000

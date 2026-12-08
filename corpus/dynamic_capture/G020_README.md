@@ -28,7 +28,7 @@ OS at rest; the only artifacts are files under `.\captures\`.
   — all byte-identical, SHA256 `052C169C1F7384E119A75CA02E12E808237647076AC2522D0487E0A0FC527112`.
 - Python 3 with `frida` (17.26.4 verified), `frida-tools`, and `pefile`
   (2024.8.26 verified). Both are already on this box per the
-  `C:\Users\user\Downloads\Claudeee\Claude\Workspace\CLAUDE_NOTES.md`
+  `./CLAUDE_NOTES.md`
   environment probe.
 - Windows-native: `wpr`, `logman`, `wevtutil`, `tracerpt` are all in `C:\Windows\System32\`.
   No third-party installer needed for the ETW half.
@@ -133,7 +133,7 @@ Before you play a real session, confirm the pipeline with the test harness:
 
 ```powershell
 # admin shell
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 .\G020_capture_image_load_etw.ps1 -Action Start
 
 # in another admin shell, spin up the harness (loads a stub copy inside
@@ -153,7 +153,7 @@ calls `0x180001659` at least once (for each enumerated module via
 ## Full capture against a real Fortnite session
 
 ```cmd
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 G020_run_all.bat
 ```
 

@@ -1,9 +1,9 @@
 import re, struct, pefile
 
-with open(r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys", "rb") as f:
+with open(r"./EasyAntiCheat_EOS.sys", "rb") as f:
     data = f.read()
 
-p = pefile.PE(r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys", fast_load=True)
+p = pefile.PE(r"./EasyAntiCheat_EOS.sys", fast_load=True)
 IB = p.OPTIONAL_HEADER.ImageBase
 def off2va(off):
     for s in p.sections:

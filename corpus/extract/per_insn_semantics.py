@@ -7,7 +7,7 @@ its semantic class (LOAD_SLOT, ARITH_IMUL, XOR, STORE_SLOT, etc.).
 import pefile, capstone, re, json
 from collections import Counter
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 def va_to_off(va):
@@ -95,7 +95,7 @@ def classify_insn(ins):
     if m == 'xchg': return 'XCHG'
     return m.upper()
 
-OUT = r'C:\Users\user\Downloads\eac\VMP_PER_INSN_SEMANTICS_20_HANDLERS.md'
+OUT = r'./VMP_PER_INSN_SEMANTICS_20_HANDLERS.md'
 total_insns = 0
 total_blocks = 0
 

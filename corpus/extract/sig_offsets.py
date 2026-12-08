@@ -1,6 +1,6 @@
 import pefile, struct
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
-p = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+p = r"./EasyAntiCheat_EOS.sys"
 pe = pefile.PE(p, fast_load=True)
 ib = pe.OPTIONAL_HEADER.ImageBase
 data = pe.get_memory_mapped_image()
@@ -46,7 +46,7 @@ for name,n in needles.items():
         print(f"  {name} NONE")
 
 print("\n=== Needle search in b.dll ===")
-with open(r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll",'rb') as f:
+with open(r"./EasyAntiCheat_EOS.dll",'rb') as f:
     rawb = f.read()
 for name,n in needles.items():
     i=0; hits=[]

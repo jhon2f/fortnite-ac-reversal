@@ -3,7 +3,7 @@
 import json, os
 from collections import defaultdict, Counter
 
-DEEP_DIR = r'C:\Users\user\Downloads\eac\extract\fn_dossier'
+DEEP_DIR = r'./extract\fn_dossier'
 OUT = os.path.join(DEEP_DIR, 'auto_labels')
 os.makedirs(OUT, exist_ok=True)
 

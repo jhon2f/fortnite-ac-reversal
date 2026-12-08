@@ -55,7 +55,7 @@
     No third-party tools. No procmon (its driver is high-signature-risk for a
     live EAC session). All captures land under:
 
-        C:\Users\user\Downloads\eac\dynamic_capture\runs\<ts>_<label>\
+        ./dynamic_capture\runs\<ts>_<label>\
 
     Usage (run as Administrator):
 

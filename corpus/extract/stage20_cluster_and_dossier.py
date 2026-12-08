@@ -16,7 +16,7 @@ import json, os, csv
 from collections import defaultdict, Counter
 import hashlib
 
-DIR = r'C:\Users\user\Downloads\eac\extract\fn_dossier'
+DIR = r'./extract\fn_dossier'
 BINS = ['driver', 'bdll', 'adll', 'svc']
 
 def sig_key(info):

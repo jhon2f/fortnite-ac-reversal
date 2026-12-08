@@ -34,7 +34,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 HANDLERS_JSON = HERE / "G005_handlers.json"
 OUT_SCRIPT = HERE / "G005_capture.wdbg"
-LOG_PATH_DEFAULT = r"C:\Users\user\Downloads\eac\dynamic_capture\G005_capture.log"
+LOG_PATH_DEFAULT = r"./dynamic_capture\G005_capture.log"
 CAPTURE_CEILING_BYTES = 512  # cap on how many bytes of Type3IB/UB we dump per hit
 
 

@@ -9,8 +9,8 @@ import os, re, sys
 from collections import Counter
 import pefile
 
-P = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
-OUT = r"C:\Users\user\Downloads\eac\RDATA_API_NAME_SCAN.md"
+P = r"./EasyAntiCheat_EOS.sys"
+OUT = r"./RDATA_API_NAME_SCAN.md"
 
 # Prefixes that identify Windows kernel-mode API name strings
 KERNEL_PREFIXES = [

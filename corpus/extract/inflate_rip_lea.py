@@ -2,7 +2,7 @@
 """Scan .text for RIP-relative LEA / MOV / CMP that would compute addr of 0x14000bb97 (the inflate fn entry)."""
 import struct
 
-DRV = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRV = r"./EasyAntiCheat_EOS.sys"
 IMG_BASE = 0x140000000
 TEXT_RAW, TEXT_VA, TEXT_SIZE = 0x400, 0x1000, 0x27b464
 with open(DRV,"rb") as f: data=f.read()

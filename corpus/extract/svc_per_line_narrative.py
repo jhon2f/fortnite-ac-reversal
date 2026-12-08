@@ -2,7 +2,7 @@
 """Per-line narrative interpretation for ALL 1,341 svc.exe functions."""
 import pefile, capstone, re, json
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
+P = r'./EasyAntiCheat_EOS.exe'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 def va_to_off(va):
@@ -12,7 +12,7 @@ def va_to_off(va):
             return rva - s.VirtualAddress + s.PointerToRawData
 
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-fn_data = json.load(open(r'C:\Users\user\Downloads\eac\extract\svc_all_functions.json'))
+fn_data = json.load(open(r'./extract\svc_all_functions.json'))
 
 iat_map = {}
 pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_IMPORT']])
@@ -68,7 +68,7 @@ def narrate(ins):
     if m == 'nop': return 'NO-OP'
     return f'{m.upper()} — {op}'
 
-OUT = r'C:\Users\user\Downloads\eac\SVC_ALL_1341_FUNCTIONS_LINE_BY_LINE_NARRATIVE.md'
+OUT = r'./SVC_ALL_1341_FUNCTIONS_LINE_BY_LINE_NARRATIVE.md'
 count = 0
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(f'# svc.exe — ALL 1,341 functions LINE-BY-LINE narrative interpretation\n\n')

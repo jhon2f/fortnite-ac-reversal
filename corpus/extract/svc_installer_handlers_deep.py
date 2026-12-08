@@ -19,13 +19,13 @@ Then specifically:
   * UNINSTALL (0x41acef): enumerate DeleteFileW + RegDeleteKeyW arguments.
   * QA-FACTORY-RESET (0x41bb70): enumerate what it deletes (file + reg).
 
-Emits:  C:/Users/user/Downloads/eac/SVC_INSTALLER_HANDLERS_DEEP.md
+Emits:  ./SVC_INSTALLER_HANDLERS_DEEP.md
 """
 import pefile, capstone, struct, re, os, json
 from collections import defaultdict
 
-EXE    = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
-OUT_MD = r'C:\Users\user\Downloads\eac\SVC_INSTALLER_HANDLERS_DEEP.md'
+EXE    = r'./EasyAntiCheat_EOS.exe'
+OUT_MD = r'./SVC_INSTALLER_HANDLERS_DEEP.md'
 
 # Verb handlers pinned by Stage 77
 HANDLERS = [

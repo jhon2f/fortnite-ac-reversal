@@ -12,7 +12,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EACDIR = os.path.dirname(HERE)
-DRIVER = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRIVER = r"./EasyAntiCheat_EOS.sys"
 OUT_MD = os.path.join(EACDIR, "FIRST_VMP_ENTRY.md")
 
 ENTRY_VA = 0x14017d881

@@ -61,7 +61,7 @@ No third-party downloads. No binaries to hash-verify. Everything is
 ### Fastest path (cmd.exe elevated)
 
 ```cmd
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 G021_run.bat start
 
 :: ---- launch Fortnite, play / idle for 15-60 minutes ----
@@ -69,12 +69,12 @@ G021_run.bat start
 G021_run.bat stop
 ```
 
-Reports land in `C:\Users\user\Downloads\eac\dynamic_capture\captures\`.
+Reports land in `./dynamic_capture\captures\`.
 
 ### PowerShell path (equivalent)
 
 ```powershell
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 .\G021_capture_stub_rotation.ps1 -Action Start
 # ... play ...
 .\G021_capture_stub_rotation.ps1 -Action Stop
@@ -139,7 +139,7 @@ cleans up the orphan session.
 
 ## Security notes
 
-* Scripts write **only** inside `C:\Users\user\Downloads\eac\dynamic_capture\`.
+* Scripts write **only** inside `./dynamic_capture\`.
   No network calls. No phone-home.
 * The parser pulls a live `tasklist` to resolve PIDs that exited between
   capture and Stop. `tasklist` output stays local; no name is uploaded.

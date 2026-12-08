@@ -139,11 +139,11 @@ def run(lbl, path, primary_disp, base, base_slot, chains_json, out_md):
                 f.write(f'`[{step:3d}] {va}: {ins}`\n> {interp}\n\n')
             del mu
 
-run('bdll', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll',
+run('bdll', r'./EasyAntiCheat_EOS.dll',
     0x180390136, 0x17fffb669, 0x50,
-    r'C:\Users\user\Downloads\eac\extract\all_bdll_chains.json',
-    r'C:\Users\user\Downloads\eac\BDLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED.md')
-run('adll', r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll',
+    r'./extract\all_bdll_chains.json',
+    r'./BDLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED.md')
+run('adll', r'./EasyAntiCheat.packed (1).dll',
     0x18221a000, 0x17fffbd3d, 0x190,
-    r'C:\Users\user\Downloads\eac\extract\all_adll_chains.json',
-    r'C:\Users\user\Downloads\eac\ADLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED.md')
+    r'./extract\all_adll_chains.json',
+    r'./ADLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED.md')

@@ -24,8 +24,8 @@ Classification rules
 import pefile, capstone, re, json, os
 from collections import Counter, defaultdict
 
-EXE    = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
-OUT_MD = r'C:\Users\user\Downloads\eac\SVC_WORKITEM_OPCODE_HANDLERS.md'
+EXE    = r'./EasyAntiCheat_EOS.exe'
+OUT_MD = r'./SVC_WORKITEM_OPCODE_HANDLERS.md'
 
 LOOP_START = 0x4257a0
 LOOP_END   = 0x4276b0

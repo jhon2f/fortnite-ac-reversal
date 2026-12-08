@@ -1,6 +1,6 @@
 # EAC folder — master gap report (2026-12-05)
 
-Exhaustive audit of `C:\Users\user\Downloads\eac\` (683 files), produced by a 4-phase workflow:
+Exhaustive audit of `./` (683 files), produced by a 4-phase workflow:
 - **Sweep** — 7 scanners, each at a different lens (dossier, binary/tooling, runtime-capture, uncertainty-grep, kernel, user-mode, network/cross-check).
 - **Synthesize** — merge 147 raw gap mentions into 32 deduplicated master gaps.
 - **Verify** — 3 adversarial refuters per gap (doc-exists, byte-verified, cross-reference lenses).
@@ -146,7 +146,7 @@ These have a doc somewhere but either (a) stop short, (b) are based on inference
 8. Side-channel / defender info-leak (RDTSC fences, performance-counter leaks) unexamined beyond basic anti-debug.
 9. Server-side policy never actively probed; static-only 70-80% ceiling accepted as floor.
 10. Supply-chain / build-provenance surface untouched (HSM, VMProtect license fingerprint).
-11. **Repo navigability failure** — 15 INDEX files in root (MASTER, MEGA_V2, MEGA_V3, FINAL, FINAL_FINAL, _MASTER, _MASTER_FINAL, etc.) and no canonical TOC. New agent / future-Sam cannot cold-start here.
+11. **Repo navigability failure** — 15 INDEX files in root (MASTER, MEGA_V2, MEGA_V3, FINAL, FINAL_FINAL, _MASTER, _MASTER_FINAL, etc.) and no canonical TOC. New agent / future-the maintainer cannot cold-start here.
 12. No automated re-verification harness; 80+ extract scripts have no CI / freshness probe.
 13. OPSEC audit of captured evidence missing before any publication (dumps contain live HWID, process list, module paths).
 14. Legal / ToS / interop-exception framing nowhere in dossier.
@@ -204,7 +204,7 @@ These have a doc somewhere but either (a) stop short, (b) are based on inference
 5. **G006** (4 h) — ID 0x22E047 PE walker input. Unlocks what the driver is scanning.
 6. **G019** (2 h) — per-IOCTL caller validation. Changes threat model.
 7. **G009** (12 h) — devirt custom 0xFF major. Biggest single kernel win.
-8. **G005** (20 h) — resolve 13/15 IOCTL semantics. Biggest single lift; defer unless Sam says prioritize.
+8. **G005** (20 h) — resolve 13/15 IOCTL semantics. Biggest single lift; defer unless the maintainer says prioritize.
 
 The remaining medium/low items are either consolidations (doc-hygiene) or deep dynamic traces that require a live game session.
 
@@ -223,7 +223,7 @@ The remaining medium/low items are either consolidations (doc-hygiene) or deep d
 - That the dossier is reproducible by a cold-start agent. Needs a canonical TOC.
 
 Workflow details on disk:
-- Full JSON: `C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\audit_result.json`
+- Full JSON: `research/_scripts/audit_result.json`
 - Journal (per-agent transcripts): `C:\Users\user\.claude\projects\...\subagents\workflows\wf_011cd69a-bb6\journal.jsonl`
 - Script: `.../workflows/scripts/eac-folder-exhaustive-audit-wf_011cd69a-bb6.js`
 
@@ -289,7 +289,7 @@ session; `DROPPED` = removed from scope earlier in the audit.
 
 **Tally** — DONE 16 · PARTIAL 5 · BLOCKED-DYNAMIC-HAS-RECIPE 15 · OPEN 9 · DROPPED 2.
 Every `BLOCKED-DYNAMIC-HAS-RECIPE` row has a runnable `dynamic_capture\<ID>_README.md`
-plus accompanying scripts; the gap closes the next time Sam fires a live game session.
+plus accompanying scripts; the gap closes the next time the maintainer fires a live game session.
 
 ---
 
@@ -297,7 +297,7 @@ plus accompanying scripts; the gap closes the next time Sam fires a live game se
 
 Per-gap record for this execution phase. Verdicts are the independent verifier's
 call, not the author's. All dossier paths are absolute file names under
-`C:\Users\user\Downloads\eac\`.
+`./`.
 
 ### Static-closed (21 execute slots)
 
@@ -376,7 +376,7 @@ VA / hash reproduces from primary sources.
 
 Cycle 2 ran one executor + two independent verifiers per gap against the
 cycle-1 still-open list plus META4 (cross-vendor baseline re-verify).
-Dossiers below are all under `C:\Users\user\Downloads\eac\`. Each line
+Dossiers below are all under `./`. Each line
 carries the per-verifier lens verdicts (`byte-truth` / `completeness`).
 
 | ID | Status | New dossier | Byte-verified / inferred | Verifier (byte / completeness) | Summary (<=200 chars) |

@@ -94,7 +94,7 @@ Dynamic analysis:
 
 ## Reproducibility
 
-Every script is in `C:\Users\user\Downloads\eac\extract\`:
+Every script is in `./extract\`:
 - `annotate_all_step1_step2.py` — driver per-instruction tagger
 - `annotate_bdll_adll.py` — b.dll + a.dll taggers
 - `bulk_vmenter_trace.py` — 200-chain dynamic emulation

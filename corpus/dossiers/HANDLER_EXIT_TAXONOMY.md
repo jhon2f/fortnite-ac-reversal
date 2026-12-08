@@ -124,8 +124,8 @@ conditional branches (#5, #8), VM calls (#4, #10), direct jumps
 
 ```python
 import pefile, capstone, re
-pe = pefile.PE(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys', fast_load=True)
-raw = open(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys', 'rb').read()
+pe = pefile.PE(r'./EasyAntiCheat_EOS.sys', fast_load=True)
+raw = open(r'./EasyAntiCheat_EOS.sys', 'rb').read()
 EXIT = re.compile(bytes.fromhex('488da42440feffff') + b'\\xe8....\\x48\\x83\\xe4\\xf0\\x48\\x83\\xec\\x08\\xe9....', re.DOTALL)
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 # Walk each hit, disasm the 60 bytes before, take last-6-mnemonic tuple.

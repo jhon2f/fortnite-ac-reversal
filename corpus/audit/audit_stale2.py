@@ -10,7 +10,7 @@ from pathlib import Path
 
 faulthandler.enable()
 
-ROOT = Path(r"C:\Users\user\Downloads\eac")
+ROOT = Path(r"./")
 OUT = ROOT / "audit"
 CHUNK = 100_000
 OVERLAP = 256

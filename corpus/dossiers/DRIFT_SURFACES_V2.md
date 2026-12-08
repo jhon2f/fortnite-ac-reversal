@@ -42,10 +42,10 @@ in the corpus plus the installed Fortnite copy.
 | SHA-256 thumbprint | `62db4db551211d6be39734365db1735697b995cb663bb48429a69129800673cc` |
 
 Byte anchors for this leaf (DER, 1,992 B):
-- `C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll` file offset
+- `./EasyAntiCheat.packed (1).dll` file offset
   `0x022b5549`, length `0x7C8` — byte-identical copy inside Authenticode
   blob of the pinned a.dll.
-- Standalone DER on disk: `C:\Users\user\Downloads\eac\epic_games_cert.der`
+- Standalone DER on disk: `./epic_games_cert.der`
   (size 1992, SHA-256 `62db4db5…73cc` — same bytes).
 - Same leaf also present in:
   - `EasyAntiCheat_EOS.sys` Authenticode blob (secVA `0x2c03400`).
@@ -217,7 +217,7 @@ historical `CA11` label.
 
 | field | value |
 |---|---|
-| Path (corpus) | `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe` |
+| Path (corpus) | `./EasyAntiCheat_EOS.exe` |
 | Path (installed) | `C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe` |
 | Size | 1,041,336 B |
 | SHA-256 | `0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9` |
@@ -375,7 +375,7 @@ rev — flag any build where `Settings.json` contains
 
 ### 3.5 Fortnite-side mirror of `Settings.json`
 
-`C:\Users\user\Downloads\eac\fortnite_side\Settings.json` is a
+`./fortnite_side\Settings.json` is a
 pre-pinned copy of the same JSON (byte-equivalent content). Keep in
 mind when diffing: the Fortnite mirror is a *snapshot*, not a live
 source — compare to the installed `Program Files` copy for drift
@@ -450,7 +450,7 @@ Script used (static-only; no process started, no live memory read):
 
 | field | value |
 |---|---|
-| File | `C:\Users\user\Downloads\eac\embedded_launcher_cert.der` |
+| File | `./embedded_launcher_cert.der` |
 | Size | 1,428 B |
 | SHA-256 | `552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988` |
 | SHA-1 | `ddfb16cd4931c973a2037d3fc83a4d7d775d05e4` |

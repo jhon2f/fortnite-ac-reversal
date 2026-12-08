@@ -1,6 +1,6 @@
 import re
 
-with open(r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys", "rb") as f:
+with open(r"./EasyAntiCheat_EOS.sys", "rb") as f:
     all_bytes = f.read()
 
 exts = [".exe", ".dll", ".sys", ".ini", ".pak", ".bin", ".dat", ".cfg", ".txt",

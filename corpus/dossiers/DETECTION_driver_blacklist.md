@@ -32,7 +32,7 @@ unused residue — NOT reported as a detection.
 
 ## 1. adll — full blacklist table (28 entries, all xrefs confirmed)
 
-File: `C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll`
+File: `./EasyAntiCheat.packed (1).dll`
 ImageBase `0x180000000`.  All strings live in `.rdata`.
 All xrefs are `lea rdx, [rip+disp32]` in executable section `.text`
 (raw `0x400..0xe8a00`).
@@ -114,7 +114,7 @@ pointers to each string VA anywhere in the file — zero hits).
 
 ## 2. driver (kernel) — zero plaintext references
 
-File: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`  (size `46,171,808` bytes)
+File: `./EasyAntiCheat_EOS.sys`  (size `46,171,808` bytes)
 
 ASCII `.sys` strings in file: **2**
 - `FLTMGR.SYS` at foff `0x31c89c` — this is `fltmgr.sys`, the Windows filter

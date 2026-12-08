@@ -2,7 +2,7 @@
 """Analyze the high-entropy .rdata region 0x1402e3000..0x1402f3000 for compressed payload structure."""
 import struct, math, zlib
 
-DRV = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRV = r"./EasyAntiCheat_EOS.sys"
 IMG_BASE = 0x140000000
 RDATA_RAW, RDATA_VA, RDATA_SIZE = 0x27ba00, 0x27d000, 0xa9834
 with open(DRV,"rb") as f: data=f.read()

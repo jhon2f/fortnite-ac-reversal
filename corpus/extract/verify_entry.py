@@ -1,6 +1,6 @@
 import pefile, capstone, struct, re
 
-p = pefile.PE(r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys", fast_load=True)
+p = pefile.PE(r"./EasyAntiCheat_EOS.sys", fast_load=True)
 image_base = p.OPTIONAL_HEADER.ImageBase
 aoep = image_base+p.OPTIONAL_HEADER.AddressOfEntryPoint
 
@@ -12,7 +12,7 @@ def va_to_off(va):
     return None
 
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
-with open(r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys", "rb") as f:
+with open(r"./EasyAntiCheat_EOS.sys", "rb") as f:
     data = f.read()
 
 # Dump entry stub at 0x14027c438

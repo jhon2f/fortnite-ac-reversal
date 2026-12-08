@@ -3,7 +3,7 @@
 import os, re
 
 SVC = r"C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\SVC_FULL_EVENT_SCHEMA.md"
+OUT = r"./SVC_FULL_EVENT_SCHEMA.md"
 
 b = open(SVC, "rb").read()
 

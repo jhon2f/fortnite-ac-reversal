@@ -52,7 +52,7 @@ What's compared and how:
 
   [ SECURE BOOT ]
       Reported from both snapshots; if different, called out. If identical,
-      stated as "common to both runs" so Sam knows what the A/B ISOLATED
+      stated as "common to both runs" so the maintainer knows what the A/B ISOLATED
       (HVCI only) vs. what it did NOT isolate.
 
 Dependencies:  pure Python 3.8+, stdlib only. No pefile, capstone, pandas.

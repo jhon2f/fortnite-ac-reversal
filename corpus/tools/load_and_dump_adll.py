@@ -11,9 +11,9 @@ import sys
 import time
 import subprocess
 
-DLL = r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll"
-PE_SIEVE = r"C:\Users\user\Downloads\eac\tools\pe-sieve64.exe"
-OUT_DIR = r"C:\Users\user\Downloads\eac\tools\dumps"
+DLL = r"./EasyAntiCheat.packed (1).dll"
+PE_SIEVE = r"./tools\pe-sieve64.exe"
+OUT_DIR = r"./tools\dumps"
 
 os.makedirs(OUT_DIR, exist_ok=True)
 

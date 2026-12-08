@@ -45,7 +45,7 @@ zero faults or mismatches. Machine output:
 `extract/driverentry_handler99_formula.json`.
 
 ```powershell
-cd C:\Users\user\Downloads\eac
+cd ./
 python extract/lift_captured_handler.py `
   --entry 0x1404D5D66 --final-jmp 0x1404D6DEA --next-reg rcx `
   --state extract/driverentry_handler99_full_state.bin `

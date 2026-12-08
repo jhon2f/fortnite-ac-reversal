@@ -14,7 +14,7 @@ and for each probe it extracts:
    window;
  * the control-flow action taken on detection (jz, jnz, jmp -> abort).
 
-Output: C:/Users/user/Downloads/eac/ADLL_PREFLIGHT_PROBES.md
+Output: ./ADLL_PREFLIGHT_PROBES.md
 """
 from __future__ import annotations
 
@@ -26,8 +26,8 @@ import capstone
 import capstone.x86 as cx
 import pefile
 
-BIN = Path(r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll")
-OUT_MD = Path(r"C:\Users\user\Downloads\eac\ADLL_PREFLIGHT_PROBES.md")
+BIN = Path(r"./EasyAntiCheat.packed (1).dll")
+OUT_MD = Path(r"./ADLL_PREFLIGHT_PROBES.md")
 
 IB = 0x180000000
 ORCH = 0x18008F1B6

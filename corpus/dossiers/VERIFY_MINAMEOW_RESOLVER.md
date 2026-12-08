@@ -1,5 +1,5 @@
 # Byte-Verify MinaMeow Nov-2026 EAC Resolver Claims
-Driver: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`
+Driver: `./EasyAntiCheat_EOS.sys`
 Image base: `0x140000000`
 Driver SHA matches MinaMeow's (0bbe6d48...) per §5bz overlay findings
 

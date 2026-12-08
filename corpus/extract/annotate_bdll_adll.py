@@ -4,8 +4,8 @@ import pefile, capstone, re
 from collections import Counter
 
 BINS = [
-    ('bdll', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll', 0x180390136, 0x17fffb669),
-    ('adll', r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll', 0x18221a000, 0x17fffbd3d),
+    ('bdll', r'./EasyAntiCheat_EOS.dll', 0x180390136, 0x17fffb669),
+    ('adll', r'./EasyAntiCheat.packed (1).dll', 0x18221a000, 0x17fffbd3d),
 ]
 
 def classify_insn(ins):
@@ -117,7 +117,7 @@ for lbl, path, primary_disp, BASE in BINS:
 
     print(f'{lbl}: {total_insns:,} insns tagged across {total_handlers} handlers')
 
-    OUT = rf'C:\Users\user\Downloads\eac\{lbl.upper()}_PER_INSN_ALL.md'
+    OUT = rf'./{lbl.upper()}_PER_INSN_ALL.md'
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(f'# {lbl} — per-instruction semantics ALL step-1 + step-2 handlers\n\n')
         f.write(f'Byte-verified line-by-line.\n\n')

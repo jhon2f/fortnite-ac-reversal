@@ -1,6 +1,6 @@
 # Driver — Stage 69: full dump of master dispatch table #1
 
-- binary:      `C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys`
+- binary:      `./EasyAntiCheat_EOS.sys`
 - table VA:    `0x1403137f8` .. `0x140318228`
 - span:        `0x4a30` bytes = 2374 qwords
 - file offset: `0x3121f8` (.rdata)

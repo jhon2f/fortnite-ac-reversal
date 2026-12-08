@@ -3,7 +3,7 @@
 import pefile, capstone, re
 from collections import Counter
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 def va_to_off(va):
@@ -14,7 +14,7 @@ def va_to_off(va):
 
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 
-VAS = [int(x, 16) for x in open(r'C:\Users\user\Downloads\eac\extract\handler_vas_100.txt').read().split()]
+VAS = [int(x, 16) for x in open(r'./extract\handler_vas_100.txt').read().split()]
 
 def classify_insn(ins):
     m = ins.mnemonic
@@ -59,7 +59,7 @@ def classify_insn(ins):
     if m == 'xchg': return 'XCHG'
     return m.upper()
 
-OUT = r'C:\Users\user\Downloads\eac\VMP_PER_INSN_100_HANDLERS.md'
+OUT = r'./VMP_PER_INSN_100_HANDLERS.md'
 total_insns = 0
 total_handlers = 0
 tags_global = Counter()

@@ -22,15 +22,15 @@ from unicorn import *
 from unicorn.x86_const import *
 
 BINS = [
-    (r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll', 'adll'),
-    (r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll',        'bdll'),
+    (r'./EasyAntiCheat.packed (1).dll', 'adll'),
+    (r'./EasyAntiCheat_EOS.dll',        'bdll'),
     # driver comes last — it's PE+ with different quirks
-    # (r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys',       'driver'),
+    # (r'./EasyAntiCheat_EOS.sys',       'driver'),
 ]
-OUT = Path(r'C:\Users\user\Downloads\eac\extract\obf_resolved')
+OUT = Path(r'./extract\obf_resolved')
 OUT.mkdir(parents=True, exist_ok=True)
 
-CAT_DIR = Path(r'C:\Users\user\Downloads\eac\extract\obf_catalog')
+CAT_DIR = Path(r'./extract\obf_catalog')
 
 # seed register code mapping (Unicorn reg IDs)
 SEED_REG_IDS = {

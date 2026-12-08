@@ -28,8 +28,8 @@ preceding XOR-constant signature (XOR constants present in the chain);
 sites that share the same signature share the same SSN at runtime.
 
 Writes:
-  C:/Users/user/Downloads/eac/BDLL_SSN_CONSTFOLD_RESOLVED.md
-  C:/Users/user/Downloads/eac/extract/bdll_ssn_constfold.json
+  ./BDLL_SSN_CONSTFOLD_RESOLVED.md
+  ./extract/bdll_ssn_constfold.json
 """
 
 from __future__ import annotations
@@ -50,11 +50,11 @@ from capstone.x86 import (
     X86_REG_RSP, X86_REG_RIP, X86_REG_INVALID,
 )
 
-PE_PATH         = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll"
-RESOLVED_JSON   = r"C:\Users\user\Downloads\eac\extract\bdll_syscalls_resolved.json"
-FULL_RESOLVED   = r"C:\Users\user\Downloads\eac\extract\bdll_syscalls_full_resolved.json"
-OUT_MD          = r"C:\Users\user\Downloads\eac\BDLL_SSN_CONSTFOLD_RESOLVED.md"
-OUT_JSON        = r"C:\Users\user\Downloads\eac\extract\bdll_ssn_constfold.json"
+PE_PATH         = r"./EasyAntiCheat_EOS.dll"
+RESOLVED_JSON   = r"./extract\bdll_syscalls_resolved.json"
+FULL_RESOLVED   = r"./extract\bdll_syscalls_full_resolved.json"
+OUT_MD          = r"./BDLL_SSN_CONSTFOLD_RESOLVED.md"
+OUT_JSON        = r"./extract\bdll_ssn_constfold.json"
 
 IMAGE_BASE              = 0x180000000
 IMAGE_SCN_MEM_EXECUTE   = 0x20000000

@@ -1,6 +1,6 @@
 # svc.exe - 0x4253c0 deep carve (Stage 109)
 
-Binary: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe`  (I386, ImageBase 0x00400000)
+Binary: `./EasyAntiCheat_EOS.exe`  (I386, ImageBase 0x00400000)
 
 Targets:
 - `0x004253c0` claimed periodic worker (per Stage 100 hand-off)

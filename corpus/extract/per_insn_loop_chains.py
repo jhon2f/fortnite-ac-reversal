@@ -140,16 +140,16 @@ def run_binary(lbl, path, primary_disp, base, base_slot, chains_json, out_md):
     print(f'{lbl}: {total_insns:,} insns tagged')
     return total_insns
 
-t1 = run_binary('driver', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys',
+t1 = run_binary('driver', r'./EasyAntiCheat_EOS.sys',
                 0x14038d063, 0x140003DC3, 0xc0,
-                r'C:\Users\user\Downloads\eac\extract\all_driver_chains.json',
-                r'C:\Users\user\Downloads\eac\DRIVER_LOOP_CHAINS_PER_INSN_SEMANTIC.md')
-t2 = run_binary('bdll', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll',
+                r'./extract\all_driver_chains.json',
+                r'./DRIVER_LOOP_CHAINS_PER_INSN_SEMANTIC.md')
+t2 = run_binary('bdll', r'./EasyAntiCheat_EOS.dll',
                 0x180390136, 0x17fffb669, 0x50,
-                r'C:\Users\user\Downloads\eac\extract\all_bdll_chains.json',
-                r'C:\Users\user\Downloads\eac\BDLL_LOOP_CHAINS_PER_INSN_SEMANTIC.md')
-t3 = run_binary('adll', r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll',
+                r'./extract\all_bdll_chains.json',
+                r'./BDLL_LOOP_CHAINS_PER_INSN_SEMANTIC.md')
+t3 = run_binary('adll', r'./EasyAntiCheat.packed (1).dll',
                 0x18221a000, 0x17fffbd3d, 0x190,
-                r'C:\Users\user\Downloads\eac\extract\all_adll_chains.json',
-                r'C:\Users\user\Downloads\eac\ADLL_LOOP_CHAINS_PER_INSN_SEMANTIC.md')
+                r'./extract\all_adll_chains.json',
+                r'./ADLL_LOOP_CHAINS_PER_INSN_SEMANTIC.md')
 print(f'\nTotal loop-chain insns tagged: {t1+t2+t3:,}')

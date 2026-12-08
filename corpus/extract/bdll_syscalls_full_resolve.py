@@ -8,7 +8,7 @@ syscall number ([0, 0x600]).  Then resolve each syscall number to a
 Windows 10/11 Nt* API name using a canonical public table, and categorize
 each by capability.
 
-Writes: C:/Users/user/Downloads/eac/BDLL_SYSCALLS_FULL_RESOLVED.md
+Writes: ./BDLL_SYSCALLS_FULL_RESOLVED.md
 """
 
 from __future__ import annotations
@@ -24,9 +24,9 @@ from typing import Dict, List, Optional, Tuple
 import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-PE_PATH = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll"
-OUT_MD  = r"C:\Users\user\Downloads\eac\BDLL_SYSCALLS_FULL_RESOLVED.md"
-OUT_JSON = r"C:\Users\user\Downloads\eac\extract\bdll_syscalls_full_resolved.json"
+PE_PATH = r"./EasyAntiCheat_EOS.dll"
+OUT_MD  = r"./BDLL_SYSCALLS_FULL_RESOLVED.md"
+OUT_JSON = r"./extract\bdll_syscalls_full_resolved.json"
 
 IMAGE_SCN_MEM_EXECUTE = 0x20000000
 BACKWARD_WINDOW = 0x80  # bytes to scan backward from the syscall site

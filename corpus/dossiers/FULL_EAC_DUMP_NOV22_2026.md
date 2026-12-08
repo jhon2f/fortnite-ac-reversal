@@ -3,8 +3,8 @@
 > **AUDIT NOTE (2026-12-04):** Superseded by `FULL_EAC_DUMP_NOV22_2026_v2.md` and later corrections. The "encrypted payload" packer description below is superseded by `CORRECTIONS_V2.md` V2-1 (.data not transformed at load). See `_AUDIT_REPORT.md`.
 
 **Target build:** Fortnite EAC-EOS, PE-timestamped Nov 17 2026
-**Files on disk:** `C:\Users\user\Downloads\eac\`
-**Extraction artifacts:** `C:\Users\user\Downloads\eac\extract\{driver,bdll,adll,service}\{stage2,stage3}\`
+**Files on disk:** `./`
+**Extraction artifacts:** `./extract\{driver,bdll,adll,service}\{stage2,stage3}\`
 **Tooling:** Python 3.11 + pefile 2024.8.26 + capstone 5.0.7 + lief 0.13.2
 **Supersedes:** `REVERSAL_FINDINGS.txt`, `REVERSAL_FINDINGS_PASS2.txt`, `fn-ac-audit-notes.md`
 
@@ -740,7 +740,7 @@ SuperFast  VeryFast
 
 ## 22. Repo update punch-list (actionable deltas)
 
-Priority order for Sam to apply against `jhon2f/fortnite-ac-reversal`:
+Priority order for the maintainer to apply against `jhon2f/fortnite-ac-reversal`:
 
 1. **README + docs/02** — correct driver hash attribution. Prior claim `0bbe6d48…` was v3.2.0.0 driver; byte evidence proves `0bbe6d48…` is the **service EXE** (32-bit, 1 MB). Current driver SHA256: `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b`.
 2. **docs/02** — strike "splitmix64 finalizer `0x9E3779B185EBCA87`" from both the current and prior-build descriptions. Replace with: "Driver hash dispatch uses MurmurHash3 fmix64 **first-multiplier variant** (custom single-mul finalizer): `h = (h * 0xFF51AFD7ED558CCD) & U64_MAX`, present at 1,176 sites. b.dll independently uses a splitmix64 variant with second multiplier `0x94D049BB133111EB` at 1,973 sites."
@@ -769,9 +769,9 @@ Priority order for Sam to apply against `jhon2f/fortnite-ac-reversal`:
 
 ---
 
-## 23. Extraction artifacts — for Sam to re-run or diff
+## 23. Extraction artifacts — for the maintainer to re-run or diff
 
-All artifacts under `C:\Users\user\Downloads\eac\extract\`:
+All artifacts under `./extract\`:
 
 ```
 extract/

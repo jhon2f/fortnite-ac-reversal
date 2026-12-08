@@ -44,7 +44,7 @@ current producer's `+0x1B0 = next + 0xFA2D175E61F25EE5` relation remains valid.
 ## Reproduction
 
 ```powershell
-cd C:\Users\user\Downloads\eac
+cd ./
 python extract/lift_driverentry_producer_stack.py
 ```
 

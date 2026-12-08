@@ -89,7 +89,7 @@ each 8 bytes wide, with sub-byte addressing for certain opcodes.
 
 ```python
 import pefile, re
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); raw = open(P,'rb').read()
 # Template: 49 8B 04 24 48 B9 <K1> 48 01 C1 49 89 0C 24
 #           48 BA <K2> 48 01 C2 49 89 94 24 <SLOT:4>

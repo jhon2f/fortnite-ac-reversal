@@ -112,6 +112,6 @@ by constant-sharing to reveal which sites use which formulas.
 ## Reproducibility
 
 Every number, address, VA, and byte above is:
-1. Byte-verified against on-disk bytes of Sam's EAC binaries
-2. Reproducible via scripts in `C:\Users\user\Downloads\eac\extract\`
+1. Byte-verified against on-disk bytes of the repo's EAC binaries
+2. Reproducible via scripts in `./extract\`
 3. Documented with Python snippets for independent verification

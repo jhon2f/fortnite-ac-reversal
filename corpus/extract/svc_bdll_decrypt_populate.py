@@ -39,9 +39,9 @@ from collections import defaultdict
 import pefile
 import capstone
 
-SVC = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\SVC_BDLL_DECRYPT_POPULATE.md"
-FN_JSON = r"C:\Users\user\Downloads\eac\extract\svc_all_functions.json"
+SVC = r"./EasyAntiCheat_EOS.exe"
+OUT = r"./SVC_BDLL_DECRYPT_POPULATE.md"
+FN_JSON = r"./extract\svc_all_functions.json"
 
 SECTION_CREATOR_VA   = 0x004243c0     # Stage 58
 SERVICE_MAIN_VA      = 0x0042b650     # Stage 48

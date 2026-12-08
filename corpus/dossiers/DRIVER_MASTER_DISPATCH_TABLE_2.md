@@ -1,6 +1,6 @@
 # Driver — Stage 70: master dispatch table #2 full dump (`0x140318480`..`0x140318b00`)
 
-**Source**: `C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys` (AMD64)
+**Source**: `./EasyAntiCheat_EOS.sys` (AMD64)
 
 **Region**: `0x140318480` .. `0x140318b00` (span `0x680` = 1664 bytes = 208 qwords)
 

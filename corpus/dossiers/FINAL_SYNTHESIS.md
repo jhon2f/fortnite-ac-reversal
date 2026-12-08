@@ -302,7 +302,7 @@ exact command lines for every remaining gap.
 
 Every claim above is backed by:
 
-1. **pefile / capstone** against the 4 binaries at `C:\Users\user\Downloads\eac\`
+1. **pefile / capstone** against the 4 binaries at `./`
 2. **Regex byte-match** for pattern counts (VMP exit, inline-obf, SHA-NI, syscall)
 3. **Per-function pdata walk** (for driver/bdll/adll) or 32-bit prologue-scan
    (for svc) to enumerate functions

@@ -6,8 +6,8 @@ the callers of each fmix64 helper and classifies the rcx source.
 
 ## Summary
 
-- Driver: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`
-- Source M1 list: `C:\Users\user\Downloads\eac\FMIX64_NAME_HASHES.txt`  (1176 sites)
+- Driver: `./EasyAntiCheat_EOS.sys`
+- Source M1 list: `./FMIX64_NAME_HASHES.txt`  (1176 sites)
 - Orphan M1 sites (no .pdata entry): 88
 - Unique fmix64 helper functions:    **1087**
 - Total direct E8 callers:           **41**

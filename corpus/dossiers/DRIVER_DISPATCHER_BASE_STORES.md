@@ -2,12 +2,12 @@
 
 **Gap:** G007 (HIGH)
 **Date:** 2026-12-05
-**Target PE:** `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`
+**Target PE:** `./EasyAntiCheat_EOS.sys`
 **SHA256:** `3EABCFE97E8A2BDE0B3DB1AB1645C66C8183F053588699D3409D93D2235C5D2B`
 **File size:** 46,171,808 B
 **ImageBase:** `0x140000000`
 **Tooling:** pefile + capstone (CS_ARCH_X86 / CS_MODE_64, `detail = True`)
-**Script:** `C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\find_r12_c0_stores.py`
+**Script:** `research/_scripts/find_r12_c0_stores.py`
 
 ## 0. TL;DR
 
@@ -221,7 +221,7 @@ search space to a 0x320-byte window at
 Re-run with:
 
 ```
-python C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\find_r12_c0_stores.py
+python research/_scripts/find_r12_c0_stores.py
 ```
 
 Expected tail output (byte-exact):

@@ -1,6 +1,6 @@
 # DRIVER — full signature DB carve (G004)
 
-**Source:** `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`  (SHA256 per `CLAUDE_NOTES.md` §12 = `3EABCFE9…5D2B`, live-driver-match)
+**Source:** `./EasyAntiCheat_EOS.sys`  (SHA256 per `CLAUDE_NOTES.md` §12 = `3EABCFE9…5D2B`, live-driver-match)
 
 **DB region:** `.rdata` foff `0x2dd000..0x312900`  (VA `0x1402de600..0x1403139ef`)  ~214 KB.
 
@@ -871,5 +871,5 @@ foff        sect   size flags      header(16B)                         pattern||
 ## Reproducibility
 
 ```
-python C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\carve_24_sig_db.py
+python research/_scripts/carve_24_sig_db.py
 ```

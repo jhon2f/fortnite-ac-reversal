@@ -15,7 +15,7 @@
 
 This is a byte-verified static reverse-engineering of the **Nov 20 2026 Fortnite
 build** of **Easy Anti-Cheat for Epic Online Services (EAC-EOS)**. The project
-sits at `C:\Users\user\Downloads\eac\`. Every finding is traceable to raw PE
+sits at `./`. Every finding is traceable to raw PE
 bytes, disassembly, or emulation output; nothing is paraphrased from prior
 public writeups unless flagged `[ext]`.
 
@@ -835,7 +835,7 @@ coverage is embedded in `LIVE_LAUNCHER_LOG_SESSION_TIMELINE.md` §2 and
 ## I. Deprecated INDEX files (do NOT use as entry points)
 
 These 15 files are earlier navigation attempts, left in place for continuity
-but superseded by this file. New agents and future-Sam should ignore them
+but superseded by this file. New agents and future-the maintainer should ignore them
 except when tracing why a historical claim was revised.
 
 | File                                   | Deprecated because |
@@ -885,5 +885,5 @@ retract-and-supersede ledger.
   [`SESSION_2026-12-05_CYCLE2_SUMMARY.md`](./SESSION_2026-12-05_CYCLE2_SUMMARY.md).
 - **2026-12-05 (META11, this gap-close):** initial creation. Supersedes all 15
   historical index files (§I). Byte-verified hash table (§B) re-computed from
-  live samples at `C:\Users\user\Downloads\eac\` and
-  `C:\Users\user\Downloads\eac\binaries\`.
+  live samples at `./` and
+  `./binaries\`.

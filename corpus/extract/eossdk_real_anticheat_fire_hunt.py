@@ -34,8 +34,8 @@ This stage:
      load (the user-callback load) within the fn.
 
 Emits:
-  C:/Users/user/Downloads/eac/EOSSDK_ANTICHEAT_REAL_FIRE_HUNT.md
-  C:/Users/user/Downloads/eac/extract/eossdk_real_anticheat_fire_hunt.json
+  ./EOSSDK_ANTICHEAT_REAL_FIRE_HUNT.md
+  ./extract/eossdk_real_anticheat_fire_hunt.json
 """
 from __future__ import annotations
 
@@ -123,16 +123,16 @@ HOLDER_STRIDE = 0x28
 HOLDER_CB_OFFSET = 0x18   # user_callback at holder+0x18
 
 DLL_CANDIDATES = [
-    Path("C:/Users/user/Downloads/eac/EOSSDK-Win64-Shipping.dll"),
+    Path("./EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Users/user/Downloads/Claude/Claude/Workspace/eac-analysis/desire_market/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Users/user/Downloads/desire_market_emu_extract/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Launcher/Portal/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
 ]
 
-INPUT_JSON  = Path("C:/Users/user/Downloads/eac/extract/eossdk_fire_upstream_iterator.json")
-OUTPUT_MD   = Path("C:/Users/user/Downloads/eac/EOSSDK_ANTICHEAT_REAL_FIRE_HUNT.md")
-OUTPUT_JSON = Path("C:/Users/user/Downloads/eac/extract/eossdk_real_anticheat_fire_hunt.json")
+INPUT_JSON  = Path("./extract/eossdk_fire_upstream_iterator.json")
+OUTPUT_MD   = Path("./EOSSDK_ANTICHEAT_REAL_FIRE_HUNT.md")
+OUTPUT_JSON = Path("./extract/eossdk_real_anticheat_fire_hunt.json")
 
 MD = Cs(CS_ARCH_X86, CS_MODE_64)
 MD.detail = True

@@ -25,7 +25,7 @@ struct build precedes the call - writes at `[rax+0x00]`, `[rax+0x08]`,
 `[rax+0x10]`, `[rax+0x14]`, `[rax+0x18]` (ClientData / ClientHandle /
 ClientAction / ActionReasonCode / ActionReasonDetails).
 
-Emits C:/Users/user/Downloads/eac/EOSSDK_INVOKE_SITES_REFILTER.md.
+Emits ./EOSSDK_INVOKE_SITES_REFILTER.md.
 """
 from __future__ import annotations
 
@@ -42,13 +42,13 @@ EXPECTED_IMG_BASE = 0x180000000
 
 DLL_CANDIDATES = [
     Path("C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
-    Path("C:/Users/user/Downloads/eac/EOSSDK-Win64-Shipping.dll"),
+    Path("./EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Launcher/Portal/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
 ]
 
-STAGE34_JSON = Path("C:/Users/user/Downloads/eac/extract/eossdk_onaction_final_invoke.json")
-OUTPUT_MD = Path("C:/Users/user/Downloads/eac/EOSSDK_INVOKE_SITES_REFILTER.md")
-OUTPUT_JSON = Path("C:/Users/user/Downloads/eac/extract/eossdk_invoke_sites_refilter.json")
+STAGE34_JSON = Path("./extract/eossdk_onaction_final_invoke.json")
+OUTPUT_MD = Path("./EOSSDK_INVOKE_SITES_REFILTER.md")
+OUTPUT_JSON = Path("./extract/eossdk_invoke_sites_refilter.json")
 
 # Pattern geometry constants
 WINDOW_BYTES = 32

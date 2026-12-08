@@ -19,7 +19,7 @@ call site looking for the latest RAX write (per the task spec), and in
 parallel captures the GROUND-TRUTH first-handler VA from the post-call JMP
 target that is universal across all 2865 sites.
 
-Emits C:/Users/user/Downloads/eac/VMP_ALT_CHAIN_SEEDS.md.
+Emits ./VMP_ALT_CHAIN_SEEDS.md.
 """
 import json
 import re
@@ -35,10 +35,10 @@ from capstone.x86 import (
     X86_REG_RIP,
 )
 
-PE_PATH   = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-OUT_PATH  = r"C:/Users/user/Downloads/eac/VMP_ALT_CHAIN_SEEDS.md"
-PKEY_PATH = r"C:/Users/user/Downloads/eac/extract/primary_handler_full_keys.json"
-LONG_MD   = r"C:/Users/user/Downloads/eac/VMP_LONG_HANDLERS_CLASSIFIED.md"
+PE_PATH   = r"./EasyAntiCheat_EOS.sys"
+OUT_PATH  = r"./VMP_ALT_CHAIN_SEEDS.md"
+PKEY_PATH = r"./extract/primary_handler_full_keys.json"
+LONG_MD   = r"./VMP_LONG_HANDLERS_CLASSIFIED.md"
 
 IMAGE_BASE  = 0x140000000
 ALT_DISP    = 0x14038d2b0

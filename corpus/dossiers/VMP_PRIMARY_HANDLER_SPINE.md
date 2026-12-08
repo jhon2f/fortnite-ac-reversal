@@ -79,4 +79,4 @@ The driver's 42 MB VMP section implements a stack-based bytecode interpreter wit
 - 73 handler-exit semantic classes
 - Dispatcher formula: `next_handler = new_VIP + K3 + ctx[0xc0]`, `jmp rax` terminator
 
-This is the COMPLETE map of the VMP system in the driver, byte-verified against the sample at `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`.
+This is the COMPLETE map of the VMP system in the driver, byte-verified against the sample at `./EasyAntiCheat_EOS.sys`.

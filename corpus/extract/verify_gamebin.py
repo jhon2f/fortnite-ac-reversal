@@ -1,9 +1,9 @@
 import struct, os, re
 
-ADLL = r"C:/Users/user/Downloads/eac/EasyAntiCheat.packed (1).dll"
-BDLL = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.dll"
-SYS  = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-EXE  = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.exe"
+ADLL = r"./EasyAntiCheat.packed (1).dll"
+BDLL = r"./EasyAntiCheat_EOS.dll"
+SYS  = r"./EasyAntiCheat_EOS.sys"
+EXE  = r"./EasyAntiCheat_EOS.exe"
 
 def read(p):
     with open(p,"rb") as f: return f.read()

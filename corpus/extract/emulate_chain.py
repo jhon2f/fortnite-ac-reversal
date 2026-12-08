@@ -4,7 +4,7 @@ from unicorn import *
 from unicorn.x86_const import *
 import pefile
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 
@@ -106,7 +106,7 @@ print(f'\nFirst 30 transitions:')
 for i, (src, dst) in enumerate(trace[:30]):
     print(f'  Step {i+1}: {hex(src)} -> {hex(dst)}')
 
-OUT = r'C:\Users\user\Downloads\eac\DRIVER_ENTRY_DYNAMIC_EXEC.md'
+OUT = r'./DRIVER_ENTRY_DYNAMIC_EXEC.md'
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write('# DriverEntry VMP chain — DYNAMIC EMULATION (unicorn, extended)\n\n')
     f.write(f'- Instructions executed: {step_count}\n')

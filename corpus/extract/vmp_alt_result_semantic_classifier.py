@@ -42,10 +42,10 @@ import pefile
 import capstone
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
-PE_PATH     = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-OUT_MD      = r"C:/Users/user/Downloads/eac/VMP_ALT_K_SEMANTIC_CLASSIFY.md"
-OUT_JSON    = r"C:/Users/user/Downloads/eac/VMP_ALT_K_SEMANTIC_CLASSIFY.summary.json"
-TLV_MD      = r"C:/Users/user/Downloads/eac/DRIVER_TLV_CLASSES_119.md"
+PE_PATH     = r"./EasyAntiCheat_EOS.sys"
+OUT_MD      = r"./VMP_ALT_K_SEMANTIC_CLASSIFY.md"
+OUT_JSON    = r"./VMP_ALT_K_SEMANTIC_CLASSIFY.summary.json"
+TLV_MD      = r"./DRIVER_TLV_CLASSES_119.md"
 
 IMAGE_BASE  = 0x140000000
 ANCHOR      = bytes.fromhex("4883e4f04883ec08e9")

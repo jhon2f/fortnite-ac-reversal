@@ -10,28 +10,28 @@
 
 ## 1. Prior-art devirt artifacts enumerated
 
-Scan of `C:\Users\user\Downloads\eac` for literal `1403f55b7`: **18 files**.
+Scan of `./` for literal `1403f55b7`: **18 files**.
 
 | file | size (bytes) | hits |
 |---|---:|---:|
-| `C:\Users\user\Downloads\eac\devirt_chains\driver\DEVIRT_CHAIN_1403f55b7.md` | 284051 | 2 |
-| `C:\Users\user\Downloads\eac\DEVIRT_SCALE_INDEX_driver.json` | 1231581 | 3 |
-| `C:\Users\user\Downloads\eac\DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED.md` | 38003608 | 1 |
-| `C:\Users\user\Downloads\eac\DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_500.md` | 350541126 | 1 |
-| `C:\Users\user\Downloads\eac\DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md` | 1115743965 | n/a |
-| `C:\Users\user\Downloads\eac\DRIVER_ALL_CHAINS_MANUAL_INTERPRETATIONS.md` | 4732858 | 1 |
-| `C:\Users\user\Downloads\eac\DRIVER_ALL_CHAINS_PER_INSN_SEMANTIC.md` | 70712316 | 1 |
-| `C:\Users\user\Downloads\eac\DRIVER_ALL_CHAINS_REG_DELTAS.md` | 23157220 | 1 |
-| `C:\Users\user\Downloads\eac\DRIVER_CLUSTER2_AND_HELPERS.md` | 8101 | 2 |
-| `C:\Users\user\Downloads\eac\DRIVER_FLTREGFILTER_CALLBACKS.md` | 6676 | 1 |
-| `C:\Users\user\Downloads\eac\DRIVER_FLT_DEVIRT_ATTEMPT.md` | 10901 | 7 |
-| `C:\Users\user\Downloads\eac\DRIVER_FLT_PREOP_DISPATCHER.md` | 26276 | 7 |
-| `C:\Users\user\Downloads\eac\VMP_ALL_CHAIN_WALKTHROUGHS.md` | 3253658 | 1 |
-| `C:\Users\user\Downloads\eac\extract\all_driver_chains.json` | 1231417 | 1 |
-| `C:\Users\user\Downloads\eac\extract\driver_chains_semantic.json` | 2191797 | 1 |
-| `C:\Users\user\Downloads\eac\extract\driver_flt_devirt_attempt.py` | 28257 | 17 |
-| `C:\Users\user\Downloads\eac\extract\driver_flt_devirt_attempt.summary.json` | 297 | 1 |
-| `C:\Users\user\Downloads\eac\extract\driver_flt_preop_dispatcher.py` | 25480 | 6 |
+| `./devirt_chains\driver\DEVIRT_CHAIN_1403f55b7.md` | 284051 | 2 |
+| `./DEVIRT_SCALE_INDEX_driver.json` | 1231581 | 3 |
+| `./DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED.md` | 38003608 | 1 |
+| `./DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_500.md` | 350541126 | 1 |
+| `./DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md` | 1115743965 | n/a |
+| `./DRIVER_ALL_CHAINS_MANUAL_INTERPRETATIONS.md` | 4732858 | 1 |
+| `./DRIVER_ALL_CHAINS_PER_INSN_SEMANTIC.md` | 70712316 | 1 |
+| `./DRIVER_ALL_CHAINS_REG_DELTAS.md` | 23157220 | 1 |
+| `./DRIVER_CLUSTER2_AND_HELPERS.md` | 8101 | 2 |
+| `./DRIVER_FLTREGFILTER_CALLBACKS.md` | 6676 | 1 |
+| `./DRIVER_FLT_DEVIRT_ATTEMPT.md` | 10901 | 7 |
+| `./DRIVER_FLT_PREOP_DISPATCHER.md` | 26276 | 7 |
+| `./VMP_ALL_CHAIN_WALKTHROUGHS.md` | 3253658 | 1 |
+| `./extract\all_driver_chains.json` | 1231417 | 1 |
+| `./extract\driver_chains_semantic.json` | 2191797 | 1 |
+| `./extract\driver_flt_devirt_attempt.py` | 28257 | 17 |
+| `./extract\driver_flt_devirt_attempt.summary.json` | 297 | 1 |
+| `./extract\driver_flt_preop_dispatcher.py` | 25480 | 6 |
 
 **Primary prior-art artifact:** `devirt_chains/driver/DEVIRT_CHAIN_1403f55b7.md` (2893 emulated insns, halt=top_level_ret).
 

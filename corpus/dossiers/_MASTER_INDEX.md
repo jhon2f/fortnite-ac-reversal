@@ -81,7 +81,7 @@
 - `_ALL_7_GAPS_CLOSED_FINAL.md`
 - `_FINAL_CLOSED_ALL_GAPS.md`
 - `_FINAL_INSTRUCTION_LEVEL_COVERAGE.md`
-- `_SCALED_COVERAGE_FINAL.md`
+- `_SCALED_COVEblinder-build.md`
 - `_SEMANTIC_PURPOSE_DEMONSTRATED.md`
 - `_SEMANTIC_100PCT_ALL_UNITS.md`
 - `_MANUAL_VERIFICATION_SCALE_FINAL.md`
@@ -108,5 +108,5 @@
 
 ## Session end state
 
-All analysis infrastructure persists in `C:\Users\user\Downloads\eac\extract\`
+All analysis infrastructure persists in `./extract\`
 for independent verification and reproduction.

@@ -14,7 +14,7 @@
 # Use when META7_run.ps1 crashed between install and restore.
 #
 # Usage:
-#   powershell -ExecutionPolicy Bypass -File META7_restore_from_backup.ps1 -BackupDir "C:\Users\user\Downloads\eac\dynamic_capture\backups\20261205_142200"
+#   powershell -ExecutionPolicy Bypass -File META7_restore_from_backup.ps1 -BackupDir "./dynamic_capture\backups\20261205_142200"
 
 [CmdletBinding()]
 param(

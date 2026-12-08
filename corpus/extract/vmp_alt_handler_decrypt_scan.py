@@ -20,7 +20,7 @@ For the EAC driver's alt pool the group operation is ADD, not XOR — but since
 `add` is the exact group-op replacement for `xor` in a bijection, the buckets
 are mapped by semantic role (which operand feeds the decrypt), not mnemonic.
 
-Output : C:/Users/user/Downloads/eac/VMP_ALT_DECRYPT_OPS.md
+Output : ./VMP_ALT_DECRYPT_OPS.md
 """
 import struct, random
 from pathlib import Path
@@ -30,8 +30,8 @@ import pefile
 import capstone
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
-PE_PATH  = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-OUT_PATH = r"C:/Users/user/Downloads/eac/VMP_ALT_DECRYPT_OPS.md"
+PE_PATH  = r"./EasyAntiCheat_EOS.sys"
+OUT_PATH = r"./VMP_ALT_DECRYPT_OPS.md"
 
 IMAGE_BASE = 0x140000000
 ANCHOR     = bytes.fromhex("4883e4f04883ec08e9")  # 9-byte micro-trampoline anchor

@@ -95,7 +95,7 @@ CDN URLs: production + dev environments byte-visible. URL template `/{{productid
 
 - `MASTER_VERIFICATION_STATUS.md` — 180+ sections (§5a–§5dq), full dossier
 - `FINAL_DOSSIER.md` — 11-section consolidated architecture dossier
-- `CLAUDE.md` + `AI_STATE.md` — Sam's framework (dpaste protocol) applied
+- `CLAUDE.md` + `AI_STATE.md` — the repo's framework (dpaste protocol) applied
 - `SAM_SMART_PROTOCOL.md` — verbatim source of framework
 - `BLOB_API_SCAN.md`, `DIFF_ADLL_DATA_RUNTIME.md`, `ADLL_POOL_RESOLVED.md`, `ADLL_MINIDUMP_RESOLVE.md`, `ADLL_STUBS_DECODED.md`, `ADLL_POOL_LABELS.md` — adll runtime analysis chain
 - `TPM_SIGNATURES_SCAN.md`, `SVC_FULL_EVENT_SCHEMA.md`, `LAUNCHER_STRINGS.md`, `COMPREHENSIVE_STRING_INDEX.md` — session discoveries

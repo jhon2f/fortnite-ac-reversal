@@ -138,15 +138,15 @@ def run_binary(lbl, path, primary_disp, base, base_slot, out_md):
     print(f'{lbl}: {total_chains_logged} chains, {natural} natural, {total_logged:,} insns in {el:.0f}s')
     return total_logged, natural
 
-t1, n1 = run_binary('driver', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys',
+t1, n1 = run_binary('driver', r'./EasyAntiCheat_EOS.sys',
                      0x14038d063, 0x140003DC3, 0xc0,
-                     r'C:\Users\user\Downloads\eac\DRIVER_ALL_CHAINS_REG_DELTAS.md')
-t2, n2 = run_binary('bdll', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll',
+                     r'./DRIVER_ALL_CHAINS_REG_DELTAS.md')
+t2, n2 = run_binary('bdll', r'./EasyAntiCheat_EOS.dll',
                      0x180390136, 0x17fffb669, 0x50,
-                     r'C:\Users\user\Downloads\eac\BDLL_ALL_CHAINS_REG_DELTAS.md')
-t3, n3 = run_binary('adll', r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll',
+                     r'./BDLL_ALL_CHAINS_REG_DELTAS.md')
+t3, n3 = run_binary('adll', r'./EasyAntiCheat.packed (1).dll',
                      0x18221a000, 0x17fffbd3d, 0x190,
-                     r'C:\Users\user\Downloads\eac\ADLL_ALL_CHAINS_REG_DELTAS.md')
+                     r'./ADLL_ALL_CHAINS_REG_DELTAS.md')
 print(f'\n=== GRAND TOTAL ===')
 print(f'Total chains with register-delta logs: {t1//30 + t2//30 + t3//30} (approx)')
 print(f'Total insns with register-delta logs: {t1+t2+t3:,}')

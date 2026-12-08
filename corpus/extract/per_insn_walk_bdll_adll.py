@@ -145,12 +145,12 @@ def run_binary(lbl, path, primary_disp, base, base_slot, chains_json, out_md):
     print(f'{lbl} done: {total_insns:,} insns tagged')
     return total_insns
 
-t1 = run_binary('bdll', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll',
+t1 = run_binary('bdll', r'./EasyAntiCheat_EOS.dll',
                 0x180390136, 0x17fffb669, 0x50,
-                r'C:\Users\user\Downloads\eac\extract\all_bdll_chains.json',
-                r'C:\Users\user\Downloads\eac\BDLL_ALL_CHAINS_PER_INSN_SEMANTIC.md')
-t2 = run_binary('adll', r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll',
+                r'./extract\all_bdll_chains.json',
+                r'./BDLL_ALL_CHAINS_PER_INSN_SEMANTIC.md')
+t2 = run_binary('adll', r'./EasyAntiCheat.packed (1).dll',
                 0x18221a000, 0x17fffbd3d, 0x190,
-                r'C:\Users\user\Downloads\eac\extract\all_adll_chains.json',
-                r'C:\Users\user\Downloads\eac\ADLL_ALL_CHAINS_PER_INSN_SEMANTIC.md')
+                r'./extract\all_adll_chains.json',
+                r'./ADLL_ALL_CHAINS_PER_INSN_SEMANTIC.md')
 print(f'\nTotal insns tagged in b.dll+a.dll: {t1+t2:,}')

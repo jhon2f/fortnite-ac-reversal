@@ -15,7 +15,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EACDIR = os.path.dirname(HERE)
-P = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll"
+P = r"./EasyAntiCheat_EOS.dll"
 OUT = os.path.join(EACDIR, "BDLL_DISPATCHER_TABLE.md")
 
 SCAN_START = 0x180228f00

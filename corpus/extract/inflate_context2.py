@@ -1,13 +1,13 @@
 #!/usr/bin/env python
 import json, struct
 
-DRV = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRV = r"./EasyAntiCheat_EOS.sys"
 IMG_BASE = 0x140000000
 
 with open(DRV,"rb") as f:
     data = f.read()
 
-d = json.load(open(r"C:\Users\user\Downloads\eac\extract\driver\pdata_funcs.json"))
+d = json.load(open(r"./extract\driver\pdata_funcs.json"))
 funcs = d["functions"]
 
 targets = [0xbb97, 0xdb50, 0xda90, 0x4ef0]

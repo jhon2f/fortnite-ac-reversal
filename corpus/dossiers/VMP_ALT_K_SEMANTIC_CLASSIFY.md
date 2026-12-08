@@ -1,6 +1,6 @@
 # VMP alt-pool K-triple semantic classification (Stage 42)
 
-- PE: `C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys`
+- PE: `./EasyAntiCheat_EOS.sys`
 - anchor pattern sites: 12674
 - unique alt first-handler VAs: 12674
 - handlers with extracted K-triple: 9566
@@ -130,7 +130,7 @@ Signature = (K1_bucket, K2_bucket, K3_bucket)
 
 ## TLV class_id correlation
 
-- class_ids loaded from `C:/Users/user/Downloads/eac/DRIVER_TLV_CLASSES_119.md`: 115 (range 0x11f..0x196)
+- class_ids loaded from `./DRIVER_TLV_CLASSES_119.md`: 115 (range 0x11f..0x196)
 - handlers whose K-triple produced at least one hit: 71 / 9566 (0.74%)
 
 | hit kind | total occurrences |

@@ -46,9 +46,9 @@ import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64, CS_OP_MEM, CS_OP_IMM
 
 
-DRIVER   = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-HASHFILE = r"C:/Users/user/Downloads/eac/fmix64_hashes.txt"
-OUT_MD   = r"C:/Users/user/Downloads/eac/DRIVER_ENTRY_RESOLVER.md"
+DRIVER   = r"./EasyAntiCheat_EOS.sys"
+HASHFILE = r"./fmix64_hashes.txt"
+OUT_MD   = r"./DRIVER_ENTRY_RESOLVER.md"
 
 IMAGE_BASE  = 0x140000000
 TABLE_START = 0x1403137f8
@@ -107,7 +107,7 @@ def section_by_va(sections, va):
 
 def load_pdata_funcs():
     import json
-    p = r"C:/Users/user/Downloads/eac/extract/driver/pdata_funcs.json"
+    p = r"./extract/driver/pdata_funcs.json"
     if not os.path.exists(p):
         return []
     j = json.load(open(p, "r", encoding="utf-8"))
@@ -394,7 +394,7 @@ def main() -> int:
     # ----- 6. PsLoadedModuleList ref counter (symbol-string hashing hints):
     # walk through hash_list and count how many hashes match known kernel
     # symbol fmix64 preimages if the preimage file exists.
-    preimages_file = r"C:/Users/user/Downloads/eac/FMIX64_PREIMAGES_RECOVERED.md"
+    preimages_file = r"./FMIX64_PREIMAGES_RECOVERED.md"
     psloaded_hits = 0
     if os.path.exists(preimages_file):
         txt = open(preimages_file, "r", encoding="utf-8").read().lower()
@@ -406,7 +406,7 @@ def main() -> int:
     with open(OUT_MD, "w", encoding="utf-8") as fh:
         fh.write("# Driver DriverEntry runtime-resolver carve (Stage 79)\n\n")
         fh.write(f"Generated: {time.strftime('%Y-%m-%d %H:%M:%S')}\n\n")
-        fh.write("- binary: `C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys`\n")
+        fh.write("- binary: `./EasyAntiCheat_EOS.sys`\n")
         fh.write(f"- ImageBase: `0x{base:x}`\n")
         fh.write(f"- DriverEntry (EP) VA: `0x{driver_entry_va:x}`\n")
         if real_entry:

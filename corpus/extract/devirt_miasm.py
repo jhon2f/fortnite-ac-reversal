@@ -41,7 +41,7 @@ from miasm.expression.expression import (
 from miasm.expression.simplifications import expr_simp
 from miasm.analysis.data_flow import DeadRemoval
 
-DRIVER_PATH = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRIVER_PATH = r"./EasyAntiCheat_EOS.sys"
 
 TARGETS = {
     "shortest_natural": {

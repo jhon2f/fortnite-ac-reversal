@@ -2,8 +2,8 @@
 """Extract UTF-16LE UI phrases from adll."""
 import re
 
-ADLL = r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll"
-OUT = r"C:\Users\user\Downloads\eac\ADLL_UI_PHRASES.md"
+ADLL = r"./EasyAntiCheat.packed (1).dll"
+OUT = r"./ADLL_UI_PHRASES.md"
 
 b = open(ADLL, "rb").read()
 

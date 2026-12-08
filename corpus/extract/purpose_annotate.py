@@ -7,9 +7,9 @@ from collections import Counter
 # Load chain execution data
 chains = []
 for binfile, prefix in [
-    (r'C:\Users\user\Downloads\eac\extract\driver_chains_semantic.json', 'driver'),
-    (r'C:\Users\user\Downloads\eac\extract\bdll_chains_semantic.json', 'bdll'),
-    (r'C:\Users\user\Downloads\eac\extract\adll_chains_semantic.json', 'adll'),
+    (r'./extract\driver_chains_semantic.json', 'driver'),
+    (r'./extract\bdll_chains_semantic.json', 'bdll'),
+    (r'./extract\adll_chains_semantic.json', 'adll'),
 ]:
     data = json.load(open(binfile))
     for d in data:
@@ -63,7 +63,7 @@ for c in chains:
     classified.append({**c, 'purpose': purpose, 'description': description})
 
 # Write results
-OUT = r'C:\Users\user\Downloads\eac\VMP_ALL_CHAINS_ANTICHEAT_PURPOSE.md'
+OUT = r'./VMP_ALL_CHAINS_ANTICHEAT_PURPOSE.md'
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(f'# EAC — ALL {len(chains)} chains labeled with specific ANTI-CHEAT PURPOSE\n\n')
     f.write(f'Byte-verified via execution-profile + instruction-mix inference.\n\n')

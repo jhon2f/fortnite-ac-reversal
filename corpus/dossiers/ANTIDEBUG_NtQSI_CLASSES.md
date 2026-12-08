@@ -25,7 +25,7 @@ value fed into arg1 (ECX for x64, [esp] for x86).
 5. For svc (32-bit stdcall) also scan for `push imm` of a known class preceding a `call` to a resolved
    NtQSI pointer (via GetProcAddress).
 6. Scripts live at
-   `C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\map_antidebug_probes.py`
+   `research/_scripts/map_antidebug_probes.py`
    and `inspect_sites.py`, `trace_svc_ntqsi.py`.
 
 **Verdict, up-front:** only `svc` has a byte-verifiable NtQSI touchpoint (plaintext string + GetProcAddress
@@ -46,7 +46,7 @@ are NOT byte-verified here.
 
 ## 1  Per-binary byte-verified table
 
-### 1.1 `adll` = `C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll`
+### 1.1 `adll` = `./EasyAntiCheat.packed (1).dll`
 - Image base `0x180000000`, 64-bit, 2 executable sections (`.text` + one unnamed VMP payload section
   with `EXECUTE` flag but `CODE` flag stripped).
 - **IAT**: no `NtQuerySystemInformation`, no `ZwQuerySystemInformation`, no `NtQueryInformationProcess`,
@@ -71,7 +71,7 @@ are NOT byte-verified here.
   are both `0x7 = ProcessDebugPort` (loaded at `0x180091119` and `0x180091637`) — **these are NtQIP, not
   NtQSI**. No NtQSI class constant was found backward-reachable from the error emission in that trace.
 
-### 1.2 `bdll` = `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll`
+### 1.2 `bdll` = `./EasyAntiCheat_EOS.dll`
 - Image base `0x180000000`, 64-bit, 2 executable sections (`.text` + VMP payload section).
 - **IAT**: no NtQSI/ZwQSI/NtQIP/NtQO. (`NT_API_NAMES.md:23-25` — bdll's only kernel-named strings are the
   hash-obfuscated `ExH3EpH9` and `KeUgAi`.)
@@ -81,7 +81,7 @@ are NOT byte-verified here.
   strict linear-disasm alignment.
 - **Conclusion:** bdll NtQSI probes are VMP-virtualized. No byte-verifiable class value.
 
-### 1.3 `driver` = `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`
+### 1.3 `driver` = `./EasyAntiCheat_EOS.sys`
 - Image base `0x140000000`, 64-bit, 3 executable sections (`.text` ~`0x400`-byte legit code + 46 MB VMP
   payload section at VA `0x38D000`, per `AI_STATE.md:16`).
 - **IAT**: the driver's _only_ static import is `FLTMGR.SYS!FltRegisterFilter`
@@ -103,7 +103,7 @@ are NOT byte-verified here.
 - **Conclusion:** no byte-verifiable NtQSI probe class value in the driver. The 46 MB VMP payload
   section is the only remaining locus; devirt is required.
 
-### 1.4 `svc` = `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe` (32-bit, LLD)
+### 1.4 `svc` = `./EasyAntiCheat_EOS.exe` (32-bit, LLD)
 - Image base `0x400000`, 32-bit, 1 executable section.
 - **IAT**: no direct `NtQuerySystemInformation` import. The RESOLVED pointers are obtained via
   `KERNEL32!GetProcAddress`.
@@ -234,7 +234,7 @@ ServiceTable-index equivalent would still require VMP devirt.
 
 ---
 
-**Byte-verified citations (relative to `C:\Users\user\Downloads\eac\`):**
+**Byte-verified citations (relative to `./`):**
 - `NT_API_NAMES.md:23-50, 73-77`
 - `ADLL_ANTIDEBUG_PROBE_TRACE.md:125-131`
 - `AI_STATE.md:16-21, 80`

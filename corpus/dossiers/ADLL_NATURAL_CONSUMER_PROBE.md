@@ -113,7 +113,7 @@ The primary blob's purpose remains unresolved.
 ## Reproduction
 
 ```powershell
-cd C:\Users\user\Downloads\eac
+cd ./
 python tools/probe_adll_natural_consumers.py --mode control
 python tools/probe_adll_natural_consumers.py --mode a
 python tools/probe_adll_natural_consumers.py --mode e

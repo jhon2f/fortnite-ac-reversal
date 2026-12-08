@@ -126,7 +126,7 @@ HUNDREDS of similar chains, each computing hashes for different purposes
 ## Reproducibility
 
 ```python
-# File: C:\Users\user\Downloads\eac\extract\manual_vm_walkthrough.py
+# File: ./extract\manual_vm_walkthrough.py
 # Emulates chain 0x14046f73c from seed 0x8ea2345f65759de4
 # Captures every instruction's register deltas + every slot access
 # Confirms: 683 insns, natural VMEXIT, output 0x1c3f3c63a6d2fe38

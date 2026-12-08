@@ -35,7 +35,7 @@ error, and on Ctrl-C (the `finally` block always fires).
 | `META7_restore_from_backup.ps1`| Standalone emergency restore. Point it at `backups\<ts>\`; it reinstalls original bytes, re-applies the ACL snapshot via `icacls /restore`, sets owner back to `NT SERVICE\TrustedInstaller`. |
 | `META7_README.md`              | This file. |
 
-All outputs land in `C:\Users\user\Downloads\eac\dynamic_capture\`. No
+All outputs land in `./dynamic_capture\`. No
 network traffic. No telemetry.
 
 ---
@@ -75,7 +75,7 @@ section boundary), so Authenticode breaks and execution semantics do not.
 4. **EAC installed** — at least one `C:\Windows\System32\eac_usermode_*.dll`
    present. Confirmed present on this machine (7 rotations).
 5. **An EAC-gated game ready to launch** (Fortnite, Apex, etc.). The script
-   does NOT launch it — Sam launches it manually at the prompt so EAC's
+   does NOT launch it — the maintainer launches it manually at the prompt so EAC's
    bootstrapper sees a normal user-initiated start.
 6. **No other EAC-gated game currently running.** The live stub is likely to
    be in-use (mapped) while another game is up.
@@ -89,7 +89,7 @@ section boundary), so Authenticode breaks and execution semantics do not.
 ### Step 0 — Sanity dry-run (no System32 write)
 
 ```powershell
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 powershell -NoProfile -ExecutionPolicy Bypass -File .\META7_run.ps1 -DryRun
 ```
 
@@ -100,7 +100,7 @@ wiring parses. No changes to System32. Takes ~2 seconds.
 
 ```powershell
 # elevated PowerShell
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 powershell -NoProfile -ExecutionPolicy Bypass -File .\META7_run.ps1 -WaitSeconds 180
 ```
 
@@ -142,7 +142,7 @@ prompt and the game actually clearing the EAC splash.
 If the console closes mid-run, or the restore block itself errors, run:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\META7_restore_from_backup.ps1 -BackupDir "C:\Users\user\Downloads\eac\dynamic_capture\backups\<ts>"
+powershell -NoProfile -ExecutionPolicy Bypass -File .\META7_restore_from_backup.ps1 -BackupDir "./dynamic_capture\backups\<ts>"
 ```
 
 It reinstalls `original_eac_usermode_*.dll` → `C:\Windows\System32\<same name>`,
@@ -206,7 +206,7 @@ The entire kit is engineered around that risk.
   restoring it is still correct — the old file simply becomes an inactive
   rotation. No cleanup needed.
 * EAC may ban the account that attempted to launch with an invalidated
-  stub. Use a disposable account, not Sam's main.
+  stub. Use a disposable account, not the repo's main.
 
 **No irreversible operation exists in this kit.** No partition write, no
 registry delete, no service reconfig, no driver load.

@@ -1,7 +1,7 @@
 # EAC Dossier — Documentation Audit Report
 
 **Audit date:** 2026-12-03 → 2026-12-04 (notes tagged with either date belong to this single audit).
-**Scope:** the documentation corpus at `C:\Users\user\Downloads\eac` — inventory, count verification, contradiction resolution, supersession enforcement, and consolidation.
+**Scope:** the documentation corpus at `./` — inventory, count verification, contradiction resolution, supersession enforcement, and consolidation.
 **Companion deliverables:** `EAC_FINAL_DOSSIER.md` (authoritative synthesis) and `_MASTER_INDEX_FINAL.md` (complete current index).
 
 **Boundary:** this audit finished the *documentation*. It performed no new reverse engineering of EAC's protections. The only binary reads were byte-verifications of constants already claimed in existing dossiers (dispatcher seed immediates, call sites, CSV row counts, file hashes). The dynamic-analysis gaps listed in §9 remain open and were deliberately not pursued.

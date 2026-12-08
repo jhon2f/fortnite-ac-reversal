@@ -2,7 +2,7 @@
 
 Consolidated register of every byte-level architectural fact established
 in this reverse-engineering session. Every row is reproducible with
-`pefile` + `re` on the files at `C:\Users\user\Downloads\eac\`.
+`pefile` + `re` on the files at `./`.
 
 ---
 
@@ -246,18 +246,18 @@ Reproduce:
 ```python
 import pefile, re
 # driver 1-import
-pe = pefile.PE(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys')
+pe = pefile.PE(r'./EasyAntiCheat_EOS.sys')
 pe.parse_data_directories()
 for mod in pe.DIRECTORY_ENTRY_IMPORT:
     for imp in mod.imports:
         print(mod.dll, imp.name, imp.address)
 # b.dll zero imports
-pe_b = pefile.PE(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll')
+pe_b = pefile.PE(r'./EasyAntiCheat_EOS.dll')
 pe_b.parse_data_directories()
 assert not hasattr(pe_b, 'DIRECTORY_ENTRY_IMPORT')
 assert pe_b.OPTIONAL_HEADER.DATA_DIRECTORY[9].VirtualAddress == 0  # no TLS
 # svc endpoints
-raw_svc = open(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe','rb').read()
+raw_svc = open(r'./EasyAntiCheat_EOS.exe','rb').read()
 for u in re.findall(rb'https://[^\x00\s<>"\']+', raw_svc):
     if b'epicgames' in u: print(u)
 ```

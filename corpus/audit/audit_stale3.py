@@ -9,7 +9,7 @@ import re
 from collections import deque
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\user\Downloads\eac")
+ROOT = Path(r"./")
 OUT = ROOT / "audit"
 FULL_LIMIT = 5 * 1024 * 1024
 HEAD_LINES = 2000

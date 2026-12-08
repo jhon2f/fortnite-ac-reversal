@@ -1,5 +1,5 @@
 import pefile, capstone
-DRV = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRV = r"./EasyAntiCheat_EOS.sys"
 pe = pefile.PE(DRV, fast_load=True); pe.parse_data_directories()
 base = pe.OPTIONAL_HEADER.ImageBase
 image = pe.get_memory_mapped_image()

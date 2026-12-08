@@ -63,13 +63,13 @@ reached if the native dump path fails and `-UseProcdump` is set).
   The `.ps1` self-elevates; the `.bat` passes through.
 - **Python**: 3.9+ on `PATH` (`python --version`). `pefile` and `capstone`
   installed (both verified against the versions listed in
-  `C:\Users\user\Downloads\Claudeee\Claude\Workspace\CLAUDE_NOTES.md`:
+  `./CLAUDE_NOTES.md`:
   pefile 2024.8.26, capstone 5.0.6).
 - **Fortnite**: running, with the game past its loader and past EOSSDK
   initialization. The right capture window is phase `LIVE` -- lobby / main
   menu / in a match. Phase `PREFLIGHT` (before EOSSDK loads) returns too
   early. Phase `GAMEPLAY` is fine but has higher capture latency.
-- **EOSSDK pin**: `C:\Users\user\Downloads\eac\binaries\EOSSDK-Win64-Shipping.dll`
+- **EOSSDK pin**: `./binaries\EOSSDK-Win64-Shipping.dll`
   (SHA-256 `7c3310271c39c19b140554f7263813853ce3c116636f7cb1c85ba35c056811e2`,
   G003 pin manifest). The analyzer reads export RVAs from this pin, so any
   drift between the pinned copy and the live-loaded EOSSDK (new game patch)
@@ -117,7 +117,7 @@ Behaviour:
 1. Load `capture_manifest.json` + `fortnite_unpacked.json` +
    `fortnite_unpacked.bin`.
 2. Open the pinned EOSSDK (`--eossdk-pin`, default
-   `C:\Users\user\Downloads\eac\binaries\EOSSDK-Win64-Shipping.dll`),
+   `./binaries\EOSSDK-Win64-Shipping.dll`),
    build `{rva: name}` for every `EOS_AntiCheat_*` export (55 exports --
    27 Client, 28 Server, per `EOS_ANTICHEAT_EXPORTS_FULL.md`). Print the
    pin's SHA-256 for drift detection.
@@ -160,7 +160,7 @@ Runtime: ~3-6 min on a desktop CPU (capstone single-threaded sweep across
 The one-liner, from a non-admin prompt:
 
 ```
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 META2_capture.bat
 ```
 
@@ -206,7 +206,7 @@ EAC has the Fortnite process protected. In order of least to most invasive:
    `4D58B373D75A61B3F23BDF36B13EF08E8CD07D9EE93586E4EBC40B9ED63F8AC0`
    (ASSUME: verified at pin time; re-verify on your box).
 5. Kernel-mode escalation: run `livekd` from Sysinternals, then
-   `.dump /ma C:\Users\user\Downloads\eac\dynamic_capture\fortnite_full.dmp`
+   `.dump /ma ./dynamic_capture\fortnite_full.dmp`
    on the Fortnite process. This path is the ultimate fallback -- EAC's
    process protection cannot block a local kernel debugger.
 
@@ -234,7 +234,7 @@ minidump stdlib layout -- no third-party):
 ```
 python - <<'PY'
 import struct
-with open(r'C:\Users\user\Downloads\eac\dynamic_capture\fortnite_full.dmp','rb') as f:
+with open(r'./dynamic_capture\fortnite_full.dmp','rb') as f:
     d = f.read()
 assert d[:4] == b'MDMP'
 num_streams, rva_dirs = struct.unpack_from("<II", d, 8)
@@ -265,7 +265,7 @@ new DLL injected into the environment); both correctly resolve
   no `CreateRemoteThread`
 - No driver load
 - No persistent service / scheduled task
-- No file writes outside `C:\Users\user\Downloads\eac\dynamic_capture\`
+- No file writes outside `./dynamic_capture\`
   and the user profile (`HKCU\Software\Sysinternals\Procdump`
   `EulaAccepted=1` is set if the procdump fallback is used, as required
   for its non-interactive mode; delete it with
@@ -347,7 +347,7 @@ Not verified (requires live game that the subagent cannot run):
   running Fortnite under EAC protection -- the escalation ladder in
   section 6 exists specifically for this contingency
 - Final phase counts in `META2_RESULTS.md` against the real packed
-  Fortnite -- that is what the operator (Sam) runs these scripts to
+  Fortnite -- that is what the operator (the maintainer) runs these scripts to
   measure; the number falls out of the capture
 
 ## 11. Append protocol

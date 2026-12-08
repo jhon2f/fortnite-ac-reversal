@@ -1,6 +1,6 @@
 # svc telemetry POST sender -- deep (byte-verified)
 
-Source PE: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe`
+Source PE: `./EasyAntiCheat_EOS.exe`
 ImageBase: `0x00400000`, I386
 
 ## 1. Endpoint URL string references

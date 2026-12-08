@@ -2,7 +2,7 @@
 """Scan .text + .rdata for any 64-bit occurrences of 0x14000bb97 / db50 / da90 (data tables / ptr refs)."""
 import struct
 
-DRV = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRV = r"./EasyAntiCheat_EOS.sys"
 IMG_BASE = 0x140000000
 
 SECS = [

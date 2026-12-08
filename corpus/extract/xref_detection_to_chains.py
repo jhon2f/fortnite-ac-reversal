@@ -46,7 +46,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 HERE   = os.path.dirname(os.path.abspath(__file__))
-EACDIR = os.path.dirname(HERE)   # C:\Users\user\Downloads\eac
+EACDIR = os.path.dirname(HERE)   # ./
 DETECTION_MAP = os.path.join(EACDIR, "EAC_COMPLETE_DETECTION_MAP.md")
 # All per-category dossiers (full 112-finding set).
 import glob as _glob

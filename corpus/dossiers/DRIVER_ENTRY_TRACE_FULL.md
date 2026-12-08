@@ -193,7 +193,7 @@ VMENTER site**. One down, 12,055 to go.
 
 ```python
 import pefile, capstone
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P)
 ep_va = pe.OPTIONAL_HEADER.ImageBase + pe.OPTIONAL_HEADER.AddressOfEntryPoint
 # Disasm from ep_va; follow call at 0x14027c453 to 0x14017d881;

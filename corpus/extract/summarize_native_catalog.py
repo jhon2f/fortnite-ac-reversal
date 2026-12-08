@@ -1,6 +1,6 @@
 """Print per-binary / per-mnemonic clean-signal breakdown of the catalog."""
 import re, os
-text = open(r'C:\Users\user\Downloads\eac\NATIVE_PRIMITIVES_CATALOG.md', encoding='utf-8').read()
+text = open(r'./NATIVE_PRIMITIVES_CATALOG.md', encoding='utf-8').read()
 # Heading uses em-dash U+2014.  Build the pattern with the literal char.
 dash = "\u2014"
 heading_re = re.compile(rf'^## (\w+) {dash} (\d+) hits', re.MULTILINE)

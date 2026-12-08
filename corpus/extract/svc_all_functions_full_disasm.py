@@ -2,7 +2,7 @@
 """Line-by-line disasm of ALL 1,341 svc.exe functions."""
 import pefile, capstone, re, json
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
+P = r'./EasyAntiCheat_EOS.exe'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 def va_to_off(va):
@@ -12,7 +12,7 @@ def va_to_off(va):
             return rva - s.VirtualAddress + s.PointerToRawData
 
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-fn_data = json.load(open(r'C:\Users\user\Downloads\eac\extract\svc_all_functions.json'))
+fn_data = json.load(open(r'./extract\svc_all_functions.json'))
 print(f'svc.exe functions: {len(fn_data)}')
 
 # IAT trampoline map
@@ -35,7 +35,7 @@ for m in re.finditer(b'\xff\x25', raw):
                 break
 
 # Write all 1341 fns, each to its own section
-OUT = r'C:\Users\user\Downloads\eac\SVC_ALL_1341_FUNCTIONS_LINE_BY_LINE.md'
+OUT = r'./SVC_ALL_1341_FUNCTIONS_LINE_BY_LINE.md'
 total_insns_dumped = 0
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write('# svc.exe - ALL 1,341 functions line-by-line disassembled\n\n')

@@ -31,7 +31,7 @@ from capstone.x86 import X86_OP_IMM, X86_OP_REG, X86_OP_MEM
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EACDIR = os.path.dirname(HERE)
-P = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+P = r"./EasyAntiCheat_EOS.sys"
 OUT = os.path.join(EACDIR, "DRIVER_TLV_EMIT_HELPERS.md")
 
 IMAGE_BASE = 0x140000000

@@ -8,16 +8,16 @@ from __future__ import annotations
 import os, re, sys
 from collections import Counter
 
-DRIVER = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRIVER = r"./EasyAntiCheat_EOS.sys"
 PES = {
     "driver":   DRIVER,
-    "bdll":     r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll",
-    "adll":     r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll",
+    "bdll":     r"./EasyAntiCheat_EOS.dll",
+    "adll":     r"./EasyAntiCheat.packed (1).dll",
     "eossdk":   r"C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EOSSDK-Win64-Shipping.dll",
     "launcher": r"C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\FortniteClient-Win64-Shipping_EAC_EOS.exe",
     "svc":      r"C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe",
 }
-OUT = r"C:\Users\user\Downloads\eac\BLOB_API_SCAN.md"
+OUT = r"./BLOB_API_SCAN.md"
 
 BLOB_START = 0x46A616
 BLOB_END = 0x2692400

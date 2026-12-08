@@ -72,7 +72,7 @@ circular cap.
 
 ---
 
-## 4. Artifacts shipped (under `C:\Users\user\Downloads\eac\dynamic_capture\`)
+## 4. Artifacts shipped (under `./dynamic_capture\`)
 
 | File | Role |
 |---|---|
@@ -160,12 +160,12 @@ EAC session).** One real Fortnite-session capture will promote §5 to byte-verif
 ## 6. Operator procedure (one line)
 
 ```cmd
-cd C:\Users\user\Downloads\eac\dynamic_capture && G021_run.bat start
+cd ./dynamic_capture && G021_run.bat start
 <launch Fortnite, play 15-60 min>
 G021_run.bat stop
 ```
 
-Reports land in `C:\Users\user\Downloads\eac\dynamic_capture\captures\`.
+Reports land in `./dynamic_capture\captures\`.
 
 See `G021_README.md` for phased-capture guidance (pre-launch / full-session /
 driver-only), troubleshooting, and the expected JSON shape.

@@ -2,9 +2,9 @@
 """Byte-grep Spec ID Event and dump context."""
 import os
 PES = {
-    "driver": r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys",
-    "bdll":   r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll",
-    "adll":   r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll",
+    "driver": r"./EasyAntiCheat_EOS.sys",
+    "bdll":   r"./EasyAntiCheat_EOS.dll",
+    "adll":   r"./EasyAntiCheat.packed (1).dll",
     "svc":    r"C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe",
 }
 

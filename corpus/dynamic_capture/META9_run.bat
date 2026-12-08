@@ -4,7 +4,7 @@ REM --------------
 REM One-click entry point for the META9 server-policy probe.
 REM Spawns an ELEVATED PowerShell running META9_capture_policy_probe.ps1.
 REM All artifacts land under:
-REM   C:\Users\user\Downloads\eac\dynamic_capture\captures\<session_id>_META9\
+REM   ./dynamic_capture\captures\<session_id>_META9\
 REM
 REM Usage:
 REM   META9_run.bat                              (interactive, auto-stop)

@@ -29,8 +29,8 @@ bytes of each known vendor string) that would indicate a leaf-0x40000000
 vendor check.
 
 Output:
-  C:/Users/user/Downloads/eac/ADLL_VM_DETECT_PROBE_DEEP.md
-  C:/Users/user/Downloads/eac/extract/adll_vm_detect_probe_deep.json
+  ./ADLL_VM_DETECT_PROBE_DEEP.md
+  ./extract/adll_vm_detect_probe_deep.json
 """
 from __future__ import annotations
 
@@ -42,9 +42,9 @@ import capstone
 import capstone.x86 as cx
 import pefile
 
-BIN = Path(r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll")
-OUT_MD = Path(r"C:\Users\user\Downloads\eac\ADLL_VM_DETECT_PROBE_DEEP.md")
-OUT_JSON = Path(r"C:\Users\user\Downloads\eac\extract\adll_vm_detect_probe_deep.json")
+BIN = Path(r"./EasyAntiCheat.packed (1).dll")
+OUT_MD = Path(r"./ADLL_VM_DETECT_PROBE_DEEP.md")
+OUT_JSON = Path(r"./extract\adll_vm_detect_probe_deep.json")
 
 IB = 0x180000000
 FN_VA = 0x18007E860

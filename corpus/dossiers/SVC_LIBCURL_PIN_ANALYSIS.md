@@ -3,7 +3,7 @@
 **Gap:** G018 (MEDIUM, 2h) — promote libcurl findings scattered in
 `workflow_dossier/` into a dedicated SVC_LIBCURL_PIN_ANALYSIS.md.
 
-**Target binary:** `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe`
+**Target binary:** `./EasyAntiCheat_EOS.exe`
 (aka "svc") — 1,041,336 bytes, PE32 (i386), ImageBase `0x00400000`,
 ServiceVer string `Service/1.5.9`.
 
@@ -548,7 +548,7 @@ push sites). Secondary helpers: `0x00412d30` (hdr builder),
 ```python
 # verify the core findings in <30s with no extra deps beyond stdlib
 import re
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
+P = r'./EasyAntiCheat_EOS.exe'
 raw = open(P, 'rb').read()
 
 # libcurl + Schannel presence
@@ -584,9 +584,9 @@ assert b' public key hash: sha256//%s' in raw       # curl's verbose log
 
 ```python
 # PKI root string survives only in a.dll / b.dll, not in svc.exe
-a = open(r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll','rb').read()
-b = open(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll','rb').read()
-e = open(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe','rb').read()
+a = open(r'./EasyAntiCheat.packed (1).dll','rb').read()
+b = open(r'./EasyAntiCheat_EOS.dll','rb').read()
+e = open(r'./EasyAntiCheat_EOS.exe','rb').read()
 assert b'Anti-Cheat Integrity CA11' in a
 assert b'Anti-Cheat Integrity CA11' in b
 assert b'Anti-Cheat Integrity CA11' not in e

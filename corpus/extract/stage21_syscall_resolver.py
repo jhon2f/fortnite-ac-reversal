@@ -24,7 +24,7 @@ import pefile, capstone, re, struct, json, os
 from unicorn import *
 from unicorn.x86_const import *
 
-B = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll'
+B = r'./EasyAntiCheat_EOS.dll'
 raw = open(B, 'rb').read()
 pe = pefile.PE(B, fast_load=True)
 IB = pe.OPTIONAL_HEADER.ImageBase
@@ -161,7 +161,7 @@ ids = Counter(r['resolved_syscall_id'] for r in resolved)
 print(f'[+] Unique resolved IDs (first 30): {list(ids.most_common(30))}')
 
 # Save everything
-OUT = r'C:\Users\user\Downloads\eac\extract\bdll_syscalls_resolved.json'
+OUT = r'./extract\bdll_syscalls_resolved.json'
 json.dump({'sites_info': sites_info, 'resolved': resolved,
            'xor_constants_counts': [(c, n) for c, n in c_counts.most_common()]},
           open(OUT,'w'), indent=2)

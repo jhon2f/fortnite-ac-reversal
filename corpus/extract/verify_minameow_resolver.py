@@ -16,8 +16,8 @@ import os, struct, sys
 import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-P = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
-OUT = r"C:\Users\user\Downloads\eac\VERIFY_MINAMEOW_RESOLVER.md"
+P = r"./EasyAntiCheat_EOS.sys"
+OUT = r"./VERIFY_MINAMEOW_RESOLVER.md"
 
 MULTIPLIERS = [
     0x40AA7C5B80C670F3,

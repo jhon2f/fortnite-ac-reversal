@@ -6,11 +6,11 @@ from unicorn.x86_const import *
 import pefile, capstone, re, json
 from collections import Counter
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 
-all_chains = json.load(open(r'C:\Users\user\Downloads\eac\extract\all_driver_chains.json'))
+all_chains = json.load(open(r'./extract\all_driver_chains.json'))
 natural = [c for c in all_chains if c['natural_exit']]
 
 def off_to_va(off):
@@ -173,7 +173,7 @@ def write_manual_verdict(info, seed):
 natural.sort(key=lambda c: c['insns'])
 selected = natural[:500]
 
-OUT = r'C:\Users\user\Downloads\eac\VMP_500_CHAINS_MANUAL_INTERPRETATIONS.md'
+OUT = r'./VMP_500_CHAINS_MANUAL_INTERPRETATIONS.md'
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(f'# EAC driver — 500 chains with MANUAL-STYLE per-chain interpretation\n\n')
     f.write(f'Each chain analyzed via unicorn dynamic execution, then\n')

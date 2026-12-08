@@ -133,7 +133,7 @@ specific one from this session has no analytic privilege.
 ## Why the raw bytes were withdrawn
 
 Pushed 2026-12-06 as `corpus/livedump_split/*.part*.bin` (commit
-`4798c14f`), withdrawn in a later commit after Sam's secret-scan
+`4798c14f`), withdrawn in a later commit after the repo's secret-scan
 flagged a byte pattern inside one of the 95 MB chunks matching an
 API-key prefix. Raw kernel memory can contain any byte sequence the
 kernel happened to hold, including keys in-flight through socket

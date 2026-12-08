@@ -1,9 +1,9 @@
 # IOCTL caller-identity validation — per-handler byte audit (G019)
 
-Target: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`
+Target: `./EasyAntiCheat_EOS.sys`
 ImageBase `0x140000000`, driver IAT = **1 import** (`FLTMGR!FltRegisterFilter`).
 IOCTL corpus source: `DETECTION_ioctl_semantics.md`.
-Probe script: `C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\check_ioctl_caller_validation.py`
+Probe script: `research/_scripts/check_ioctl_caller_validation.py`
 Raw JSON output: same directory, `report.json`.
 
 ---
@@ -332,7 +332,7 @@ Most externally-exposed are:
 ## 8. Reproduction
 
 ```powershell
-cd C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad
+cd research/_scripts/
 python check_ioctl_caller_validation.py > report.json
 ```
 

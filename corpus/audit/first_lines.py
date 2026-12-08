@@ -1,6 +1,6 @@
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\user\Downloads\eac")
+ROOT = Path(r"./")
 targets = [
     "_FINAL.md", "ALT_DISPATCHER_SEED_SUB.md", "DRIVER_VMP_ALT_DISPATCHER_DEEP.md",
     "VMP_ALT_CHAIN_REWALK.md", "VMP_ARCHITECTURE_COMPLETE.md", "VMP_CHAIN_PROGRAM_GRAPH.md",

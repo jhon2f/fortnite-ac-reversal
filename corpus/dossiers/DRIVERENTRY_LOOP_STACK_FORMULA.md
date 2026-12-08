@@ -36,7 +36,7 @@ Machine output: `extract/driverentry_loop_stack_formula.json`.
 ## Reproduction
 
 ```powershell
-cd C:\Users\user\Downloads\eac
+cd ./
 python extract/lift_driverentry_loop_stack.py
 ```
 

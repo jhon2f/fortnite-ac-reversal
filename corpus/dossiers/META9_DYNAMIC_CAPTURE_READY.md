@@ -6,7 +6,7 @@ gap into byte-verified territory.
 
 **Verification level of this dossier:**
 - Script implementation: byte-verified against the files on disk at
-  `C:\Users\user\Downloads\eac\dynamic_capture\META9_*`.
+  `./dynamic_capture\META9_*`.
 - Policy-field name list used by the extractor: **inferred** from
   statically-visible b.dll error-catalog strings; cross-referenced
   against Fortnite's `EAntiCheatReadyUpErrors` enum. Not a claim
@@ -44,7 +44,7 @@ server actually ships.
 
 ## 2. Recipe artifacts
 
-Under `C:\Users\user\Downloads\eac\dynamic_capture\`:
+Under `./dynamic_capture\`:
 
 | File | Role | Size | Verified |
 |---|---|---|---|
@@ -129,7 +129,7 @@ pktmon reset
 ## 7. Expected output
 
 ```
-C:\Users\user\Downloads\eac\dynamic_capture\captures\<session_id>_META9\
+./dynamic_capture\captures\<session_id>_META9\
     session.json              -- machine-readable session record
     META9.log                 -- PowerShell transcript
     sslkeylog.txt             -- NSS keylog from children (may be empty)
@@ -175,26 +175,26 @@ refresh only / readyup sanction fired).
 
 ## 10. Entry points
 
-- One-click: `C:\Users\user\Downloads\eac\dynamic_capture\META9_run.bat`
+- One-click: `./dynamic_capture\META9_run.bat`
 - Manual:
   ```
   powershell -NoProfile -ExecutionPolicy Bypass ^
-      -File C:\Users\user\Downloads\eac\dynamic_capture\META9_capture_policy_probe.ps1
+      -File ./dynamic_capture\META9_capture_policy_probe.ps1
   ```
 - Post-process:
   ```
-  python C:\Users\user\Downloads\eac\dynamic_capture\META9_extract_policy_blob.py --session <session_dir>
+  python ./dynamic_capture\META9_extract_policy_blob.py --session <session_dir>
   ```
 
 ## 11. Cross-references
 
-- `C:\Users\user\Downloads\eac\dynamic_capture\G026_capture_tls.ps1` -- TLS decryption core this builds on
-- `C:\Users\user\Downloads\eac\dynamic_capture\G026_netsh_wininet.ps1` -- WinINet-Capture provider pattern
-- `C:\Users\user\Downloads\eac\dynamic_capture\G026_decrypt_and_extract.py` -- post-processor patterns
-- `C:\Users\user\Downloads\eac\EAC_MASTER_DOSSIER.md` §16.2 -- `SystemConfigSanctionNotMet` claim
-- `C:\Users\user\Downloads\eac\EAC_MASTER_DOSSIER_FINAL_SUPPLEMENT.md` §31S l.3 -- CDN URL absence proof
-- `C:\Users\user\Downloads\eac\FULL_EAC_DUMP_NOV22_2026.md` §14 -- b.dll `error_system_configuration` sighting
-- `C:\Users\user\Downloads\eac\ANTICHEATLAUNCHER_LOG_CATALOG.md` §20 -- `Connecting to URL` log event
+- `./dynamic_capture\G026_capture_tls.ps1` -- TLS decryption core this builds on
+- `./dynamic_capture\G026_netsh_wininet.ps1` -- WinINet-Capture provider pattern
+- `./dynamic_capture\G026_decrypt_and_extract.py` -- post-processor patterns
+- `./EAC_MASTER_DOSSIER.md` §16.2 -- `SystemConfigSanctionNotMet` claim
+- `./EAC_MASTER_DOSSIER_FINAL_SUPPLEMENT.md` §31S l.3 -- CDN URL absence proof
+- `./FULL_EAC_DUMP_NOV22_2026.md` §14 -- b.dll `error_system_configuration` sighting
+- `./ANTICHEATLAUNCHER_LOG_CATALOG.md` §20 -- `Connecting to URL` log event
 
 ## 12. Verification record
 

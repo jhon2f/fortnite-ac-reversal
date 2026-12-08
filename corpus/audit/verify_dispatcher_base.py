@@ -9,7 +9,7 @@ import json
 import struct
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\user\Downloads\eac")
+ROOT = Path(r"./")
 raw = (ROOT / "EasyAntiCheat_EOS.sys").read_bytes()
 e_lfanew = struct.unpack_from("<I", raw, 0x3C)[0]
 coff = e_lfanew + 4

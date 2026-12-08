@@ -59,7 +59,7 @@ family to one directory.
 | *(41 earlier backups, 2026-12-02 00:53 .. 2026-12-03 ~21:00)* | — | — | — | — | — | — |
 
 Full inventory (62 files × every field) is in
-`C:\Users\user\Downloads\eac\extract\launcher_log_parsed.json`.
+`./extract\launcher_log_parsed.json`.
 
 ### 1.3 Corpus-wide totals
 
@@ -322,10 +322,10 @@ emerged from this pattern.
 
 ## 6. Artifacts written
 
-- `C:\Users\user\Downloads\eac\LIVE_LAUNCHER_LOG_SESSION_TIMELINE.md` (this file)
-- `C:\Users\user\Downloads\eac\extract\launcher_log_parsed.json` — full
+- `./LIVE_LAUNCHER_LOG_SESSION_TIMELINE.md` (this file)
+- `./extract\launcher_log_parsed.json` — full
   per-file inventory, per-file extracted fields, per-template histogram.
-- `C:\Users\user\Downloads\eac\extract\launcher_timeline_48h.json` — 48h
+- `./extract\launcher_timeline_48h.json` — 48h
   session rows + sub-aggregates.
 - Scratchpad (`C:\Users\user\AppData\Local\Temp\claude\…\scratchpad\`):
   `parse_launcher.py`, `timeline.py`, `histogram.py` — the exact scripts

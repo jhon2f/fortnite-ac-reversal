@@ -17,13 +17,13 @@ For each:
   * enumerate DIRECT CALLERS (E8 rel32) across the .text section
   * classify role + write 100-word summary
 
-Writes C:/Users/user/Downloads/eac/SVC_MAIN_LOOP_TOP_HANDLERS.md.
+Writes ./SVC_MAIN_LOOP_TOP_HANDLERS.md.
 """
 import pefile, capstone, re, json, os
 from collections import Counter, defaultdict
 
-EXE = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
-OUT_MD = r'C:\Users\user\Downloads\eac\SVC_MAIN_LOOP_TOP_HANDLERS.md'
+EXE = r'./EasyAntiCheat_EOS.exe'
+OUT_MD = r'./SVC_MAIN_LOOP_TOP_HANDLERS.md'
 
 HANDLERS = [0x44c724, 0x44c6f4, 0x4049e0]
 

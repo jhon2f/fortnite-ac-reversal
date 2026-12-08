@@ -1,6 +1,6 @@
 # svc.exe custom_service helpers - SEH-wrapped deep carve (Stage 111)
 
-PE: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe`  (I386, ImageBase=0x00400000)
+PE: `./EasyAntiCheat_EOS.exe`  (I386, ImageBase=0x00400000)
 
 Four main-loop callees carried into this stage from Stage 104 (`SVC_MAIN_LOOP_27_HELPERS.md`), bucketed as `custom_service` (SEH-wrapped or svc-specific identity composition):
 

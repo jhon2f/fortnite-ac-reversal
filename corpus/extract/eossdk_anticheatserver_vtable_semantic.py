@@ -35,7 +35,7 @@ This stage emits the FULL semantic labeling of all 128 qwords at 0x181bb4930:
       shared-stub  - points at the shared delay-import jump-table 0x181a6e1a8
 
 Output:
-  C:/Users/user/Downloads/eac/EOSSDK_ANTICHEATSERVER_VTABLE_SEMANTIC.md
+  ./EOSSDK_ANTICHEATSERVER_VTABLE_SEMANTIC.md
 """
 from __future__ import annotations
 
@@ -51,10 +51,10 @@ import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
 DLL_CANDIDATES = [
-    Path("C:/Users/user/Downloads/eac/EOSSDK-Win64-Shipping.dll"),
+    Path("./EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
 ]
-OUTPUT_MD = Path("C:/Users/user/Downloads/eac/EOSSDK_ANTICHEATSERVER_VTABLE_SEMANTIC.md")
+OUTPUT_MD = Path("./EOSSDK_ANTICHEATSERVER_VTABLE_SEMANTIC.md")
 
 # From Stage 61. If the hard check (impl+0x250 == server) fails we recompute.
 EXPECTED_IMPL_VT = 0x181bb4930

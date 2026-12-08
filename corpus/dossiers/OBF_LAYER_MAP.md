@@ -2,7 +2,7 @@
 
 > **AUDIT NOTE (2026-12-03):** The inline-obf counts in the "Combined footprint" table below are FIRST-REVISION values, superseded by `CORRECTIONS.md` Correction 6 (both REX.B variants counted): **a.dll 4,278 / b.dll 12,128 / driver 6,909 = 23,315** (not 1,956/4,844/2,915 ≈ 19,400). The "31 entries / 24-handler lift" framing is superseded by Correction 1. `obf_layer_scan.py` referenced below is missing at audit. See `_AUDIT_REPORT.md`.
 
-**Sample set** (files on disk at `C:\Users\user\Downloads\eac\`):
+**Sample set** (files on disk at `./`):
 
 | Binary         | File                               | Size    | Role                                   |
 |----------------|------------------------------------|---------|----------------------------------------|

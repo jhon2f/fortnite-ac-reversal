@@ -10,12 +10,12 @@ from __future__ import annotations
 import os, struct, sys
 import pefile
 
-ADLL = r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll"
-RUNTIME_DATA = r"C:\Users\user\Downloads\eac\tools\dumps\adll__data_runtime.bin"
+ADLL = r"./EasyAntiCheat.packed (1).dll"
+RUNTIME_DATA = r"./tools\dumps\adll__data_runtime.bin"
 NTDLL = r"C:\Windows\System32\ntdll.dll"
 K32 = r"C:\Windows\System32\kernel32.dll"
 KBASE = r"C:\Windows\System32\kernelbase.dll"
-OUT = r"C:\Users\user\Downloads\eac\ADLL_POOL_RESOLVED.md"
+OUT = r"./ADLL_POOL_RESOLVED.md"
 
 # Pool start in the runtime .data file (offset within .data)
 POOL_OFFSET_IN_DATA = 0x20cd500

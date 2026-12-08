@@ -6,7 +6,7 @@
 # orchestrator (G023_probe_matrix.ps1) calls each sub-command once per
 # probe and consumes the JSON printed on stdout.
 #
-# Policy honored (per C:\Users\user\Downloads\eac\CLAUDE.md and the
+# Policy honored (per ./CLAUDE.md and the
 # G023 task spec):
 #   - no network calls of any kind
 #   - no writes outside the harness output directory

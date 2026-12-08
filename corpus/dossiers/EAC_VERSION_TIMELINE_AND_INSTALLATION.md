@@ -1,6 +1,6 @@
 # EAC-EOS version timeline + installation flow (byte-verified)
 
-## The 3 EAC binaries on Sam's system
+## The 3 EAC binaries on the repo's system
 
 | File | Version | Timestamp | SHA-256 | Size |
 |------|---------|-----------|---------|------|
@@ -72,7 +72,7 @@ Player launches again (after service is 1.5.9 in Program Files):
 Patch cadence: ~1 patch/month on average. Minor version bumps only
 (no 1.6 or 2.0 — stable API).
 
-## Only one EAC game on Sam's system
+## Only one EAC game on the repo's system
 
 Hunted `/c/Program Files*` for other `base.cer` files:
 - Only hit: `C:\Program Files\Epic Games\Fortnite\...\EasyAntiCheat\Certificates\base.cer`

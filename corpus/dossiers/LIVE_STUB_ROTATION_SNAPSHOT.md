@@ -3,7 +3,7 @@
 **Target:** rotating usermode stub `C:\Windows\System32\eac_usermode_<n>.dll`
 **Mode:** READ-ONLY (Get-ChildItem + Get-FileHash only; no open-for-write, no memory read)
 **Host clock:** America/New_York (UTC-05:00), 2026-12-05
-**Pinned reference:** `C:\Users\user\Downloads\eac\binaries\eac_usermode_stub.dll`
+**Pinned reference:** `./binaries\eac_usermode_stub.dll`
 - size: **21432 bytes**
 - sha256: `052C169C1F7384E119A75CA02E12E808237647076AC2522D0487E0A0FC527112`
 
@@ -86,7 +86,7 @@ Cycle 1 recorded rotation **within minutes** of each other. That claim is **cons
 
 | artifact | size | sha256 |
 |---|---|---|
-| `C:\Users\user\Downloads\eac\binaries\eac_usermode_stub.dll` (pinned) | 21432 | `052C169C1F7384E119A75CA02E12E808237647076AC2522D0487E0A0FC527112` |
+| `./binaries\eac_usermode_stub.dll` (pinned) | 21432 | `052C169C1F7384E119A75CA02E12E808237647076AC2522D0487E0A0FC527112` |
 | all 7 live files @ Snap 1 | 21432 | `052C169C1F7384E119A75CA02E12E808237647076AC2522D0487E0A0FC527112` |
 | all 7 live files @ Snap 2 | 21432 | `052C169C1F7384E119A75CA02E12E808237647076AC2522D0487E0A0FC527112` |
 | all 7 live files @ Snap 3 | 21432 | `052C169C1F7384E119A75CA02E12E808237647076AC2522D0487E0A0FC527112` |

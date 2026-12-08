@@ -98,7 +98,7 @@ svc → [TLS, pinned cert] → https://api.epicgames.dev/.../v1/public/data
 ## Reproducibility
 
 ```python
-raw = open(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe', 'rb').read()
+raw = open(r'./EasyAntiCheat_EOS.exe', 'rb').read()
 assert b'api.epicgames.dev/telemetry' in raw
 assert b'datarouter.ol.epicgames.com' in raw
 assert b'Service/1.5.9' in raw

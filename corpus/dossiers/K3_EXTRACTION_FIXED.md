@@ -11,7 +11,7 @@
 
 ## Target and anchors
 
-- Target: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys` (PE32+, ImageBase `0x140000000`).
+- Target: `./EasyAntiCheat_EOS.sys` (PE32+, ImageBase `0x140000000`).
 - Handler universe: union of `extract/primary_handler_keys.json` (9,090 VAs) and `extract/primary_handler_full_keys.json` (9,064 VAs). Union = **9,191** handler VAs, matching `VMP_PRIMARY_HANDLER_SPINE.md`.
 
 ### Universal K1 anchor (byte-verified against every one of 9,191 handlers)
@@ -167,7 +167,7 @@ Compared against `K3_IS_VM_OPCODE.md` (which was computed on the prior buggy 9,0
 ```python
 # C:\Users\user\AppData\Local\Temp\claude\...\scratchpad\extract_k3_fixed_v2.py
 import json, pefile
-SYS = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+SYS = r"./EasyAntiCheat_EOS.sys"
 pe = pefile.PE(SYS, fast_load=True); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(SYS, "rb").read()
 
@@ -195,11 +195,11 @@ def extract(va):
 ```
 
 Full extractor (loads prior JSON, diffs, writes FIXED JSON, prints histograms and spot-checks) at:
-`C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\extract_k3_fixed_v2.py`
+`research/_scripts/extract_k3_fixed_v2.py`
 
 ## Output artifact
 
-- `C:\Users\user\Downloads\eac\extract\primary_handler_full_keys_FIXED.json`
+- `./extract\primary_handler_full_keys_FIXED.json`
   - 9,191 entries, schema `{"va","k1","k2","k3"}` (k2 may be null for the 101 non-standard-K2 handlers).
   - Prior `extract/primary_handler_full_keys.json` is left untouched.
 

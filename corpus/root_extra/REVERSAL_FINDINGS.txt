@@ -1,7 +1,7 @@
 ================================================================================
  FORTNITE EAC-EOS REVERSAL — NOV 20 2026 BUILD
- Target files: C:\Users\user\Downloads\eac\
- Reversal author: Potato
+ Target files: ./
+ Reversal author: the researcher
  Pre-repo dump — raw findings before any GitHub edits
 ================================================================================
 
@@ -841,7 +841,7 @@ NEW CODE-SIGNING CERT:
 
 ================================================================================
  END OF REVERSAL FINDINGS
- Next step per Sam's instruction: do NOT edit the GitHub repo yet. Review
+ Next step per the repo's instruction: do NOT edit the GitHub repo yet. Review
  this file, then integrate confirmed findings into the repo docs after
  review.
 ================================================================================

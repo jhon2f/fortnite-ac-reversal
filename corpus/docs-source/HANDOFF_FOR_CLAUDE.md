@@ -1,7 +1,7 @@
 # EAC / Fortnite Anti-Cheat Research — Handoff for Claude Code
 
 **Date:** 2026-12-05
-**Project directory:** `C:\Users\user\Downloads\eac`
+**Project directory:** `./`
 **Status:** EAC integration documented. Fortnite game internals not covered.
 
 ---

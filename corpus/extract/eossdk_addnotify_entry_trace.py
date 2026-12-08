@@ -20,7 +20,7 @@ REAL registration path end-to-end:
         - unlink / release
 
 Outputs:
-  C:/Users/user/Downloads/eac/EOSSDK_ADDNOTIFY_FULL_TRACE.md
+  ./EOSSDK_ADDNOTIFY_FULL_TRACE.md
 """
 from __future__ import annotations
 
@@ -36,11 +36,11 @@ from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_RIP
 
 
 DLL_CANDIDATES = [
-    Path("C:/Users/user/Downloads/eac/EOSSDK-Win64-Shipping.dll"),
+    Path("./EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Launcher/Portal/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
 ]
-OUTPUT_MD = Path("C:/Users/user/Downloads/eac/EOSSDK_ADDNOTIFY_FULL_TRACE.md")
+OUTPUT_MD = Path("./EOSSDK_ADDNOTIFY_FULL_TRACE.md")
 
 ADD_IMPL_VA              = 0x180a28920
 HOLDER_VTABLE_VA         = 0x181bb55e8

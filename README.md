@@ -130,7 +130,7 @@ before trusting any claim.
 
 | Dir | What | Rebuild status |
 |-|-|-|
-| [`pocs/eac-emu-stub/`](pocs/eac-emu-stub/) | Drop-in `EasyAntiCheat_x64.dll` stub, 5-ordinal shape at byte-verified RVAs | MSVC 14.51.36231, 2026-12-06 |
+| [`pocs/eac-emu-stub/`](pocs/eac-emu-stub/) | Two separate stubs in one dir — `eac_emu_stub.def` for the EOS client-side anti-cheat interface (10 named EOS exports + 7 `NONAME` legacy EAC exports at ords 20–26) and `b_dll_ordinals.def` for the byte-verified `b.dll` replacement (5 `NONAME` exports at ords 1–5, matching the real agent's export-table layout for the Nov 20 2026 build) | MSVC 14.51.36231, 2026-12-06 |
 | [`pocs/eac-service-emu/`](pocs/eac-service-emu/) | Service emulator — pipe server, 3 named events, 64 KB shared memory, `ErrRpt_*` seed, TPM stubs, setup CLI | MSVC 14.51.36231, 2026-12-06 |
 | [`pocs/eac-launcher-wrapper/`](pocs/eac-launcher-wrapper/) | Launcher wrapper `a.dll` replacement — 5 named exports `a,b,c,d,e` at byte-verified RVAs | MSVC 14.51.36231, 2026-12-06 (`/MD` + `legacy_stdio_definitions.lib`) |
 | [`pocs/eac-kernel-blinder/`](pocs/eac-kernel-blinder/) | Kernel driver that neuters the EAC driver's callback surface | MSVC 14.51.36231 + WDK 10.0.26100.0, 2026-12-06 |

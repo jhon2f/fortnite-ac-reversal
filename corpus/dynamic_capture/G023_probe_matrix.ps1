@@ -24,11 +24,11 @@
 #   - zero network calls
 #   - zero bytes sent to disk outside the output dir
 #   - P1 reversal: sc delete runs unconditionally in finally{}
-#   - P5 is READ ONLY: no bcdedit mutation unless Sam passes -EnableDebugOptIn
+#   - P5 is READ ONLY: no bcdedit mutation unless the maintainer passes -EnableDebugOptIn
 #     AND confirms a prompt; the counter-step is printed and must be run
-#     by Sam if he reboots before we do.
+#     by the maintainer if he reboots before we do.
 #
-# Sam-safety:
+# the maintainer-safety:
 #   - admin required (exits with code 2 if not elevated)
 #   - multiplayer warning gate; -IAmInPrivateOrOffline suppresses it
 #     and MUST be set to run the probes during a game session

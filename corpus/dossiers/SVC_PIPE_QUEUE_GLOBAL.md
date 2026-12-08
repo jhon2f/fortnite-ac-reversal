@@ -2,7 +2,7 @@
 
 ## Setup
 
-- Binary: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe`
+- Binary: `./EasyAntiCheat_EOS.exe`
 - Image base: 0x00400000
 - Pipe-reader fns (6): 0x004329c0, 0x00480940, 0x00496341, 0x004968a1, 0x004969f4, 0x0049a7f5
 - Consumer wrapper: 0x00425570

@@ -1,6 +1,6 @@
 import pefile, struct
 
-p = pefile.PE(r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys", fast_load=True)
+p = pefile.PE(r"./EasyAntiCheat_EOS.sys", fast_load=True)
 p.parse_data_directories()
 IB = p.OPTIONAL_HEADER.ImageBase
 
@@ -17,7 +17,7 @@ def wide(s):
 
 # Find any imm64 push/mov containing wide extension bytes
 results = []
-with open(r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys", "rb") as f:
+with open(r"./EasyAntiCheat_EOS.sys", "rb") as f:
     all_bytes = f.read()
 # Instead of PE section walk, just search raw file for every wide ext pattern
 for e in exts_short + exts_long:

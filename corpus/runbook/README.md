@@ -37,7 +37,7 @@ Goal: run EAC/Fortnite once, capture decrypted/runtime-resolved modules, then fe
 
 ## Recommended order
 
-Open an **elevated PowerShell** in `C:\Users\user\Downloads\eac`:
+Open an **elevated PowerShell** in `./`:
 
 ```powershell
 # 0. Verify everything is ready

@@ -32,10 +32,10 @@ from collections import Counter, defaultdict
 import pefile
 import capstone
 
-BIN = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-OUT_MD = r"C:/Users/user/Downloads/eac/DRIVER_NATIVE_API_CALLERS.md"
-FMIX_LIST_TXT = r"C:/Users/user/Downloads/eac/FMIX64_NAME_HASHES.txt"
-PDATA_JSON = r"C:/Users/user/Downloads/eac/extract/driver/pdata_funcs.json"
+BIN = r"./EasyAntiCheat_EOS.sys"
+OUT_MD = r"./DRIVER_NATIVE_API_CALLERS.md"
+FMIX_LIST_TXT = r"./FMIX64_NAME_HASHES.txt"
+PDATA_JSON = r"./extract/driver/pdata_funcs.json"
 
 IMAGE_BASE = 0x140000000
 VMP_BLOB_VA = 0x14038d000  # unnamed exec section — treat as EXCLUDED

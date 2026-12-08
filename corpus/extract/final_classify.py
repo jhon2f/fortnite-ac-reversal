@@ -3,7 +3,7 @@
 import pefile, re, capstone
 from collections import Counter
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 def off_to_va(off):
@@ -132,7 +132,7 @@ print(f'\nTop 40 operation tags:')
 for t, c in op_counter.most_common(40):
     print(f'  {t}: {c}')
 
-OUT = r'C:\Users\user\Downloads\eac\VMP_FINAL_TOTAL_CLASSIFICATION.md'
+OUT = r'./VMP_FINAL_TOTAL_CLASSIFICATION.md'
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write('# EAC driver - FINAL total VM opcode classification\n\n')
     f.write(f'Byte-verified across ALL step-1 + step-2 handlers.\n\n')

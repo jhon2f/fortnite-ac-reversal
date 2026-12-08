@@ -130,7 +130,7 @@ TLS pre-master calculation vs simple file hashing).
 
 ```python
 import pefile
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
+P = r'./EasyAntiCheat_EOS.exe'
 raw = open(P,'rb').read()
 # For 0x4b5780 raw offset:
 #   .rdata starts at VA 0x4b0000 raw 0xaf400

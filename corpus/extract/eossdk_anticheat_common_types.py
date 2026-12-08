@@ -40,7 +40,7 @@ This script hunts for byte-level evidence of those types:
 Outputs
 =======
 
-  C:/Users/user/Downloads/eac/EOSSDK_ANTICHEAT_COMMON_TYPES.md
+  ./EOSSDK_ANTICHEAT_COMMON_TYPES.md
 """
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ DLL_PATH = Path(
     "C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/"
     "EOSSDK-Win64-Shipping.dll"
 )
-OUT_MD = Path("C:/Users/user/Downloads/eac/EOSSDK_ANTICHEAT_COMMON_TYPES.md")
+OUT_MD = Path("./EOSSDK_ANTICHEAT_COMMON_TYPES.md")
 
 
 # -----------------------------------------------------------------------------

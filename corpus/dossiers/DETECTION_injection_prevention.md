@@ -1,6 +1,6 @@
 # EAC — Injection-Prevention / Kernel-Callback Registrations
 
-Target: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`
+Target: `./EasyAntiCheat_EOS.sys`
 ImageBase: `0x140000000`
 Byte-verified against the on-disk driver bytes using `pefile` + `capstone`.
 
@@ -347,7 +347,7 @@ any EAC-attributed payload in both acquisitions under the stated layout:
 
 ```python
 import pefile, capstone, struct
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P)
 base = pe.OPTIONAL_HEADER.ImageBase  # 0x140000000
 

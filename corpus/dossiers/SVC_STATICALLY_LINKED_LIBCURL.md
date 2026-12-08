@@ -92,7 +92,7 @@ active, which means:
 ## Reproducibility
 
 ```python
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
+P = r'./EasyAntiCheat_EOS.exe'
 raw = open(P,'rb').read()
 assert b'schannel: TLS 1.3 is not yet supported' in raw
 assert b'SSL public key does not match pinned public key' in raw

@@ -23,7 +23,7 @@ label what AntiCheat event each site registers for.
 
 Outputs
 =======
-  C:/Users/user/Downloads/eac/EOSSDK_38_SUBJECT_SITES.md
+  ./EOSSDK_38_SUBJECT_SITES.md
 """
 from __future__ import annotations
 
@@ -43,8 +43,8 @@ DLL_PATH = Path(
     "C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/"
     "EOSSDK-Win64-Shipping.dll"
 )
-OUT_MD = Path("C:/Users/user/Downloads/eac/EOSSDK_38_SUBJECT_SITES.md")
-EXPORTS_MD = Path("C:/Users/user/Downloads/eac/EOS_ANTICHEAT_EXPORTS_FULL.md")
+OUT_MD = Path("./EOSSDK_38_SUBJECT_SITES.md")
+EXPORTS_MD = Path("./EOS_ANTICHEAT_EXPORTS_FULL.md")
 
 ADD_HOLDER_VA         = 0x180a28920   # AddNotifyClientActionRequired impl
 SUBJECT_BASE_VTABLE   = 0x181bb4930   # primary vtable of AntiCheatServer impl

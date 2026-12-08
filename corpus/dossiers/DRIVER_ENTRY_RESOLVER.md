@@ -2,7 +2,7 @@
 
 Generated: 2026-11-25 00:36:50
 
-- binary: `C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys`
+- binary: `./EasyAntiCheat_EOS.sys`
 - ImageBase: `0x140000000`
 - DriverEntry (EP) VA: `0x14027c438`
 - Real DriverEntry (via CRT->tail-jmp): `0x14046e812`

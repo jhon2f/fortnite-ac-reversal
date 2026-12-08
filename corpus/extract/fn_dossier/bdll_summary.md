@@ -1,4 +1,4 @@
-# bdll (C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll) — all functions summary
+# bdll (./EasyAntiCheat_EOS.dll) — all functions summary
 
 **Total functions**: 2894
 

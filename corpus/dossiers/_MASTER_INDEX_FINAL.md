@@ -560,7 +560,7 @@ Note: counts reflect the pre-audit inventory (2026-12-03). The audit added three
 - `_MASTER_INDEX.md` (4.5 KB, 2026-11-23) — ⚠ -> _MASTER_INDEX_FINAL.md
 - `_NUMBERS_TALLY.md` (4.0 KB, 2026-11-23)
 - `_PER_INSN_SEMANTIC_SCALE_FINAL.md` (3.1 KB, 2026-11-23)
-- `_SCALED_COVERAGE_FINAL.md` (1.7 KB, 2026-11-23)
+- `_SCALED_COVEblinder-build.md` (1.7 KB, 2026-11-23)
 - `_SEMANTIC_100PCT_ALL_UNITS.md` (2.8 KB, 2026-11-23)
 - `_SEMANTIC_PURPOSE_DEMONSTRATED.md` (4.9 KB, 2026-11-23)
 - `_SESSION_END_STATE.md` (2.5 KB, 2026-11-23) — ⚠ historical snapshot (counts stale)

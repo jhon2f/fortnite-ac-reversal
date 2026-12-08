@@ -142,12 +142,12 @@ def run_binary(lbl, path, primary_disp, base, base_slot, chains_json, out_md):
     print(f'{lbl}: {count} chains interpreted')
     return count
 
-t1 = run_binary('bdll', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll',
+t1 = run_binary('bdll', r'./EasyAntiCheat_EOS.dll',
                 0x180390136, 0x17fffb669, 0x50,
-                r'C:\Users\user\Downloads\eac\extract\all_bdll_chains.json',
-                r'C:\Users\user\Downloads\eac\BDLL_ALL_CHAINS_MANUAL_INTERPRETATIONS.md')
-t2 = run_binary('adll', r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll',
+                r'./extract\all_bdll_chains.json',
+                r'./BDLL_ALL_CHAINS_MANUAL_INTERPRETATIONS.md')
+t2 = run_binary('adll', r'./EasyAntiCheat.packed (1).dll',
                 0x18221a000, 0x17fffbd3d, 0x190,
-                r'C:\Users\user\Downloads\eac\extract\all_adll_chains.json',
-                r'C:\Users\user\Downloads\eac\ADLL_ALL_CHAINS_MANUAL_INTERPRETATIONS.md')
+                r'./extract\all_adll_chains.json',
+                r'./ADLL_ALL_CHAINS_MANUAL_INTERPRETATIONS.md')
 print(f'Total interpreted b.dll+a.dll: {t1+t2}')

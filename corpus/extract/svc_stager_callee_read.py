@@ -29,7 +29,7 @@ Methodology (I386, cdecl/stdcall; stack grows right-to-left; the LAST push
 before the CALL is the FIRST argument - but inside a fastcall/thiscall
 callee `this` may arrive in ecx and the file handle may arrive in eax).
 
-Output: C:/Users/user/Downloads/eac/SVC_STAGER_CALLEE_READ.md
+Output: ./SVC_STAGER_CALLEE_READ.md
 """
 from __future__ import annotations
 import os, struct, sys, re, json
@@ -37,9 +37,9 @@ from collections import defaultdict
 import pefile
 import capstone
 
-SVC = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\SVC_STAGER_CALLEE_READ.md"
-FN_JSON = r"C:\Users\user\Downloads\eac\extract\svc_all_functions.json"
+SVC = r"./EasyAntiCheat_EOS.exe"
+OUT = r"./SVC_STAGER_CALLEE_READ.md"
+FN_JSON = r"./extract\svc_all_functions.json"
 
 IMAGE_BASE  = 0x400000
 STAGER_VA   = 0x004246f0

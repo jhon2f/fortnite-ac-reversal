@@ -14,7 +14,7 @@ table index).  Group slots by contiguous .rdata region so we can decide:
     * 1,902 slots that are really ENTRIES of a small number of master
       dispatch tables (the architecturally-interesting answer).
 
-Output: C:/Users/user/Downloads/eac/DRIVER_API_SLOT_TABLE_CLUSTERS.md
+Output: ./DRIVER_API_SLOT_TABLE_CLUSTERS.md
 
 Pipeline
 --------
@@ -37,9 +37,9 @@ from collections import Counter, defaultdict
 import pefile
 import capstone
 
-BIN        = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-PDATA_JSON = r"C:/Users/user/Downloads/eac/extract/driver/pdata_funcs.json"
-OUT_MD     = r"C:/Users/user/Downloads/eac/DRIVER_API_SLOT_TABLE_CLUSTERS.md"
+BIN        = r"./EasyAntiCheat_EOS.sys"
+PDATA_JSON = r"./extract/driver/pdata_funcs.json"
+OUT_MD     = r"./DRIVER_API_SLOT_TABLE_CLUSTERS.md"
 
 IMAGE_BASE  = 0x140000000
 VMP_BLOB_VA = 0x14038d000

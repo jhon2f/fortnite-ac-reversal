@@ -34,7 +34,7 @@ import re
 import sys
 from pathlib import Path
 
-EAC_ROOT = Path(r"C:/Users/user/Downloads/eac")
+EAC_ROOT = Path(r"./")
 OUT_MD   = EAC_ROOT / "DRIVER_FLT_DEVIRT_ATTEMPT.md"
 TARGET_VA = 0x1403f55b7
 TARGET_STR = "1403f55b7"

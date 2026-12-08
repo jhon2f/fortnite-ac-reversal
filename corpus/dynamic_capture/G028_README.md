@@ -27,7 +27,7 @@ time.
 | `G028_wait_and_capture.ps1`     | PowerShell orchestrator. Self-elevates via `Start-Process -Verb RunAs`, polls `sc query EasyAntiCheat_EOSSys` until state = `RUNNING` (configurable timeout), snapshots `driverquery /v` and `sc qc`, invokes the dumper, logs the full session via `Start-Transcript`. |
 | `G028_run.bat`                  | Double-click entry point. Delegates to the `.ps1` with `-ExecutionPolicy Bypass`. |
 
-All outputs land in `C:\Users\user\Downloads\eac\dynamic_capture\`. No
+All outputs land in `./dynamic_capture\`. No
 network traffic. No third-party dependencies (ctypes ships with CPython;
 `sc.exe` / `driverquery.exe` ship with Windows).
 
@@ -86,7 +86,7 @@ Repo cross-references that pin the target names used by the scripts:
 ### Option A — one-click
 
 ```
-C:\Users\user\Downloads\eac\dynamic_capture\G028_run.bat
+./dynamic_capture\G028_run.bat
 ```
 
 1. `cmd.exe` launches, invokes the `.ps1`.
@@ -99,7 +99,7 @@ C:\Users\user\Downloads\eac\dynamic_capture\G028_run.bat
 ### Option B — manual, from an already-elevated PowerShell
 
 ```
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 .\G028_wait_and_capture.ps1 -TimeoutSec 1800 -PollMs 1000
 ```
 
@@ -112,7 +112,7 @@ cd C:\Users\user\Downloads\eac\dynamic_capture
 ### Option D — python directly (driver already loaded, already elevated)
 
 ```
-python G028_dump_dacl.py C:\Users\user\Downloads\eac\dynamic_capture
+python G028_dump_dacl.py ./dynamic_capture
 ```
 
 ### Parameters
@@ -146,7 +146,7 @@ close the elevated window.
 ## Output
 
 All files land next to the scripts:
-`C:\Users\user\Downloads\eac\dynamic_capture\`.
+`./dynamic_capture\`.
 
 | File | Contents |
 |---|---|
@@ -198,7 +198,7 @@ the handler table at `0x22E00F` / `0x22E04B` / … is never reached and no
 anti-cheat detections fire on IOCTL misuse.
 
 **No file writes outside the output dir.** Every path is anchored in
-`C:\Users\user\Downloads\eac\dynamic_capture\` via
+`./dynamic_capture\` via
 `Split-Path -Parent $MyInvocation.MyCommand.Path` and the `out_dir`
 argument passed to Python.
 

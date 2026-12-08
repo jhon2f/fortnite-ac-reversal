@@ -1,6 +1,6 @@
 # adll Minidump — Loaded Modules + Resolver Pool Resolution
 
-Dump: `C:\Users\user\Downloads\eac\tools\dumps\adll_loaded.dmp` (78,524,557 bytes)
+Dump: `./tools\dumps\adll_loaded.dmp` (78,524,557 bytes)
 Total loaded modules: 31
 
 ## All loaded modules

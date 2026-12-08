@@ -70,7 +70,7 @@ LOCAL_ROOTS = [
     r"C:\ProgramData",
     os.path.expandvars(r"%LocalAppData%"),
     os.path.expandvars(r"%AppData%"),
-    r"C:\Users\user\Downloads\eac",
+    r"./",
 ]
 # Skip-prune: do NOT walk these subtrees — they explode with noise and the
 # names-we-want don't live inside them.

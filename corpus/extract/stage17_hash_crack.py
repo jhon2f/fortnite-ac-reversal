@@ -12,7 +12,7 @@ match against the combined set.
 """
 import pefile, struct
 
-B = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll'
+B = r'./EasyAntiCheat_EOS.dll'
 raw = open(B, 'rb').read()
 pe = pefile.PE(B, fast_load=True)
 IB = pe.OPTIONAL_HEADER.ImageBase

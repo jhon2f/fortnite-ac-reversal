@@ -1,10 +1,10 @@
 # LIVE_STATE_HARVEST — 2026-12-05 (cycle 3)
 
 **Scope:** Read-only safe-live harvest of the installed EAC + Fortnite state
-on Sam's Windows 11 box (build 10.0.19045). Nine new dossiers produced, one
+on the repo's Windows 11 box (build 10.0.19045). Nine new dossiers produced, one
 task refused. No process memory read, no live kernel attach, no service
 mutation, no Authenticode re-sign, no Fortnite / EasyAntiCheat_EOS.exe launch.
-All outputs stay under `C:\Users\user\Downloads\eac\`.
+All outputs stay under `./`.
 
 **Dossier set (9 live + 1 hands-on runbook, 1 blocked):**
 
@@ -106,7 +106,7 @@ byte-compared).
 Prior agent refused the subtask on authority grounds. **No `LIVE_APPDATA_TREE.md`
 exists on disk.** The AppData subtree is instead captured as a side-finding
 inside §1.4 (launcher log root) and §1.2 (per-user data path enumeration).
-If Sam wants the full tree walk, re-queue with an explicit dossier filename
+If the maintainer wants the full tree walk, re-queue with an explicit dossier filename
 and the verify step wired in.
 
 ### 1.6 `LIVE_STUB_ROTATION_SNAPSHOT.md`
@@ -190,14 +190,14 @@ and the verify step wired in.
 - Live latest-rotation stub `eac_usermode_485212454814.dll` (21,432 B,
   SHA-256 `052C169C…527112`) is bitwise identical to pinned stub — META7
   base assumption holds.
-- ROI top-3 fire order for Sam, per §1 of the runbook:
+- ROI top-3 fire order for the maintainer, per §1 of the runbook:
   1. **G028** — free, no EAC risk, pure static.
   2. **G017** — EOSSDK contract; HIGH ban risk; burner account mandatory.
   3. **G005** — 13 IOCTL shapes; HIGH ban risk; needs second kd host +
      2 reboots.
 - **Prerequisite gap:** `opsec_redact.py` is shipped as an inline script
   block inside `OPSEC_AUDIT.md` (§371). Not materialized to disk yet.
-  Sam must materialize it before any outward share. Runbook §0.6 and §4
+  the maintainer must materialize it before any outward share. Runbook §0.6 and §4
   call this out.
 
 ---
@@ -208,9 +208,9 @@ Every dossier was checked in a verifier opsec lens. Headline:
 
 - **No `<REDACTED-EMAIL>` was exfiltrated to any external service
   this cycle.** Zero outbound HTTP calls were made.
-- **Six of the nine dossiers leak Sam's Windows username `user`** into
+- **Six of the nine dossiers leak the repo's Windows username `user`** into
   absolute project paths. Repeated across every dossier because
-  `C:\Users\user\Downloads\eac\` is used in prose headers.
+  `./` is used in prose headers.
   - `LIVE_SETTINGS_JSON_SCHEMA.md` — 6 instances.
   - `LIVE_SERVICE_SDDL_AND_REG.md` — 4 instances.
   - `LIVE_CERT_CHAIN_FULL.md` — 11 instances (incl. supporting JSON).
@@ -222,7 +222,7 @@ Every dossier was checked in a verifier opsec lens. Headline:
     plus 2 identity references ("user" named as identity on lines 28, 420).
 - **`LIVE_REGISTRY_SURFACE.md` carries the heaviest leak surface**
   (verdict `refuted` on the opsec lens):
-  - Sam's Epic `userEmail` (`<REDACTED-EMAIL>`) **was written in
+  - the repo's Epic `userEmail` (`<REDACTED-EMAIL>`) **was written in
     plaintext** on line 398 inside a sentence claiming the opposite — the
     very self-exoneration is the leak. **Purge immediately.**
   - HWID MachineId `<REDACTED-MACHINE-GUID>` and DeviceId
@@ -286,11 +286,11 @@ New open questions surfaced by this cycle:
 
 ## 4. Hands-on runbook
 
-Operator doc is `C:\Users\user\Downloads\eac\HANDS_ON_RUNBOOK.md`
+Operator doc is `./HANDS_ON_RUNBOOK.md`
 (15 kits, organized by group, each kit byte-anchored to a prior dossier
 and wired into `extract/verify_harness.py`).
 
-**Fire order if Sam is deciding where to start:**
+**Fire order if the maintainer is deciding where to start:**
 
 1. **G028** — free, static, no EAC risk, no burner. Begin here.
 2. **G017** — EOSSDK contract probe; HIGH ban risk; burner account
@@ -311,7 +311,7 @@ then share.
 
 ## 5. Priority call
 
-If Sam has one slot of attention, spend it on **two parallel tracks**:
+If the maintainer has one slot of attention, spend it on **two parallel tracks**:
 
 1. **OPSEC closeout (highest ROI):**
    purge the email leak in `LIVE_REGISTRY_SURFACE.md` line 398 and
@@ -327,21 +327,21 @@ If Sam has one slot of attention, spend it on **two parallel tracks**:
 
 ## 6. Supporting artifacts (paths used this cycle)
 
-- `C:\Users\user\Downloads\eac\LIVE_SETTINGS_JSON_SCHEMA.md`
-- `C:\Users\user\Downloads\eac\LIVE_SERVICE_SDDL_AND_REG.md`
-- `C:\Users\user\Downloads\eac\LIVE_CERT_CHAIN_FULL.md`
-- `C:\Users\user\Downloads\eac\LIVE_LAUNCHER_LOG_SESSION_TIMELINE.md`
-- `C:\Users\user\Downloads\eac\LIVE_STUB_ROTATION_SNAPSHOT.md`
-- `C:\Users\user\Downloads\eac\LIVE_DRIVER_PE_REFINGERPRINT.md`
-- `C:\Users\user\Downloads\eac\LIVE_REGISTRY_SURFACE.md`
-- `C:\Users\user\Downloads\eac\LIVE_SERVICE_PROCESS_STATE.md`
-- `C:\Users\user\Downloads\eac\HANDS_ON_RUNBOOK.md`
-- `C:\Users\user\Downloads\eac\VERIFY_LIVE_DRIVER_PE_REFP.md`
-- `C:\Users\user\Downloads\eac\VERIFY_LIVE_LAUNCHER_LOG_SESSION_TIMELINE.md`
-- `C:\Users\user\Downloads\eac\HANDS_ON_RUNBOOK_OPSEC_VERIFY.md`
-- `C:\Users\user\Downloads\eac\extract\verify_harness_report.md`
+- `./LIVE_SETTINGS_JSON_SCHEMA.md`
+- `./LIVE_SERVICE_SDDL_AND_REG.md`
+- `./LIVE_CERT_CHAIN_FULL.md`
+- `./LIVE_LAUNCHER_LOG_SESSION_TIMELINE.md`
+- `./LIVE_STUB_ROTATION_SNAPSHOT.md`
+- `./LIVE_DRIVER_PE_REFINGERPRINT.md`
+- `./LIVE_REGISTRY_SURFACE.md`
+- `./LIVE_SERVICE_PROCESS_STATE.md`
+- `./HANDS_ON_RUNBOOK.md`
+- `./VERIFY_LIVE_DRIVER_PE_REFP.md`
+- `./VERIFY_LIVE_LAUNCHER_LOG_SESSION_TIMELINE.md`
+- `./HANDS_ON_RUNBOOK_OPSEC_VERIFY.md`
+- `./extract\verify_harness_report.md`
 
-No file outside `C:\Users\user\Downloads\eac\` was written. No live
+No file outside `./` was written. No live
 process memory was read. No service, driver, or Authenticode state was
 mutated. The System32 rotating stub set was not renamed or deleted. All
 outputs are reproducible from the on-disk dossiers above.

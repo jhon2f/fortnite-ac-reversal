@@ -3,7 +3,7 @@
 import struct, re
 import pefile
 
-PATH = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+PATH = r"./EasyAntiCheat_EOS.sys"
 pe = pefile.PE(PATH, fast_load=True)
 pe.parse_data_directories()
 ib = pe.OPTIONAL_HEADER.ImageBase

@@ -1,7 +1,7 @@
 import pefile, sys
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-pe = pefile.PE(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys', fast_load=True)
+pe = pefile.PE(r'./EasyAntiCheat_EOS.sys', fast_load=True)
 base = pe.OPTIONAL_HEADER.ImageBase
 sections = []
 for s in pe.sections:
@@ -15,7 +15,7 @@ def va_to_off(va):
 
 def read(va, n):
     off = va_to_off(va)
-    with open(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys', 'rb') as f:
+    with open(r'./EasyAntiCheat_EOS.sys', 'rb') as f:
         f.seek(off); return f.read(n)
 
 md = Cs(CS_ARCH_X86, CS_MODE_64); md.detail=False

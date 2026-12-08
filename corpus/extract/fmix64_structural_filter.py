@@ -29,9 +29,9 @@ import pefile
 import capstone
 from capstone import x86
 
-SYS_PATH = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-M1_LIST_PATH = r"C:/Users/user/Downloads/eac/FMIX64_NAME_HASHES.txt"
-OUT_PATH = r"C:/Users/user/Downloads/eac/FMIX64_STRUCTURALLY_CONFIRMED_INPUTS.md"
+SYS_PATH = r"./EasyAntiCheat_EOS.sys"
+M1_LIST_PATH = r"./FMIX64_NAME_HASHES.txt"
+OUT_PATH = r"./FMIX64_STRUCTURALLY_CONFIRMED_INPUTS.md"
 
 M1_CONST = 0xFF51AFD7ED558CCD
 BACK_WINDOW = 128      # bytes to decode BEFORE the movabs-M1 instruction

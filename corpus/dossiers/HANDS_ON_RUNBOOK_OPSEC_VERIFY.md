@@ -1,7 +1,7 @@
 # HANDS_ON_RUNBOOK — OPSEC verification dossier
 
-- **Target:** `C:\Users\user\Downloads\eac\HANDS_ON_RUNBOOK.md` (42,875 B, mtime 2026-12-05 19:06)
-- **Lens:** opsec — hunt for leaks of Sam's HWID, email, user username, EpicSessionGUID, api keys, local IPs, AppCompatCache paths, or any identifier re-usable across machines.
+- **Target:** `./HANDS_ON_RUNBOOK.md` (42,875 B, mtime 2026-12-05 19:06)
+- **Lens:** opsec — hunt for leaks of the repo's HWID, email, user username, EpicSessionGUID, api keys, local IPs, AppCompatCache paths, or any identifier re-usable across machines.
 - **Scope:** READ-ONLY. No process memory, no driver, no launches. All findings are byte-anchored into the runbook file.
 - **Verdict:** **partial** — the runbook was supposed to be shareable prose. It is not. The OPSEC footer itself contains the one PII the hard-rule forbids leaving the machine, and the user username is baked into every copy-paste command.
 
@@ -14,9 +14,9 @@
 | Email (`[REDACTED]`) occurrences | **2** (lines 899, 912) |
 | `C:\Users\user\...` path literals (username leak) | **30** (lines 3, 28, 36, 45, 55, 63, 154, 197, 244, 293, 337, 379, 431, 493, 551, 592, 603, 627, 651, 654, 662, 704, 750, 805, 853, 860, 861, 866, 898/905/907/908/909 cluster) |
 | `user` as literal identity (not inside a path) | **2** (lines 28, 420) |
-| "Sam" as live-account identifier | **2** (lines 547, 632) |
+| "the maintainer" as live-account identifier | **2** (lines 547, 632) |
 | Live-rotating stub filename + SHA256 (per-machine fingerprint at capture time) | **1** pair (lines 10-11) |
-| Fortnite/EAC deployment id `62a9473a2dca46b29ccf17577fcf42d7` | **3** (lines 36, 851 [inferred shown as line 867 in --NoAutoStop block], 867) |
+| Fortnite/EAC deployment id `<redacted-eac-token>` | **3** (lines 36, 851 [inferred shown as line 867 in --NoAutoStop block], 867) |
 | Scratchpad session guid pair `cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10` | **1** (line 40) |
 | Local IPs / MAC / HWID / EpicSessionGUID / API keys | **0** direct literals (but see F-07 for the fingerprint-equivalent) |
 | AppCompatCache paths | **0** direct, but user-rooted install paths serve the same cross-machine correlation role |
@@ -31,7 +31,7 @@
 - **Offsets / line anchors:**
   - Line 899 — `[REDACTED]\` inside launcher-log artifacts` (describing what to redact — leaks it in the describing)
   - Line 912 — `` **Hard rule:** `[REDACTED]` never leaves this machine `` (the hard rule prints the thing the hard rule forbids)
-- **Why it is a leak:** The computed task text explicitly forbids exfiltrating `[REDACTED]` and bans it from unredacted artifacts. The runbook is an "unredacted artifact": any share of this `.md` to Discord, GitHub Gist, forum paste, or screenshot carries Sam's live Epic email in clear ASCII.
+- **Why it is a leak:** The computed task text explicitly forbids exfiltrating `[REDACTED]` and bans it from unredacted artifacts. The runbook is an "unredacted artifact": any share of this `.md` to Discord, GitHub Gist, forum paste, or screenshot carries the repo's live Epic email in clear ASCII.
 - **Redaction suggestion:**
   ```
   Line 899:  `[REDACTED]`        →  `<USER_EMAIL>` or `<redacted-email>`
@@ -43,14 +43,14 @@
 
 - **File:** `HANDS_ON_RUNBOOK.md`
 - **Representative anchors:** lines 3, 28, 34-36, 40, 45, 50, 54-56, 63, 154, 197, 243, 293, 337, 379, 431, 493, 551, 592, 603, 627, 651-653, 660-662, 677-678, 704, 750, 805, 853, 860-861, 866-867, 898, 905, 907-909.
-- **Why it is a leak:** Every `cd C:\Users\user\Downloads\eac\...` or `-LiteralPath C:\Users\user\...` burns the Windows profile name into the doc. `user` is Sam's stable handle across systems (pinned through the whole project tree and the agent brief); correlating this username with the UnknownCheats handle, GitHub handle, or Discord presence is a single search away. One-shot cross-system identifier.
+- **Why it is a leak:** Every `cd ./...` or `-LiteralPath C:\Users\user\...` burns the Windows profile name into the doc. `user` is the repo's stable handle across systems (pinned through the whole project tree and the agent brief); correlating this username with the UnknownCheats handle, GitHub handle, or Discord presence is a single search away. One-shot cross-system identifier.
 - **Redaction suggestion:** replace **every** `C:\Users\user\` with `%USERPROFILE%\` (PowerShell) or `C:\Users\<USER>\`. Example:
   ```
-  Line 45:   Set-Location C:\Users\user\Downloads\eac
+  Line 45:   Set-Location ./
              → Set-Location $env:USERPROFILE\Downloads\eac
-  Line 55:   -LiteralPath C:\Users\user\Downloads\eac\binaries\eac_usermode_stub.dll
+  Line 55:   -LiteralPath ./binaries\eac_usermode_stub.dll
              → -LiteralPath "$env:USERPROFILE\Downloads\eac\binaries\eac_usermode_stub.dll"
-  Line 662:  -OnDiskReference 'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll'
+  Line 662:  -OnDiskReference './EasyAntiCheat.packed (1).dll'
              → -OnDiskReference "$env:USERPROFILE\Downloads\eac\EasyAntiCheat.packed (1).dll"
   ```
   Replace the 30 literals in a single `sed` pass before share. The OPSEC_AUDIT.md redactor should be upgraded to do this on `.md` as well as capture artifacts.
@@ -68,17 +68,17 @@
   Line 420: `**Target** = this machine (user).`        →  `**Target** = this machine.`
   ```
 
-## F-04 — "Sam" as live-account identifier (MED)
+## F-04 — "the maintainer" as live-account identifier (MED)
 
 - **File:** `HANDS_ON_RUNBOOK.md`
 - **Offsets:**
-  - Line 547 — `` Do not run while logged in to Sam's primary account. ``
-  - Line 632 — `Always burner account. Never run on Sam's primary account.`
-- **Why it is a leak:** "Sam" is the operator's chat handle in the Potato configuration. Pairing "Sam" + `[REDACTED]` + `user` in one document ties three identifiers across chat / Windows / Epic domains. Anyone with this doc has a correlation triangle.
+  - Line 547 — `` Do not run while logged in to the repo's primary account. ``
+  - Line 632 — `Always burner account. Never run on the repo's primary account.`
+- **Why it is a leak:** "the maintainer" is the operator's chat handle in the the researcher configuration. Pairing "the maintainer" + `[REDACTED]` + `user` in one document ties three identifiers across chat / Windows / Epic domains. Anyone with this doc has a correlation triangle.
 - **Redaction suggestion:**
   ```
-  Line 547: `Sam's primary account`  →  `the operator's primary account`
-  Line 632: `Sam's primary account`  →  `the operator's primary account`
+  Line 547: `the repo's primary account`  →  `the operator's primary account`
+  Line 632: `the repo's primary account`  →  `the operator's primary account`
   ```
 
 ## F-05 — Live-rotating stub filename + SHA256 as per-machine fingerprint (MED)
@@ -107,21 +107,21 @@
             → <session-root>\<session-id>
   ```
 
-## F-07 — EAC/Fortnite deployment id `62a9473a2dca46b29ccf17577fcf42d7` (LOW, context-dependent)
+## F-07 — EAC/Fortnite deployment id `<redacted-eac-token>` (LOW, context-dependent)
 
 - **File:** `HANDS_ON_RUNBOOK.md`
 - **Offsets:**
-  - Line 36 — `Test-Path 'C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\'`
-  - Line 851 — `Deployment id` `62a9473a2dca46b29ccf17577fcf42d7` already resolved on this machine
-  - Line 867 — `-DeploymentId 62a9473a2dca46b29ccf17577fcf42d7 ^`
+  - Line 36 — `Test-Path 'C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<redacted-eac-token>\'`
+  - Line 851 — `Deployment id` `<redacted-eac-token>` already resolved on this machine
+  - Line 867 — `-DeploymentId <redacted-eac-token> ^`
 - **Why it is only a MINOR leak:** This GUID is the Fortnite EAC product-side deployment id and is identical for every Fortnite player at this build revision — it is **not** a per-user identifier. However, **in combination** with the user path prefix (F-02) and the rotation fingerprint (F-05) it narrows a global cohort ("every Fortnite install") down to "this specific machine at this specific time." On its own it is fine; left next to F-02/F-05 it stops being fine.
 - **Redaction suggestion:** keep the literal when discussing EAC architecture globally; replace with `<DEPLOYMENT_ID>` in any excerpt that is co-located with the user path or the rotation fingerprint.
 
 ## F-08 — `C:\Users\user\AppData\Roaming\EasyAntiCheat\...` as an AppData artifact path (MED)
 
 - **File:** `HANDS_ON_RUNBOOK.md`
-- **Offset:** Line 36 — `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\`
-- **Why separately called out:** This is the one `AppData\Roaming\...` path in the doc. The mandate specifically called out AppCompatCache-style cross-system path leaks; this `AppData\Roaming\EasyAntiCheat\prod-fn\<deployment>\` path, carried alongside the user profile name, is exactly the cross-system identifier the mandate flagged — anyone who ever saw a Fortnite support log or EAC telemetry with that same `AppData\Roaming\EasyAntiCheat\prod-fn\62a9473a2dca46b29ccf17577fcf42d7\` prefix and `user` as the owning user has a one-to-one match back to this box.
+- **Offset:** Line 36 — `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<redacted-eac-token>\`
+- **Why separately called out:** This is the one `AppData\Roaming\...` path in the doc. The mandate specifically called out AppCompatCache-style cross-system path leaks; this `AppData\Roaming\EasyAntiCheat\prod-fn\<deployment>\` path, carried alongside the user profile name, is exactly the cross-system identifier the mandate flagged — anyone who ever saw a Fortnite support log or EAC telemetry with that same `AppData\Roaming\EasyAntiCheat\prod-fn\<redacted-eac-token>\` prefix and `user` as the owning user has a one-to-one match back to this box.
 - **Redaction suggestion:** fold into the F-02 global substitution. After `%USERPROFILE%` replacement this line reads `$env:APPDATA\EasyAntiCheat\prod-fn\<DEPLOYMENT_ID>\`, which is architecture-descriptive without being identifying.
 
 ---
@@ -145,7 +145,7 @@
   1. F-01 global-replace `[REDACTED]` (2 hits).
   2. F-02 global-replace `C:\Users\user\` → `$env:USERPROFILE\` or `C:\Users\<USER>\` (30 hits).
   3. F-03 strip the two bare `user` identity lines (2 hits).
-  4. F-04 global-replace `Sam's primary account` → `the operator's primary account` (2 hits).
+  4. F-04 global-replace `the repo's primary account` → `the operator's primary account` (2 hits).
   5. F-05 redact rotation filename + timestamp on line 10; keep the SHA256.
   6. F-06 replace scratchpad guids on line 40.
   7. F-07/F-08 roll into F-02 substitution (they share the same line).

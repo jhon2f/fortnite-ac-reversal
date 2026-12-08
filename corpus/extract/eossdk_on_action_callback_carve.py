@@ -8,7 +8,7 @@ classifies each reader (constructor / dispatcher / destructor / debug-log),
 traces callback-invocation argument setup, and infers the ban-notify struct
 shape.
 
-Output: C:/Users/user/Downloads/eac/EOSSDK_ON_ACTION_CALLBACK.md
+Output: ./EOSSDK_ON_ACTION_CALLBACK.md
 """
 from __future__ import annotations
 
@@ -23,10 +23,10 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 from capstone.x86 import X86_OP_MEM, X86_OP_REG, X86_OP_IMM, X86_REG_RIP
 
 DLL_CANDIDATES = [
-    Path("C:/Users/user/Downloads/eac/EOSSDK-Win64-Shipping.dll"),
+    Path("./EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
 ]
-OUTPUT_MD = Path("C:/Users/user/Downloads/eac/EOSSDK_ON_ACTION_CALLBACK.md")
+OUTPUT_MD = Path("./EOSSDK_ON_ACTION_CALLBACK.md")
 
 HOLDER_VTABLE_VA = 0x181bb55e8
 NOTIFY_MANAGER_SINGLETON = 0x182d41b68

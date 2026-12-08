@@ -33,7 +33,7 @@ Cross-cited originals:
 
 | Field | Value | Source |
 |---|---|---|
-| Dump path | `C:\Users\user\Downloads\eac\traces\EAC_LiveDump.dmp` | `EAC_DRIVER_OBJECTS.txt:27` |
+| Dump path | `./traces\EAC_LiveDump.dmp` | `EAC_DRIVER_OBJECTS.txt:27` |
 | Dump kind | `Kernel Bitmap Dump File` (livekd `-ml`) | `EAC_DRIVER_OBJECTS.txt:28`, `RESEARCH_LOG.md:342` |
 | Kernel | `Windows 10 19045 MP (16 procs) Free x64` | `EAC_DRIVER_OBJECTS.txt:32` |
 | Build lab | `19041.1.amd64fre.vb_release.191206-1406` | `EAC_DRIVER_OBJECTS.txt:34` |
@@ -601,6 +601,6 @@ reproducing the capture.
 
 All raw byte receipts in this dossier reproduce by running the listed script
 against the on-disk PE at
-`C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys` (46,171,808 B,
+`./EasyAntiCheat_EOS.sys` (46,171,808 B,
 ImageBase `0x140000000`) or by re-replaying the LiveKD command against
 `traces/EAC_LiveDump.dmp`.

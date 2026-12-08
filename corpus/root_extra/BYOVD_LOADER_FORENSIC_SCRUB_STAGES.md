@@ -1,4 +1,4 @@
-Title: How the mapper loads rage_drv.sys while hiding the fact LnvMSRIO.sys ever existed
+Title: How the mapper loads blinder.sys while hiding the fact LnvMSRIO.sys ever existed
 
   STAGE 0  — pre-flight scrub (launcher.cpp:528-541)
     launcher walks a blocklist of known-BYOVD service names in SCM:
@@ -29,11 +29,11 @@ Title: How the mapper loads rage_drv.sys while hiding the fact LnvMSRIO.sys ever
       3. Overwrite IA32_LSTAR with pointer to our trampoline.
       4. Issue a syscall from usermode — CPU jumps into our stub
          instead of KiSystemCall64; stub runs DriverEntry at
-         KernelMode/PASSIVE_LEVEL for our payload (rage_drv).
+         KernelMode/PASSIVE_LEVEL for our payload (blinder).
       5. Restore IA32_LSTAR to original value immediately after.
-    net result: rage_drv.sys executes its DriverEntry entirely in-memory.
-    NO service entry was created for rage_drv. NO on-disk .sys file was
-    loaded for rage_drv. NtLoadDriver was never called with our name.
+    net result: blinder.sys executes its DriverEntry entirely in-memory.
+    NO service entry was created for blinder. NO on-disk .sys file was
+    loaded for blinder. NtLoadDriver was never called with our name.
 
   STAGE 3  — tear down BYOVD (launcher.cpp:575-579)
     Sleep(3000)                — DPC drain BEFORE stop (LnvMSRIO queues
@@ -48,8 +48,8 @@ Title: How the mapper loads rage_drv.sys while hiding the fact LnvMSRIO.sys ever
     because the next launch wants to reload it. If you want zero-trace,
     delete it manually post-session.
 
-  STAGE 4  — forensic scrub (rage_drv DriverEntry, driver.cpp:880-910)
-    rage_drv runs these in its own DriverEntry (NOT the mapper):
+  STAGE 4  — forensic scrub (blinder DriverEntry, driver.cpp:880-910)
+    blinder runs these in its own DriverEntry (NOT the mapper):
       piddb::scrub("LnvMSRIO.sys")        — RTL_AVL_TABLE PiDDBCacheTable
                                              entry removed. This is the
                                              per-session "driver loaded"
@@ -85,7 +85,7 @@ Title: How the mapper loads rage_drv.sys while hiding the fact LnvMSRIO.sys ever
 
   STAGE 5  — the CodeIntegrity event log (launcher-side forensics)
     Microsoft-Windows-CodeIntegrity/Operational channel records every
-    driver load/unload. rage_drv->forensics::clear_event_logs calls
+    driver load/unload. blinder->forensics::clear_event_logs calls
     EvtClearLog on:
       Microsoft-Windows-CodeIntegrity/Operational
       Microsoft-Windows-Kernel-PnP/Configuration
@@ -98,8 +98,8 @@ Title: How the mapper loads rage_drv.sys while hiding the fact LnvMSRIO.sys ever
     Security log deliberately NOT cleared — clearing it emits Event 1102
     which survives the clear and names rage.exe.
 
-  STAGE 6  — DKOM hide of rage_drv itself (dkom.hpp)
-    rage_drv hides ITS OWN KLDR_DATA_TABLE_ENTRY from PsLoadedModuleList:
+  STAGE 6  — DKOM hide of blinder itself (dkom.hpp)
+    blinder hides ITS OWN KLDR_DATA_TABLE_ENTRY from PsLoadedModuleList:
       * unlink from InLoadOrderLinks + InMemoryOrderLinks
       * KEEP InInitializationOrderLinks intact (defeats EAC's
         fully-ghost module heuristic — v6.9.78)
@@ -121,8 +121,8 @@ Title: How the mapper loads rage_drv.sys while hiding the fact LnvMSRIO.sys ever
     - no ETW ImageLoad event for LnvMSRIO (ring buffer scrubbed)
     - no CodeIntegrity eventlog entry for LnvMSRIO (channel cleared)
     - no ETW-TI events from our kernel ops (provider muted)
-    - rage_drv itself not in PsLoadedModuleList (DKOM'd)
-    - rage_drv HAS inverted function table entry (owner visible to
+    - blinder itself not in PsLoadedModuleList (DKOM'd)
+    - blinder HAS inverted function table entry (owner visible to
       RtlLookupFunctionEntry) so +X region doesn't orphan-flag
 
   WHAT STILL LEAKS (residual)

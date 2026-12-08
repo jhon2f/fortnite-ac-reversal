@@ -54,5 +54,5 @@
 
 ## Status update
 
-Autonomous production ongoing per Sam's directive. Files continue accumulating.
+Autonomous production ongoing per the repo's directive. Files continue accumulating.
 The VMP architecture is now the most thoroughly documented layer of EAC.

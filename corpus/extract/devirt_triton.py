@@ -36,8 +36,8 @@ from triton import (
     TritonContext,
 )
 
-DRIVER_PATH = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
-OUT_DIR     = r"C:\Users\user\Downloads\eac\extract"
+DRIVER_PATH = r"./EasyAntiCheat_EOS.sys"
+OUT_DIR     = r"./extract"
 
 # Scout targets (from Scout's JSON).  Natural-exit chains from all_driver_chains.json.
 SCOUT_TARGETS: List[Dict[str, Any]] = [

@@ -14,7 +14,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EACDIR = os.path.dirname(HERE)
-P = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+P = r"./EasyAntiCheat_EOS.sys"
 OUT = os.path.join(EACDIR, "DRIVER_CLUSTER2_AND_HELPERS.md")
 
 CLUSTER2_START = 0x140247b90

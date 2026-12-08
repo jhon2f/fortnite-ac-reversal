@@ -2,7 +2,7 @@
 
 Manual byte-level analysis of each known-semantic anchor across all 4
 binaries. Every claim here is traceable to a specific VA + byte pattern
-in the sample at `C:\Users\user\Downloads\eac\`.
+in the sample at `./`.
 
 ---
 
@@ -464,7 +464,7 @@ Different VAs due to ASLR + per-binary layout but same code sequence.
 ## §15 Coverage statement
 
 Each entry above is backed by direct byte-level inspection of the
-sample file at `C:\Users\user\Downloads\eac\`:
+sample file at `./`:
 
 - Section 1-6: driver confirmed anchors + prior-dossier citations
 - Section 7-11: b.dll / a.dll confirmed anchors

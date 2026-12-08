@@ -25,7 +25,7 @@ This script:
      [subject.head, subject.tail) with stride 0x28).
   6. Reports null-safety handling (test/jz guards around the invoke).
 
-Emits C:/Users/user/Downloads/eac/EOSSDK_FIRE_METHOD_CARVE.md
+Emits ./EOSSDK_FIRE_METHOD_CARVE.md
 """
 from __future__ import annotations
 
@@ -58,14 +58,14 @@ EXPECTED_IMG_BASE = 0x180000000
 HOLDER_STRIDE    = 0x28
 
 DLL_CANDIDATES = [
-    Path("C:/Users/user/Downloads/eac/EOSSDK-Win64-Shipping.dll"),
+    Path("./EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Users/user/Downloads/Claude/Claude/Workspace/eac-analysis/desire_market/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Users/user/Downloads/desire_market_emu_extract/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Launcher/Portal/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
 ]
-OUTPUT_MD   = Path("C:/Users/user/Downloads/eac/EOSSDK_FIRE_METHOD_CARVE.md")
-OUTPUT_JSON = Path("C:/Users/user/Downloads/eac/extract/eossdk_fire_method_carve.json")
+OUTPUT_MD   = Path("./EOSSDK_FIRE_METHOD_CARVE.md")
+OUTPUT_JSON = Path("./extract/eossdk_fire_method_carve.json")
 
 STRUCT_OFFSETS = {
     0x00: "ClientData",

@@ -39,15 +39,15 @@ svc creates (producer); adll opens by name (consumer). This stage:
         - the full OpenEventW -> WFSO/SetEvent/ResetEvent call graph
         - cross-process sync pattern writeup.
 
-Output: C:\Users\user\Downloads\eac\ADLL_OPENEVENT_CONSUMERS.md
+Output: ./ADLL_OPENEVENT_CONSUMERS.md
 """
 from __future__ import annotations
 import os, struct, sys, re
 import pefile
 import capstone
 
-ADLL = r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll"
-OUT  = r"C:\Users\user\Downloads\eac\ADLL_OPENEVENT_CONSUMERS.md"
+ADLL = r"./EasyAntiCheat.packed (1).dll"
+OUT  = r"./ADLL_OPENEVENT_CONSUMERS.md"
 
 # Known name strings in svc.exe (Stage 93 SVC_NAMED_EVENTS.md).
 EVENT_NAMES = [

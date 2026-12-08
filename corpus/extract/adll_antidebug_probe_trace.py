@@ -29,7 +29,7 @@ that leads to the emission:
        - PEB access pattern: mov r, gs:[0x60] -> mov r,[r+0x60]
          -> movzx r,[r+2] (BeingDebugged).
 
-Output: C:/Users/user/Downloads/eac/ADLL_ANTIDEBUG_PROBE_TRACE.md
+Output: ./ADLL_ANTIDEBUG_PROBE_TRACE.md
 """
 from __future__ import annotations
 
@@ -40,8 +40,8 @@ import capstone
 import capstone.x86 as cx
 import pefile
 
-BIN = Path(r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll")
-OUT_MD = Path(r"C:\Users\user\Downloads\eac\ADLL_ANTIDEBUG_PROBE_TRACE.md")
+BIN = Path(r"./EasyAntiCheat.packed (1).dll")
+OUT_MD = Path(r"./ADLL_ANTIDEBUG_PROBE_TRACE.md")
 
 IB = 0x180000000
 EMIT_SITE = 0x180092420          # exact GetLastError call per task spec
@@ -643,7 +643,7 @@ counts = dict(
 print(f"[+] counts={counts}")
 
 import json
-(Path(r"C:\Users\user\Downloads\eac\extract\adll_antidebug_probe_trace.json")
+(Path(r"./extract\adll_antidebug_probe_trace.json")
  ).write_text(json.dumps(dict(
     counts=counts,
     most_likely=most_likely,

@@ -39,7 +39,7 @@ All three outputs pass 8/8 captured-stack Unicorn differentials with zero faults
 or mismatches. Machine output: `extract/driverentry_handler157_formula.json`.
 
 ```powershell
-cd C:\Users\user\Downloads\eac
+cd ./
 python extract/lift_captured_handler.py `
   --entry 0x140FE5E77 --final-jmp 0x140FE70D1 `
   --state extract/driverentry_handler157_stack_state.bin `

@@ -2,7 +2,7 @@
 
 Walks the entire EAC architecture from service startup to in-game scanning,
 cross-referenced with the per-function dossiers. Every fact in this file is
-byte-verified against the sample at `C:\Users\user\Downloads\eac\`.
+byte-verified against the sample at `./`.
 
 ---
 
@@ -341,7 +341,7 @@ Every claim in this narrative is backed by a specific file:
 
 ---
 
-## §8 How to go further (for Sam when awake)
+## §8 How to go further (for the maintainer when awake)
 
 See `DYNAMIC_TOOLCHAIN_PLAN.md` for the full install+run plan. Headlines:
 

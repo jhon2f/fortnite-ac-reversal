@@ -64,7 +64,7 @@ opened-for-write, or deleted there, G021's filter would have matched it.
 **So why 0/369 matches?** Two compounding reasons:
 
 1. **The window was seconds, not minutes.** Timestamps: G020 Start at
-   18:13:00, G021 session started 18:13:17 — Sam pasted the whole block at
+   18:13:00, G021 session started 18:13:17 — the maintainer pasted the whole block at
    once (the "idle 3-5 min" line was a pasted comment, not an elapsed
    interval). The effective capture window per harness was ~17 s or less.
 2. **Rotation is launch-coupled.** The pre- and post-snapshots both show the

@@ -1,6 +1,6 @@
 # VMP Orphan-Exit Reclassification
 
-- Binary: `C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys`
+- Binary: `./EasyAntiCheat_EOS.sys`
 - ImageBase: `0x140000000`
 - Scan window per handler: **2048 bytes**
 - Handler-start signature: `49 8b 04 24` (mov rax, [r12])

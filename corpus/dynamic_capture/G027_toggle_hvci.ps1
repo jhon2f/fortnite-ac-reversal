@@ -21,7 +21,7 @@
         the kernel code-integrity enforcement differs. This isolates the exact
         variable G027 asks about.
       * Secure Boot. That lives in firmware; this script never attempts to
-        change it. See G027_README.md for the Secure Boot test matrix if Sam
+        change it. See G027_README.md for the Secure Boot test matrix if the maintainer
         later wants to do that run manually in BIOS.
       * Credential Guard, HVPT, SMM protection, VTL1 side.
 
@@ -33,7 +33,7 @@
         .\state_backups\hvci_backup_<timestamp>.json so Reset can undo even a
         very old change.
       * A reboot is NEVER triggered automatically. We print the exact shutdown
-        command for Sam to run when he's ready.
+        command for the maintainer to run when he's ready.
 
     Usage:
       .\G027_toggle_hvci.ps1 -Action Disable          # turn HVCI off
@@ -152,7 +152,7 @@ function Print-RebootHint([string]$note) {
     Write-Host '==============================================================' -ForegroundColor Yellow
     Write-Host "  $note" -ForegroundColor Yellow
     Write-Host '  Reboot REQUIRED for HVCI change to apply.' -ForegroundColor Yellow
-    Write-Host '  When ready, Sam, run this manually:' -ForegroundColor Yellow
+    Write-Host '  When ready, the maintainer, run this manually:' -ForegroundColor Yellow
     Write-Host '    shutdown /r /t 0' -ForegroundColor Cyan
     Write-Host '==============================================================' -ForegroundColor Yellow
 }
@@ -175,7 +175,7 @@ switch ($Action) {
         if ($s.UefiLocked) {
             throw @'
 HVCI is UEFI-locked (Scenarios\HypervisorEnforcedCodeIntegrity\Locked = 1).
-A registry-level disable will be ignored at boot. Sam has two options:
+A registry-level disable will be ignored at boot. the maintainer has two options:
   1. Clear the lock using Microsoft's DG_Readiness_Tool (https://aka.ms/dgreadiness)
      with the -Disable switch, which handles the SMM-mitigation reset cycle.
   2. Disable from UEFI firmware (varies by OEM; usually under "Virtualization-

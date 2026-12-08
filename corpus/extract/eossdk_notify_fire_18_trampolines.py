@@ -24,8 +24,8 @@ Steps:
      RemoveNotify* export pairs (55 EOS_AntiCheat*_* exports).
 
 Emits:
-  C:/Users/user/Downloads/eac/EOSSDK_NOTIFY_FIRE_18_TRAMPOLINES.md
-  C:/Users/user/Downloads/eac/extract/eossdk_notify_fire_18_trampolines.json
+  ./EOSSDK_NOTIFY_FIRE_18_TRAMPOLINES.md
+  ./extract/eossdk_notify_fire_18_trampolines.json
 """
 from __future__ import annotations
 
@@ -49,16 +49,16 @@ EXPECTED_IMG_BASE = 0x180000000
 EXPECTED_CALLERS  = 18
 
 DLL_CANDIDATES = [
-    Path("C:/Users/user/Downloads/eac/EOSSDK-Win64-Shipping.dll"),
+    Path("./EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Users/user/Downloads/Claude/Claude/Workspace/eac-analysis/desire_market/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Users/user/Downloads/desire_market_emu_extract/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Launcher/Portal/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
 ]
 
-OUTPUT_MD   = Path("C:/Users/user/Downloads/eac/EOSSDK_NOTIFY_FIRE_18_TRAMPOLINES.md")
-OUTPUT_JSON = Path("C:/Users/user/Downloads/eac/extract/eossdk_notify_fire_18_trampolines.json")
-RT_FN_TXT   = Path("C:/Users/user/Downloads/eac/RUNTIME_FUNCTIONS_eossdk.txt")
+OUTPUT_MD   = Path("./EOSSDK_NOTIFY_FIRE_18_TRAMPOLINES.md")
+OUTPUT_JSON = Path("./extract/eossdk_notify_fire_18_trampolines.json")
+RT_FN_TXT   = Path("./RUNTIME_FUNCTIONS_eossdk.txt")
 
 MD = Cs(CS_ARCH_X86, CS_MODE_64)
 MD.detail = True

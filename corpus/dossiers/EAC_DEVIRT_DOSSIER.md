@@ -288,7 +288,7 @@ This is the fallback if Dna cannot be made to work on EAC's specific VMProtect c
 ## 15. Files produced
 
 ```
-C:\Users\user\Downloads\eac\
+./
 ├── EAC_DEVIRT_DOSSIER.md                 (this file)
 ├── VMPROTECT_STRUCTURE.md                (earlier structural notes)
 ├── REPO_READY_FACTS_ONLY.md              (safe-for-publish facts)

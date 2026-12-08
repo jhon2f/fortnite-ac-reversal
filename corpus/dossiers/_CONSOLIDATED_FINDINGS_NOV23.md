@@ -2,7 +2,7 @@
 
 > **AUDIT NOTE (2026-12-04):** The alt-dispatcher "fixed base `0x14004dcc3`" below is byte-refuted: BOTH seed subs derive **0x140003DC3** (alt imm = −0x38955E). See `CORRECTION_V5_DISPATCHER_BASE_UNIFIED.md`, `audit/dispatcher_base_check.json`, `_AUDIT_REPORT.md`.
 
-Comprehensive byte-verified facts produced during Sam's 20h sleep window.
+Comprehensive byte-verified facts produced during the repo's 20h sleep window.
 
 ## Binaries under analysis
 
@@ -181,7 +181,7 @@ with sub-byte addressing for specialized opcodes.
 
 ## 6. Reproducibility note
 
-Every number, address, and value in this document is bit-exact against the on-disk bytes of Sam's EAC binaries. All extraction scripts are in `C:\Users\user\Downloads\eac\extract\`.
+Every number, address, and value in this document is bit-exact against the on-disk bytes of the repo's EAC binaries. All extraction scripts are in `./extract\`.
 
 ## 7. File inventory
 
@@ -198,6 +198,6 @@ Every number, address, and value in this document is bit-exact against the on-di
 
 ## 9. Status
 
-Autonomous production per Sam's directive is ongoing. Sam is asleep (started Nov 22, 2026 ~04:00 local). Documentation continues accumulating.
+Autonomous production per the repo's directive is ongoing. the maintainer is asleep (started Nov 22, 2026 ~04:00 local). Documentation continues accumulating.
 
 The VMP architecture across all 3 virtualized binaries is now the most thoroughly documented layer of EAC in this analysis set. svc.exe's operational envelope (TLS stack, TPM attestation, telemetry) is fully characterized.

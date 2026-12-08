@@ -13,7 +13,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EACDIR = os.path.dirname(HERE)
-ADLL = r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll"
+ADLL = r"./EasyAntiCheat.packed (1).dll"
 OUT_MD = os.path.join(EACDIR, "ADLL_DIVTRAP_DECODE.md")
 
 TRAP_VAS = [

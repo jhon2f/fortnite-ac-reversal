@@ -4,7 +4,7 @@ _Generated: 2026-11-24 23:27:53_
 
 ## 1. Target / loader facts
 
-- File: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe`
+- File: `./EasyAntiCheat_EOS.exe`
 - Machine: `0x14c` (I386)
 - ImageBase: `0x400000`
 

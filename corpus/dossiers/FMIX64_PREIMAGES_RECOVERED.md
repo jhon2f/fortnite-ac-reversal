@@ -10,7 +10,7 @@ caller's rcx dataflow source (lea rip+disp32, mov imm64, mov [rip+disp32]).
 
 ## Inputs
 
-- Driver: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`
+- Driver: `./EasyAntiCheat_EOS.sys`
 - M1 sites: **1176**  (orphans with no .pdata entry: 88)
 - Unique fmix64-containing fns: **1087**
 - Runtime fns total: 5602

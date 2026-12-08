@@ -1,6 +1,6 @@
 vmp-lift report
 ==============
-binary:      C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll
+binary:      ./EasyAntiCheat.packed (1).dll
 image base:  0x180000000
 version:     VMProtect 3.x (push+call/chain) (conf 50)
 version why: ep=other push+call=0 chain=1 mixer=0 merged=0 hins=11 vip+=1 ent=6.87153

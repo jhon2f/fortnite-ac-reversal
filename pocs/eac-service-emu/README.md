@@ -2,6 +2,8 @@
 
 Companion to [`eac-emu-stub`](../eac-emu-stub) (the agent DLL replacement). That one replaces the client-side scanner; this one stands up the on-host service stack that the agent and game expect to be present.
 
+> **Research-only. Not safe as a trusted service.** The default IPC ACL is `D:(A;;GA;;;WD)` — GENERIC_ALL to Everyone (local) — chosen so an unprivileged test client can connect to the shared memory and named events. If this emulator is installed as a real Windows service running as `LocalSystem` or `NetworkService`, every local user can read, modify, or signal its IPC objects. Tighten the ACL to a service-SID allowlist before running it anywhere outside a clean lab VM. The source comment above `g_sd_everyone` already flags this.
+
 ## What it provides
 
 | Surface | Object |
@@ -12,7 +14,7 @@ Companion to [`eac-emu-stub`](../eac-emu-stub) (the agent DLL replacement). That
 | Named event (driver → UM) | `Global\EasyAntiCheat_EOSEventDriver` |
 | Named event (service → game) | `Global\EasyAntiCheat_EOSEventGame` |
 | Named event (agent → service) | `Global\EasyAntiCheat_EOSEventModule` |
-| Registry values | 23× `HKLM\Software\EasyAntiCheat_EOS\ErrRpt_*` |
+| Registry values | 26× `HKLM\Software\EasyAntiCheat_EOS\ErrRpt_*` (7 `LastInit*` + 5 `GameCrash*` + 14 `GameCrashInfo01..14`) |
 | TPM status stubs | `HKLM\SYSTEM\...\EasyAntiCheat_EOS\Attestation\QuoteKey*` |
 | CLI subcommands | `install`, `uninstall`, `repair`, `verify-and-install`, `verify-installation`, `qa-factory-reset` |
 
@@ -48,7 +50,7 @@ When running, use Process Explorer to verify:
 - Service process has handles to all 3 named events
 - `Global\EasyAntiCheat_EOSBin` appears in `\BaseNamedObjects\Global`
 - `\Device\NamedPipe\EasyAntiCheat_EOS` appears in Named Pipes
-- `HKLM\Software\EasyAntiCheat_EOS` contains the 23 `ErrRpt_*` values
+- `HKLM\Software\EasyAntiCheat_EOS` contains the 26 `ErrRpt_*` values
 
 To probe the pipe from another process:
 

@@ -46,7 +46,7 @@ lifter reproduced every raw expression from the current producer lift exactly.
 Reproduce handler 209:
 
 ```powershell
-cd C:\Users\user\Downloads\eac
+cd ./
 python extract/lift_captured_handler.py `
   --entry 0x140A1F89E --final-jmp 0x140A20C19 `
   --state extract/driverentry_handler209_stack_state.bin `

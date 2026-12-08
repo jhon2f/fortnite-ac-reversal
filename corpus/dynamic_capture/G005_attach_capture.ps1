@@ -34,9 +34,9 @@ param(
     [int]    $DurationMinutes = 15,
     [int]    $DebugPort       = 50000,
     [string] $DebugKey        = "",
-    [string] $CaptureScript   = "C:\Users\user\Downloads\eac\dynamic_capture\G005_capture.wdbg",
+    [string] $CaptureScript   = "./dynamic_capture\G005_capture.wdbg",
     [string] $KdPath          = "C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\kd.exe",
-    [string] $LogPath         = "C:\Users\user\Downloads\eac\dynamic_capture\G005_capture.log",
+    [string] $LogPath         = "./dynamic_capture\G005_capture.log",
     [switch] $LiveKd
 )
 
@@ -62,7 +62,7 @@ function Find-Kd {
 function Load-Key {
     param([string] $Supplied)
     if ($Supplied) { return $Supplied }
-    $f = "C:\Users\user\Downloads\eac\dynamic_capture\G005_debug_key.txt"
+    $f = "./dynamic_capture\G005_debug_key.txt"
     if (Test-Path $f) { return ((Get-Content $f -Raw).Trim()) }
     throw "No -DebugKey provided and G005_debug_key.txt is missing. Run G005_setup_target_debug.ps1 first, or pass -DebugKey explicitly."
 }
@@ -118,7 +118,7 @@ if ($LiveKd) {
     }
     Write-Host "[G005] Launching LiveKd read-only session..." -ForegroundColor Cyan
     Write-Host "       (LiveKd is a SNAPSHOT tool: no BP capture. Use for inspection only.)" -ForegroundColor Yellow
-    & $lkd -w -o C:\Users\user\Downloads\eac\dynamic_capture\G005_livekd.dmp
+    & $lkd -w -o ./dynamic_capture\G005_livekd.dmp
     return
 }
 

@@ -125,15 +125,15 @@ def run(lbl, path, primary_disp, base, base_slot, chains_json, out_md):
                 f.write(f'`[{step:3d}] {va}: {ins}`\n> {interp}\n\n')
             del mu
 
-run('driver', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys',
+run('driver', r'./EasyAntiCheat_EOS.sys',
     0x14038d063, 0x140003DC3, 0xc0,
-    r'C:\Users\user\Downloads\eac\extract\all_driver_chains.json',
-    r'C:\Users\user\Downloads\eac\DRIVER_LOOP_CHAINS_LINE_BY_LINE_INTERPRETED.md')
-run('bdll', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll',
+    r'./extract\all_driver_chains.json',
+    r'./DRIVER_LOOP_CHAINS_LINE_BY_LINE_INTERPRETED.md')
+run('bdll', r'./EasyAntiCheat_EOS.dll',
     0x180390136, 0x17fffb669, 0x50,
-    r'C:\Users\user\Downloads\eac\extract\all_bdll_chains.json',
-    r'C:\Users\user\Downloads\eac\BDLL_LOOP_CHAINS_LINE_BY_LINE_INTERPRETED.md')
-run('adll', r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll',
+    r'./extract\all_bdll_chains.json',
+    r'./BDLL_LOOP_CHAINS_LINE_BY_LINE_INTERPRETED.md')
+run('adll', r'./EasyAntiCheat.packed (1).dll',
     0x18221a000, 0x17fffbd3d, 0x190,
-    r'C:\Users\user\Downloads\eac\extract\all_adll_chains.json',
-    r'C:\Users\user\Downloads\eac\ADLL_LOOP_CHAINS_LINE_BY_LINE_INTERPRETED.md')
+    r'./extract\all_adll_chains.json',
+    r'./ADLL_LOOP_CHAINS_LINE_BY_LINE_INTERPRETED.md')

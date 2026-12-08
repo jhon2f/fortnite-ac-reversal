@@ -2,7 +2,7 @@
 """Search for various VMP trampoline exit patterns in driver.sys."""
 import pefile, re
 
-PATH = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
+PATH = r"./EasyAntiCheat_EOS.sys"
 pe = pefile.PE(PATH, fast_load=True)
 IB = pe.OPTIONAL_HEADER.ImageBase
 text = next(s for s in pe.sections if s.Name.rstrip(b"\x00") == b".text")

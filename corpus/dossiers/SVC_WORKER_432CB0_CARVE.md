@@ -160,5 +160,5 @@ Structure, decoded line-by-line:
 ## 10. Reproducibility
 
 ```bash
-python C:/Users/user/Downloads/eac/extract/svc_worker_432cb0_carve.py
+python ./extract/svc_worker_432cb0_carve.py
 ```

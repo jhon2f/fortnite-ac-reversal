@@ -2,7 +2,7 @@
 
 > **AUDIT NOTE (2026-12-04):** The `0x14004DCC3` / `−0x389565E` alt-dispatcher base below is byte-refuted. Sample bytes: alt seed sub @0x14038d3bb = `mov rax, 0xFFC76AA2` (−0x38955E), retaddr 0x14038d321 → base **0x140003DC3** (same as primary). See `CORRECTION_V5_DISPATCHER_BASE_UNIFIED.md`, `audit/dispatcher_base_check.json`, `_AUDIT_REPORT.md`.
 
-PE: `C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys`  AMD64, image base `0x140000000`.
+PE: `./EasyAntiCheat_EOS.sys`  AMD64, image base `0x140000000`.
 
 Alt dispatcher VA: `0x14038d2b0`  Primary dispatcher VA: `0x14038d063`  Seed sub VA: `0x14038d3bb`.
 

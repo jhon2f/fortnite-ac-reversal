@@ -1,4 +1,4 @@
-# driver (C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys) — all functions summary
+# driver (./EasyAntiCheat_EOS.sys) — all functions summary
 
 **Total functions**: 5602
 

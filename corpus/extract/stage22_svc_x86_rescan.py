@@ -17,7 +17,7 @@ from collections import defaultdict, Counter
 md32 = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
 md32.detail = True
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
+P = r'./EasyAntiCheat_EOS.exe'
 raw = open(P, 'rb').read()
 pe = pefile.PE(P, fast_load=True)
 pe.parse_data_directories()
@@ -178,7 +178,7 @@ for fn_va, info in data.items():
     info['callers_count'] = len(xrefs_in.get(fn_va, []))
 
 # Save
-OUT = r'C:\Users\user\Downloads\eac\extract\fn_dossier\svc_deep_x86.json'
+OUT = r'./extract\fn_dossier\svc_deep_x86.json'
 with open(OUT, 'w', encoding='utf-8') as f:
     json.dump({hex(va): info for va, info in data.items()}, f, indent=1)
 print(f'[+] svc x86 deep -> {OUT} ({os.path.getsize(OUT):,} bytes), {len(data)} fns')
@@ -189,7 +189,7 @@ for va, info in data.items():
     for s_site, s_tgt, s_text in info.get('string_refs', []):
         by_str[s_text].append((hex(va), s_site))
 
-out2 = r'C:\Users\user\Downloads\eac\extract\fn_dossier\strings_xref\svc_strings_x86.md'
+out2 = r'./extract\fn_dossier\strings_xref\svc_strings_x86.md'
 with open(out2, 'w', encoding='utf-8') as f:
     f.write(f'# svc.exe (I386) — strings cross-reference\n\n')
     f.write(f'{len(by_str)} unique strings across {len(data)} 32-bit fns.\n\n---\n\n')

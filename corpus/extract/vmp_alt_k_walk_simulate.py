@@ -14,7 +14,7 @@ This stage simulates chain-walks under a small enumerative search over
 
 and ranks by how many chains terminate at a VMP LONG handler.
 
-Outputs C:/Users/user/Downloads/eac/VMP_ALT_K_WALK_SIMULATION.md.
+Outputs ./VMP_ALT_K_WALK_SIMULATION.md.
 """
 import json
 import re
@@ -26,9 +26,9 @@ import pefile
 import capstone
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
-PE_PATH   = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-OUT_PATH  = r"C:/Users/user/Downloads/eac/VMP_ALT_K_WALK_SIMULATION.md"
-LONG_MD   = r"C:/Users/user/Downloads/eac/VMP_LONG_HANDLERS_CLASSIFIED.md"
+PE_PATH   = r"./EasyAntiCheat_EOS.sys"
+OUT_PATH  = r"./VMP_ALT_K_WALK_SIMULATION.md"
+LONG_MD   = r"./VMP_LONG_HANDLERS_CLASSIFIED.md"
 
 IMAGE_BASE = 0x140000000
 ANCHOR     = bytes.fromhex("4883e4f04883ec08e9")

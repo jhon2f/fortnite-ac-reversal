@@ -189,7 +189,7 @@ This CONFIRMS they're NOT top-level VM entries — they're mid-chain dispatch st
 ## 7. Complete artifact inventory (produced today)
 
 ```
-C:\Users\user\Downloads\eac\
+./
 ├── extract/vmplift_devirt/           — driver callgraph, 11 entries, ~44 files each
 ├── extract/vmplift_bdll/             — b.dll callgraph, 9 entries
 ├── extract/vmplift_adll/             — a.dll callgraph, 11 entries

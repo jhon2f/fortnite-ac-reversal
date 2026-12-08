@@ -8,7 +8,7 @@ from unicorn import *
 from unicorn.x86_const import *
 import pefile, capstone
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 
@@ -146,7 +146,7 @@ except UcError as e:
 print(f'Executed {step_count[0]} instructions')
 print(f'Reached RET naturally: {reached_ret[0]}')
 
-OUT = r'C:\Users\user\Downloads\eac\VMP_FULL_DATAFLOW_TRACE_SHORT_CHAIN.md'
+OUT = r'./VMP_FULL_DATAFLOW_TRACE_SHORT_CHAIN.md'
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(f'# VMP full dataflow trace — one complete VM program\n\n')
     f.write(f'Byte-verified end-to-end execution of a short VMP chain.\n\n')

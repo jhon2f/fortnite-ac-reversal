@@ -26,7 +26,7 @@ targets = ['CmRegisterCallback', 'CmRegisterCallbackEx', 'CmUnRegisterCallback',
            'PsSetCreateProcessNotifyRoutineEx', 'FltRegisterFilter',
            'FltStartFiltering', 'PsSetLoadImageNotifyRoutine']
 
-data = open(r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys",'rb').read()
+data = open(r"./EasyAntiCheat_EOS.sys",'rb').read()
 
 for t in targets:
     s_bytes_a = t.encode('ascii')

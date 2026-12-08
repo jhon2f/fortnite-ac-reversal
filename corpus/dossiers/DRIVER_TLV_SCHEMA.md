@@ -1,6 +1,6 @@
 # Driver TLV Complete Message-Schema Dossier (Stage 46)
 
-PE: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`  
+PE: `./EasyAntiCheat_EOS.sys`  
 Image base: `0x140000000`  
 Type table (Stage 17): `0x1402cf710` (23 rows x 5 triplets x 12 bytes, stride 0x3c)  
 Prelude (Stage 37) span: `0x1402cf580..0x1402cf710` (400 bytes)  

@@ -21,7 +21,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-EACDIR = r"C:\Users\user\Downloads\eac"
+EACDIR = r"./"
 OUT_MD = os.path.join(EACDIR, "EOS_ANTICHEAT_EXPORTS_FULL.md")
 
 CANDIDATES = [

@@ -1,5 +1,5 @@
 import pefile
-pe = pefile.PE(r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys", fast_load=True)
+pe = pefile.PE(r"./EasyAntiCheat_EOS.sys", fast_load=True)
 pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_IMPORT']])
 image_base = pe.OPTIONAL_HEADER.ImageBase
 print(f"ImageBase=0x{image_base:x}")
@@ -18,7 +18,7 @@ else:
     print("NO IMPORTS DIRECTORY")
 
 # check for Cm, Ob in the strings portion
-raw = open(r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys",'rb').read()
+raw = open(r"./EasyAntiCheat_EOS.sys",'rb').read()
 import re
 pat = re.compile(rb'(?:Cm|Ob|Ps|Zw|Mm|Ex|Ke|Rtl|Io|Fl)[A-Za-z]{4,40}')
 hits = pat.findall(raw)

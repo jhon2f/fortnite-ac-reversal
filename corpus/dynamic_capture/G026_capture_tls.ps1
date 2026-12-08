@@ -23,7 +23,7 @@
       - pktmon                 : native, %SystemRoot%\System32\pktmon.exe
 
     Writes only under:
-      C:\Users\user\Downloads\eac\dynamic_capture\captures\<session_id>\
+      ./dynamic_capture\captures\<session_id>\
 
     Requires: Administrator (pktmon needs it). Writes NO data to any network host.
 #>
@@ -37,7 +37,7 @@ param(
 
     [int]$DurationSeconds = 0,     # 0 = run until Ctrl+C / manual stop
 
-    [string]$CaptureRoot = 'C:\Users\user\Downloads\eac\dynamic_capture\captures',
+    [string]$CaptureRoot = './dynamic_capture\captures',
 
     [switch]$NoLaunch              # just capture; user launches target themselves
 )

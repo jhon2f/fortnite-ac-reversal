@@ -15,8 +15,8 @@ LONG handler. All 12,674 alt first-handler VAs are used as seeds, but
 only those whose body yields a K-triple can advance beyond length-1.
 
 Outputs:
-    C:/Users/user/Downloads/eac/VMP_ALT_CHAIN_REWALK.md
-    C:/Users/user/Downloads/eac/VMP_ALT_CHAIN_REWALK.md.summary.json
+    ./VMP_ALT_CHAIN_REWALK.md
+    ./VMP_ALT_CHAIN_REWALK.md.summary.json
 """
 import json
 import re
@@ -28,10 +28,10 @@ import pefile
 import capstone
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
-PE_PATH   = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-OUT_PATH  = r"C:/Users/user/Downloads/eac/VMP_ALT_CHAIN_REWALK.md"
-LONG_MD   = r"C:/Users/user/Downloads/eac/VMP_LONG_HANDLERS_CLASSIFIED.md"
-PRIMARY_K = r"C:/Users/user/Downloads/eac/extract/primary_handler_full_keys.json"
+PE_PATH   = r"./EasyAntiCheat_EOS.sys"
+OUT_PATH  = r"./VMP_ALT_CHAIN_REWALK.md"
+LONG_MD   = r"./VMP_LONG_HANDLERS_CLASSIFIED.md"
+PRIMARY_K = r"./extract/primary_handler_full_keys.json"
 
 IMAGE_BASE = 0x140000000
 ANCHOR     = bytes.fromhex("4883e4f04883ec08e9")

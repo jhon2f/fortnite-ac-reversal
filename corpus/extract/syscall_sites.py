@@ -21,9 +21,9 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_64, CS_MODE_32
 HERE = os.path.dirname(os.path.abspath(__file__))
 EACDIR = os.path.dirname(HERE)
 PE_PATHS = {
-    "driver":   r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys",
-    "bdll":     r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll",
-    "adll":     r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll",
+    "driver":   r"./EasyAntiCheat_EOS.sys",
+    "bdll":     r"./EasyAntiCheat_EOS.dll",
+    "adll":     r"./EasyAntiCheat.packed (1).dll",
     "eossdk":   r"C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EOSSDK-Win64-Shipping.dll",
     "launcher": r"C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\FortniteClient-Win64-Shipping_EAC_EOS.exe",
 }
@@ -31,7 +31,7 @@ PE_MODE = CS_MODE_64
 OUT_MD = os.path.join(EACDIR, "SYSCALL_SITES.md")
 
 # Short map of famous Windows 10/11 SSNs (approximate — differs by build)
-# Just a reference for the top common ones; final mapping is Sam's build.
+# Just a reference for the top common ones; final mapping is the repo's build.
 COMMON_SSNS_HINT = {
     0x55: "NtOpenProcess?",
     0x57: "NtOpenThread?",

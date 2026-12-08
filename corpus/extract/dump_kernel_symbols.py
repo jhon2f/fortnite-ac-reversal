@@ -8,7 +8,7 @@ from __future__ import annotations
 import os, sys
 import pefile
 
-EACDIR = r"C:\Users\user\Downloads\eac"
+EACDIR = r"./"
 OUT = os.path.join(EACDIR, "windows_kernel_symbols.txt")
 
 TARGETS = [

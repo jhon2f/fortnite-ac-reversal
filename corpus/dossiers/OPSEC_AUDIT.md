@@ -64,7 +64,7 @@ File paths and byte contexts below are byte-verified unless tagged
 
 ### 2.1 traces/EAC_ProcMon.csv — 622 MB, P1 (highest-value leak)
 
-- **File**: `C:\Users\user\Downloads\eac\traces\EAC_ProcMon.csv`
+- **File**: `./traces\EAC_ProcMon.csv`
 - **Format**: ASCII CSV, header
   `"Time of Day","Process Name","PID","Operation","Path","Result","Detail"`.
 - **Leaks** (string patterns, every row that matches is a hit):
@@ -96,7 +96,7 @@ File paths and byte contexts below are byte-verified unless tagged
 
 ### 2.2 traces/EAC_ProcMon_Filtered.csv — 108 MB, P1
 
-- **File**: `C:\Users\user\Downloads\eac\traces\EAC_ProcMon_Filtered.csv`.
+- **File**: `./traces\EAC_ProcMon_Filtered.csv`.
 - Same leak class as 2.1 — identical Process Start detail row at the top
   (`FortniteBootstrapper.exe` PID 21404). Byte-verified: row 2 is 10 KiB+
   and contains the full environment block above.
@@ -110,7 +110,7 @@ File paths and byte contexts below are byte-verified unless tagged
 
 ### 2.3 traces/EAC_ProcMon_Summary.json — 77 KB, P2
 
-- **File**: `C:\Users\user\Downloads\eac\traces\EAC_ProcMon_Summary.json`.
+- **File**: `./traces\EAC_ProcMon_Summary.json`.
 - **Leaks**: 84 `user` hits, all file paths of the form
   `C:\\Users\\user\\AppData\\Local\\FortniteGame\\Saved\\...`
   (verified at lines 1098, 1110, 1114, ...). No credentials — the summary
@@ -121,7 +121,7 @@ File paths and byte contexts below are byte-verified unless tagged
 
 ### 2.4 traces/EAC_ProcMon.pml — 1.48 GB, P1 (binary ProcMon log)
 
-- **File**: `C:\Users\user\Downloads\eac\traces\EAC_ProcMon.pml`.
+- **File**: `./traces\EAC_ProcMon.pml`.
 - **Leaks** (inferred — PML is ProcMon's native format, documented to
   contain full command lines + environment blocks + stack traces for every
   logged event; the exported CSVs 2.1/2.2 came from this file). Must
@@ -132,7 +132,7 @@ File paths and byte contexts below are byte-verified unless tagged
 
 ### 2.5 traces/EAC_FILENAMES.txt — 13.8 MB, P2
 
-- **File**: `C:\Users\user\Downloads\eac\traces\EAC_FILENAMES.txt`.
+- **File**: `./traces\EAC_FILENAMES.txt`.
 - **Leaks**: 43,995 `user` hits. File is a kernel-mode `FileObject →
   FileName` map. Includes:
   - `C:\Users\user\AppData\Roaming\Telegram Desktop\tdata\user_data...`
@@ -153,7 +153,7 @@ File paths and byte contexts below are byte-verified unless tagged
 
 ### 2.6 traces/EAC_Key_Telemetry.json — 118 KB, P1 + P2
 
-- **File**: `C:\Users\user\Downloads\eac\traces\EAC_Key_Telemetry.json`.
+- **File**: `./traces\EAC_Key_Telemetry.json`.
 - **Byte-verified leaks** (JSON offsets):
   - Line 8: `"CPUString": "AuthenticAMD|AMD Ryzen 7 5800X3D 8-Core Processor"` — P2.
   - Line 11: `"InstalledMemoryMB": 65461` — P2 (65461 is the exact
@@ -177,13 +177,13 @@ File paths and byte contexts below are byte-verified unless tagged
 
 ### 2.7 traces/EAC_Telemetry_Events.json — 19 KB, P3
 
-- **File**: `C:\Users\user\Downloads\eac\traces\EAC_Telemetry_Events.json`.
+- **File**: `./traces\EAC_Telemetry_Events.json`.
 - Shape: event-name histogram only (`{"event_names": {...}}`). No direct
   identifiers. Safe to publish as-is.
 
 ### 2.8 traces/EAC_Network_Endpoints.json — 43 KB, P2
 
-- **File**: `C:\Users\user\Downloads\eac\traces\EAC_Network_Endpoints.json`.
+- **File**: `./traces\EAC_Network_Endpoints.json`.
 - **Byte-verified leak** (line 3): `"local_ip": "REDACTED"` — LAN IP,
   combined with pcap timing narrows to one household/ISP. P2.
 - Remote IPs listed (`74.125.247.128`, `3.167.37.97`, `18.67.76.128`, ...)
@@ -193,7 +193,7 @@ File paths and byte contexts below are byte-verified unless tagged
 
 ### 2.9 traces/EAC_Network_Trace.pcapng — 1.03 GB, P2 (binary)
 
-- **File**: `C:\Users\user\Downloads\eac\traces\EAC_Network_Trace.pcapng`.
+- **File**: `./traces\EAC_Network_Trace.pcapng`.
 - **Leaks** (inferred — pcapng format): every Ethernet frame carries the
   NIC MAC address in src/dst; every IPv4 header carries the LAN src IP
   `[REDACTED]`; TLS SNIs in clear (65× `cdn2.unrealengine.com`, etc.,
@@ -213,7 +213,7 @@ File paths and byte contexts below are byte-verified unless tagged
   - `EAC_Network_Trace.cab` (962 MB) — compressed wrapper, assume same.
   - `EAC_Network_Trace.csv` (1.59 GB) — ETW event CSV. Byte-verified row 2
     begins with ETW `EventTrace,Header` and ends with
-    `"C:\Users\user\Downloads\eac\traces\EAC_Network_Trace.etl"` in the
+    `"./traces\EAC_Network_Trace.etl"` in the
     `Relogger` column — leaks username path. P2.
   - `EAC_Network_Trace.etl` (424 MB) — raw ETW; inferred to contain MACs,
     local-IP, process names.
@@ -242,7 +242,7 @@ File paths and byte contexts below are byte-verified unless tagged
 
 ### 2.13 traces/EAC_LiveDump.dmp — 2.3 GB, P1 (binary)
 
-- **File**: `C:\Users\user\Downloads\eac\traces\EAC_LiveDump.dmp`.
+- **File**: `./traces\EAC_LiveDump.dmp`.
 - **Leaks** (inferred — Windows kernel live dump format): contains the
   full `nt!PsActiveProcessHead` list → every process name + PID + cmdline
   (same env-block exposure as 2.1), `nt!KUSER_SHARED_DATA.NtSystemRoot` =
@@ -252,7 +252,7 @@ File paths and byte contexts below are byte-verified unless tagged
   `MachineGuid` under `HKLM\SOFTWARE\Microsoft\Cryptography`, every open
   file handle path including Telegram session files.
 - **Byte-verified**: `EAC_DEVICE_DISPATCH.txt` line 27 echoes
-  `Loading Dump File [C:\Users\user\Downloads\eac\traces\EAC_LiveDump.dmp]`
+  `Loading Dump File [./traces\EAC_LiveDump.dmp]`
   which is the kd.exe header reading the same dump; same path echo appears
   in `EAC_DRIVER_OBJECTS.txt`, `EAC_FLTKD.txt`, `EAC_FLT_FILTER_DETAIL.txt`,
   `EAC_FLT_OPS_RAW.txt`, `EAC_NOTIFY_ARRAYS.txt`,
@@ -265,7 +265,7 @@ File paths and byte contexts below are byte-verified unless tagged
 
 ### 2.14 traces/EAC_PROCESS_SUMMARY.txt — 51 KB, P2
 
-- **File**: `C:\Users\user\Downloads\eac\traces\EAC_PROCESS_SUMMARY.txt`.
+- **File**: `./traces\EAC_PROCESS_SUMMARY.txt`.
 - **Leaks** (byte-verified via `head -40`): process list with PIDs, parent
   PIDs, session IDs. Includes `Malwarebytes.exe (1324)`, NVIDIA container,
   EOS overlay renderer. No direct HWID / credentials, but process-tree +
@@ -284,7 +284,7 @@ File paths and byte contexts below are byte-verified unless tagged
 
 ### 2.16 traces/EAC_REGISTRY_SUMMARY.txt — 36 KB, P3
 
-- **File**: `C:\Users\user\Downloads\eac\traces\EAC_REGISTRY_SUMMARY.txt`.
+- **File**: `./traces\EAC_REGISTRY_SUMMARY.txt`.
 - **Byte-verified**: 0 hits for `user|DESKTOP|MachineGuid|BIOS|Baseboard|
   serial`. Header is a column list of registry operation counts. Safe to
   publish.
@@ -307,7 +307,7 @@ File paths and byte contexts below are byte-verified unless tagged
 
 ### 2.19 traces/service.log — 9 KB, P3
 
-- **File**: `C:\Users\user\Downloads\eac\traces\service.log`.
+- **File**: `./traces\service.log`.
 - Lines of the form `[EAC Setup] [<PID>] [<timestamp>] [Info] Process
   started, running as admin: true.` — byte-verified head of file. No
   usernames, no HWID. Timestamps leak session cadence. Safe.
@@ -322,14 +322,14 @@ File paths and byte contexts below are byte-verified unless tagged
   count verified: `extract/` tree has 24,755 total `user`-hits across
   these scripts + their JSON outputs). All are the project root path. No
   secrets, no HWID.
-- **Redaction**: path-replace `C:\Users\user\Downloads\eac\` → `.\` or
+- **Redaction**: path-replace `./` → `.\` or
   `<EAC_ROOT>\` before publication.
 
 ### 2.22 extract/fn_dossier/*.md and other top-level dossiers — P3
 
 - Byte-verified: `adll_summary.md`, `bdll_summary.md`, `driver_summary.md`
   each have their header line as
-  `# adll (C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll)`.
+  `# adll (./EasyAntiCheat.packed (1).dll)`.
 - 463 `.md` files under `eac/` contain at least one `user` string; all
   are project-root path references. Redact as 2.21.
 
@@ -367,7 +367,7 @@ File paths and byte contexts below are byte-verified unless tagged
 
 ## 4. Redactor Script (safe-on-copies)
 
-Save as `C:\Users\user\Downloads\eac\opsec_redact.py`. Runs only against
+Save as `./opsec_redact.py`. Runs only against
 a copy directory you pass via `--input-dir` and emits to `--output-dir`;
 it refuses to operate if the two paths overlap. It does NOT touch
 `.pml`, `.etl`, `.dmp`, `.pcapng`, `.cap`, `.cab` — those are listed in a
@@ -548,7 +548,7 @@ if __name__ == "__main__":
 Invocation (ALWAYS against a copy — the script refuses overlapping paths):
 
 ```
-python -I C:\Users\user\Downloads\eac\opsec_redact.py ^
+python -I ./opsec_redact.py ^
   --input-dir  D:\eac_copy ^
   --output-dir D:\eac_redacted
 ```

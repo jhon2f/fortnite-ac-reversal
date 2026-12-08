@@ -132,9 +132,9 @@ hash + VA + binary table.
 ```python
 import pefile, hashlib, struct
 BINS = [
-    ('driver', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'),
-    ('bdll',   r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll'),
-    ('adll',   r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll'),
+    ('driver', r'./EasyAntiCheat_EOS.sys'),
+    ('bdll',   r'./EasyAntiCheat_EOS.dll'),
+    ('adll',   r'./EasyAntiCheat.packed (1).dll'),
 ]
 fn_hashes = {}
 for lbl, p in BINS:

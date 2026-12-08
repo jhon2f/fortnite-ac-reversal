@@ -1,5 +1,5 @@
 import json
-with open(r"C:\Users\user\Downloads\eac\workflow_dossier\13_Likely_EAC_function_names_for_15_BishopTopG_IOCTL_dispatchers__0x22Exxx_.json", 'r', encoding='utf-8', errors='ignore') as f:
+with open(r"./workflow_dossier\13_Likely_EAC_function_names_for_15_BishopTopG_IOCTL_dispatchers__0x22Exxx_.json", 'r', encoding='utf-8', errors='ignore') as f:
     d = json.load(f)
 # Just dump top-level keys and anything with "RVA" or "0x"
 import re

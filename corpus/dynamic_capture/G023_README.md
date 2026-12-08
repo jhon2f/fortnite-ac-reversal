@@ -5,7 +5,7 @@ Gap G023 (LOW, dynamic-trace, 8h) from
 detection vector by firing benign surrogate behaviors and recording
 what the EAC telemetry pipeline flags.
 
-Files in this harness (all under `C:\Users\user\Downloads\eac\dynamic_capture\`):
+Files in this harness (all under `./dynamic_capture\`):
 
 | File | Role |
 |---|---|
@@ -71,7 +71,7 @@ event lands in a per-probe delta file.
 Creative Island, Lego mode, offline splash, or main-menu. Not in any
 ranked / public matchmaking session. `-IAmInPrivateOrOffline` is the
 confirmation switch. Without it the script refuses to run and exits
-with code 3. This is Sam's job -- the script cannot tell what mode
+with code 3. This is the repo's job -- the script cannot tell what mode
 you're in.
 
 ---
@@ -80,7 +80,7 @@ you're in.
 
 ```bat
 rem simplest run -- admin cmd/powershell
-C:\Users\user\Downloads\eac\dynamic_capture\G023_run.bat -IAmInPrivateOrOffline
+./dynamic_capture\G023_run.bat -IAmInPrivateOrOffline
 
 rem skip probes individually
 G023_run.bat -IAmInPrivateOrOffline -SkipP1 -SkipP5
@@ -111,7 +111,7 @@ Total: ~45-90 s. With `-P1WaitSeconds 120` and ETW stop time, allow
 ## 4. Output layout
 
 ```
-C:\Users\user\Downloads\eac\dynamic_capture\
+./dynamic_capture\
   output\
     G023_20261205_073014\
       results.json                       <-- authoritative summary

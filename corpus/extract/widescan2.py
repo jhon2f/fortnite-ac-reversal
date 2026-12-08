@@ -1,6 +1,6 @@
 import re, pefile
 
-with open(r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys", "rb") as f:
+with open(r"./EasyAntiCheat_EOS.sys", "rb") as f:
     data = f.read()
 
 # Any short ASCII string starting with '.' between 2 and 10 chars, null-terminated

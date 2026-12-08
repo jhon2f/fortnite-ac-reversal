@@ -75,7 +75,7 @@ in `DRIVERENTRY_HANDLER127_FORMULA.md`.
 ## Reproduction
 
 ```powershell
-cd C:\Users\user\Downloads\eac
+cd ./
 python extract/lift_driverentry_handler230_loop.py
 python extract/lift_driverentry_handler230.py
 ```

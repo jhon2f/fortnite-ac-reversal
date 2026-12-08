@@ -48,7 +48,7 @@
          -NoAutoStop is passed.
 
     All artifacts are written under
-      C:\Users\user\Downloads\eac\dynamic_capture\captures\<session_id>\
+      ./dynamic_capture\captures\<session_id>\
     Nothing persists outside that directory. No registry edits, no CA
     install, no service modifications.
 
@@ -76,7 +76,7 @@
 
 [CmdletBinding()]
 param(
-    [string]$CaptureRoot   = 'C:\Users\user\Downloads\eac\dynamic_capture\captures',
+    [string]$CaptureRoot   = './dynamic_capture\captures',
     [string]$EacCacheRoot  = (Join-Path $env:APPDATA 'EasyAntiCheat'),
     [string]$ProductId     = 'prod-fn',
     [string]$DeploymentId  = '',    # auto-detected if blank
@@ -561,7 +561,7 @@ Say ("session.json: {0}" -f $meta)
 Say ''
 Say 'Next step:'
 Say ("  python `"{0}`" --session `"{1}`"" -f `
-    'C:\Users\user\Downloads\eac\dynamic_capture\META9_extract_policy_blob.py', $sessionDir)
+    './dynamic_capture\META9_extract_policy_blob.py', $sessionDir)
 Say ''
 
 Stop-Transcript | Out-Null

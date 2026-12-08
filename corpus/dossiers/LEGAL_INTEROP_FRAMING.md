@@ -1,10 +1,10 @@
 # Legal / ToS / interop framing — defensive RE scope
 
-**Scope:** notes on the legal framework surrounding the reverse engineering work in this repo. Written as an internal engineering reference for Sam, not legal advice. This file lives alongside `OPSEC_AUDIT.md` and the `BYTE_VERIFIED_CLAIMS.md` surface — all three together define the publication posture.
+**Scope:** notes on the legal framework surrounding the reverse engineering work in this repo. Written as an internal engineering reference for the maintainer, not legal advice. This file lives alongside `OPSEC_AUDIT.md` and the `BYTE_VERIFIED_CLAIMS.md` surface — all three together define the publication posture.
 
-**Status:** META14 — meta-gap documenting the framing Sam should hold when deciding what, if anything, to publish from this corpus. The gap is not a reverse-engineering problem; it is a framing problem, and this file is the frame.
+**Status:** META14 — meta-gap documenting the framing the maintainer should hold when deciding what, if anything, to publish from this corpus. The gap is not a reverse-engineering problem; it is a framing problem, and this file is the frame.
 
-**Disclaimer:** nothing in this file is legal advice. The citations below are to publicly available statute and court precedent. If Sam ever intends to publish anything from this repo in a form that reaches third parties, he should run that specific publication plan past a lawyer who practices in the relevant jurisdiction. The analysis below is a defensive-RE baseline, not a license.
+**Disclaimer:** nothing in this file is legal advice. The citations below are to publicly available statute and court precedent. If the maintainer ever intends to publish anything from this repo in a form that reaches third parties, he should run that specific publication plan past a lawyer who practices in the relevant jurisdiction. The analysis below is a defensive-RE baseline, not a license.
 
 ---
 
@@ -46,7 +46,7 @@ Every three years, the Librarian of Congress issues temporary exemptions to § 1
 - *Sega v. Accolade*, 977 F.2d 1510 (9th Cir. 1992) and *Sony v. Connectix*, 203 F.3d 596 (9th Cir. 2000) — intermediate copying during RE for interoperability is fair use. These predate § 1201 but the fair-use framework survives.
 - *Van Buren v. United States*, 141 S.Ct. 1648 (2021) — Supreme Court narrowed the CFAA's "exceeds authorized access" provision; does not directly concern § 1201 but limits adjacent prosecution theories.
 
-**Takeaway for this repo:** static analysis of binaries lawfully acquired and running on Sam's own machine, documenting their behavior for research and defensive-tooling purposes, with no distribution of circumvention tools or infringing game assets, sits in the safest zone the statute offers. The farther the work gets from that posture (e.g. publishing cheat code, distributing the EAC binary itself, authoring an active bypass and shipping it), the weaker the § 1201(f) interoperability argument.
+**Takeaway for this repo:** static analysis of binaries lawfully acquired and running on the repo's own machine, documenting their behavior for research and defensive-tooling purposes, with no distribution of circumvention tools or infringing game assets, sits in the safest zone the statute offers. The farther the work gets from that posture (e.g. publishing cheat code, distributing the EAC binary itself, authoring an active bypass and shipping it), the weaker the § 1201(f) interoperability argument.
 
 ### 2.2 CFAA — 18 U.S.C. § 1030
 
@@ -84,7 +84,7 @@ Two notes:
 
 - Under the EU Software Directive Article 8, the Article 5(3) and Article 6 carve-outs are mandatory and cannot be waived by contract. A clause in an EULA banning RE is **unenforceable in the EU** to the extent it tries to override those exceptions.
 - Under US law an EULA clause can be enforced as contract (not statute), meaning the remedy for a violation is contract damages or termination, not criminal liability. Epic can and does terminate accounts for suspected RE/cheating; it rarely sues individuals. The MDY case is the notable exception — Blizzard sued MDY the company, not individual cheaters.
-- **Reading the EAC EULA** should be part of Sam's publication-decision process. The relevant PDF is bundled with the EAC installation; `C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS_EULA.rtf` or similar. Grep the EAC install folder for EULA artifacts.
+- **Reading the EAC EULA** should be part of the repo's publication-decision process. The relevant PDF is bundled with the EAC installation; `C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS_EULA.rtf` or similar. Grep the EAC install folder for EULA artifacts.
 
 ---
 
@@ -92,7 +92,7 @@ Two notes:
 
 ### 5.1 What this repo is already safe to have
 
-Everything currently in the repo — static byte-level analysis, dossiers, extraction scripts, LiveKD dumps on Sam's own machine, captured ETW/pcap of Sam's own traffic — sits in a defensive-posture zone that § 1201(f), the Article 5(3)/Article 6 exceptions, and fair use collectively cover. The repo is a research artifact. The private-machine, non-distribution posture is the strongest legal footing available.
+Everything currently in the repo — static byte-level analysis, dossiers, extraction scripts, LiveKD dumps on the repo's own machine, captured ETW/pcap of the repo's own traffic — sits in a defensive-posture zone that § 1201(f), the Article 5(3)/Article 6 exceptions, and fair use collectively cover. The repo is a research artifact. The private-machine, non-distribution posture is the strongest legal footing available.
 
 ### 5.2 What raises the risk if published
 
@@ -108,7 +108,7 @@ Everything currently in the repo — static byte-level analysis, dossiers, extra
 
 ### 5.3 Publication posture checklist
 
-If Sam ever wants to publish any derivative of this work:
+If the maintainer ever wants to publish any derivative of this work:
 
 1. Decide the specific artifact (one dossier? a talk? a tool?) and the venue (blog? conference? code repo?).
 2. Run the OPSEC redactor on everything the artifact references. HWID, email, user username, Epic session GUIDs, local IPs, and the Telegram/leak-dir path mentions in `EAC_FILENAMES.txt` are P1 scrubs before anything goes public.
@@ -138,9 +138,9 @@ If Sam ever wants to publish any derivative of this work:
 
 - **Never ship a working bypass** authored from the analysis. Index of public bypasses is fine; new authorship is not.
 - **Never distribute the raw EAC binary files.** Hashes and byte excerpts only.
-- **Never publish Sam's HWID, email, Epic session GUIDs, local IPs, or user account name.** Scrubbed per `OPSEC_AUDIT.md`.
-- **Never claim this repo is affiliated with Epic, EasyAntiCheat, or any party other than Sam.**
-- **Never target other users' machines or Epic's servers.** The analytical scope is binaries on Sam's own machine and traces of Sam's own network traffic only.
+- **Never publish the repo's HWID, email, Epic session GUIDs, local IPs, or user account name.** Scrubbed per `OPSEC_AUDIT.md`.
+- **Never claim this repo is affiliated with Epic, EasyAntiCheat, or any party other than the maintainer.**
+- **Never target other users' machines or Epic's servers.** The analytical scope is binaries on the repo's own machine and traces of the repo's own network traffic only.
 
 ---
 

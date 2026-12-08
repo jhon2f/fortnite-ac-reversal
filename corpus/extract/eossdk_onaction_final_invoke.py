@@ -22,7 +22,7 @@ Public SDK struct:
         const char* ActionReasonDetailsString; // +0x18
     };
 
-Script emits C:/Users/user/Downloads/eac/EOSSDK_ONACTION_FINAL_INVOKE.md
+Script emits ./EOSSDK_ONACTION_FINAL_INVOKE.md
 """
 from __future__ import annotations
 
@@ -42,11 +42,11 @@ EXPECTED_IMG_BASE  = 0x180000000
 
 DLL_CANDIDATES = [
     Path("C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
-    Path("C:/Users/user/Downloads/eac/EOSSDK-Win64-Shipping.dll"),
+    Path("./EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Launcher/Portal/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
 ]
-OUTPUT_MD   = Path("C:/Users/user/Downloads/eac/EOSSDK_ONACTION_FINAL_INVOKE.md")
-OUTPUT_JSON = Path("C:/Users/user/Downloads/eac/extract/eossdk_onaction_final_invoke.json")
+OUTPUT_MD   = Path("./EOSSDK_ONACTION_FINAL_INVOKE.md")
+OUTPUT_JSON = Path("./extract/eossdk_onaction_final_invoke.json")
 
 # ---------------------------------------------------------------------------
 # PE helpers (shared style with Stage 20/27 scripts)

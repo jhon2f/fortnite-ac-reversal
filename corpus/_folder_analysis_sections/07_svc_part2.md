@@ -1,6 +1,6 @@
 # Section 07: Service (EasyAntiCheat_EOS.exe) — Part 2
 
-Binary: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe` (I386, ImageBase `0x00400000`).
+Binary: `./EasyAntiCheat_EOS.exe` (I386, ImageBase `0x00400000`).
 
 ---
 

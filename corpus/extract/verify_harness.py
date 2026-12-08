@@ -62,7 +62,6 @@ DEFAULT_REPORT_MD = EXTRACT_DIR / "verify_harness_report.md"
 # Status vocabulary
 # --------------------------------------------------------------------------
 
-PASS = "PASS"
 FAIL = "FAIL"
 STALE_INPUT = "STALE_INPUT"      # required binary missing or hash drifted
 INDETERMINATE = "INDETERMINATE"  # cannot decide without live data

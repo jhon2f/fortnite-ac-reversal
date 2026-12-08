@@ -9,13 +9,13 @@ Goal:
   5. Trace from the 0x413440 dispatcher through the queue/pipeline to the
      HTTP sender, and decide single-POST vs batched.
 
-Emits: C:/Users/user/Downloads/eac/SVC_TELEMETRY_SENDER.md
+Emits: ./SVC_TELEMETRY_SENDER.md
 """
 import os, re, struct, pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
-PE_PATH = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT     = r"C:\Users\user\Downloads\eac\SVC_TELEMETRY_SENDER.md"
+PE_PATH = r"./EasyAntiCheat_EOS.exe"
+OUT     = r"./SVC_TELEMETRY_SENDER.md"
 IMAGE_BASE = 0x400000
 
 pe = pefile.PE(PE_PATH, fast_load=True)

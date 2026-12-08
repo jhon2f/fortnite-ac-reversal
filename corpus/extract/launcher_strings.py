@@ -3,7 +3,7 @@
 import re, os
 
 LAUNCHER = r"C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\FortniteClient-Win64-Shipping_EAC_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\LAUNCHER_STRINGS.md"
+OUT = r"./LAUNCHER_STRINGS.md"
 
 b = open(LAUNCHER, "rb").read()
 

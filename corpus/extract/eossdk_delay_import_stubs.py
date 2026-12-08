@@ -22,7 +22,7 @@ This script:
        any referenced strings and reports them as the abort text.
 
 Outputs:
-    C:/Users/user/Downloads/eac/EOSSDK_DELAY_IMPORT_STUB_ANALYSIS.md
+    ./EOSSDK_DELAY_IMPORT_STUB_ANALYSIS.md
 """
 from __future__ import annotations
 
@@ -34,11 +34,11 @@ import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
 DLL_CANDIDATES = [
-    Path("C:/Users/user/Downloads/eac/EOSSDK-Win64-Shipping.dll"),
+    Path("./EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Launcher/Portal/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
 ]
-OUTPUT_MD = Path("C:/Users/user/Downloads/eac/EOSSDK_DELAY_IMPORT_STUB_ANALYSIS.md")
+OUTPUT_MD = Path("./EOSSDK_DELAY_IMPORT_STUB_ANALYSIS.md")
 
 STUB_VA = 0x181a6e1a8
 SERVER_VT_BASE = 0x181bb4b80  # pinned in Stage 72

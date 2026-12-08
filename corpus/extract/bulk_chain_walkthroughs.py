@@ -4,11 +4,11 @@ from unicorn import *
 from unicorn.x86_const import *
 import pefile, capstone, re, json
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 
-all_chains = json.load(open(r'C:\Users\user\Downloads\eac\extract\all_driver_chains.json'))
+all_chains = json.load(open(r'./extract\all_driver_chains.json'))
 natural = [c for c in all_chains if c['natural_exit']]
 natural.sort(key=lambda c: c['insns'])
 selected = natural[:500]
@@ -44,7 +44,7 @@ for m in re.finditer(re.escape(pat), raw):
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 SCRATCH = 0x1000_0000
 
-OUT = r'C:\Users\user\Downloads\eac\VMP_500_CHAIN_WALKTHROUGHS.md'
+OUT = r'./VMP_500_CHAIN_WALKTHROUGHS.md'
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(f'# EAC driver — 500 chain walkthroughs (handler-segment semantic interpretation)\n\n')
     f.write(f'Byte-verified via unicorn + per-segment slot-access classification.\n\n')

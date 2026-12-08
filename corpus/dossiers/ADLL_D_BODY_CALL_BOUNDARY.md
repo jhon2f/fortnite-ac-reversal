@@ -45,8 +45,8 @@ unresolved, not evidence for a named API or a natural blob consumer.
 ## Build and reproduce
 
 ```powershell
-cmd.exe /c C:\Users\user\Downloads\eac\tools\build_adll_d_breakpoint.bat
-C:\Users\user\Downloads\eac\tools\adll_d_breakpoint.exe
+cmd.exe /c ./tools\build_adll_d_breakpoint.bat
+./tools\adll_d_breakpoint.exe
 ```
 
 The C++ probe builds with MSVC v143-compatible VS18 `/W4 /WX`. It uses `fopen_s`

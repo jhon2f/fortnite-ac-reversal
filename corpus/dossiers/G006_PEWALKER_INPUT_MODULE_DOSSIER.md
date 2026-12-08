@@ -2,7 +2,7 @@
 
 Status: **harness shipped; runtime closure requires an active game session**
 Classification: `dynamic-trace, requires-execution`
-Driver target: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys` (AMD64, ImageBase `0x140000000`)
+Driver target: `./EasyAntiCheat_EOS.sys` (AMD64, ImageBase `0x140000000`)
 Containing function: `0x1400CC694`; parser VA: `0x1400CC729` (RVA `0xCC729`, file offset `0xCBB29`)
 
 ---
@@ -57,7 +57,7 @@ in a kernel-side hook (optional WinDbg path).
 
 ## 3. Harness shipped
 
-Under `C:\Users\user\Downloads\eac\dynamic_capture\`:
+Under `./dynamic_capture\`:
 
 | File                             | Role                                             |
 |----------------------------------|--------------------------------------------------|
@@ -82,7 +82,7 @@ No network calls. No persistent system changes. ETW sessions are
 5. Wait default 180 s (overridable with `-DurationSeconds`).
 6. Harness auto-stops sessions, decodes via `tracerpt`, runs
    `G006_postprocess.py`, writes `ranked_candidates.md`.
-7. Human (Sam) reads `ranked_candidates.md`, picks the top candidate,
+7. Human (the maintainer) reads `ranked_candidates.md`, picks the top candidate,
    runs the `pefile` check documented in `G006_README.md` §"Verification
    checklist".
 8. Promote finding from `inferred` to `byte-verified` once the section

@@ -1,5 +1,5 @@
 import pefile, struct
-p = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll"
+p = r"./EasyAntiCheat_EOS.dll"
 pe = pefile.PE(p, fast_load=True)
 pe.parse_data_directories()
 ib = pe.OPTIONAL_HEADER.ImageBase

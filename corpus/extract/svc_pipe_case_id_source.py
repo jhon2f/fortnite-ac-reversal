@@ -44,7 +44,7 @@ callback table) into fn 0x0042b650's eax register. This script carves:
     it directly or transitively calls fn 0x0042b650 or writes 0x004d4660
     anywhere in reachable code within ~0x4000 of the branch.
 
-Output: C:\Users\user\Downloads\eac\SVC_PIPE_CASE_ID_SOURCE.md
+Output: ./SVC_PIPE_CASE_ID_SOURCE.md
 """
 from __future__ import annotations
 import os
@@ -55,8 +55,8 @@ from collections import defaultdict
 import pefile
 import capstone
 
-SVC = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\SVC_PIPE_CASE_ID_SOURCE.md"
+SVC = r"./EasyAntiCheat_EOS.exe"
+OUT = r"./SVC_PIPE_CASE_ID_SOURCE.md"
 
 PIPE_HANDLER_PRIMARY = 0x004246F0
 PIPE_HANDLER_RUNNERUPS = [0x0041B100, 0x0041BB70, 0x0042AE10]

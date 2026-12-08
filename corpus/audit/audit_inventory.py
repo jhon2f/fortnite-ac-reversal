@@ -11,7 +11,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\user\Downloads\eac")
+ROOT = Path(r"./")
 OUT = ROOT / "audit"
 OUT.mkdir(exist_ok=True)
 

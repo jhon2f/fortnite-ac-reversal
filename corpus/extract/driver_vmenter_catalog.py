@@ -23,7 +23,7 @@ Classifies each unique dispatcher as:
   * OTHER    = new discovery
 
 Emits:
-  C:/Users/user/Downloads/eac/DRIVER_VMENTER_CATALOG.md
+  ./DRIVER_VMENTER_CATALOG.md
 """
 
 from __future__ import annotations
@@ -36,9 +36,9 @@ from collections import Counter, defaultdict
 import pefile
 
 
-DRIVER = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-PDATA  = r"C:/Users/user/Downloads/eac/extract/driver/pdata_funcs.json"
-OUT_MD = r"C:/Users/user/Downloads/eac/DRIVER_VMENTER_CATALOG.md"
+DRIVER = r"./EasyAntiCheat_EOS.sys"
+PDATA  = r"./extract/driver/pdata_funcs.json"
+OUT_MD = r"./DRIVER_VMENTER_CATALOG.md"
 
 IMAGE_BASE = 0x140000000
 

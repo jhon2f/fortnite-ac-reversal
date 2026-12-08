@@ -32,9 +32,9 @@ from collections import Counter, defaultdict
 import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-ADLL = r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll"
-POOL_MD = r"C:\Users\user\Downloads\eac\ADLL_OODLE_POOL_FULL.md"
-OUT = r"C:\Users\user\Downloads\eac\ADLL_OODLE_DISPATCHER_DEEP.md"
+ADLL = r"./EasyAntiCheat.packed (1).dll"
+POOL_MD = r"./ADLL_OODLE_POOL_FULL.md"
+OUT = r"./ADLL_OODLE_DISPATCHER_DEEP.md"
 
 IMAGE_BASE = 0x180000000
 DISASM_LIMIT = 3 * 1024  # 3 KB

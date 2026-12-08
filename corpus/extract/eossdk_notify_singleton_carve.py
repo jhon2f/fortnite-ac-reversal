@@ -22,7 +22,7 @@ Pins the layout of the notify-manager singleton:
       passed as the second argument to `[holder+0x18]`).
 
 Outputs:
-    C:/Users/user/Downloads/eac/EOSSDK_NOTIFY_MANAGER_SINGLETON.md
+    ./EOSSDK_NOTIFY_MANAGER_SINGLETON.md
 """
 from __future__ import annotations
 
@@ -44,12 +44,12 @@ HOLDER_VTABLE_VA = 0x181bb55e8  # from Stage 27 — invoked via [holder+0x18]
 
 DLL_CANDIDATES = [
     Path("C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
-    Path("C:/Users/user/Downloads/eac/EOSSDK-Win64-Shipping.dll"),
+    Path("./EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Launcher/Portal/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Users/user/Downloads/Claude/Claude/Workspace/eac-analysis/desire_market/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Users/user/Downloads/desire_market_emu_extract/EOSSDK-Win64-Shipping.dll"),
 ]
-OUTPUT_MD = Path("C:/Users/user/Downloads/eac/EOSSDK_NOTIFY_MANAGER_SINGLETON.md")
+OUTPUT_MD = Path("./EOSSDK_NOTIFY_MANAGER_SINGLETON.md")
 
 
 # ---------------------------------------------------------------------------

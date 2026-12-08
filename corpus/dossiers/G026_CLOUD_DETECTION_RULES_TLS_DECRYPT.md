@@ -2,7 +2,7 @@
 
 **Status.** Dynamic capture pipeline shipped. Three paths, companion
 extractor, launch helper, README. All scripts parse-verified. Awaiting a
-live run on Sam's box for `[byte-verified]` promotion.
+live run on the research host for `[byte-verified]` promotion.
 
 **Gap.** `AUDIT_2026-12-05_MASTER_GAP_REPORT.md` — G026: capture and
 decrypt the TLS traffic between the EAC service / Epic launcher and its
@@ -39,7 +39,7 @@ emits it.
 
 ## Pipeline shipped
 
-Files, all under `C:\Users\user\Downloads\eac\dynamic_capture\`:
+Files, all under `./dynamic_capture\`:
 
 | File | Role | Verification |
 |------|------|--------------|
@@ -164,7 +164,7 @@ The key deliverables for the gap are:
   the exact commands in the README.
 
 All three scripts write **only** under
-`C:\Users\user\Downloads\eac\dynamic_capture\captures\` and make zero
+`./dynamic_capture\captures\` and make zero
 outbound network calls except Path C's single `Invoke-WebRequest` for
 the mitmproxy archive (user-confirmed by SHA-256 prompt).
 

@@ -11,7 +11,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EACDIR = os.path.dirname(HERE)
-DRIVER = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRIVER = r"./EasyAntiCheat_EOS.sys"
 OUT_TXT = os.path.join(EACDIR, "fmix64_hashes.txt")
 
 M1_LE = bytes.fromhex("cd8c55edd7af51ff")

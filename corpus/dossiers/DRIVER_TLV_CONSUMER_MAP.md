@@ -1,6 +1,6 @@
 # driver TLV serializer consumer map (Stage 22)
 
-PE: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`  
+PE: `./EasyAntiCheat_EOS.sys`  
 Image base: `0x140000000`  
 Dispatcher: `0x1400055d0`  
 Known class_ids (13): `0x120`, `0x131`, `0x147`, `0x14e`, `0x151`, `0x153`, `0x157`, `0x158`, `0x165`, `0x169`, `0x173`, `0x176`, `0x17a`

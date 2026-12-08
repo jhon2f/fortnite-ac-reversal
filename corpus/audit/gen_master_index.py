@@ -6,7 +6,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\user\Downloads\eac")
+ROOT = Path(r"./")
 inv = json.loads((ROOT / "audit" / "inventory.json").read_text(encoding="utf-8"))
 files = inv["files"]
 root = [f for f in files if "/" not in f["path"]]

@@ -33,9 +33,9 @@ import capstone
 import capstone.x86 as cx
 import pefile
 
-BIN = Path(r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll")
-OUT_MD = Path(r"C:\Users\user\Downloads\eac\ADLL_VMP_THUNKS_RESOLVE.md")
-FMIX_HASHES = Path(r"C:\Users\user\Downloads\eac\fmix64_hashes.txt")
+BIN = Path(r"./EasyAntiCheat.packed (1).dll")
+OUT_MD = Path(r"./ADLL_VMP_THUNKS_RESOLVE.md")
+FMIX_HASHES = Path(r"./fmix64_hashes.txt")
 
 IB = 0x180000000
 FN_VA = 0x1800472bc

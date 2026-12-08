@@ -9,10 +9,10 @@ Target binaries (byte-verified):
 
 | name     | path                                                                 | size      |
 |----------|----------------------------------------------------------------------|-----------|
-| driver   | C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys                  | 46,171,808 |
-| bdll     | C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll                  | 24,245,760 |
-| adll     | C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll           | 36,403,128 |
-| svc      | C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe                  | 1,041,336 |
+| driver   | ./EasyAntiCheat_EOS.sys                  | 46,171,808 |
+| bdll     | ./EasyAntiCheat_EOS.dll                  | 24,245,760 |
+| adll     | ./EasyAntiCheat.packed (1).dll           | 36,403,128 |
+| svc      | ./EasyAntiCheat_EOS.exe                  | 1,041,336 |
 | launcher | ...\FortniteClient-Win64-Shipping_EAC_EOS.exe                       | 5,210,040 |
 | eossdk   | ...\EOSSDK-Win64-Shipping.dll                                       | 47,839,632 |
 | svc_inst | C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe      | 1,041,336 |

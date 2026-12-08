@@ -104,7 +104,7 @@ misleading missing-module error.
 ## Reproduction
 
 ```powershell
-cd C:\Users\user\Downloads\eac
+cd ./
 python extract/audit_ban_kick.py --live-eossdk "C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EOSSDK-Win64-Shipping.dll"
 ```
 

@@ -235,7 +235,7 @@ Pinned reference:
 
 | Path | Size | SHA-256 |
 |---|---:|---|
-| `C:\Users\user\Downloads\eac\binaries\eac_usermode_stub.dll` | 21,432 | `052C169C1F7384E119A75CA02E12E808237647076AC2522D0487E0A0FC527112` |
+| `./binaries\eac_usermode_stub.dll` | 21,432 | `052C169C1F7384E119A75CA02E12E808237647076AC2522D0487E0A0FC527112` |
 
 **All eight live rotating files are byte-identical to the pinned copy
 (same size, same SHA-256).** The rotation changes only the filename
@@ -446,7 +446,7 @@ inheritance: SYSTEM+Admins FA, TrustedInstaller FA, Users RX.
 
 ## 10. Files written by this run
 
-Under `C:\Users\user\Downloads\eac\`:
+Under `./`:
 
 - `LIVE_SERVICE_SDDL_AND_REG.md` — this file
 - `extract/live_eac_svc_dump.txt` — raw `sc.exe`/`Get-Service` output

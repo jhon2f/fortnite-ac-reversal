@@ -16,8 +16,8 @@ import capstone
 from unicorn import *
 from unicorn.x86_const import *
 
-BIN = r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll'
-OUT = Path(r'C:\Users\user\Downloads\eac\extract\adll\decrypt_hunt')
+BIN = r'./EasyAntiCheat.packed (1).dll'
+OUT = Path(r'./extract\adll\decrypt_hunt')
 OUT.mkdir(parents=True, exist_ok=True)
 
 raw = open(BIN,'rb').read()

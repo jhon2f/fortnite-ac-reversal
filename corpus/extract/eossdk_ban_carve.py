@@ -30,7 +30,7 @@ EACDIR = os.path.dirname(HERE)
 OUT = os.path.join(EACDIR, "BAN_PAYLOAD_CARVE.md")
 
 CANDIDATES = [
-    r"C:\Users\user\Downloads\eac\EOSSDK-Win64-Shipping.dll",
+    r"./EOSSDK-Win64-Shipping.dll",
     r"C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EOSSDK-Win64-Shipping.dll",
     r"C:\Program Files\Epic Games\Launcher\Portal\Binaries\Win64\EOSSDK-Win64-Shipping.dll",
 ]
@@ -515,7 +515,7 @@ python extract/eossdk_ban_carve.py
 ```
 
 Requires pefile >= 2024 and capstone >= 5. Accepts EOSSDK from any of:
-C:/Users/user/Downloads/eac/, Fortnite/Binaries/Win64/, or Launcher/Portal/Binaries/Win64/.
+./, Fortnite/Binaries/Win64/, or Launcher/Portal/Binaries/Win64/.
 """)
 
     with open(OUT, "w", encoding="utf-8") as fh:

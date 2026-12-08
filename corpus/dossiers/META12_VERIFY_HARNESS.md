@@ -59,7 +59,7 @@ CI integration: alarm on `rc != 0`.
 The harness is self-contained and takes no mandatory arguments.
 
 ```
-cd C:\Users\user\Downloads\eac\extract
+cd ./extract
 python -I -B verify_harness.py                # run everything
 python -I -B verify_harness.py --no-run       # static byte-only sweep
 python -I -B verify_harness.py --lint         # validate yaml + claim inventory

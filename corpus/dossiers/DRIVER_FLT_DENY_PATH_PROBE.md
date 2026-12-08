@@ -16,29 +16,29 @@ Total files hit by literal `1403f55b7`: **19**
 
 | file | size (bytes) |
 |---|---:|
-| `C:\Users\user\Downloads\eac\DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md` | 1115743965 |
-| `C:\Users\user\Downloads\eac\DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_500.md` | 350541126 |
-| `C:\Users\user\Downloads\eac\DRIVER_ALL_CHAINS_PER_INSN_SEMANTIC.md` | 70712316 |
-| `C:\Users\user\Downloads\eac\DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED.md` | 38003608 |
-| `C:\Users\user\Downloads\eac\DRIVER_ALL_CHAINS_REG_DELTAS.md` | 23157220 |
-| `C:\Users\user\Downloads\eac\DRIVER_ALL_CHAINS_MANUAL_INTERPRETATIONS.md` | 4732858 |
-| `C:\Users\user\Downloads\eac\VMP_ALL_CHAIN_WALKTHROUGHS.md` | 3253658 |
-| `C:\Users\user\Downloads\eac\extract\driver_chains_semantic.json` | 2191797 |
-| `C:\Users\user\Downloads\eac\DEVIRT_SCALE_INDEX_driver.json` | 1231581 |
-| `C:\Users\user\Downloads\eac\extract\all_driver_chains.json` | 1231417 |
-| `C:\Users\user\Downloads\eac\devirt_chains\driver\DEVIRT_CHAIN_1403f55b7.md` | 284051 |
-| `C:\Users\user\Downloads\eac\extract\driver_flt_devirt_attempt.py` | 28257 |
-| `C:\Users\user\Downloads\eac\DRIVER_FLT_PREOP_DISPATCHER.md` | 26276 |
-| `C:\Users\user\Downloads\eac\extract\driver_flt_preop_dispatcher.py` | 25480 |
-| `C:\Users\user\Downloads\eac\extract\driver_flt_deny_path_probe.py` | 18095 |
-| `C:\Users\user\Downloads\eac\DRIVER_FLT_DEVIRT_ATTEMPT.md` | 10897 |
-| `C:\Users\user\Downloads\eac\DRIVER_CLUSTER2_AND_HELPERS.md` | 8101 |
-| `C:\Users\user\Downloads\eac\DRIVER_FLTREGFILTER_CALLBACKS.md` | 6676 |
-| `C:\Users\user\Downloads\eac\extract\driver_flt_devirt_attempt.summary.json` | 297 |
+| `./DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md` | 1115743965 |
+| `./DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_500.md` | 350541126 |
+| `./DRIVER_ALL_CHAINS_PER_INSN_SEMANTIC.md` | 70712316 |
+| `./DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED.md` | 38003608 |
+| `./DRIVER_ALL_CHAINS_REG_DELTAS.md` | 23157220 |
+| `./DRIVER_ALL_CHAINS_MANUAL_INTERPRETATIONS.md` | 4732858 |
+| `./VMP_ALL_CHAIN_WALKTHROUGHS.md` | 3253658 |
+| `./extract\driver_chains_semantic.json` | 2191797 |
+| `./DEVIRT_SCALE_INDEX_driver.json` | 1231581 |
+| `./extract\all_driver_chains.json` | 1231417 |
+| `./devirt_chains\driver\DEVIRT_CHAIN_1403f55b7.md` | 284051 |
+| `./extract\driver_flt_devirt_attempt.py` | 28257 |
+| `./DRIVER_FLT_PREOP_DISPATCHER.md` | 26276 |
+| `./extract\driver_flt_preop_dispatcher.py` | 25480 |
+| `./extract\driver_flt_deny_path_probe.py` | 18095 |
+| `./DRIVER_FLT_DEVIRT_ATTEMPT.md` | 10897 |
+| `./DRIVER_CLUSTER2_AND_HELPERS.md` | 8101 |
+| `./DRIVER_FLTREGFILTER_CALLBACKS.md` | 6676 |
+| `./extract\driver_flt_devirt_attempt.summary.json` | 297 |
 
 ## 2. Opaque VM hashes recovered from devirt output
 
-**Primary artifact:** `C:\Users\user\Downloads\eac\devirt_chains\driver\DEVIRT_CHAIN_1403f55b7.md`
+**Primary artifact:** `./devirt_chains\driver\DEVIRT_CHAIN_1403f55b7.md`
 
 Raw `cmp`-site symbolic 64-bit immediates (after filtering out sign-extended stack-offsets): **9** sites across **9** unique values.
 

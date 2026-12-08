@@ -63,8 +63,8 @@ from collections import defaultdict
 import pefile
 import capstone
 
-SVC = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\SVC_PIPE_READERS_DEEP.md"
+SVC = r"./EasyAntiCheat_EOS.exe"
+OUT = r"./SVC_PIPE_READERS_DEEP.md"
 
 # ---- Stage-23-confirmed constants ----
 READFILE_SLOT = 0x004CC0F4

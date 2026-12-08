@@ -32,7 +32,7 @@ Per gateway we then assign a host-service category:
     unclassified          - gateway too small to decide
 
 We finally tally the categories, pick the TOP destination, and emit
-C:/Users/user/Downloads/eac/VMP_VMEXIT_GATEWAYS_DEEP.md.
+./VMP_VMEXIT_GATEWAYS_DEEP.md.
 """
 from __future__ import annotations
 
@@ -46,8 +46,8 @@ from capstone.x86 import (
     X86_REG_RAX, X86_REG_EAX, X86_REG_AX, X86_REG_AL,
 )
 
-PE_PATH = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-OUT_MD  = r"C:/Users/user/Downloads/eac/VMP_VMEXIT_GATEWAYS_DEEP.md"
+PE_PATH = r"./EasyAntiCheat_EOS.sys"
+OUT_MD  = r"./VMP_VMEXIT_GATEWAYS_DEEP.md"
 
 IMAGE_SCN_MEM_EXECUTE = 0x20000000
 GATEWAY_MAX_INSNS = 800
@@ -750,7 +750,7 @@ def main():
     out = []
     out.append("# VMP VMEXIT gateway deep-dive")
     out.append("")
-    out.append("- Binary: `C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys`")
+    out.append("- Binary: `./EasyAntiCheat_EOS.sys`")
     out.append("- ImageBase: `0x140000000`")
     out.append(f"- Gateways analyzed: **{len(per_gw)}**")
     out.append(f"- Linear-disasm window: {GATEWAY_MAX_INSNS} insns (extended "

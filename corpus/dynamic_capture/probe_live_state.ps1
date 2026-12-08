@@ -75,7 +75,7 @@ foreach ($d in $drift) {
     }
 }
 # Stub: hash whichever one(s) exist; the pin is a single capture so DRIFT here
-# is expected unless Sam is on the exact pinned session.
+# is expected unless the maintainer is on the exact pinned session.
 if ($stubs) {
     [void]$sb.AppendLine("")
     [void]$sb.AppendLine("Stub hashes (pin was 052c169c1f7384e119a75ca02e12e808237647076ac2522d0487e0a0fc527112 for the 12/3 stub):")
@@ -98,7 +98,7 @@ if ($stubs) {
 # `sc.exe qc EasyAntiCheat_EOSSys`). The driver LOADS via a section (Global\EasyAntiCheat_EOSBin)
 # rather than the standard driver path at runtime, so System32\drivers is empty.
 $drvLive = 'C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.sys'
-$drvRef  = 'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+$drvRef  = './EasyAntiCheat_EOS.sys'
 if ((Test-Path $drvLive) -and (Test-Path $drvRef)) {
     try {
         $hLive = (Get-FileHash -Algorithm SHA256 -LiteralPath $drvLive).Hash.ToLower()
@@ -139,7 +139,7 @@ if (Test-Path $svcLive) {
 }
 
 # b.dll pinned reference
-$bRef = 'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll'
+$bRef = './EasyAntiCheat_EOS.dll'
 if (Test-Path $bRef) {
     $hBref = (Get-FileHash -Algorithm SHA256 -LiteralPath $bRef).Hash.ToLower()
     [void]$sb.AppendLine("[REF-ONLY] pinned b.dll EasyAntiCheat_EOS.dll")
@@ -176,7 +176,7 @@ if ($liveFiles.Count -gt 0) {
             [void]$sb.AppendLine("  $($f.FullName) : hash-error $($_.Exception.Message)")
         }
     }
-    $adllNov20Ref = 'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll'
+    $adllNov20Ref = './EasyAntiCheat.packed (1).dll'
     $adllLive = $liveFiles | Where-Object { $_.Name -like 'EasyAntiCheat.packed*' } | Select-Object -First 1
     if ($adllLive -and (Test-Path $adllNov20Ref)) {
         try {

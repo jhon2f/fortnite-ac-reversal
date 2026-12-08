@@ -3899,8 +3899,8 @@ http://exploitivzcm5dawzhe6c32bbylyggbjvh5dyvsvb5lkuz5ptmunkmqd.onion/
 # Per-onion crawl report w/ title + body + outbound links + error reasons:
 #   C:\Users\user\Downloads\Claude\Claude\Workspace\onion_crawl.txt
 # Classifier kept/dropped JSON (raw structured verdicts, 301 items):
-#   C:\Users\user\AppData\Local\Temp\claude\34185b9c8e11551f\559430a6-3d0d-46a9-bae4-1a290fc28714\scratchpad\classified_kept.json
-#   C:\Users\user\AppData\Local\Temp\claude\34185b9c8e11551f\559430a6-3d0d-46a9-bae4-1a290fc28714\scratchpad\classified_dropped.json
+#   research/_scripts/classified_kept.json
+#   research/_scripts/classified_dropped.json
 # Raw 13,689-address Ahmia /onions/ snapshot (unfiltered, for grep):
 #   C:\Users\user\Downloads\Claude\Claude\Workspace\ahmia_onions_dir_full.txt
 

@@ -1,6 +1,6 @@
 # Section 01: Core Architecture
 
-Comprehensive extraction from the 31 EAC-EOS reverse-engineering files listed in the prompt. Every claim below is lifted verbatim from a dossier under `C:\Users\user\Downloads\eac\`; no inferences are added beyond what the dossiers themselves assert. Where dossiers disagree, both numbers are shown and the AUDIT-note reconciliation (2026-12-03 / 2026-12-04) is used as the authoritative value.
+Comprehensive extraction from the 31 EAC-EOS reverse-engineering files listed in the prompt. Every claim below is lifted verbatim from a dossier under `./`; no inferences are added beyond what the dossiers themselves assert. Where dossiers disagree, both numbers are shown and the AUDIT-note reconciliation (2026-12-03 / 2026-12-04) is used as the authoritative value.
 
 ---
 
@@ -696,7 +696,7 @@ Collected from AUDIT NOTE blocks and explicit `CORRECTIONS[_V2, _V3, _V4, _V5]` 
 
 ## File inventory by name & role
 
-The 31 input files handed to this task (`C:\Users\user\Downloads\eac\<name>`):
+The 31 input files handed to this task (`./<name>`):
 
 | File | Size | Role |
 |---|---|---|
@@ -725,7 +725,7 @@ The 31 input files handed to this task (`C:\Users\user\Downloads\eac\<name>`):
 | `EAC_DEVIRTUALIZATION_RESULT.md` | 14 KB | 2026-11-23 sym-exec + SSA approach (fuse's path). 3 chains fully devirted (`shortest_natural` 0x14038d288 seed 0xcb588fdc8c7fd61; `medium_natural` 0x14038d5d0 seed 0x56024adbd274fa1d; `driver_entry` 0x14038d616 seed 0xebc299430c0dd9b3). VIP packed as `(6-bit opcode | 21-bit displacement | 37-bit base)`. Tool stack: Triton 1.0.1591 + miasm 0.1.5 + z3 4.13.0 + Unicorn 2.1.4 + Capstone 5.0.6. |
 | `EAC_DEVIRT_DOSSIER.md` | 18 KB | 2026-11-22 structural extraction dossier. 12 VM entry points byte-confirmed (jmp rel32 sites in `.text` 0x10400 range → monster). Per-function 4-tuples (VIP seed + KEY1 + KEY2 + KEY3) extracted for entries 1-7 + 11-12 (entries 8-10 use alt pattern reading `ctx[0xb8]`). Context slot layout, helper enumeration, handler statistics, 103 handler-exit sig classes, Ghidra decompile sample, Dna build status (LLVM 17 @ 23%). |
 | `EAC_IPC_ARCHITECTURE_CRACKED.md` | 9.0 KB | Launcher↔service↔driver IPC. 4 Global\ named objects byte-verified. Per-binary IPC primitives (launcher imports CreateFileW + DeviceIoControl; service imports CreateFileMappingW + MapViewOfFile + CreateFileW + CreateEventW; driver 1 IAT). Direct driver IOCTL from launcher. `EasyAntiCheatLauncherSemaphore` single-instance. Three IOCTL channels. Registry keys. 11-step startup sequence. |
-| `EAC_VERSION_TIMELINE_AND_INSTALLATION.md` | 3.8 KB | 3 EAC binaries on Sam's system: Fortnite-bundled Setup (1.5.3, 2026-03-17), installed svc (1.5.9, 2026-09-09), installed driver. Stack-constructed version strings (anti-static-analysis). Install/update flow. Service version 1.5.3 → 1.5.9 (6 patches in 6 months). CDN path `https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/<32-hex-EAC-cache-token>/windows_x64`. b.dll never persisted to disk. |
+| `EAC_VERSION_TIMELINE_AND_INSTALLATION.md` | 3.8 KB | 3 EAC binaries on the repo's system: Fortnite-bundled Setup (1.5.3, 2026-03-17), installed svc (1.5.9, 2026-09-09), installed driver. Stack-constructed version strings (anti-static-analysis). Install/update flow. Service version 1.5.3 → 1.5.9 (6 patches in 6 months). CDN path `https://modules-cdn.eac-prod.on.epicgames.com/modules/prod-fn/<32-hex-EAC-cache-token>/windows_x64`. b.dll never persisted to disk. |
 | `EAC_STRING_REFS_MASTER.md` | 6.2 KB | Every function that references EAC-specific strings. driver=1 (`W:\EasyAntiCheat_EOS\` at 0x14016a2c3), bdll=12 (centered on error dispatcher 0x1800fb2d2 with 9 game_error.* references), adll=37 (orchestrator 0x18008f1b6 integrity checks, 0x180077d06 launcher_error dispatcher, 0x18009bb6e 7× error_generic_ex sites), svc=28 (telemetry URLs, Global\ event names at 0x4243c6/0x424423, service registration). |
 | `EAC_DETECTION_TO_CHAIN_XREF.md` | 229 KB | Cross-references 684 confirmed findings against 5,416 devirt chains (driver 3,367 + b.dll 1,422 + a.dll 627). 620 matched; 64 no-match. EXACT: 3,600. RANGE: 872,807. Per-category §1 HWID → §12 (etc.) tables mapping finding VA to vmenter chain + halt reason + insn count. |
 | `SESSION_FINAL_ARCHITECTURE_SUMMARY.md` | 5.4 KB | Dense byte-verified summary. Binary inventory table. Imports. VMP handler template variants A/B/D (10,752 + 6,018 + 772 + a.dll 782 = 18,324). Dispatcher pairs per binary with site counts. VM context layout. Base slots per binary. Vector output slots. K1/K2/K3 statistical profile. DriverEntry trace. Alt dispatcher seed derivation (AUDIT-corrected to 0x140003DC3). TPM / service control / unknowns. |

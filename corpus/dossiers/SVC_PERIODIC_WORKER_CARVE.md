@@ -1,6 +1,6 @@
 # svc.exe - 0x413df0 deep carve (Stage 100)
 
-Binary: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe`  (I386, ImageBase 0x00400000)
+Binary: `./EasyAntiCheat_EOS.exe`  (I386, ImageBase 0x00400000)
 Target function: **0x00413df0**  (claimed PERIODIC_WORKER by Stage 97)
 
 ## A. Verdict on Stage 97 label

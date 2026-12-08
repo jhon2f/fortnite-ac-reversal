@@ -3,7 +3,7 @@
 import json, os
 from collections import defaultdict
 
-DEEP = r'C:\Users\user\Downloads\eac\extract\fn_dossier\adll_deep.json'
+DEEP = r'./extract\fn_dossier\adll_deep.json'
 data = json.loads(open(DEEP,'r',encoding='utf-8').read())
 
 all_refs = []
@@ -34,7 +34,7 @@ for r in all_refs:
     else:
         cats['other'].append(r)
 
-OUT = r'C:\Users\user\Downloads\eac\ADLL_STRING_CATEGORIZED.md'
+OUT = r'./ADLL_STRING_CATEGORIZED.md'
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(f'# a.dll — string refs categorized\n\n')
     f.write(f'All {len(all_refs)} string references from a.dll functions.\n\n---\n\n')

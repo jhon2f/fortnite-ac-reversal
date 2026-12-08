@@ -243,7 +243,7 @@ sitting at site-root + `[verify]`.
 ### (a) splitmix64-m2 byte re-scan
 
 Scanner: Python with a direct byte search over the file bytes of
-`C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.dll` (the b.dll /
+`./EasyAntiCheat_EOS.dll` (the b.dll /
 scanner agent). File size: **24,245,760 bytes**, 8 sections,
 `.text` raw range `[0x400 .. 0x291C00]`.
 
@@ -377,7 +377,7 @@ entirely documented at every level." Phase 1 = static enumeration
 layer, lifting per-item dossier tables into contract-compliant
 numbered docs. Phase 2 (dynamic RE for the 9 corpus-identified
 gaps in `EAC_FINAL_DOSSIER.md §9`) is NOT part of this pass — it
-needs a live Fortnite session + kernel debugger on Sam's test box.
+needs a live Fortnite session + kernel debugger on the repo's test box.
 
 ### New kernel-side docs (lead range)
 
@@ -419,7 +419,7 @@ discipline. All four follow the five-section contract.
 
 ### What Phase 1 does NOT do
 
-- Phase 2 (dynamic RE for the 9 gaps) is explicitly deferred to live-run. Scripts are installed in `dynamic_capture/` and ready; Sam's test box + live Fortnite session required.
+- Phase 2 (dynamic RE for the 9 gaps) is explicitly deferred to live-run. Scripts are installed in `dynamic_capture/` and ready; the repo's test box + live Fortnite session required.
 - The 1,390 vs 1,973 splitmix64-m2 count difference in `ARCHITECTURAL_FACTS.md §2` remains — that number uses a narrower heuristic (not the plaintext constant match) and the dossier is READ-ONLY. All new docs anchor 1,973 (plaintext-match + consistent with `EAC_FINAL_DOSSIER.md`).
 - UC thread coverage is limited by local MCP index (1,214 threads indexed partial); deeper enumeration would require login-gated live search which is not available this session.
 
@@ -679,11 +679,11 @@ Fresh output banked to `dynamic_capture/captures/live_state_<new_stamp>.txt`.
 |---|---|---|---|
 | **EOSSDK-Win64-Shipping.dll** | Fortnite\…\Win64\ | pin manifest | **DRIFT** (Fortnite updated) |
 | **FortniteClient-Win64-Shipping_EAC_EOS.exe** | Fortnite\…\Win64\ | pin manifest | **DRIFT** (Fortnite updated) |
-| **EasyAntiCheat_EOS.sys** (driver, 46,171,808 B) | `C:\Program Files (x86)\EasyAntiCheat_EOS\` | `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys` | **MATCH** ✅ `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b` |
+| **EasyAntiCheat_EOS.sys** (driver, 46,171,808 B) | `C:\Program Files (x86)\EasyAntiCheat_EOS\` | `./EasyAntiCheat_EOS.sys` | **MATCH** ✅ `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b` |
 | **EasyAntiCheat_EOS.exe** (service, 1,041,336 B) | `C:\Program Files (x86)\EasyAntiCheat_EOS\` | collected/ subdir | **MATCH** ✅ `0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9` |
 | **eac_usermode_<rot>.dll** (stub) | System32 (8 rotating basenames) | pin manifest | **MATCH** ✅ `052c169c1f7384e119a75ca02e12e808237647076ac2522d0487e0a0fc527112` |
 | **EasyAntiCheat_EOS.dll** (b.dll) | in-process memory only | collected/ subdir | pinned-ref `c4d06ee450c2770588416228a5692265c68e9ae7cb199b19c19c8af8784b5dc0` — live hash requires in-memory dump |
-| **EasyAntiCheat.packed.dll** (a.dll) | section-delivered, not on disk | `C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll` | live hash requires G002 PssCaptureSnapshot |
+| **EasyAntiCheat.packed.dll** (a.dll) | section-delivered, not on disk | `./EasyAntiCheat.packed (1).dll` | live hash requires G002 PssCaptureSnapshot |
 
 ### Implication for Phase-1 deep docs
 

@@ -1,7 +1,7 @@
 # LIVE_REGISTRY_SURFACE.md
 
 Read-only live-state harvest of the EAC-EOS / Fortnite registry surface on
-Sam's machine. Byte-anchored. Captured 2026-12-05.
+the repo's machine. Byte-anchored. Captured 2026-12-05.
 
 Source JSON (full dump, every value, binary hex-prefixed):
 `scratchpad/reg_dump.json` (28,203 bytes) and a filtered copy under
@@ -265,9 +265,9 @@ and the HKLM WOW6432 key above).
 `MachineId` and `DeviceId` in `HKCU\...\Unreal Engine\Identifiers` are
 two separate GUIDs. Both participate in Epic's device fingerprint that
 rides along with the EOS ticket. `AccountId` is the Epic account UUID
-(no hyphens) tying this machine to Sam's Epic account.
+(no hyphens) tying this machine to the repo's Epic account.
 
-Note: Sam's Epic account email (the task's non-exfil guard) is **not
+Note: the repo's Epic account email (the task's non-exfil guard) is **not
 stored in any registry value found here** — only the AccountId UUID.
 
 ### 6.2 Fortnite build cross-ref
@@ -292,9 +292,9 @@ binary blob; raw dump preserved at `extract/appcompat_hits.json`):
 
 | Offset (hex) | Path |
 |---|---|
-| 0x864  | `C:\Users\user\Downloads\eac\tools\hollows_hunter64.exe` |
-| 0x974  | `C:\Users\user\Downloads\eac\tools\pe-sieve64.exe` |
-| 0xa78  | `C:\Users\user\Downloads\eac\tools\memprocfs\MemProcFS.exe` |
+| 0x864  | `./tools\hollows_hunter64.exe` |
+| 0x974  | `./tools\pe-sieve64.exe` |
+| 0xa78  | `./tools\memprocfs\MemProcFS.exe` |
 | 0xdbde | `C:\Program Files\Epic Games\Launcher\Portal\Extras\EOS\EpicOnlineServicesInstaller.exe` |
 | 0xed66 | `C:\Program Files\Epic Games\Fortnite\Engine\Binaries\Win64\EpicWebHelper.exe` |
 | 0xf550 | `<redacted:local-tool-path>` |
@@ -347,7 +347,7 @@ eac_usermode_487617582429.dll     2026-12-04 14:14:38
 eac_usermode_5382141413745.dll    2026-12-03 03:34:46
 ```
 
-Pinned copy at `C:\Users\user\Downloads\eac\binaries\eac_usermode_stub.dll`:
+Pinned copy at `./binaries\eac_usermode_stub.dll`:
 - Length = 21,432 bytes (identical to live)
 - SHA-256 = `052C169C1F7384E119A75CA02E12E808237647076AC2522D0487E0A0FC527112`
 
@@ -395,7 +395,7 @@ in the transient driver service that only exists while the game runs.
 - `FortniteLauncher.exe` was not spawned; no live-running EAC
   dependency chain was triggered.
 - `signtool /verify` not invoked here (covered elsewhere).
-- Sam's Epic userEmail was not searched for or written to any file in
+- the repo's Epic userEmail was not searched for or written to any file in
   this harvest; registry scan found no value containing it.
   (Original verbatim email redacted here — opsec audit flagged the
   self-exoneration sentence itself as a leak.)
@@ -404,9 +404,9 @@ in the transient driver service that only exists while the game runs.
 
 ## 11. Files produced
 
-- `C:\Users\user\Downloads\eac\LIVE_REGISTRY_SURFACE.md` (this file)
-- `C:\Users\user\Downloads\eac\extract\reg_dump.json` (full registry dump, 28,203 bytes)
-- `C:\Users\user\Downloads\eac\extract\appcompat_hits.json` (parsed AppCompatCache hits)
+- `./LIVE_REGISTRY_SURFACE.md` (this file)
+- `./extract\reg_dump.json` (full registry dump, 28,203 bytes)
+- `./extract\appcompat_hits.json` (parsed AppCompatCache hits)
 
 ---
 

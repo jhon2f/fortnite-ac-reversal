@@ -4,7 +4,7 @@ from unicorn import *
 from unicorn.x86_const import *
 import pefile, capstone, re, json
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 
@@ -127,7 +127,7 @@ except UcError:
 print(f'Steps: {step_count[0]}, transitions: {len(transitions)}, reached_ret: {reached_ret[0]}')
 
 # Produce manual walkthrough with semantic interpretation
-OUT = r'C:\Users\user\Downloads\eac\VMP_MANUAL_WALKTHROUGH_ONE_PROGRAM.md'
+OUT = r'./VMP_MANUAL_WALKTHROUGH_ONE_PROGRAM.md'
 
 # Identify handler boundaries (transitions)
 handler_segments = []

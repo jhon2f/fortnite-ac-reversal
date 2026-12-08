@@ -296,8 +296,8 @@ handlers).
 
 ```python
 import re, struct, pefile, capstone
-pe = pefile.PE(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys', fast_load=True)
-data = open(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys','rb').read()
+pe = pefile.PE(r'./EasyAntiCheat_EOS.sys', fast_load=True)
+data = open(r'./EasyAntiCheat_EOS.sys','rb').read()
 # Signature DB enumeration
 for sn in [b'.text\x00\x00\x00']:
     for off in [m.start() for m in re.finditer(re.escape(sn), data)]:

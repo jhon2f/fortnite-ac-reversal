@@ -41,15 +41,15 @@ Method
 
 Output
 ------
-C:\Users\user\Downloads\eac\SVC_PERIODIC_WORKER_CARVE.md
+./SVC_PERIODIC_WORKER_CARVE.md
 """
 from __future__ import annotations
 import os, struct, sys, re
 import pefile
 import capstone
 
-SVC = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\SVC_PERIODIC_WORKER_CARVE.md"
+SVC = r"./EasyAntiCheat_EOS.exe"
+OUT = r"./SVC_PERIODIC_WORKER_CARVE.md"
 TARGET_FN = 0x413DF0
 
 # APIs we want to call out (timeouts, folder paths, event waits, periodic signals)

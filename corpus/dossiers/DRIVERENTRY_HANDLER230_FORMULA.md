@@ -75,7 +75,7 @@ The baseline also matches the original VMPLift trace.
 ## Reproduction
 
 ```powershell
-cd C:\Users\user\Downloads\eac
+cd ./
 python extract/lift_driverentry_handler230.py
 ```
 

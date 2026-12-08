@@ -76,7 +76,7 @@ emulation layer required.
 | unicorn  | Pre-flight concrete trace (chain discovery) | 2.1.4 |
 | capstone | Disasm for VA → mnemonic annotation       | 5.0.6 |
 
-Driver scripts (all under `C:\Users\user\Downloads\eac\extract\`):
+Driver scripts (all under `./extract\`):
 
 - `devirt_triton.py` — Triton sym-exec of the Scout targets.
 - `devirt_miasm.py` — miasm IRCFG + DCE backup lifter.

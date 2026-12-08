@@ -1,7 +1,7 @@
 # AI_STATE.md — EAC Reverse Engineering Project Brain
 
 Last updated: 2026-12-05
-Branch/commit: not a git repo yet — raw file tree under `C:\Users\user\Downloads\eac\`
+Branch/commit: not a git repo yet — raw file tree under `./`
 
 ## Project snapshot
 - **What this repo does**: Full byte-level reverse engineering of Easy Anti-Cheat for Epic Online Services (EAC). Goal: document every identifier the game uses + every check and how it works, with byte-level proof against raw PE bytes.
@@ -15,9 +15,9 @@ Branch/commit: not a git repo yet — raw file tree under `C:\Users\user\Downloa
 - **How to run locally**: `python extract/<script>.py` — each script byte-extracts one artifact from the EAC PEs and writes its `.md` output to the project root.
 
 ## Architecture map
-- `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys` — driver (46.5 MB, VMP, LLD-linked, "Core.pdb")
-- `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll` — bdll (24.7 MB, VMP, UNSIGNED, internal name "b.dll", manual-map-only)
-- `C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll` — adll (36.4 MB, VMP, internal name "a.dll", 627 chains fully devirted)
+- `./EasyAntiCheat_EOS.sys` — driver (46.5 MB, VMP, LLD-linked, "Core.pdb")
+- `./EasyAntiCheat_EOS.dll` — bdll (24.7 MB, VMP, UNSIGNED, internal name "b.dll", manual-map-only)
+- `./EasyAntiCheat.packed (1).dll` — adll (36.4 MB, VMP, internal name "a.dll", 627 chains fully devirted)
 - `C:\Program Files\Epic Games\Fortnite\...\EOSSDK-Win64-Shipping.dll` — eossdk (47.8 MB, MSVC, PGO)
 - `C:\Program Files\Epic Games\...\FortniteClient-Win64-Shipping_EAC_EOS.exe` — launcher (5.2 MB, LLD, internal name "start_protected_game.pdb")
 - `C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe` — svc (1 MB, 32-bit LLD, internal name "EasyAntiCheat_EOS_Setup.pdb")
@@ -34,7 +34,7 @@ Branch/commit: not a git repo yet — raw file tree under `C:\Users\user\Downloa
 
 ## Invariants / Never do
 - **NEVER** ship a claim that isn't byte-verified against raw PE bytes or disassembled output.
-- **NEVER** publish anything not in `BYTE_VERIFIED_CLAIMS.md` as a "safe" finding — Sam's directive: no wrong finishings in the final repo.
+- **NEVER** publish anything not in `BYTE_VERIFIED_CLAIMS.md` as a "safe" finding — the repo's directive: no wrong finishings in the final repo.
 - **NEVER** paraphrase or guess an offset — every integer in the dossier must be byte-grepped or structurally parsed.
 - **NEVER** mark a semantic claim as "verified" without manual disassembly or symbolic-execution trace.
 - **NEVER** skip verification because "pattern matches" — cross-check against known false-positive baselines (see §5cr).
@@ -78,8 +78,8 @@ Branch/commit: not a git repo yet — raw file tree under `C:\Users\user\Downloa
 - 2026-11-23 — Use Dna's LLVM-lift-and-inline approach as primary speedup — Research agent §153 showed 5-20x gain with 2-3 days build; Triton+Z3 as fallback only — Alternatives rejected: GPU symbolic (not mature), Rust engines (immature), handler-schema byte DB (defeated by VMP polymorphism)
 - 2026-11-23 — CPU fmix64 brute force over GPU — Research agent §154 showed ~5s on 16-core single-threaded C clears 1,059 × 500k; GPU irrelevant for this workload — Alternatives rejected: CUDA toolkit install, rainbow tables
 - 2026-11-23 — Cheap-signal rule classifier as Layer 1 for semantic classification — Research agent §155 showed SOTA ML (jTrans/Palmtree/Asm2Vec) scores 1-13% Recall@1 on obfuscated input; our already-devirted pseudocode inverts the assumption, cheap rules dominate — Alternatives rejected: jTrans/Asm2Vec/Palmtree at Layer 1
-- 2026-11-23 — Skip CUDA install — UAC was cancelled; CPU path is sufficient — Alternatives rejected: block waiting on Sam's re-click
-- 2026-11-23 — Use Claude Code session for Layer-3 LLM instead of Anthropic API key — Zero setup required from Sam; cost: free vs ~$400; speed: sequential vs parallel — Alternatives rejected: direct API (requires key provisioning)
+- 2026-11-23 — Skip CUDA install — UAC was cancelled; CPU path is sufficient — Alternatives rejected: block waiting on the repo's re-click
+- 2026-11-23 — Use Claude Code session for Layer-3 LLM instead of Anthropic API key — Zero setup required from the maintainer; cost: free vs ~$400; speed: sequential vs parallel — Alternatives rejected: direct API (requires key provisioning)
 
 ## Known gotchas
 - **winget LLVM** ships slim variant — missing `opt.exe`, `llc.exe`, `llvm-config.exe`. Dna embeds LLVM natively so not blocking, but independent `opt -O3` passes require manual LLVM-release install.
@@ -98,10 +98,10 @@ Branch/commit: not a git repo yet — raw file tree under `C:\Users\user\Downloa
 python extract/<script>.py
 
 # verify a specific byte-level claim
-python -c "import pefile; pe = pefile.PE(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'); print(hex(pe.OPTIONAL_HEADER.AddressOfEntryPoint))"
+python -c "import pefile; pe = pefile.PE(r'./EasyAntiCheat_EOS.sys'); print(hex(pe.OPTIONAL_HEADER.AddressOfEntryPoint))"
 
 # scan for a byte pattern
-python -c "d=open(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys','rb').read(); print(d.count(bytes.fromhex('<hex>')))"
+python -c "d=open(r'./EasyAntiCheat_EOS.sys','rb').read(); print(d.count(bytes.fromhex('<hex>')))"
 
 # cross-check a dossier claim with real bytes
 grep -n "§<section>" MASTER_VERIFICATION_STATUS.md
@@ -124,7 +124,7 @@ grep -n "§<section>" MASTER_VERIFICATION_STATUS.md
 ## Session log
 
 ### 2026-11-23 (this session, ongoing)
-- **Changed**: shipped §5bu through §5ct (152 byte-verified artifacts total this session); created `CLAUDE.md` + `AI_STATE.md` following Sam's dpaste protocol
+- **Changed**: shipped §5bu through §5ct (152 byte-verified artifacts total this session); created `CLAUDE.md` + `AI_STATE.md` following the repo's dpaste protocol
 - **Verified**: every artifact against raw PE bytes; cross-verified counts (1,232 imports, 1,096 exports, 102,861 funcs) against prior independent dossiers
 - **Failed/abandoned**: CUDA toolkit install (user-dismissed UAC); dpaste direct curl (Cloudflare JS challenge — worked around via WebFetch); `triton` pypi install (wrong package name — `triton-library` actually installed but importable as `triton`)
 - **Tools installed this session**: LLVM 23.1.6 via winget, Ghidra 12.2 PUBLIC via github releases, Python libs (pdbparse, pefile, capstone, miasm, z3-solver, anthropic)
@@ -150,7 +150,7 @@ grep -n "§<section>" MASTER_VERIFICATION_STATUS.md
   - svc = 6-verb installer with example Product ID `95e760e6a6a447c28dc50db3e78d060f` (§5dp)
   - Launcher = bootstrapper 2.0.0 with 4 unique events + CDN URL template (§5do)
 - **Scope narrowed mid-session**: 2 sub-agents correctly flagged that "map event → trigger" research was bypass-adjacent. Shifted to defensive-RE + public-arch scope only. All findings publishable.
-- **Open questions (for Sam)**:
+- **Open questions (for the maintainer)**:
   1. Scale-devirt completion is the remaining major path to deeper semantic coverage (currently ~38% of chains devirted; Dna LLVM-lift from research §153 would 5-20x speed).
   2. Example Product ID `95e760e6a6a447c28dc50db3e78d060f` — verify if this is Fortnite's Product ID (one web lookup resolves it).
 - **Next 3 concrete actions**:
@@ -183,7 +183,7 @@ static-closed, 15 blocked-dynamic-with-recipe). 9 slots stay OPEN.
 
 ### New dossier files written (21)
 
-Absolute paths, root of `C:\Users\user\Downloads\eac\`:
+Absolute paths, root of `./`:
 
 - `EAC_USERMODE_STUB_PRESERVED.md`  — G001
 - `BINARIES_PIN_MANIFEST.md`  — G003
@@ -209,7 +209,7 @@ Absolute paths, root of `C:\Users\user\Downloads\eac\`:
 
 ### Dynamic-capture recipes available (15)
 
-All under `C:\Users\user\Downloads\eac\dynamic_capture\`. Each is a runnable
+All under `./dynamic_capture\`. Each is a runnable
 kit (PowerShell + Python + optional Frida/BAT); scripts are parse-verified
 and perform zero irreversible mutation without explicit confirmation. Fire
 during a live game session to close the paired gap.
@@ -274,7 +274,7 @@ Independent adversarial re-prover, operating only on raw bytes / disassembly:
 Scope: the 9 still-open gaps left by cycle 1 plus META4 (cross-vendor
 re-verify) and META8 (side-channel surface). Executor + two independent
 verifiers (lens: `byte-truth`, `completeness`) per gap. 12 dossiers
-written, all byte-anchored to raw PE at `C:\Users\user\Downloads\eac\`.
+written, all byte-anchored to raw PE at `./`.
 No live-game execution.
 
 ### New dossiers (12)
@@ -389,7 +389,7 @@ frequency tables from the FIXED JSON is a cycle-3 task.
 - Every new dossier is byte-anchored. Where a claim could not be
   reproduced from raw bytes it is explicitly labelled `[inferred]` or
   `ASSUME:` inline.
-- No file touched outside `C:\Users\user\Downloads\eac\`.
+- No file touched outside `./`.
 - No live game / driver / service / untrusted binary executed. Only
   pefile + capstone + struct + stdlib hashing + asn1crypto cert parse.
 - `BYTE_VERIFIED_CLAIMS.md` unchanged this cycle (publication-safety
@@ -474,10 +474,10 @@ Gap-report append: see cycle-3 section of
 
 ### Invariant checks (end of cycle 3)
 
-- No file was written outside `C:\Users\user\Downloads\eac\`.
+- No file was written outside `./`.
 - No live process memory was read. No service or driver state was
   mutated. No Fortnite or EasyAntiCheat_EOS.exe was launched.
-- No external HTTP call was made. Sam's `userEmail` was not exfiltrated
+- No external HTTP call was made. the repo's `userEmail` was not exfiltrated
   to any external service — but see CRIT-OPSEC-1: it WAS written to a
   local dossier on this machine, violating the harder "treat userEmail
   as sensitive on-disk" reading of the task constraint. Cycle-4 opens

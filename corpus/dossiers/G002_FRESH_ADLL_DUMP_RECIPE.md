@@ -7,13 +7,13 @@
 
 ## Scope
 
-Produce a repeatable recipe for capturing a fresh runtime minidump of the live-loaded `EasyAntiCheat.packed.dll` ("adll"), carving the module region into a flat `SizeOfImage`-length buffer, hashing both, and diffing byte-for-byte against the on-disk packed DLL at `C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll`.
+Produce a repeatable recipe for capturing a fresh runtime minidump of the live-loaded `EasyAntiCheat.packed.dll` ("adll"), carving the module region into a flat `SizeOfImage`-length buffer, hashing both, and diffing byte-for-byte against the on-disk packed DLL at `./EasyAntiCheat.packed (1).dll`.
 
 The existing dossiers reconstruct adll from `tools/dumps/adll_loaded.dmp` (Nov 22) and `adll_loaded_v2.dmp` (Nov 22). These are older captures. G002 asks for a reproducible path to get a *fresh* one, confirm no drift, and if there is drift, capture the new revision cleanly.
 
 ## Deliverables
 
-All under `C:\Users\user\Downloads\eac\dynamic_capture\`:
+All under `./dynamic_capture\`:
 
 | File | SHA256 | Bytes |
 |---|---|---|
@@ -27,7 +27,7 @@ Reference artefact used for diff:
 
 | File | SHA256 | Bytes |
 |---|---|---|
-| `C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll` | `28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7` | 36,403,128 |
+| `./EasyAntiCheat.packed (1).dll` | `28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7` | 36,403,128 |
 
 PE facts (byte-verified from the disk DLL via pefile):
 
@@ -124,7 +124,7 @@ Section table:
 - Argument parsers for both Python scripts resolve, `--help` exits 0.
 - `build_disk_virtual_image` self-consistency: produces a 36,687,872-byte buffer; feeding it back to `G002_diff_adll.py` as `--live` yields **0 differences, exit 0**. Proves the RVA-mapping path round-trips.
   - Virt sha256 observed: `729fac93fda177975973eea9dadb31c4ca2058cab2541a47e63359e6414eb264` (depends on how we lay out — this is from our self-test synth; includes zero-fill for each section's vsize->rsz tail but not the inter-section 0xCC padding present in the loader memory image).
-- End-to-end extraction against the existing dump at `C:\Users\user\Downloads\eac\tools\dumps\adll_loaded.dmp` (78 MB, Nov 22):
+- End-to-end extraction against the existing dump at `./tools\dumps\adll_loaded.dmp` (78 MB, Nov 22):
   - Module `EasyAntiCheat.packed (1).dll` located.
   - Base VA in that dump: `0x7ffd94a80000` (ASLR rebased; preferred `0x180000000`).
   - SizeOfImage from live header: `0x22fd000` — **matches on-disk SizeOfImage exactly**.
@@ -144,12 +144,12 @@ Section table:
     - `RVA 0x000e94ca..0xe94cf`: disk `00 00 00 00 00 00` vs live `cc cc cc cc cc cc` — loader `0xCC` int3 fill between `.text` vsize boundary (`0x1000+0xe84ca = 0xe94ca`) and `.rdata` VA (`0xea000`). **Expected inter-section padding.**
   - Exit code 1 (non-zero = at least one byte differs) is correct given the analysis — the gap wants us to know **what** differs, and the grouping tells us exactly that.
 
-### Dynamic (to be performed by Sam during next Fortnite run)
+### Dynamic (to be performed by the maintainer during next Fortnite run)
 
 1. Launch Fortnite Battle Royale.
 2. In an elevated PowerShell:
    ```powershell
-   cd C:\Users\user\Downloads\eac\dynamic_capture
+   cd ./dynamic_capture
    .\G002_capture_adll_live.ps1
    ```
 3. Expect, in ~1 minute after game is in lobby:
@@ -175,7 +175,7 @@ Section table:
 - `MinidumpMemorySegment.read()` refuses cross-boundary reads with `Read would cross boundaries!`. The extractor avoids that by seeking the file handle directly at the segment's `start_file_address`.
 - A full dump uses `memory_segments_64` under the hood; `reader.memory_segments` is the unified view that works for both `-ma` and a MiniDump-Normal.
 - `pefile.PE(..., fast_load=True)` is enough for section + optional header walking; no `parse_data_directories()` call needed.
-- `Get-AuthenticodeSignature` requires the signature chain be installed. On a fresh Windows 11 box it will be. On an air-gapped VM you may need `wusa /add` the Microsoft Root CA update first — unlikely issue on Sam's dev box.
+- `Get-AuthenticodeSignature` requires the signature chain be installed. On a fresh Windows 11 box it will be. On an air-gapped VM you may need `wusa /add` the Microsoft Root CA update first — unlikely issue on the repo's dev box.
 - The unnamed 7th section (VA `0x0221a000`, vsize `0xe3000`, characteristics `0x68000000` = CODE | EXECUTE | WRITE) is VMProtect's unpacked-code cave. Expect heavy diff there post-unpack — that's where the recipe will prove its value if VMProtect ever rolls its layout.
 
 ## Open follow-ups (new findings worth separate tracking)
@@ -186,12 +186,12 @@ Section table:
 
 ## Cross-references
 
-- `C:\Users\user\Downloads\eac\AUDIT_2026-12-05_MASTER_GAP_REPORT.md` line 65 (gap statement).
-- `C:\Users\user\Downloads\eac\ADLL_MINIDUMP_RESOLVE.md` (prior dump analysis notes).
-- `C:\Users\user\Downloads\eac\DIFF_ADLL_DATA_RUNTIME.md` (existing data-section diff — complements this recipe).
-- `C:\Users\user\Downloads\eac\ADLL_ANTIDEBUG_PROBE_TRACE.md` (why `-r` is the EAC-safe mode).
-- `C:\Users\user\Downloads\eac\tools\dumps\adll_loaded.dmp` / `adll_loaded_v2.dmp` (archived captures to diff against).
-- `C:\Users\user\Downloads\eac\dynamic_capture\G002_README.md` (operator-facing how-to).
+- `./AUDIT_2026-12-05_MASTER_GAP_REPORT.md` line 65 (gap statement).
+- `./ADLL_MINIDUMP_RESOLVE.md` (prior dump analysis notes).
+- `./DIFF_ADLL_DATA_RUNTIME.md` (existing data-section diff — complements this recipe).
+- `./ADLL_ANTIDEBUG_PROBE_TRACE.md` (why `-r` is the EAC-safe mode).
+- `./tools\dumps\adll_loaded.dmp` / `adll_loaded_v2.dmp` (archived captures to diff against).
+- `./dynamic_capture\G002_README.md` (operator-facing how-to).
 
 ## Byte-verified vs inferred
 

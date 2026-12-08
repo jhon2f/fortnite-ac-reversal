@@ -14,8 +14,8 @@ import json, re, os, sys
 import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-PATH    = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-OUT_MD  = r"C:/Users/user/Downloads/eac/DRIVER_VMP_ALT_DISPATCHER_DEEP.md"
+PATH    = r"./EasyAntiCheat_EOS.sys"
+OUT_MD  = r"./DRIVER_VMP_ALT_DISPATCHER_DEEP.md"
 
 ALT_VA      = 0x14038d2b0
 PRIMARY_VA  = 0x14038d063

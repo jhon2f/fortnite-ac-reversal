@@ -516,7 +516,7 @@ runtime arranges context such that the divisor is never zero.
 
 (`ADLL_MINIDUMP_RESOLVE.md`)
 
-Dump: `C:\Users\user\Downloads\eac\tools\dumps\adll_loaded.dmp` (78,524,557
+Dump: `./tools\dumps\adll_loaded.dmp` (78,524,557
 bytes). 31 modules loaded.
 
 | module | base | size |

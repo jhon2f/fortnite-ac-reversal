@@ -12,8 +12,8 @@ from collections import Counter
 import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-P = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
-OUT = r"C:\Users\user\Downloads\eac\RESOLVER_SITES_ENUM.md"
+P = r"./EasyAntiCheat_EOS.sys"
+OUT = r"./RESOLVER_SITES_ENUM.md"
 
 
 def rva_to_offset(pe: pefile.PE, rva: int) -> int:

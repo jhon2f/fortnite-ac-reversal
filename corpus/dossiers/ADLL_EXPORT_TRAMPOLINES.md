@@ -1,6 +1,6 @@
 # a.dll — all 5 exports are VMP trampolines (byte-verified)
 
-Full disasm of every export byte-verified against `C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll`.
+Full disasm of every export byte-verified against `./EasyAntiCheat.packed (1).dll`.
 
 | Export | VA | First instruction | Target |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Byte-verified via pefile + capstone against the shipped a.dll. Reproducible:
 
 ```python
 import pefile, capstone
-pe = pefile.PE(r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll')
+pe = pefile.PE(r'./EasyAntiCheat.packed (1).dll')
 pe.parse_data_directories()
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 for exp in pe.DIRECTORY_ENTRY_EXPORT.symbols:

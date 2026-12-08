@@ -24,7 +24,7 @@ Updated continuously as work progresses.
 | EAC driver | `C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.sys` |
 | Game EAC dir | `C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EasyAntiCheat\` |
 | User EAC data | `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\` |
-| Analysis dir | `C:\Users\user\Downloads\eac` |
+| Analysis dir | `./` |
 | Local IP | `[REDACTED]` |
 
 ---
@@ -484,10 +484,10 @@ Recovered from LiveKD dump by walking `PspCreateProcessNotifyRoutine`, `PspLoadI
 
 1. **Run focused Fortnite capture** with the now-working WPRP:
    ```powershell
-   cd C:\Users\user\Downloads\eac
-   wpr -start "C:\Users\user\Downloads\eac\runbook\EAC_Focused.wprp!EACFocused" -filemode
+   cd ./
+   wpr -start "./runbook\EAC_Focused.wprp!EACFocused" -filemode
    # Launch Fortnite, wait for kick, then:
-   wpr -stop C:\Users\user\Downloads\eac\traces\EAC_Runtime_Trace_Focused.etl
+   wpr -stop ./traces\EAC_Runtime_Trace_Focused.etl
    .\runbook\10-parse-etl-targeted.ps1
    ```
 

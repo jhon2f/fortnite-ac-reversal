@@ -16,9 +16,9 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_64, CS_OP_MEM, CS_OP_IMM, CS_OP_RE
 from capstone.x86 import X86_OP_MEM, X86_OP_IMM, X86_OP_REG
 from collections import Counter, defaultdict
 
-MD_PATH = r"C:/Users/user/Downloads/eac/VMP_LONG_HANDLERS_CLASSIFIED.md"
-PE_PATH = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-OUT_PATH = r"C:/Users/user/Downloads/eac/VMP_LONG_HANDLERS_FINGERPRINTED.md"
+MD_PATH = r"./VMP_LONG_HANDLERS_CLASSIFIED.md"
+PE_PATH = r"./EasyAntiCheat_EOS.sys"
+OUT_PATH = r"./VMP_LONG_HANDLERS_FINGERPRINTED.md"
 
 IMAGE_BASE = 0x140000000
 MAX_BYTES = 2048

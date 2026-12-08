@@ -211,4 +211,4 @@ All Correction 1-7 claims are backed by the per-slice JSONs in
 `workflow_dossier/00_*..15_*.json` plus the byte-level analyses in
 `extract/stage10_real_chain.py`, `extract/stage14_decrypt_hunt.py`, and
 `extract/stage15_obf_catalog.py` running against the actual sample files
-in `C:\Users\user\Downloads\eac\`. No external claims.
+in `./`. No external claims.

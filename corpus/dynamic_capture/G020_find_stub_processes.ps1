@@ -61,7 +61,7 @@ foreach ($proc in Get-Process) {
 }
 
 # tasklist /m covers processes Get-Process could not open. It reports module
-# NAMES only (no base), but that is enough to flag PPL targets so Sam can
+# NAMES only (no base), but that is enough to flag PPL targets so the maintainer can
 # decide whether early-attach is required.
 $seenPids = $rows | Select-Object -ExpandProperty PID -Unique
 $tasklistOut = & tasklist /fo csv /m "*$Pattern*" 2>$null

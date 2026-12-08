@@ -4,7 +4,7 @@ import pefile, struct, re
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 from collections import Counter, defaultdict
 
-PATH = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
+PATH = r"./EasyAntiCheat_EOS.sys"
 pe = pefile.PE(PATH, fast_load=True)
 IB = pe.OPTIONAL_HEADER.ImageBase
 text = next(s for s in pe.sections if s.Name.rstrip(b"\x00") == b".text")

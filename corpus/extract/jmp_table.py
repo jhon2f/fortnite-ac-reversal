@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 import struct
 
-DRV = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRV = r"./EasyAntiCheat_EOS.sys"
 IMG_BASE = 0x140000000
 RDATA_RAW, RDATA_VA = 0x27ba00, 0x27d000
 with open(DRV,"rb") as f: data=f.read()

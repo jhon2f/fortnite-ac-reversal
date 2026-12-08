@@ -1,6 +1,6 @@
 import pefile, capstone
 
-p = pefile.PE(r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys", fast_load=True)
+p = pefile.PE(r"./EasyAntiCheat_EOS.sys", fast_load=True)
 p.parse_data_directories()
 image_base = p.OPTIONAL_HEADER.ImageBase
 print(f"ImageBase = 0x{image_base:x}")
@@ -26,7 +26,7 @@ print(f"\n0x{va:x} -> file offset 0x{off:x} ({sect})")
 
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 md.detail = True
-with open(r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys", "rb") as f:
+with open(r"./EasyAntiCheat_EOS.sys", "rb") as f:
     data = f.read()
 
 code = data[off:off+0x400]

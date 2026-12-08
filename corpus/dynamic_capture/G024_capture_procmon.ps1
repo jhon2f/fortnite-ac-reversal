@@ -176,7 +176,7 @@ $t0 = Get-Date
 $proc = Start-Process -FilePath $procmon -ArgumentList $startArgs -PassThru
 
 Write-Host ""
-Write-Host "  ProcMon is capturing. Expected workflow for Sam:" -ForegroundColor Cyan
+Write-Host "  ProcMon is capturing. Expected workflow for the maintainer:" -ForegroundColor Cyan
 Write-Host "    1. Leave game idle at the Fortnite main-menu / lobby for the whole window."
 Write-Host "    2. If measuring in-match cadence, drop into a match and stay AFK."
 Write-Host "    3. Do NOT touch the capture; /Runtime stops procmon automatically."

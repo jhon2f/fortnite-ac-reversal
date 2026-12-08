@@ -45,8 +45,8 @@ from collections import defaultdict, Counter, OrderedDict
 
 import pefile, capstone
 
-EXE = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
-OUT_MD = r'C:\Users\user\Downloads\eac\SVC_WATCHDOG_PATTERN.md'
+EXE = r'./EasyAntiCheat_EOS.exe'
+OUT_MD = r'./SVC_WATCHDOG_PATTERN.md'
 
 BODY_START = 0x425570
 BODY_END   = 0x428150   # next function entry per svc_all_functions.json
@@ -116,7 +116,7 @@ print(f'IAT entries: {len(iat)}, thunks found: {len(thunks)}')
 # -------------------------------------------------------------------------
 try:
     fn_json = json.load(open(
-        r'C:\Users\user\Downloads\eac\extract\svc_all_functions.json'))
+        r'./extract\svc_all_functions.json'))
     fn_starts = sorted({int(f['va'], 16) for f in fn_json})
 except Exception:
     fn_starts = []

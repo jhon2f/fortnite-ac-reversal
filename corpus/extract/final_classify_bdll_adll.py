@@ -117,7 +117,7 @@ def analyze(lbl, path, primary_disp, base):
     for t, c in op_counter.most_common(25):
         print(f'    {t}: {c}')
 
-    OUT = rf'C:\Users\user\Downloads\eac\{lbl.upper()}_VM_FINAL_CLASSIFICATION.md'
+    OUT = rf'./{lbl.upper()}_VM_FINAL_CLASSIFICATION.md'
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(f'# {lbl} - FINAL VM opcode classification\n\n')
         f.write(f'- Step-1 handlers: {len(step1_set)}\n')
@@ -129,6 +129,6 @@ def analyze(lbl, path, primary_disp, base):
             f.write(f'| {t} | {c} |\n')
     return len(all_targets)
 
-t1 = analyze('bdll', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll', 0x180390136, 0x17fffb669)
-t2 = analyze('adll', r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll', 0x18221a000, 0x17fffbd3d)
+t1 = analyze('bdll', r'./EasyAntiCheat_EOS.dll', 0x180390136, 0x17fffb669)
+t2 = analyze('adll', r'./EasyAntiCheat.packed (1).dll', 0x18221a000, 0x17fffbd3d)
 print(f'\n\nGRAND TOTAL across b.dll + a.dll: {t1 + t2} VM opcode handlers')

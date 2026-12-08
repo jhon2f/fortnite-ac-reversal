@@ -2,7 +2,7 @@
 """Extract prologue of 0x14000bb97, scan for RFC1951 constants (length/distance base arrays), identify compressed blobs in .rdata."""
 import struct, math
 
-DRV = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRV = r"./EasyAntiCheat_EOS.sys"
 IMG_BASE = 0x140000000
 TEXT_RAW, TEXT_VA = 0x400, 0x1000
 RDATA_RAW, RDATA_VA, RDATA_SIZE = 0x27ba00, 0x27d000, 0xa9834

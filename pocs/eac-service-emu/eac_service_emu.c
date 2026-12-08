@@ -5,7 +5,8 @@
  *   - Pipe server on \\.\pipe\EasyAntiCheat_EOS
  *   - Named events in Global\ namespace (Driver/Game/Module)
  *   - Shared memory mapping Global\EasyAntiCheat_EOSBin (64KB)
- *   - 23 ErrRpt_* registry values under HKLM\Software\EasyAntiCheat_EOS
+ *   - 26 ErrRpt_* registry values under HKLM\Software\EasyAntiCheat_EOS
+ *     (7 LastInit*, 5 GameCrash*, 14 GameCrashInfo01..14)
  *   - TPM status stubs under HKLM\SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS\Attestation
  *
  * Build (as Administrator, 64-bit):
@@ -87,7 +88,7 @@ static LONG set_str(HKEY root, const wchar_t* subkey, const wchar_t* name, const
     return r;
 }
 
-/* Write the 23 ErrRpt_* values + TPM status. All zeroed except timestamps. */
+/* Write the 26 ErrRpt_* values (7 LastInit* + 5 GameCrash* + 14 GameCrashInfo01..14) + TPM status. All zeroed except timestamps and the install-time product id. */
 static void seed_registry_baseline(void)
 {
     uint64_t now;

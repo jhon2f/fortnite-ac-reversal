@@ -11,13 +11,13 @@ Image bases:
 
 | binary | path | ImageBase |
 |--------|------|-----------|
-| driver | `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys` | `0x140000000` |
-| bdll   | `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll` | `0x180000000` |
-| adll   | `C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll` | `0x180000000` |
-| svc    | `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe` | `0x00400000` (I386) |
-| stub   | `C:\Users\user\Downloads\eac\binaries\eac_usermode_stub.dll` | `0x180000000` |
-| eossdk | `C:\Users\user\Downloads\eac\binaries\EOSSDK-Win64-Shipping.dll` | `0x180000000` |
-| launcher | `C:\Users\user\Downloads\eac\binaries\FortniteClient-Win64-Shipping_EAC_EOS.exe` | `0x140000000` |
+| driver | `./EasyAntiCheat_EOS.sys` | `0x140000000` |
+| bdll   | `./EasyAntiCheat_EOS.dll` | `0x180000000` |
+| adll   | `./EasyAntiCheat.packed (1).dll` | `0x180000000` |
+| svc    | `./EasyAntiCheat_EOS.exe` | `0x00400000` (I386) |
+| stub   | `./binaries\eac_usermode_stub.dll` | `0x180000000` |
+| eossdk | `./binaries\EOSSDK-Win64-Shipping.dll` | `0x180000000` |
+| launcher | `./binaries\FortniteClient-Win64-Shipping_EAC_EOS.exe` | `0x140000000` |
 
 Tooling: `pefile 2024.8.26` + `capstone 5.0.6`. Primary scanner
 `scratchpad/side_channel_scan.py`; per-site windows

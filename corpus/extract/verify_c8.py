@@ -1,6 +1,6 @@
 import struct
 
-BDLL = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.dll"
+BDLL = r"./EasyAntiCheat_EOS.dll"
 with open(BDLL,"rb") as f: data = f.read()
 
 sha256_oid  = bytes.fromhex("0609608648016503040201")

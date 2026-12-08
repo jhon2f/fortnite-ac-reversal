@@ -2,7 +2,7 @@
 
 **Gap ID:** G027
 **Gap class:** behavioral, requires dynamic capture (static reverse cannot answer)
-**Status:** capture protocol READY-TO-RUN. Awaiting Sam to execute the two boots.
+**Status:** capture protocol READY-TO-RUN. Awaiting the maintainer to execute the two boots.
 **Owner script bundle:** `dynamic_capture\G027_*` (five files)
 **Dossier author:** this session, 2026-12-05
 **Verification scheme:** behavioral A/B diff of two capture runs; no static PE claim here
@@ -106,7 +106,7 @@ when disabling (to defeat a left-over GPO re-assert at next GP tick).
    `System`
    `Security`
    (Replayable with `wevtutil qe`; the diff script does not parse these,
-   it preserves them for Sam to inspect manually. `CodeIntegrity/Operational`
+   it preserves them for the maintainer to inspect manually. `CodeIntegrity/Operational`
    is the rich one.)
 
 ### Null hypothesis
@@ -145,7 +145,7 @@ Scripts handle A/B automatically. C requires a BIOS visit (disable Secure
 Boot in UEFI setup). D is informational only — if HVCI does not come up
 without Secure Boot, the diff report will say so and D is subsumed by C.
 
-Recommended order if Sam wants the full matrix:
+Recommended order if the maintainer wants the full matrix:
 1. A (baseline, current state assumed HVCI_ON SB_ON)
 2. B (`G027_toggle_hvci.ps1 -Action Disable`, reboot)
 3. C (reboot into UEFI, disable Secure Boot, reboot into Windows; capture)
@@ -156,15 +156,15 @@ Recommended order if Sam wants the full matrix:
 
 ## 5. What's in the capture kit
 
-Path: `C:\Users\user\Downloads\eac\dynamic_capture\`
+Path: `./dynamic_capture\`
 
 | File | Role | Verified |
 |---|---|---|
 | `G027_snapshot_security_state.ps1` | one JSON snapshot of VBS/HVCI/SB/BCD/registry | **yes** — ran on this host, produced well-formed JSON with 10-key verdict block |
-| `G027_capture_run.ps1` | one A/B half: ETW + evtx + driver/module + EAC log collector | parse-clean under PS 5.1 AST; admin-gated so cannot fully exercise without Sam |
+| `G027_capture_run.ps1` | one A/B half: ETW + evtx + driver/module + EAC log collector | parse-clean under PS 5.1 AST; admin-gated so cannot fully exercise without the maintainer |
 | `G027_toggle_hvci.ps1` | HVCI reg flip with UEFI-lock detection, JSON backup, Reset action | parse-clean; admin-gated |
 | `G027_diff_runs.py` | reads two run dirs → markdown report | **yes** — ran end-to-end against synthetic HVCI_ON/OFF mock dirs, produced correct markdown with CI-EID annotation and verdict |
-| `G027_README.md` | the protocol (what Sam reads first) | written |
+| `G027_README.md` | the protocol (what the maintainer reads first) | written |
 
 Nothing third-party. All native Windows + stdlib Python. No binary
 downloads. No phoning home.
@@ -173,10 +173,10 @@ downloads. No phoning home.
 
 ## 6. Expected outputs
 
-After Sam runs the full protocol:
+After the maintainer runs the full protocol:
 
 ```
-C:\Users\user\Downloads\eac\dynamic_capture\
+./dynamic_capture\
 ├── runs\
 │   ├── 20261205_HHMMSS_HVCI_ON\        (one capture, ~30 files)
 │   ├── 20261205_HHMMSS_HVCI_OFF\       (second capture, ~30 files)
@@ -186,7 +186,7 @@ C:\Users\user\Downloads\eac\dynamic_capture\
 ```
 
 The diff report answers the gap. Example verdict text (synthesized here
-from the mock test — Sam's real run will produce actual values):
+from the mock test — the repo's real run will produce actual values):
 
 > **EAC behavior differs between HVCI_ON and HVCI_OFF.** Signals:
 > - EAC-process module set differs
@@ -201,7 +201,7 @@ Or, if the null holds:
 
 Either verdict closes G027. The captures remain on disk for future deep
 dives (e.g., if a later gap needs to re-ask a HVCI-adjacent question,
-Sam does not re-run the game — he just re-reads the stored `trace.xml`).
+the maintainer does not re-run the game — he just re-reads the stored `trace.xml`).
 
 ---
 
@@ -217,9 +217,9 @@ Every state change made by this kit is reversible:
 - Diff script: read-only.
 
 No credentials, no telemetry, no outbound network. Everything is under
-`C:\Users\user\Downloads\eac\dynamic_capture\`.
+`./dynamic_capture\`.
 
-Secure Boot is NEVER touched by any script. If Sam wants to run the C/D
+Secure Boot is NEVER touched by any script. If the maintainer wants to run the C/D
 row of the matrix, that's a manual BIOS visit; back up the BitLocker
 recovery key first if `C:` is BitLockered.
 
@@ -260,16 +260,16 @@ recovery key first if `C:` is BitLockered.
 | Python diff script runs end-to-end | **byte-verified** | mock run dirs with synthetic snapshots/CSVs/trace.xml fed in; report generated, CI-EID 3077 annotated correctly, verdict text emitted |
 | Scripts honor the "write only under `dynamic_capture\`" invariant | **inferred** | reviewed each `Set-Content`, `Out-File`, `Copy-Item`, `Export-Csv` call site; all paths join to `$runDir` which joins to `$OutputRoot` which defaults under `dynamic_capture\runs` |
 | `Microsoft-Windows-CodeIntegrity` GUID is `{4EE76BD8-3CF4-44a0-A0AC-3937643E37A3}` | **byte-verified** | registered on this host; `logman query providers | findstr CodeIntegrity` returns that exact GUID |
-| HVCI reg path and semantics | **inferred from MS docs** | Microsoft's documented location for the HVCI scenario toggle; test on this host would require Sam's hand and a reboot, out of scope for the dossier |
+| HVCI reg path and semantics | **inferred from MS docs** | Microsoft's documented location for the HVCI scenario toggle; test on this host would require the repo's hand and a reboot, out of scope for the dossier |
 | EAC actually reads HVCI state | **byte-verified elsewhere** | see `ABDLL_EXPORT_DISASM.md`, `BDLL_SYSCALL_DYNAMIC_EMU.md` |
-| EAC behaves differently under HVCI_ON vs HVCI_OFF | **NOT YET MEASURED** | this is exactly what the capture protocol is for; status flips to byte-verified after Sam runs the protocol and `G027_diff_<ts>.md` lands |
+| EAC behaves differently under HVCI_ON vs HVCI_OFF | **NOT YET MEASURED** | this is exactly what the capture protocol is for; status flips to byte-verified after the maintainer runs the protocol and `G027_diff_<ts>.md` lands |
 
 ---
 
 ## 10. Next actions
 
-For Sam (in order):
-1. Open elevated PowerShell at `C:\Users\user\Downloads\eac\dynamic_capture\`.
+For the maintainer (in order):
+1. Open elevated PowerShell at `./dynamic_capture\`.
 2. `.\G027_toggle_hvci.ps1 -Action Status` — note starting HVCI state.
 3. `.\G027_capture_run.ps1 -RunLabel <state>` — launch game, play 60s, ENTER.
 4. `.\G027_toggle_hvci.ps1 -Action <opposite>` — write backup, print reboot hint.

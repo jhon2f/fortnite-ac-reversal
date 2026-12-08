@@ -35,8 +35,8 @@ from pathlib import Path
 from collections import Counter
 import capstone
 
-BIN = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
-OUT = Path(r'C:\Users\user\Downloads\eac\extract\driver\stage11')
+BIN = r'./EasyAntiCheat_EOS.sys'
+OUT = Path(r'./extract\driver\stage11')
 OUT.mkdir(parents=True, exist_ok=True)
 
 raw = open(BIN,'rb').read()

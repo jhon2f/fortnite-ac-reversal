@@ -2153,34 +2153,34 @@ Dedicated-server build would ship real inline `.text` implementations for each o
 
 Absolute paths to source files that fed this section:
 
-- `C:\Users\user\Downloads\eac\EOSSDK_38_SUBJECT_SITES.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_ADDNOTIFY_FULL_TRACE.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_ANTICHEATSERVER_VTABLE_SEMANTIC.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_ANTICHEAT_COMMON_TYPES.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_ANTICHEAT_INTERNALS_CRACKED.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_ANTICHEAT_REAL_FIRE_HUNT.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_ANTICHEAT_SERVER_VTABLE.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_DELAY_IMPORT_STUB_ANALYSIS.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_FIRE_METHOD_CARVE.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_FIRE_UPSTREAM_ITERATOR.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_INVOKE_SITES_REFILTER.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_LOG_IMPL.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_NOTIFY_FIRE_18_TRAMPOLINES.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_NOTIFY_MANAGER_SINGLETON.md` (10 MB — sampled)
-- `C:\Users\user\Downloads\eac\EOSSDK_NOTIFY_VTABLE_FULL.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_ONACTION_FINAL_INVOKE.md` (400 KB — sampled)
-- `C:\Users\user\Downloads\eac\EOSSDK_ON_ACTION_CALLBACK.md` (sampled)
-- `C:\Users\user\Downloads\eac\EOSSDK_ON_ACTION_HOLDER_FANOUT.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_REAL_FIRE_DEEP.md` (sampled)
-- `C:\Users\user\Downloads\eac\EOSSDK_REAL_NOTIFY_MANAGER.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_SECONDARY_NOTIFY_MANAGER.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_SUBJECT_CONSTRUCTORS.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_SUBJECT_VTABLE_FULL.md`
-- `C:\Users\user\Downloads\eac\EOSSDK_TLS_CALLBACKS.md`
-- `C:\Users\user\Downloads\eac\EOS_ANTICHEAT_EXPORTS_FULL.md`
-- `C:\Users\user\Downloads\eac\EOS_API_NAMES.md`
-- `C:\Users\user\Downloads\eac\EOS_PLATFORM_INTERFACE_TREE.md`
-- `C:\Users\user\Downloads\eac\FORTNITE_EAC_CERTS_AND_ERRORS_FULL.md`
-- `C:\Users\user\Downloads\eac\FORTNITE_EAC_LAUNCHER_ENV_VARS_CRACKED.md`
-- `C:\Users\user\Downloads\eac\FORTNITE_EAC_LAUNCHER_INITIAL_ANALYSIS.md`
-- `C:\Users\user\Downloads\eac\FORTNITE_EOSSDK_API_COMPLETE.md`
+- `./EOSSDK_38_SUBJECT_SITES.md`
+- `./EOSSDK_ADDNOTIFY_FULL_TRACE.md`
+- `./EOSSDK_ANTICHEATSERVER_VTABLE_SEMANTIC.md`
+- `./EOSSDK_ANTICHEAT_COMMON_TYPES.md`
+- `./EOSSDK_ANTICHEAT_INTERNALS_CRACKED.md`
+- `./EOSSDK_ANTICHEAT_REAL_FIRE_HUNT.md`
+- `./EOSSDK_ANTICHEAT_SERVER_VTABLE.md`
+- `./EOSSDK_DELAY_IMPORT_STUB_ANALYSIS.md`
+- `./EOSSDK_FIRE_METHOD_CARVE.md`
+- `./EOSSDK_FIRE_UPSTREAM_ITERATOR.md`
+- `./EOSSDK_INVOKE_SITES_REFILTER.md`
+- `./EOSSDK_LOG_IMPL.md`
+- `./EOSSDK_NOTIFY_FIRE_18_TRAMPOLINES.md`
+- `./EOSSDK_NOTIFY_MANAGER_SINGLETON.md` (10 MB — sampled)
+- `./EOSSDK_NOTIFY_VTABLE_FULL.md`
+- `./EOSSDK_ONACTION_FINAL_INVOKE.md` (400 KB — sampled)
+- `./EOSSDK_ON_ACTION_CALLBACK.md` (sampled)
+- `./EOSSDK_ON_ACTION_HOLDER_FANOUT.md`
+- `./EOSSDK_REAL_FIRE_DEEP.md` (sampled)
+- `./EOSSDK_REAL_NOTIFY_MANAGER.md`
+- `./EOSSDK_SECONDARY_NOTIFY_MANAGER.md`
+- `./EOSSDK_SUBJECT_CONSTRUCTORS.md`
+- `./EOSSDK_SUBJECT_VTABLE_FULL.md`
+- `./EOSSDK_TLS_CALLBACKS.md`
+- `./EOS_ANTICHEAT_EXPORTS_FULL.md`
+- `./EOS_API_NAMES.md`
+- `./EOS_PLATFORM_INTERFACE_TREE.md`
+- `./FORTNITE_EAC_CERTS_AND_ERRORS_FULL.md`
+- `./FORTNITE_EAC_LAUNCHER_ENV_VARS_CRACKED.md`
+- `./FORTNITE_EAC_LAUNCHER_INITIAL_ANALYSIS.md`
+- `./FORTNITE_EOSSDK_API_COMPLETE.md`

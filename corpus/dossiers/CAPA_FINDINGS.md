@@ -159,8 +159,8 @@ usage is unique to b.dll.
 
 ```bash
 CAPA=C:\Users\user\AppData\Roaming\Python\Python311\Scripts\capa.exe
-RULES=C:\Users\user\Downloads\eac\tools\capa-rules-master
-SIGS=C:\Users\user\Downloads\eac\tools\capa-sigs
+RULES=./tools\capa-rules-master
+SIGS=./tools\capa-sigs
 "$CAPA" -r "$RULES" -s "$SIGS" -j "<binary>.sys|dll|exe" > capa_out.json
 ```
 

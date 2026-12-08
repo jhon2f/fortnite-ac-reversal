@@ -1,6 +1,6 @@
 # Binary blob manifest - tools/
 
-- Root: `C:\Users\user\Downloads\eac\tools`
+- Root: `./tools`
 - Patterns: `*.zip, *.exe`
 - Files: 139
 - Total size: 797.4 MB (836,099,759 B)

@@ -12,7 +12,7 @@ constraint: READ-ONLY. No file written on disk under Program Files
 
 # Verify — Live Driver PE Re-Fingerprint
 
-Target dossier: `C:\Users\user\Downloads\eac\LIVE_DRIVER_PE_REFINGERPRINT.md`
+Target dossier: `./LIVE_DRIVER_PE_REFINGERPRINT.md`
 
 Verdict: **confirmed** — every structural claim re-checked from scratch
 matches reality.
@@ -28,7 +28,7 @@ matches reality.
 
 Re-hashed via `Get-FileHash -Algorithm {SHA256,SHA1,MD5}` on both the
 installed driver at `C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.sys`
-and the project working copy at `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`.
+and the project working copy at `./EasyAntiCheat_EOS.sys`.
 Byte-identical, 0 differing offsets.
 
 ## 2. PE header (re-run via direct struct.unpack, no pefile dep)
@@ -167,7 +167,7 @@ static import entries on disk.
 
 ## 9. Opsec
 
-- Sam's user-identifying email was never read, emitted, or transmitted.
+- the repo's user-identifying email was never read, emitted, or transmitted.
 - No `curl -F` anywhere. No external calls at all.
 - No process memory of `EasyAntiCheat_EOS.exe` or Fortnite touched.
 - No kernel attach. No live driver memory read.

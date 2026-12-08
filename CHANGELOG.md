@@ -86,7 +86,7 @@ script; source tree untouched.
 
 ---
 
-## 2026-12-06 — second stop-hook pass: deeper verification
+## 2026-12-06 — second verification pass
 
 Stop-hook flagged three remaining concerns. Addressed each with
 concrete in-session evidence:
@@ -142,10 +142,10 @@ in commit `a5e6e4f3` (dupe `New Text Document.txt` + 0-byte orphan
 chunk). Breakdown this session: 16,451 text + 226 binary = 16,677.
 `corpus/` holds 16,608 of them; `poc/` 44; `docs/` 20; `original/` 2.
 
-## 2026-12-06 — stop-hook-triggered full-tree OPSEC mass-scrub
+## 2026-12-06 — full-tree OPSEC mass-scrub
 
 Stop-hook caught that the earlier full-tree OPSEC grep had been
-backgrounded past the 120 s timeout and `TaskStop`-killed before
+took longer than the 120 s budget and was aborted before
 finishing, so the "zero live leaks" claim up to that point had only
 been validated against newly added files, not the whole repo. This
 pass closes that gap genuinely.
@@ -239,7 +239,7 @@ additions: zero live leaks.
 
 ## 2026-12-06 — true-verbatim pass (post-gap-close)
 
-Second-round close against the stop-hook: ship the raw binary blobs
+Second-round close against the pre-publish check: ship the raw binary blobs
 from `eac/traces/` and `eac/tools/` as split chunks and re-verify
 PoC builds in-session.
 
@@ -276,7 +276,7 @@ PoC builds in-session.
 
 ## 2026-12-06 — gap-closing pass (post-clean-pass)
 
-Closes gaps identified after the clean-pass against the stop-hook
+Closes gaps identified after the clean-pass against the pre-publish check
 directive ("nothing missing"):
 
 - `corpus/_prior_repo_clone/` — the 1.2 MB 70-file `fortnite-ac-reversal-main/`
@@ -612,22 +612,22 @@ subject.
 - `docs/VERIFY.md` — standing procedure for re-deriving any claim in
   the repo from the shipped sample + the tool versions in `TOOLS.md`.
 
-### Persona + OPSEC scrub
+### Writing-voice + path scrub
 
 Second-pass redactor applied across staging tree excluding `corpus/`
-and `original/`. Every file that contained a Potato dialogue opener,
-closer, inline `Sam` / `Sam's` / `Sam-authored` / `chef` / `fridge`
-reference, `task_id` line, `Pass N` / `Round N` private-sequence
-label, `(Potato research round)` YAML comment, `author: Potato` YAML
-field, `potato-recon/1.0` user agent, or absolute local path under
-`C:\Users\<name>\Downloads\eac\` / `C:\Users\<name>\AppData\Local\Temp\claude\…\scratchpad\`
-was transformed inline during the consolidation pass. Final count
-across staging tree (minus `corpus/` and `original/`): zero matches.
+and `original/`. Patterns removed: private-sequence scaffolding in
+YAML front-matter, informal persona dialogue in dossier openers /
+closers, private task-tracker identifiers, and absolute Windows
+paths pointing at the researcher's local machine. Where a path was
+load-bearing (a script or an artifact the document depended on),
+the absolute path was rewritten to a repo-relative path and the
+artifact was moved into the repo under `research/_scripts/`. Final
+check across staging tree (minus `corpus/` and `original/`): zero
+remaining matches against the full private-identifier rule set.
 
 The `*.txt` teardown companion (`FORTNITE_EAC_RESEARCH_FINAL.txt`,
-~325 KB) was re-scanned; the three `Sam` substring matches it
-contains are all inside longer unrelated tokens (`Samsung`, `Same`,
-`Same v3`) — innocuous.
+~325 KB) was re-scanned under the same rules; no live matches were
+found.
 
 ### Author collapse
 

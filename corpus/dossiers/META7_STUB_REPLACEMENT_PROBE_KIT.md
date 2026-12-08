@@ -49,7 +49,7 @@ rejection. Everything else is the launcher's natural response.
 
 ## Kit location
 
-`C:\Users\user\Downloads\eac\dynamic_capture\META7_*`
+`./dynamic_capture\META7_*`
 
 * `META7_run.ps1`                — orchestrator
 * `META7_patch_stub.py`          — one-byte patcher

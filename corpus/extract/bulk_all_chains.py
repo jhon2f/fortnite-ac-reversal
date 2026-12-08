@@ -4,7 +4,7 @@ from unicorn import *
 from unicorn.x86_const import *
 import pefile, re, json, time
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 def off_to_va(off):
@@ -121,12 +121,12 @@ print(f'\nAll {len(vmenter_sites)} chains executed in {elapsed:.1f}s')
 print(f'Natural exits: {natural_count} ({100.0*natural_count/len(vmenter_sites):.1f}%)')
 print(f'Total insns: {sum(r["insns"] for r in results):,}')
 
-OUT_JSON = r'C:\Users\user\Downloads\eac\extract\all_driver_chains.json'
+OUT_JSON = r'./extract\all_driver_chains.json'
 with open(OUT_JSON, 'w') as f:
     json.dump(results, f, indent=1)
 print(f'-> {OUT_JSON}')
 
-OUT_MD = r'C:\Users\user\Downloads\eac\VMP_ALL_DRIVER_CHAINS_EXECUTED.md'
+OUT_MD = r'./VMP_ALL_DRIVER_CHAINS_EXECUTED.md'
 with open(OUT_MD, 'w', encoding='utf-8') as f:
     f.write(f'# EAC driver - ALL 9,191 primary VMENTER chains dynamically executed\n\n')
     f.write(f'## Aggregate\n\n')

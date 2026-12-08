@@ -2,7 +2,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\user\Downloads\eac")
+ROOT = Path(r"./")
 inv = json.loads((ROOT / "audit" / "inventory.json").read_text(encoding="utf-8"))
 files = inv["files"]
 

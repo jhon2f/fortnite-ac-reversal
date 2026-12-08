@@ -260,13 +260,13 @@ def summarize(hits, handlers_meta):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--log", default=r"C:\Users\user\Downloads\eac\dynamic_capture\G005_capture.log",
+    ap.add_argument("--log", default=r"./dynamic_capture\G005_capture.log",
                     help="Path to kd capture log")
     ap.add_argument("--handlers", default=str(Path(__file__).resolve().parent / "G005_handlers.json"),
                     help="Handler metadata (G005_handlers.json)")
-    ap.add_argument("--out", default=r"C:\Users\user\Downloads\eac\dynamic_capture\G005_summary.json",
+    ap.add_argument("--out", default=r"./dynamic_capture\G005_summary.json",
                     help="Output summary JSON")
-    ap.add_argument("--md", default=r"C:\Users\user\Downloads\eac\dynamic_capture\G005_summary.md",
+    ap.add_argument("--md", default=r"./dynamic_capture\G005_summary.md",
                     help="Output human-readable Markdown report")
     args = ap.parse_args()
 

@@ -26,7 +26,7 @@ JMP target being the first alt-pool handler. V2 extends that by:
      (VMP_LONG_HANDLERS_CLASSIFIED.md) to count chains that reach "real
      work" handlers.
 
-Emits C:/Users/user/Downloads/eac/VMP_ALT_CHAIN_PROGRAM_GRAPH.md.
+Emits ./VMP_ALT_CHAIN_PROGRAM_GRAPH.md.
 """
 import json
 import re
@@ -40,9 +40,9 @@ from capstone.x86 import (
     X86_OP_IMM, X86_OP_MEM, X86_OP_REG,
 )
 
-PE_PATH   = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-OUT_PATH  = r"C:/Users/user/Downloads/eac/VMP_ALT_CHAIN_PROGRAM_GRAPH.md"
-LONG_MD   = r"C:/Users/user/Downloads/eac/VMP_LONG_HANDLERS_CLASSIFIED.md"
+PE_PATH   = r"./EasyAntiCheat_EOS.sys"
+OUT_PATH  = r"./VMP_ALT_CHAIN_PROGRAM_GRAPH.md"
+LONG_MD   = r"./VMP_LONG_HANDLERS_CLASSIFIED.md"
 
 IMAGE_BASE = 0x140000000
 ANCHOR     = bytes.fromhex("4883e4f04883ec08e9")  # 9 bytes

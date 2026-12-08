@@ -52,7 +52,7 @@ This stage:
   6. Emit full markdown dossier.
 
 Outputs:
-  C:/Users/user/Downloads/eac/EOSSDK_LOG_IMPL.md
+  ./EOSSDK_LOG_IMPL.md
 """
 
 from __future__ import annotations
@@ -67,12 +67,12 @@ import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
 DLL_CANDIDATES = [
-    Path(r"C:\Users\user\Downloads\eac\EOSSDK-Win64-Shipping.dll"),
+    Path(r"./EOSSDK-Win64-Shipping.dll"),
     Path(r"C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EOSSDK-Win64-Shipping.dll"),
     Path(r"C:\Program Files (x86)\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EOSSDK-Win64-Shipping.dll"),
 ]
 
-OUT_MD = Path(r"C:\Users\user\Downloads\eac\EOSSDK_LOG_IMPL.md")
+OUT_MD = Path(r"./EOSSDK_LOG_IMPL.md")
 
 SERVER_VT = 0x181bb4b80
 IMPL_VT   = 0x181bb4930

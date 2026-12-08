@@ -22,7 +22,7 @@ import capstone
 import pefile
 
 
-EAC_DIR = r"C:/Users/user/Downloads/eac"
+EAC_DIR = r"./"
 DLL_PATH = os.path.join(EAC_DIR, "EasyAntiCheat_EOS.dll")
 CONSTFOLD_JSON = os.path.join(EAC_DIR, "extract", "bdll_ssn_constfold.json")
 RESOLVED_JSON = os.path.join(EAC_DIR, "extract", "bdll_syscalls_resolved.json")

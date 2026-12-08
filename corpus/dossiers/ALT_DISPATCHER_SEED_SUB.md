@@ -128,7 +128,7 @@ support the primary convention.
 
 ```python
 import pefile, capstone
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); raw = open(P,'rb').read()
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 # Disasm from 0x14038d3bb to see the 9-insn body; the 'mov rax, 0xffffffffffc76aa2'

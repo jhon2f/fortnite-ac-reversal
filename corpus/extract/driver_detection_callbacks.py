@@ -55,8 +55,8 @@ from typing import Dict, List, Optional, Set, Tuple
 import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-DRIVER_PATH    = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
-EAC_DIR        = r"C:\Users\user\Downloads\eac"
+DRIVER_PATH    = r"./EasyAntiCheat_EOS.sys"
+EAC_DIR        = r"./"
 OUT_MD         = os.path.join(EAC_DIR, "DRIVER_DETECTION_CALLBACKS.md")
 HASH_LIST_TXT  = os.path.join(EAC_DIR, "FMIX64_NAME_HASHES.txt")
 FMIX_CONST     = 0xFF51AFD7ED558CCD

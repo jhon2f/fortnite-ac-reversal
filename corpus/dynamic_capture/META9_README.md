@@ -143,7 +143,7 @@ hooking, which is out of scope for a **capture** recipe.
    writes artifacts.
 5. Run the extractor:
    ```
-   python C:\Users\user\Downloads\eac\dynamic_capture\META9_extract_policy_blob.py --session "C:\Users\user\Downloads\eac\dynamic_capture\captures\<session_id>_META9"
+   python ./dynamic_capture\META9_extract_policy_blob.py --session "./dynamic_capture\captures\<session_id>_META9"
    ```
    It prints the artifact paths and writes
    `artifacts\META9_policy_report.md` + `META9_summary.json`.
@@ -152,7 +152,7 @@ hooking, which is out of scope for a **capture** recipe.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File ^
-    "C:\Users\user\Downloads\eac\dynamic_capture\META9_capture_policy_probe.ps1" ^
+    "./dynamic_capture\META9_capture_policy_probe.ps1" ^
     -DeploymentId <32-hex-EAC-cache-token> ^
     -DurationSeconds 120 ^
     -NoAutoStop
@@ -164,7 +164,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ^
 
 | Param | Default | Purpose |
 |---|---|---|
-| `-CaptureRoot`     | `C:\Users\user\Downloads\eac\dynamic_capture\captures` | Where sessions land |
+| `-CaptureRoot`     | `./dynamic_capture\captures` | Where sessions land |
 | `-EacCacheRoot`    | `%APPDATA%\EasyAntiCheat`                                 | Where to find the deployment dir |
 | `-ProductId`       | `prod-fn`                                                 | Fortnite's product id |
 | `-DeploymentId`    | auto-detected                                             | Override if multiple deployments present |
@@ -191,7 +191,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ^
 ## Where output lands
 
 ```
-C:\Users\user\Downloads\eac\dynamic_capture\captures\<session_id>_META9\
+./dynamic_capture\captures\<session_id>_META9\
     session.json                      -- machine-readable session record
     META9.log                         -- PowerShell transcript
     sslkeylog.txt                     -- NSS keylog from children (may be empty for Schannel-only consumers)
@@ -238,7 +238,7 @@ C:\Users\user\Downloads\eac\dynamic_capture\captures\<session_id>_META9\
   traffic the game + launcher + service generate; it never originates
   traffic.
 - No upload of captured material anywhere. Everything is local-only
-  under `C:\Users\user\Downloads\eac\dynamic_capture\captures\`.
+  under `./dynamic_capture\captures\`.
 
 ## Reversibility / disaster recovery
 

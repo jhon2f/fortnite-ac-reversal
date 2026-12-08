@@ -15,8 +15,8 @@ and resolves the DLL-name argument.
 import pefile, capstone, re, json
 from collections import defaultdict, Counter
 
-P   = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
-OUT = r'C:\Users\user\Downloads\eac\SVC_DYNAMIC_IMPORTS_FULL.md'
+P   = r'./EasyAntiCheat_EOS.exe'
+OUT = r'./SVC_DYNAMIC_IMPORTS_FULL.md'
 
 pe  = pefile.PE(P, fast_load=True)
 IB  = pe.OPTIONAL_HEADER.ImageBase
@@ -117,7 +117,7 @@ text_bytes = raw[text_sec['raw_lo']:text_sec['raw_hi']]
 text_base  = text_sec['va_lo']
 
 # ---------- containing-function map ----------
-fn_data = json.load(open(r'C:\Users\user\Downloads\eac\extract\svc_all_functions.json'))
+fn_data = json.load(open(r'./extract\svc_all_functions.json'))
 fn_data.sort(key=lambda x: int(x['va'], 16))
 fn_starts = [int(f['va'], 16) for f in fn_data]
 fn_sizes  = {int(f['va'], 16): f['size'] for f in fn_data}

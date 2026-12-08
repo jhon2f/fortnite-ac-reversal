@@ -1,9 +1,9 @@
 # EAC Driver — 254 Callback-Registration-Candidate LEA Sites, Classified (Gap G011)
 
 Generated: 2026-12-05 (Rev B — deferred-site classification added)
-Driver: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys` (AMD64, VMProtect,
+Driver: `./EasyAntiCheat_EOS.sys` (AMD64, VMProtect,
 LLD-linked, "Core.pdb", 46,171,808 B).
-Script: `C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\classify_254_reg_sites.py`
+Script: `research/_scripts/classify_254_reg_sites.py`
 Raw JSON: same scratchpad, `classify_254_reg_sites.json`.
 Reconciliation / deferred-site probe: same scratchpad, `g011_diff.py`,
 `g011_diff.json`, `g011_probe_missing.py`.
@@ -279,15 +279,15 @@ Byte-verification commands (reproducible):
 
 ```powershell
 # raw bytes of the LEA
-python -c "import struct; d=open(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys','rb').read(); print(d[0xf3332:0xf3339].hex())"
+python -c "import struct; d=open(r'./EasyAntiCheat_EOS.sys','rb').read(); print(d[0xf3332:0xf3339].hex())"
 # -> 488d15b703f1ff   (REX.W 8D /2 disp32 = 0xfff103b7 -> rdx = 0x1400042f0)
 
 # raw bytes of the LEA target
-python -c "d=open(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys','rb').read(); print(d[0x36f0:0x3700].hex())"
+python -c "d=open(r'./EasyAntiCheat_EOS.sys','rb').read(); print(d[0x36f0:0x3700].hex())"
 # -> c3cccccccccccccccccccccccccccccc
 
 # .pdata containment check (expect: not in .pdata)
-python -c "import pefile; pe=pefile.PE(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys', fast_load=False); pe.parse_data_directories(); base=pe.OPTIONAL_HEADER.ImageBase; found=any((base+e.struct.BeginAddress)<=0x1400042f0<(base+e.struct.EndAddress) for e in pe.DIRECTORY_ENTRY_EXCEPTION); print('in .pdata:', found)"
+python -c "import pefile; pe=pefile.PE(r'./EasyAntiCheat_EOS.sys', fast_load=False); pe.parse_data_directories(); base=pe.OPTIONAL_HEADER.ImageBase; found=any((base+e.struct.BeginAddress)<=0x1400042f0<(base+e.struct.EndAddress) for e in pe.DIRECTORY_ENTRY_EXCEPTION); print('in .pdata:', found)"
 # -> in .pdata: False
 ```
 
@@ -463,26 +463,26 @@ handler site. That is Gap G008 / G009 in `AUDIT_2026-12-05_MASTER_GAP_REPORT.md`
 
 ```powershell
 # run the classifier
-python C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\classify_254_reg_sites.py
+python research/_scripts/classify_254_reg_sites.py
 
 # raw JSON output (253 sites)
-type C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\classify_254_reg_sites.json
+type research/_scripts/classify_254_reg_sites.json
 
 # byte-grep: fmix64 M1 constant inside the top stub target
-python -c "d=open(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys','rb').read(); idx=d.find(bytes.fromhex('cd8c55edd7af51ff')); print(hex(idx))"
+python -c "d=open(r'./EasyAntiCheat_EOS.sys','rb').read(); idx=d.find(bytes.fromhex('cd8c55edd7af51ff')); print(hex(idx))"
 # -> prints a real offset; sliding idx-0x14014ff6f_offset shows 0x14014ff6f as a container
 
 # byte-grep: FltRegisterFilter IAT thunk VA appears as 8-byte imm anywhere?
-python -c "d=open(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys','rb').read(); import struct; iat=struct.pack('<Q', 0x14031de78); print('count:', d.count(iat))"
+python -c "d=open(r'./EasyAntiCheat_EOS.sys','rb').read(); import struct; iat=struct.pack('<Q', 0x14031de78); print('count:', d.count(iat))"
 # -> 0 (confirms no static 8-byte imm reference to the thunk anywhere in the image)
 ```
 
 ## 11. Deliverables
 
-- Classifier: `C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\classify_254_reg_sites.py`
+- Classifier: `research/_scripts/classify_254_reg_sites.py`
 - Raw JSON: same scratchpad, `classify_254_reg_sites.json`
 - Target-probe helper: same scratchpad, `probe_targets.py`
 - Reconciliation script (locates the deferred 254th site): same scratchpad, `g011_diff.py`
 - Reconciliation JSON: same scratchpad, `g011_diff.json`
 - Deferred-site probe (±128 B window, target bytes, .pdata test): same scratchpad, `g011_probe_missing.py`
-- This document: `C:\Users\user\Downloads\eac\DRIVER_254_REG_SITES_CLASSIFIED.md`
+- This document: `./DRIVER_254_REG_SITES_CLASSIFIED.md`

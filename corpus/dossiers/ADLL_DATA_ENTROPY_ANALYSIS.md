@@ -5,10 +5,10 @@ whether it is encrypted blob, packed code, LZMA, compressed data, keystream, RSA
 key material, or VMP state.
 
 **Inputs (byte-verified)**:
-- `C:\Users\user\Downloads\eac\tools\dumps\adll__data_runtime.bin` — 34,672,320
+- `./tools\dumps\adll__data_runtime.bin` — 34,672,320
   bytes, the runtime dump of adll `.data` after the VMProtect loader has
   unpacked and relocated the image.
-- `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll` — on-disk PE whose
+- `./EasyAntiCheat_EOS.dll` — on-disk PE whose
   `.data` section is a **512-byte stub**; the real content materializes at
   runtime.
 

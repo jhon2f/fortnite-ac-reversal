@@ -391,7 +391,7 @@ not clobber ecx per its frame shape, then the four pushes and
 
 ---
 
-## 7  Byte-verified citations (relative to `C:\Users\user\Downloads\eac\`)
+## 7  Byte-verified citations (relative to `./`)
 
 - `EasyAntiCheat_EOS.exe` (`.text` mapping: `file-off = VA - 0x400C00`, verified by `VA 0x432004 → file-off 0x31404`):
   - file-off `0x31350` (VA `0x431F50`) — resolver prologue.
@@ -419,7 +419,7 @@ not clobber ecx per its frame shape, then the four pushes and
 ## 8  Scripts (scratchpad)
 
 All under
-`C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\`:
+`research/_scripts/`:
 
 - `g016_complete.py` — top-level IAT + plaintext + stub + relaxed signature scan across all 7 binaries.
 - `g016_deep.py` — full byte-dump of svc resolver fn `0x431F50..0x4323F0`.

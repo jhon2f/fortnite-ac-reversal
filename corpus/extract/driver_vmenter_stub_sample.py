@@ -17,8 +17,8 @@ from collections import defaultdict
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
-OUT = r'C:\Users\user\Downloads\eac\DRIVER_VMENTER_STUB_SAMPLE.md'
+P = r'./EasyAntiCheat_EOS.sys'
+OUT = r'./DRIVER_VMENTER_STUB_SAMPLE.md'
 OUT_COUNTS = OUT + '.counts.json'
 
 # -----------------------------------------------------------------------------

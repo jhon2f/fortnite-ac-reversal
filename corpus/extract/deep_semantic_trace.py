@@ -9,7 +9,7 @@ from unicorn.x86_const import *
 import pefile, capstone, re
 from collections import defaultdict, Counter
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 def va_to_off(va):
@@ -153,7 +153,7 @@ print(f'Executed {step_count} instructions, {len(transitions)} transitions')
 print(f'Unique handlers visited: {len(handler_entries)}')
 
 # For each unique handler, summarize what it does
-OUT = r'C:\Users\user\Downloads\eac\DRIVER_ENTRY_HANDLER_SEMANTICS.md'
+OUT = r'./DRIVER_ENTRY_HANDLER_SEMANTICS.md'
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write('# DriverEntry VM program — per-handler semantic verification\n\n')
     f.write(f'Byte-verified via unicorn dynamic execution ({step_count:,} instructions).\n\n')

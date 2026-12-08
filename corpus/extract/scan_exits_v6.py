@@ -5,7 +5,7 @@ import pefile, re, json
 from collections import Counter
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-PATH = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
+PATH = r"./EasyAntiCheat_EOS.sys"
 pe = pefile.PE(PATH, fast_load=True)
 IB = pe.OPTIONAL_HEADER.ImageBase
 
@@ -98,5 +98,5 @@ out = {
         for i, (s, c) in enumerate(full_c.most_common())
     ],
 }
-with open(r"C:/Users/user/Downloads/eac/extract/driver_exit_sigs_v6.json", "w") as f:
+with open(r"./extract/driver_exit_sigs_v6.json", "w") as f:
     json.dump(out, f, indent=2)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Confirm no direct xrefs, check IOCTL / entry handler locations for inflate dispatch."""
 import struct
-DRV = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRV = r"./EasyAntiCheat_EOS.sys"
 with open(DRV,"rb") as f: data=f.read()
 
 # Check that the function uses the LEN_BASE/DIST_BASE tables

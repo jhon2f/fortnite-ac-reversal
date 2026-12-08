@@ -1,7 +1,7 @@
 # verify_harness report
 
-- Generator: `C:\Users\user\Downloads\eac\extract\verify_harness.py`
-- YAML:      `C:\Users\user\Downloads\eac\extract\verify_harness_claims.yaml`
+- Generator: `./extract\verify_harness.py`
+- YAML:      `./extract\verify_harness_claims.yaml`
 - Started:   2026-12-06T18:17:56Z
 - Ended:     2026-12-06T18:18:34Z
 - Run mode:  execute
@@ -48,11 +48,11 @@
 | `BYTE_STUB_IPC_DISPATCHER_PROLOGUE` | G010 | high | byte | PASS | foff=0x1d02 bytes=41574156565755534881eca8000000 |
 | `BYTE_STUB_TRAMPOLINE_1_PROLOGUE` | G031 | low | byte | PASS | foff=0x1ae3 bytes=55534883ec |
 | `BYTE_LAUNCHER_DIGICERT_PEM` | G003 | high | byte | PASS | foff=0x35e42c bytes=2d2d2d2d2d424547494e2043455254494649434154452d2d2d2d2d |
-| `SCRIPT_SECTION_HASHES` | G003 | high | script | PASS | script section_hashes.py rc=0 in 0.4s -> C:\Users\user\Downloads\eac\SECTION_HASHES.md (9477 B); 4/4 probes passed |
-| `SCRIPT_AUTHENTICODE` | G019 | medium | script | PASS | script authenticode.py rc=0 in 15.3s -> C:\Users\user\Downloads\eac\AUTHENTICODE.md (43650 B); 3/3 probes passed |
-| `SCRIPT_DOS_STUB` | G003 | low | script | PASS | script dos_stub.py rc=0 in 0.2s -> C:\Users\user\Downloads\eac\DOS_STUB.md (4122 B); 2/2 probes passed |
-| `SCRIPT_PE_HEADER_FULL` | G003 | low | script | PASS | script pe_header_full.py rc=0 in 0.2s -> C:\Users\user\Downloads\eac\PE_HEADER_FULL.md (12557 B); 3/3 probes passed |
-| `SCRIPT_DEBUG_DIR` | G003 | low | script | PASS | script debug_dir.py rc=0 in 16.4s -> C:\Users\user\Downloads\eac\DEBUG_DIR.md (2501 B); 2/2 probes passed |
-| `SCRIPT_RICH_HEADER` | G003 | low | script | PASS | script rich_header.py rc=0 in 0.1s -> C:\Users\user\Downloads\eac\RICH_HEADER.md (2442 B); 2/2 probes passed |
-| `SCRIPT_RUNTIME_FUNCTIONS` | G029 | low | script | PASS | script runtime_functions.py rc=0 in 5.1s -> C:\Users\user\Downloads\eac\RUNTIME_FUNCTIONS.md (3342 B); 2/2 probes passed |
+| `SCRIPT_SECTION_HASHES` | G003 | high | script | PASS | script section_hashes.py rc=0 in 0.4s -> ./SECTION_HASHES.md (9477 B); 4/4 probes passed |
+| `SCRIPT_AUTHENTICODE` | G019 | medium | script | PASS | script authenticode.py rc=0 in 15.3s -> ./AUTHENTICODE.md (43650 B); 3/3 probes passed |
+| `SCRIPT_DOS_STUB` | G003 | low | script | PASS | script dos_stub.py rc=0 in 0.2s -> ./DOS_STUB.md (4122 B); 2/2 probes passed |
+| `SCRIPT_PE_HEADER_FULL` | G003 | low | script | PASS | script pe_header_full.py rc=0 in 0.2s -> ./PE_HEADER_FULL.md (12557 B); 3/3 probes passed |
+| `SCRIPT_DEBUG_DIR` | G003 | low | script | PASS | script debug_dir.py rc=0 in 16.4s -> ./DEBUG_DIR.md (2501 B); 2/2 probes passed |
+| `SCRIPT_RICH_HEADER` | G003 | low | script | PASS | script rich_header.py rc=0 in 0.1s -> ./RICH_HEADER.md (2442 B); 2/2 probes passed |
+| `SCRIPT_RUNTIME_FUNCTIONS` | G029 | low | script | PASS | script runtime_functions.py rc=0 in 5.1s -> ./RUNTIME_FUNCTIONS.md (3342 B); 2/2 probes passed |
 | `SCRIPT_STUB_DISASM_TRAMPOLINES` | G031 | low | script | PASS | script eac_usermode/disasm_8_trampolines.py rc=0 in 0.2s -> <stdout> (24548 B); 8/8 probes passed |

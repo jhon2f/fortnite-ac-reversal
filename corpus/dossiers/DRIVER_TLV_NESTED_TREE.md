@@ -1,6 +1,6 @@
 # Driver TLV COMPOSITE_NESTED Recursion Trace (Stage 50)
 
-PE: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`
+PE: `./EasyAntiCheat_EOS.sys`
 Image base: `0x140000000`
 Master dispatcher (framer): `0x1400055d0`
 COMPOSITE_NESTED helper:    `0x140006e10`

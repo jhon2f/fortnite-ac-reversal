@@ -32,9 +32,9 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 HERE = os.path.dirname(os.path.abspath(__file__))
 EACDIR = os.path.dirname(HERE)
 PE_PATHS = {
-    "driver":   r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys",
-    "bdll":     r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll",
-    "adll":     r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll",
+    "driver":   r"./EasyAntiCheat_EOS.sys",
+    "bdll":     r"./EasyAntiCheat_EOS.dll",
+    "adll":     r"./EasyAntiCheat.packed (1).dll",
 }
 CHAIN_ROOTS = {
     "driver": os.path.join(EACDIR, "devirt_chains", "driver"),

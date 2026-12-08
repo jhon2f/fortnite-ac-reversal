@@ -35,9 +35,9 @@ from collections import OrderedDict
 import capstone
 import pefile
 
-EXE    = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
-OUT_MD = r'C:\Users\user\Downloads\eac\SVC_SEH_HELPERS_DEEP.md'
-FN_IDX = r'C:\Users\user\Downloads\eac\extract\svc_all_functions.json'
+EXE    = r'./EasyAntiCheat_EOS.exe'
+OUT_MD = r'./SVC_SEH_HELPERS_DEEP.md'
+FN_IDX = r'./extract\svc_all_functions.json'
 
 HELPERS = OrderedDict([
     (0x00407a00, 'RECORD_BUILDER'),

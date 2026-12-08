@@ -32,7 +32,7 @@ Fortnite-specific macro/aim scripts.
 
 ## 1. adll — process / tool name blacklist (17 entries, all code-xrefed)
 
-File: `C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll`
+File: `./EasyAntiCheat.packed (1).dll`
 ImageBase `0x180000000`. All strings live in `.rdata` within the window
 `0x1800fe400 – 0x1800ff400`. All xrefs are `lea rdx, [rip+disp32]` in `.text`
 (raw `0x400..0xe8a00`) and all target the single VMP detector cluster at

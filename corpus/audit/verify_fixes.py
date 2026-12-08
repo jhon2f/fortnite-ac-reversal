@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\user\Downloads\eac")
+ROOT = Path(r"./")
 
 BANNERED = [
     "__README_START_HERE.md", "_THE_MASTER_FILE.md", "_MASTER_INDEX.md", "OBF_LAYER_MAP.md",

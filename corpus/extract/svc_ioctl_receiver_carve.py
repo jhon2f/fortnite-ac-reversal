@@ -47,15 +47,15 @@ Method
 
 Output
 ------
-C:\Users\user\Downloads\eac\SVC_IOCTL_RECEIVE_DECODER.md
+./SVC_IOCTL_RECEIVE_DECODER.md
 """
 from __future__ import annotations
 import os, struct, sys, zlib
 import pefile
 import capstone
 
-SVC = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\SVC_IOCTL_RECEIVE_DECODER.md"
+SVC = r"./EasyAntiCheat_EOS.exe"
+OUT = r"./SVC_IOCTL_RECEIVE_DECODER.md"
 
 # ---------------- target strings ----------------
 TARGET_STRINGS = [

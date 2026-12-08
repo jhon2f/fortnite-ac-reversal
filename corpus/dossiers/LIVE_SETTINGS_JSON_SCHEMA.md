@@ -11,7 +11,7 @@ scrub_policy: deploymentid GUID replaced with `<redacted GUID>` in examples; sch
 
 ## 0. Scope
 
-Static disk harvest of every `Settings.json` file reachable on Sam's
+Static disk harvest of every `Settings.json` file reachable on the repo's
 machine for the `prod-fn` (Fortnite) EAC-EOS tenant, classified
 field-by-field, diffed against META15
 (`DRIFT_SURFACES_V2.md` §3) for schema drift. **No live process** was
@@ -28,9 +28,9 @@ listings, `Get-FileHash`, and `Get-ChildItem` were used.
 | `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<redacted GUID>\Settings.json` | **no** | directory holds only `anticheatlauncher.log` + rotations + `easyanticheat_x64.eac` + `.metadata`. No `Settings.json`. Matches META15 §3.1. |
 | `C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EasyAntiCheat\Settings.json` | **yes** | **active live file** consumed by `EasyAntiCheat_EOS` launcher at game start |
 | `C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EasyAntiCheat\DefaultSettings.json` | yes | Epic-authored reference copy (whitespace-formatted, field-equivalent) |
-| `C:\Users\user\Downloads\eac\fortnite_side\Settings.json` | yes | repo-pinned snapshot of the live file |
-| `C:\Users\user\Downloads\eac\fortnite_side\DefaultSettings.json` | yes | repo-pinned snapshot of DefaultSettings |
-| `C:\Users\user\Downloads\eac\more ac\eac-eos-fortnite-analysis-main_[unknowncheats.me]_\eac-eos-fortnite-analysis-main\samples\03_Game_EasyAntiCheat_Folder\Settings.json` | yes | third-party UnknownCheats analysis sample (same content) |
+| `./fortnite_side\Settings.json` | yes | repo-pinned snapshot of the live file |
+| `./fortnite_side\DefaultSettings.json` | yes | repo-pinned snapshot of DefaultSettings |
+| `./more ac\eac-eos-fortnite-analysis-main_[unknowncheats.me]_\eac-eos-fortnite-analysis-main\samples\03_Game_EasyAntiCheat_Folder\Settings.json` | yes | third-party UnknownCheats analysis sample (same content) |
 | `C:\Program Files (x86)\EasyAntiCheat_EOS\Settings.json` | **no** | service install dir is game-neutral; no `Settings.json` there |
 | `C:\ProgramData\EasyAntiCheat\…` | **no** | directory does not exist on this machine |
 | `C:\Users\user\AppData\Local\EasyAntiCheat\…` | **no** | directory does not exist on this machine |
@@ -85,7 +85,7 @@ reading both).
 already pinned (`62a9473a…17577fcf42d7`); it is a tenant-wide,
 Epic-published identifier (it is the directory name under
 `%AppData%\Roaming\EasyAntiCheat\prod-fn\`, published in the EAC EOS
-dashboard, and the CN of the `base.cer` leaf), **not** Sam-specific —
+dashboard, and the CN of the `base.cer` leaf), **not** the maintainer-specific —
 but per the task's scrub rule it is replaced in the doc above.
 
 ---
@@ -184,7 +184,7 @@ for continuity):
 ## 8. Supporting JSON
 
 Machine-readable form at
-`C:\Users\user\Downloads\eac\extract\live_settings_json_schema.json`
+`./extract\live_settings_json_schema.json`
 (same keys, same classifications, same hashes; scrubbed identically).
 
 ---

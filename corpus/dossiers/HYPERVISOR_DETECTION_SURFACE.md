@@ -8,10 +8,10 @@ across every EAC PE on disk. Cross-referenced against existing dossiers
 ## 0  Scope and method
 
 - Targets scanned:
-  - `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`      (driver, AMD64, `ImageBase=0x140000000`)
-  - `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll`      (bdll,   AMD64, `ImageBase=0x180000000`)
-  - `C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll` (adll, AMD64, `ImageBase=0x180000000`, VMProtect-packed)
-  - `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe`      (svc,    I386,  `ImageBase=0x00400000`)
+  - `./EasyAntiCheat_EOS.sys`      (driver, AMD64, `ImageBase=0x140000000`)
+  - `./EasyAntiCheat_EOS.dll`      (bdll,   AMD64, `ImageBase=0x180000000`)
+  - `./EasyAntiCheat.packed (1).dll` (adll, AMD64, `ImageBase=0x180000000`, VMProtect-packed)
+  - `./EasyAntiCheat_EOS.exe`      (svc,    I386,  `ImageBase=0x00400000`)
   - `C:\Windows\System32\eac_usermode_167843594496242.dll`     (one of the rotating usermode stubs; others identical in shape)
 - Tooling: `pefile 2024.8.26`, `capstone 5.0.6`, Python.  All raw-byte
   reads are `pefile.PE.__data__`, section boundaries derived from

@@ -43,7 +43,7 @@ from collections import Counter, defaultdict
 import pefile
 
 
-EACDIR = r"C:\Users\user\Downloads\eac"
+EACDIR = r"./"
 DRIVER = os.path.join(EACDIR, "EasyAntiCheat_EOS.sys")
 
 CHAINS_JSON  = os.path.join(EACDIR, "extract", "all_driver_chains.json")

@@ -41,15 +41,15 @@ Methodology:
   6. Emit SVC_NAMED_EVENTS.md with per-event producer/consumer table and
      role classification (ready-signal / shutdown / IPC).
 
-Output: C:\Users\user\Downloads\eac\SVC_NAMED_EVENTS.md
+Output: ./SVC_NAMED_EVENTS.md
 """
 from __future__ import annotations
 import os, struct, sys, re
 import pefile
 import capstone
 
-SVC = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\SVC_NAMED_EVENTS.md"
+SVC = r"./EasyAntiCheat_EOS.exe"
+OUT = r"./SVC_NAMED_EVENTS.md"
 
 # Names supplied by Stage 58 / the stager at 0x00424486, 0x0042449d, 0x004244b4.
 NAME_VAS = [0x4bde7a, 0x4bd362, 0x4bde36]

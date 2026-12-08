@@ -3,7 +3,7 @@
 import pefile, capstone, re
 from collections import Counter
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 def va_to_off(va):
@@ -94,7 +94,7 @@ if current_block:
 # Summary
 block_type_counts = Counter(bt for bt, _ in blocks)
 
-OUT = r'C:\Users\user\Downloads\eac\VMP_STEP2_460INSN_FULL_DECOMP.md'
+OUT = r'./VMP_STEP2_460INSN_FULL_DECOMP.md'
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write('# Full decomposition of large step-2 handler @ 0x141daf25c\n\n')
     f.write(f'Byte-verified per-instruction disassembly and semantic grouping.\n\n')

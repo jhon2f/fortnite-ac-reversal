@@ -3,9 +3,9 @@
 > **AUDIT NOTE (2026-12-04):** (1) The "linker-identity string inside the encrypted payload" remark uses the superseded encrypted-payload narrative — `CORRECTIONS_V2.md` V2-1 (.data not transformed at load). (2) "2,730 chains devirted" is a chain count, not the svc function census (5,236 per `CORRECTIONS_V3.md`). See `_AUDIT_REPORT.md`.
 
 **Generated:** 2026-11-23
-**Position:** Autonomous production, Sam's standing direction = devirtualize + verify + document every single detection vector.
+**Position:** Autonomous production, the repo's standing direction = devirtualize + verify + document every single detection vector.
 
-This document is the single source of truth for "what has been byte-verified vs what is still being ground out in background."  Everything below is directly provable from files on Sam's disk.
+This document is the single source of truth for "what has been byte-verified vs what is still being ground out in background."  Everything below is directly provable from files on the repo's disk.
 
 ---
 
@@ -733,7 +733,7 @@ The 305 undocumented CPUID sites from §5a's catalog are mostly in NATIVE code p
 
 Script `extract/fmix64_bruteforce.py` → `FMIX64_BRUTEFORCE.md`.
 
-Enumerated every export of Windows kernel binaries available on Sam's disk:
+Enumerated every export of Windows kernel binaries available on the repo's disk:
 
 | source | exports |
 |---|---:|
@@ -1137,7 +1137,7 @@ Script `extract/resources.py` → `RESOURCES.md`.
   post-acquisition ownership.
 - **Driver v3.2.0** is the first time we have a stable version string
   for the kernel driver.  This is a new byte-verified fact — the
-  Fortnite-installed driver on Sam's system is EAC-EOS driver v3.2.0.
+  Fortnite-installed driver on the repo's system is EAC-EOS driver v3.2.0.
 
 ### bdll + adll have no resources
 
@@ -4878,7 +4878,7 @@ Using locally installed `ntdll.dll` / `kernel32.dll` / `kernelbase.dll` exports 
 | **Total resolved** | **180 / 1,626 (11%)** |
 
 Low match rate because:
-1. The captured module is a **different Windows build** than Sam's local Windows install.
+1. The captured module is a **different Windows build** than the repo's local Windows install.
 2. Pool pointers appear to target **jump-stub thunks** (32-byte aligned regions near but not at export entries), not direct export entries. Matches show offsets of `+0x8`, `+0x10`, `-0x10`, `+0x20` — classic thunk-table pattern.
 
 ### Byte-verified architectural confirmation
@@ -4892,7 +4892,7 @@ Low match rate because:
 
 - adll's resolver pool is at **`0x1821d0500`** with **1,626 populated pointers** at runtime.
 - Pointers go to jump stubs in ntdll/kernel32/kernelbase (host-process loaded modules).
-- To get exact API names: need to parse `adll_loaded.dmp` minidump and extract the **loaded modules' real export tables** from captured memory (ntdll version in the dump ≠ Sam's installed ntdll version).
+- To get exact API names: need to parse `adll_loaded.dmp` minidump and extract the **loaded modules' real export tables** from captured memory (ntdll version in the dump ≠ the repo's installed ntdll version).
 - Pre-captured runtime dumps make full resolution tractable without any new runtime capture.
 
 ## 5da. adll minidump parse — 1,625 pool pointers are INTRA-adll (§5cz corrected)

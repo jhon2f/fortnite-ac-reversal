@@ -16,14 +16,14 @@ unfiltered and only grepped post-hoc by `Import-Csv | Where-Object` in
 **Status after this gap close:** READY-TO-RUN capture + analyzer shipped
 under `dynamic_capture/G024_*`. Numbers are not in this dossier because the
 live 30-min capture against a running Fortnite session has not been run from
-this session — Sam executes it. The pipeline is end-to-end-verified against
-a synthetic CSV so when Sam runs it, the output is correct by construction.
+this session — the maintainer executes it. The pipeline is end-to-end-verified against
+a synthetic CSV so when the maintainer runs it, the output is correct by construction.
 
 ---
 
 ## Deliverables
 
-All under `C:\Users\user\Downloads\eac\dynamic_capture\`:
+All under `./dynamic_capture\`:
 
 | File | Bytes | Role |
 |---|---:|---|
@@ -124,7 +124,7 @@ G024_result_report.txt       # human-readable top-N
 }
 ```
 
-(Counts above are illustrative — real numbers land when Sam runs the capture.)
+(Counts above are illustrative — real numbers land when the maintainer runs the capture.)
 
 ---
 
@@ -148,7 +148,7 @@ G024_result_report.txt       # human-readable top-N
 **Inferred, not byte-verified (needs the live run to confirm):**
 - Actual EAC cadence numbers on the live system — these are the *point* of the gap, and this session doesn't run the 30-min live capture.
 - Whether the filter `Path contains` rules match everything procmon surfaces for kernel-originated I/O. Possible that some driver-emitted operations arrive with an empty Path column and get neither included nor excluded by Path rules — they fall through to the Process-Name INCLUDE on `System`. The mitigation is `-NoFilter` for a validation pass if the first run's event count looks suspiciously low.
-- Specific Sysinternals `Procmon64.exe` version Sam ends up using. The script accepts any Microsoft-signed `Procmon64.exe` / `Procmon.exe`. The CSV column layout has been stable since v3.0 but a future version could shuffle names; the analyzer's `guess_cols` tolerates re-ordering but errors out on rename.
+- Specific Sysinternals `Procmon64.exe` version the maintainer ends up using. The script accepts any Microsoft-signed `Procmon64.exe` / `Procmon.exe`. The CSV column layout has been stable since v3.0 but a future version could shuffle names; the analyzer's `guess_cols` tolerates re-ordering but errors out on rename.
 
 **Not addressed by this gap (out of scope, documented so nobody mis-reads the output):**
 - ETW-timing measurement. ETW providers fire orders of magnitude more events than ProcMon can see. For ETW-level cadence, see `runbook/05-start-etw-trace.ps1` + `runbook/10-parse-etl-targeted.ps1`. G024 is explicitly the ProcMon slice.
@@ -161,7 +161,7 @@ G024_result_report.txt       # human-readable top-N
 
 ```powershell
 # as Administrator:
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 .\G024_capture_procmon.ps1                    # 30 min, filtered, auto-analyze
 # or
 .\G024_capture_procmon.ps1 -DurationSeconds 300   # 5 min smoke test
@@ -207,6 +207,6 @@ and the local username.
 - `CLAUDE_NOTES.md` §5 — launch chain (filter's INCLUDE process-name list
   anchored here).
 - `runbook/12-capture-procmon.ps1` — the pre-existing unfiltered variant
-  Sam already had; G024 extends with filter + timed runtime + cadence
+  the maintainer already had; G024 extends with filter + timed runtime + cadence
   analyzer.
 - `runbook/README.md` — overall runbook convention (G024 follows it).

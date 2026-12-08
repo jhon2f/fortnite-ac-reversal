@@ -52,15 +52,15 @@ Method
 
 Output
 ------
-C:\Users\user\Downloads\eac\SVC_PERIODIC_WORKER_0x4253C0_DEEP.md
+./SVC_PERIODIC_WORKER_0x4253C0_DEEP.md
 """
 from __future__ import annotations
 import os, struct, sys, re
 import pefile
 import capstone
 
-SVC = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT = r"C:\Users\user\Downloads\eac\SVC_PERIODIC_WORKER_0x4253C0_DEEP.md"
+SVC = r"./EasyAntiCheat_EOS.exe"
+OUT = r"./SVC_PERIODIC_WORKER_0x4253C0_DEEP.md"
 
 FN_STUB            = 0x4253C0   # Sleep(30s) + jmp 0x4250a0
 FN_TAIL_TARGET     = 0x4250A0   # HKLM TPM quote-key reg writer (tail-call target)

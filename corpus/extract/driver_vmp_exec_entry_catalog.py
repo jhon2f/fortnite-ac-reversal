@@ -11,8 +11,8 @@ import re
 from collections import defaultdict
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
-OUT = r'C:\Users\user\Downloads\eac\DRIVER_VMP_EXEC_ENTRY_CATALOG.md'
+P = r'./EasyAntiCheat_EOS.sys'
+OUT = r'./DRIVER_VMP_EXEC_ENTRY_CATALOG.md'
 
 pe = pefile.PE(P)
 IB = pe.OPTIONAL_HEADER.ImageBase

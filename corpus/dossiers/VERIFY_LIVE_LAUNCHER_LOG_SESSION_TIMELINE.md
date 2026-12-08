@@ -1,13 +1,13 @@
 # VERIFY — LIVE_LAUNCHER_LOG_SESSION_TIMELINE (live-truth lens)
 
-**Target dossier:** `C:\Users\user\Downloads\eac\LIVE_LAUNCHER_LOG_SESSION_TIMELINE.md`
+**Target dossier:** `./LIVE_LAUNCHER_LOG_SESSION_TIMELINE.md`
 **Lens:** live-truth (re-run live checks from scratch; verify byte claims)
 **Scope:** `anticheatlauncher*.log` under
 `C:\Users\user\AppData\Roaming\EasyAntiCheat\prod-fn\<32-hex-EAC-cache-token>\`
 plus the three alternative log roots the dossier claimed empty/absent.
 **Status:** CONFIRMED — every re-checked claim reproduced byte-for-byte.
 **Date:** 2026-12-05.
-**Redactions:** Sam's email `[REDACTED]` is **not** present in
+**Redactions:** the repo's email `[REDACTED]` is **not** present in
 the log corpus (re-verified by grep) and is **not** carried into this file.
 
 ---
@@ -149,7 +149,7 @@ detected, no over-claim detected, no fabricated structure detected.
 
 The one new finding is a posture confirmation: the target dossier
 redacts nothing from the log corpus because there is nothing in the
-log corpus to redact — Sam's email, machine IDs, and account identifiers
+log corpus to redact — the repo's email, machine IDs, and account identifiers
 are genuinely absent from `anticheatlauncher*.log` on this host. That
 matches the dossier's explicit stance in §2.3.
 
@@ -157,7 +157,7 @@ matches the dossier's explicit stance in §2.3.
 
 ## 5. Artifacts written by this verify pass
 
-- `C:\Users\user\Downloads\eac\VERIFY_LIVE_LAUNCHER_LOG_SESSION_TIMELINE.md` (this file)
+- `./VERIFY_LIVE_LAUNCHER_LOG_SESSION_TIMELINE.md` (this file)
 
 Intermediate parse scripts were run inline from the shell; no supporting
 JSON was persisted (the target dossier already ships the canonical

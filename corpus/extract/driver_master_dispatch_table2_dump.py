@@ -24,7 +24,7 @@ recovers a per-wrapper signature vector:
     uses fmix64 constant 0xc4ceb9fe1a85ec53,
     tail-call outbound VAs.
 
-Output: C:/Users/user/Downloads/eac/DRIVER_MASTER_DISPATCH_TABLE_2.md
+Output: ./DRIVER_MASTER_DISPATCH_TABLE_2.md
 """
 from __future__ import annotations
 
@@ -34,11 +34,11 @@ from collections import Counter, defaultdict
 import pefile
 import capstone
 
-BIN        = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-PDATA_JSON = r"C:/Users/user/Downloads/eac/extract/driver/pdata_funcs.json"
-LONG_MD    = r"C:/Users/user/Downloads/eac/VMP_LONG_HANDLERS_CLASSIFIED.md"
-FMIX_HASH  = r"C:/Users/user/Downloads/eac/fmix64_hashes.txt"
-OUT_MD     = r"C:/Users/user/Downloads/eac/DRIVER_MASTER_DISPATCH_TABLE_2.md"
+BIN        = r"./EasyAntiCheat_EOS.sys"
+PDATA_JSON = r"./extract/driver/pdata_funcs.json"
+LONG_MD    = r"./VMP_LONG_HANDLERS_CLASSIFIED.md"
+FMIX_HASH  = r"./fmix64_hashes.txt"
+OUT_MD     = r"./DRIVER_MASTER_DISPATCH_TABLE_2.md"
 
 IMAGE_BASE   = 0x140000000
 VMP_BLOB_VA  = 0x14038d000

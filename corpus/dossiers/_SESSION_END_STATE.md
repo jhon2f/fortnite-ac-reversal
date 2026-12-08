@@ -54,7 +54,7 @@
 
 ## Byte-verified facts summary
 Every number in every dossier is reproducible bit-exactly against:
-- `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys` (46 MB driver)
-- `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll` (24 MB b.dll)
-- `C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll` (36 MB a.dll)
-- `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe` (1 MB svc, I386)
+- `./EasyAntiCheat_EOS.sys` (46 MB driver)
+- `./EasyAntiCheat_EOS.dll` (24 MB b.dll)
+- `./EasyAntiCheat.packed (1).dll` (36 MB a.dll)
+- `./EasyAntiCheat_EOS.exe` (1 MB svc, I386)

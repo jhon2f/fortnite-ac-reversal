@@ -1,6 +1,6 @@
 # Mega-dump manifest
 
-- Root: `C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\gh_repo\fortnite-ac-reversal\corpus\dossiers_big_split`
+- Root: `research/_scripts/gh_repo\fortnite-ac-reversal\corpus\dossiers_big_split`
 - Mega-dumps: 10
 - Total chunks: 30
 - Generated: 2026-12-06T18:27:47
@@ -16,8 +16,8 @@ shipped, OPSEC-scrubbed content — i.e. what `cat .part*.md` produces
 from the chunks in this repo. The raw pre-scrub originals on the
 research host have different byte-length (203 B less on
 `ADLL_ALL_CHAINS_LINE_BY_LINE_INTERPRETED_FULL.md`, similar deltas on
-others) because scrub substitutions like `Vblak` → `user`,
-`bb430023e7044db7b7b6679536fc778a` → `<32-hex-Epic-AccountId>` change
+others) because scrub substitutions like `researcher` → `user`,
+`<redacted-epic-account-id>` → `<32-hex-Epic-AccountId>` change
 the byte length of the content. So a `sha256sum` of the recombined
 chunks should match the `Concat SHA256` column exactly; it will NOT
 match a SHA256 taken of the unscrubbed local-host original. This was

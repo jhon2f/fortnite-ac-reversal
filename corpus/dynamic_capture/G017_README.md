@@ -23,7 +23,7 @@ gap.
 | `G017_capture.ps1`               | Windows-native orchestrator. Resolves Python, auto-installs `frida` on first run, waits for Fortnite, hands off to the controller. |
 | `G017_capture.bat`               | Double-click entry point. Delegates to the `.ps1`. |
 
-All outputs land in `C:\Users\user\Downloads\eac\dynamic_capture\`. No
+All outputs land in `./dynamic_capture\`. No
 network traffic apart from first-run `pip install frida frida-tools`
 against PyPI.
 
@@ -86,7 +86,7 @@ list maintenance.
 | `frida-tools` | PyPI → <https://pypi.org/project/frida-tools/> | `pip install frida-tools` |
 
 No standalone binary download, no manual sha256 check needed — pip's own
-transport security is the integrity boundary. If Sam's org policy
+transport security is the integrity boundary. If the repo's org policy
 forbids pip-from-PyPI, download the wheel directly and `pip install
 frida-*.whl`; the wheel is signed by the Frida maintainers.
 
@@ -96,7 +96,7 @@ frida-*.whl`; the wheel is signed by the Frida maintainers.
 
 ```powershell
 # Open an ADMIN PowerShell, then:
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 
 # One-shot: waits up to 5 min for Fortnite, auto-installs Frida if needed
 powershell -ExecutionPolicy Bypass -File .\G017_capture.ps1
@@ -136,7 +136,7 @@ the priority list cover every variant seen on this machine in 2026.
 
 ### Output
 
-`C:\Users\user\Downloads\eac\dynamic_capture\G017_capture_YYYYMMDD_HHMMSS.jsonl`
+`./dynamic_capture\G017_capture_YYYYMMDD_HHMMSS.jsonl`
 
 One event per line, JSON. Event types:
 

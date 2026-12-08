@@ -14,9 +14,9 @@ import pefile
 HERE = os.path.dirname(os.path.abspath(__file__))
 EACDIR = os.path.dirname(HERE)
 PE_PATHS = {
-    "driver":   (r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys", 64),
-    "bdll":     (r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll", 64),
-    "adll":     (r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll", 64),
+    "driver":   (r"./EasyAntiCheat_EOS.sys", 64),
+    "bdll":     (r"./EasyAntiCheat_EOS.dll", 64),
+    "adll":     (r"./EasyAntiCheat.packed (1).dll", 64),
     "eossdk":   (r"C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EOSSDK-Win64-Shipping.dll", 64),
     "launcher": (r"C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\FortniteClient-Win64-Shipping_EAC_EOS.exe", 64),
     "svc":      (r"C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.exe", 32),

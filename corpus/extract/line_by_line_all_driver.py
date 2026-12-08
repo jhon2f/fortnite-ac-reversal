@@ -5,11 +5,11 @@ from unicorn import *
 from unicorn.x86_const import *
 import pefile, capstone, re, json
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 
-all_chains = json.load(open(r'C:\Users\user\Downloads\eac\extract\all_driver_chains.json'))
+all_chains = json.load(open(r'./extract\all_driver_chains.json'))
 natural = [c for c in all_chains if c['natural_exit']]
 natural.sort(key=lambda c: c['insns'])
 selected = natural  # ALL natural-exit
@@ -123,7 +123,7 @@ def interpret_instruction(ins_text, rax_before, rax_after, prev_write, step):
         return f"CALL — {op}"
     return f"{m.upper()} — {op}"
 
-OUT = r'C:\Users\user\Downloads\eac\DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED.md'
+OUT = r'./DRIVER_ALL_CHAINS_LINE_BY_LINE_INTERPRETED.md'
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(f'# EAC driver — 200 chains line-by-line interpreted\n\n')
     f.write(f'Each instruction annotated with its role in the chain\'s computation.\n\n')

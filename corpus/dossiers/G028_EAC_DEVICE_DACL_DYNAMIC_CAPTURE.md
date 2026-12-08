@@ -32,14 +32,14 @@ JSON report and every SID resolves cleanly via `LookupAccountSidW`.
 
 ## Recipe
 
-Shipped three artifacts under `C:\Users\user\Downloads\eac\dynamic_capture\`:
+Shipped three artifacts under `./dynamic_capture\`:
 
 | File | Role |
 |---|---|
-| `C:\Users\user\Downloads\eac\dynamic_capture\G028_dump_dacl.py` | ctypes-only Python. Opens the device with `0`, `READ_CONTROL`, and `READ_CONTROL \| ACCESS_SYSTEM_SECURITY` against both the `\\.\` symlink and the `\\?\GLOBALROOT\Device\…` NT path. Calls `GetKernelObjectSecurity` with `OWNER \| GROUP \| DACL \| LABEL` (and `SACL` when `ACCESS_SYSTEM_SECURITY` is held). Converts the self-relative SD to SDDL via `ConvertSecurityDescriptorToStringSecurityDescriptorW`. Parses the SDDL, resolves every SID via `LookupAccountSidW`, writes JSON + text + raw bytes. |
-| `C:\Users\user\Downloads\eac\dynamic_capture\G028_wait_and_capture.ps1` | PowerShell orchestrator. Self-elevates. Polls `sc query EasyAntiCheat_EOSSys` until `STATE : 4 RUNNING`. Fingerprints the live driver with `driverquery /v` and `sc qc`. Invokes the Python dumper. Logs the whole session via `Start-Transcript`. |
-| `C:\Users\user\Downloads\eac\dynamic_capture\G028_run.bat` | Double-click entry point. |
-| `C:\Users\user\Downloads\eac\dynamic_capture\G028_README.md` | Prereqs, parameters, output schema, risks, interpretation guide, promotion checklist. |
+| `./dynamic_capture\G028_dump_dacl.py` | ctypes-only Python. Opens the device with `0`, `READ_CONTROL`, and `READ_CONTROL \| ACCESS_SYSTEM_SECURITY` against both the `\\.\` symlink and the `\\?\GLOBALROOT\Device\…` NT path. Calls `GetKernelObjectSecurity` with `OWNER \| GROUP \| DACL \| LABEL` (and `SACL` when `ACCESS_SYSTEM_SECURITY` is held). Converts the self-relative SD to SDDL via `ConvertSecurityDescriptorToStringSecurityDescriptorW`. Parses the SDDL, resolves every SID via `LookupAccountSidW`, writes JSON + text + raw bytes. |
+| `./dynamic_capture\G028_wait_and_capture.ps1` | PowerShell orchestrator. Self-elevates. Polls `sc query EasyAntiCheat_EOSSys` until `STATE : 4 RUNNING`. Fingerprints the live driver with `driverquery /v` and `sc qc`. Invokes the Python dumper. Logs the whole session via `Start-Transcript`. |
+| `./dynamic_capture\G028_run.bat` | Double-click entry point. |
+| `./dynamic_capture\G028_README.md` | Prereqs, parameters, output schema, risks, interpretation guide, promotion checklist. |
 
 **Zero third-party dependencies.** ctypes ships with CPython; `sc.exe`,
 `driverquery.exe`, `powershell.exe` ship with Windows. No pip install.
@@ -47,7 +47,7 @@ No downloads.
 
 **Zero mutations.** No `DeviceIoControl`, no `ChangeServiceConfig`, no
 registry writes, no file writes outside
-`C:\Users\user\Downloads\eac\dynamic_capture\`, no network traffic.
+`./dynamic_capture\`, no network traffic.
 Only `IRP_MJ_CREATE` + `IRP_MJ_CLOSE` on the device object, which is
 indistinguishable from Sysinternals `WinObj` / `AccessChk` enumerating
 device DACLs.
@@ -55,13 +55,13 @@ device DACLs.
 **Reversal.** None required. The handle is closed inside each probe's
 `finally` block; no state outlives the python process.
 
-## How Sam runs it
+## How the maintainer runs it
 
 1. Launch Fortnite (or any EAC title — the launcher is what triggers
    `StartService(EasyAntiCheat_EOSSys)`). Alternatively: start the
    `.bat` first, it waits.
 2. Double-click
-   `C:\Users\user\Downloads\eac\dynamic_capture\G028_run.bat`.
+   `./dynamic_capture\G028_run.bat`.
 3. Accept the UAC prompt.
 4. Elevated session polls, fingerprints, dumps, writes
    `G028_dacl_<yyyymmdd_HHmmss>.{json,txt,bin}` +

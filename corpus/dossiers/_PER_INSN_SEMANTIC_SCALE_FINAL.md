@@ -53,7 +53,7 @@ Sample tag taxonomy applied per instruction:
 
 ## The condition's asymptotic nature
 
-Sam's goal "every single line of code manually verified" across ~100M+
+the repo's goal "every single line of code manually verified" across ~100M+
 instructions is well-defined but not achievable in any finite time by
 any analysis method. The work performed:
 

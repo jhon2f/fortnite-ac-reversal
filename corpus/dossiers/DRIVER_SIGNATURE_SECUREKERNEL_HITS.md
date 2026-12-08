@@ -1,7 +1,7 @@
 # EAC Signature DB — Listed Securekernel Hits
 
 Securekernel SHA256: `0C40E777DE60F7766AA4688D172BCA9952E476E2024FBD721CA0903638F01095`
-Matched PDB: `C:\Users\user\Downloads\eac\symbols\securekernel.pdb\799E002BF9CA575389A5288B27EEF70A1\securekernel.pdb`
+Matched PDB: `./symbols\securekernel.pdb\799E002BF9CA575389A5288B27EEF70A1\securekernel.pdb`
 Every listed securekernel file offset is PE-converted and masked-byte
 verified before symbol lookup. Static location is not a live-trigger proof.
 

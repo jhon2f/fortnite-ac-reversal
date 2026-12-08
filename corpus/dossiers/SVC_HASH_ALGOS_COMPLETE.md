@@ -115,7 +115,7 @@ Microsoft CSP providers.
 
 ```python
 import pefile
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
+P = r'./EasyAntiCheat_EOS.exe'
 raw = open(P,'rb').read()
 # For VA to raw: raw_off = VA - 0x401000 + 0x400
 # Check MD5 literal at 0x4618e3 + 1 (after push opcode):

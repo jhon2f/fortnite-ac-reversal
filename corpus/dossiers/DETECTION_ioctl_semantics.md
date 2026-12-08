@@ -1,6 +1,6 @@
 # DETECTION — IOCTL semantics (15 driver IOCTLs)
 
-Target: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`
+Target: `./EasyAntiCheat_EOS.sys`
 ImageBase `0x140000000`, SizeOfImage `0x2c57000`, 1 import (`FLTMGR!FltRegisterFilter`).
 Pre-existing findings in `EAC_MASTER_DOSSIER_FINAL_SUPPLEMENT.md` §21S / §28S / §33S are the starting corpus; this file re-verifies them against the raw PE bytes.
 
@@ -327,8 +327,8 @@ Combined: the IoControlCode discriminator is implemented as VMProtect bytecode; 
 
 ```python
 import pefile, struct, capstone
-pe = pefile.PE(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys', fast_load=True)
-data = open(r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys','rb').read()
+pe = pefile.PE(r'./EasyAntiCheat_EOS.sys', fast_load=True)
+data = open(r'./EasyAntiCheat_EOS.sys','rb').read()
 def va2off(va):
     rva = va - pe.OPTIONAL_HEADER.ImageBase
     for s in pe.sections:

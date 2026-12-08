@@ -130,18 +130,18 @@ def run_binary(lbl, path, primary_disp, base, base_slot, chains_json, out_md):
         f.write(f'- BOTH (hash-like): **{verified_both} ({100*verified_both/total:.1f}%)**\n')
     return verified_both, total
 
-d_both, d_total = run_binary('driver', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys',
+d_both, d_total = run_binary('driver', r'./EasyAntiCheat_EOS.sys',
                              0x14038d063, 0x140003DC3, 0xc0,
-                             r'C:\Users\user\Downloads\eac\extract\all_driver_chains.json',
-                             r'C:\Users\user\Downloads\eac\DRIVER_ALL_HASH_VERIFIED.md')
-b_both, b_total = run_binary('bdll', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll',
+                             r'./extract\all_driver_chains.json',
+                             r'./DRIVER_ALL_HASH_VERIFIED.md')
+b_both, b_total = run_binary('bdll', r'./EasyAntiCheat_EOS.dll',
                              0x180390136, 0x17fffb669, 0x50,
-                             r'C:\Users\user\Downloads\eac\extract\all_bdll_chains.json',
-                             r'C:\Users\user\Downloads\eac\BDLL_ALL_HASH_VERIFIED.md')
-a_both, a_total = run_binary('adll', r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll',
+                             r'./extract\all_bdll_chains.json',
+                             r'./BDLL_ALL_HASH_VERIFIED.md')
+a_both, a_total = run_binary('adll', r'./EasyAntiCheat.packed (1).dll',
                              0x18221a000, 0x17fffbd3d, 0x190,
-                             r'C:\Users\user\Downloads\eac\extract\all_adll_chains.json',
-                             r'C:\Users\user\Downloads\eac\ADLL_ALL_HASH_VERIFIED.md')
+                             r'./extract\all_adll_chains.json',
+                             r'./ADLL_ALL_HASH_VERIFIED.md')
 total_both = d_both + b_both + a_both
 total_total = d_total + b_total + a_total
 print(f'\nGRAND TOTAL: {total_both}/{total_total} ({100*total_both/total_total:.1f}%) empirically verified hash functions')

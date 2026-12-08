@@ -1,6 +1,6 @@
 vmp-lift report
 ==============
-binary:      C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys
+binary:      ./EasyAntiCheat_EOS.sys
 image base:  0x140000000
 version:     VMProtect 3.0-3.4 (conf 30)
 version why: ep=other push+call=0 chain=0 mixer=0 merged=0 hins=0 vip+=0 ent=6.41769

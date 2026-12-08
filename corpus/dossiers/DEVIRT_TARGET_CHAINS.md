@@ -2,7 +2,7 @@
 
 Three chains selected from `extract/all_driver_chains.json` for symbolic-execution-based devirtualization per fuse's approach.
 
-Byte-verified against `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`.
+Byte-verified against `./EasyAntiCheat_EOS.sys`.
 
 ## Environment
 

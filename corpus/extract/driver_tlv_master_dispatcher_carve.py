@@ -47,7 +47,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_64, CS_OP_IMM, CS_OP_MEM, CS_OP_RE
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EACDIR = os.path.dirname(HERE)
-P = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+P = r"./EasyAntiCheat_EOS.sys"
 OUT = os.path.join(EACDIR, "DRIVER_TLV_MASTER_DISPATCHER.md")
 
 DISPATCHER_VA = 0x1400055D0

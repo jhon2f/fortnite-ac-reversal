@@ -111,7 +111,7 @@ line-count aggregation across all 63 files):
 | ---- | -------------------------------------------------------------------- | ----- | ------- |
 | 301  | `Easy Anti-Cheat successfully loaded in-game`                        | 50    | EAC runtime injected into the Fortnite child process; normal green path. |
 | 206  | `Please close WinPmem before starting the game`                      | 2     | Pre-launch module blacklist hit on `WinPmem` (Velocidex memory-forensics tool, driver `winpmem_*.sys`). Load aborted; game process not spawned. |
-| 206  | `Please unload QyqIMfzFuANpZHyRak before starting the game`          | 5     | Pre-launch blacklist hit on a loaded user-mode module named `QyqIMfzFuANpZHyRak` (random-looking 18-char mixed-case name — pattern consistent with a cheat loader's randomized module name observed in Sam's environment). Message template uses "unload" (not "close") because EAC classifies this as a loaded module, not a running process. |
+| 206  | `Please unload QyqIMfzFuANpZHyRak before starting the game`          | 5     | Pre-launch blacklist hit on a loaded user-mode module named `QyqIMfzFuANpZHyRak` (random-looking 18-char mixed-case name — pattern consistent with a cheat loader's randomized module name observed in the repo's environment). Message template uses "unload" (not "close") because EAC classifies this as a loaded module, not a running process. |
 
 Verbs in the message (`close` vs `unload`) are the only observable signal of
 EAC's classification of the offender: `close` = running process to kill,
@@ -246,27 +246,27 @@ lines of real log output from the live product — they are inferred from
 ## 8. Reproduction recipe
 
 ```python
-# C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\catalog_log2.py
+# research/_scripts/catalog_log2.py
 # Walks every anticheatlauncher*.log, parses with the fixed grammar, normalizes
 # messages (collapses timestamps/IPs/numbers/hex/quoted strings), then counts
 # distinct (component, level, template) triples.
 ```
 
 ```python
-# C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\extract_codes.py
+# research/_scripts/extract_codes.py
 # Enumerates every distinct Launcher-finished (code, text) pair, every Terminating
 # code (printed in decimal and hex), every Connect response code, and every
 # destination IP across the full 63-file corpus.
 ```
 
 ```python
-# C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\extract_blacklist.py
+# research/_scripts/extract_blacklist.py
 # Prints 2-line-before and 4-line-after context around every "Launcher finished
 # with: 206" line and every Err! line.
 ```
 
 ```python
-# C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\verify_binary.py
+# research/_scripts/verify_binary.py
 # For each of the 36 template prefixes, searches the raw bytes of the three PE
 # candidates and prints offset+context on hit.
 ```

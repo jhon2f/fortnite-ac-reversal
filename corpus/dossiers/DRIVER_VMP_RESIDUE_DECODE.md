@@ -5,7 +5,7 @@
 **SHA-256 (from `_AUDIT_REPORT.md` §2):** `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b`
 **Image base:** `0x140000000`
 **Tools:** `pefile 2024.8.26`, `capstone 5.0.6` (CS_MODE_64, detail).
-**Repro script:** `C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\vmp_residue_decode.py`
+**Repro script:** `research/_scripts/vmp_residue_decode.py`
 (scope-table + handler enumeration), `jtable_resolve.py` (jump tables), `exception_subtype_sweep.py` (`[r12+0x190]` writes).
 
 All findings are **byte-verified** against the mapped image unless flagged `INFERRED`.
@@ -387,4 +387,4 @@ python scratchpad\exception_subtype_sweep.py   > subtype_out.json
 ```
 
 Scratchpad path:
-`C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad`.
+`research/_scripts/`.

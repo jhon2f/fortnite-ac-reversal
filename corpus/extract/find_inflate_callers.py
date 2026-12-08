@@ -2,7 +2,7 @@
 """Find callers of inflate decoder at 0x14000bb97 and 0x14000db50/0x14000da90."""
 import sys, struct, os
 
-DRV = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRV = r"./EasyAntiCheat_EOS.sys"
 # image base from pe.json inspection; standard 0x140000000
 IMG_BASE = 0x140000000
 # section: .text VA=0x1000 size=0x27b464 raw=0x400 rawsize=0x27b600

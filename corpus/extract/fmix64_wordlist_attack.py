@@ -11,7 +11,7 @@ from __future__ import annotations
 import os, sys, time, struct
 from collections import defaultdict
 
-EACDIR = r"C:\Users\user\Downloads\eac"
+EACDIR = r"./"
 HASHES_TXT = os.path.join(EACDIR, "fmix64_hashes.txt")
 NAMES_TXT = os.path.join(EACDIR, "windows_kernel_symbols.txt")
 OUT_MD = os.path.join(EACDIR, "FMIX64_WORDLIST_ATTACK.md")

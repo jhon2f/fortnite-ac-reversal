@@ -101,7 +101,7 @@ just static formula.
 ## Reproducibility
 
 ```python
-# File: C:\Users\user\Downloads\eac\extract\emulate_chain.py
+# File: ./extract\emulate_chain.py
 # Pre-maps image + stack + scratch, starts at 0x142517718 with
 # initial VIP 0x43dfaad29144ae98 and base 0x140003dc3.
 # Runs 100,000 instructions, records every jmp rax transition.

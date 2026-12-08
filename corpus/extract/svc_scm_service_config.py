@@ -12,12 +12,12 @@ For `EasyAntiCheat_EOS.exe` (I386, ImageBase 0x400000):
    decode constants against SERVICE_TYPE / SERVICE_START / SERVICE_ERROR tables.
 5. Emit full argument map and classify svc's service type + start type.
 
-Writes:  C:/Users/user/Downloads/eac/SVC_SCM_SERVICE_CONFIG.md
+Writes:  ./SVC_SCM_SERVICE_CONFIG.md
 """
 import pefile, capstone, struct, re, os, json, bisect, csv
 
-EXE     = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
-OUT_MD  = r'C:\Users\user\Downloads\eac\SVC_SCM_SERVICE_CONFIG.md'
+EXE     = r'./EasyAntiCheat_EOS.exe'
+OUT_MD  = r'./SVC_SCM_SERVICE_CONFIG.md'
 
 # -------------------------------------------------- Load PE
 pe = pefile.PE(EXE, fast_load=True)
@@ -96,7 +96,7 @@ IAT = {
 }
 
 # -------------------------------------------------- Function table (for aligned disasm)
-FN_CSV = r'C:\Users\user\Downloads\eac\SVC_EVERY_FN_LABELED.csv'
+FN_CSV = r'./SVC_EVERY_FN_LABELED.csv'
 fn_rows = []
 try:
     with open(FN_CSV, newline='') as f:

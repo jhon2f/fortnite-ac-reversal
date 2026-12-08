@@ -2,7 +2,7 @@
 
 > **HISTORICAL SNAPSHOT (audit 2026-12-04):** Point-in-time counts below (604+ files, 100+ root dossiers) are superseded. Reconciled corpus: 595 root .md dossiers / 662 root files; full tree 172,529 files (~23 GB). See `_AUDIT_REPORT.md` / `_MASTER_INDEX_FINAL.md`.
 
-Sam left for 20h sleep. Autonomous production continued through the window. Final snapshot:
+the maintainer left for 20h sleep. Autonomous production continued through the window. Final snapshot:
 
 ## Deliverable totals
 - **604+ files** on disk
@@ -57,7 +57,7 @@ Remaining gaps require dynamic execution (installed tool chain is ready):
 5. Driver's `__security_check_cookie` real body reached from DriverEntry (VMP-dispatched)
 
 ## Where everything is
-All deliverables at `C:\Users\user\Downloads\eac\`:
+All deliverables at `./`:
 - `__README_START_HERE.md` — the navigation hub
 - `_NUMBERS_TALLY.md` — all byte-verified counts
 - `_FINAL_STATUS.md` — coverage + gaps summary
@@ -65,4 +65,4 @@ All deliverables at `C:\Users\user\Downloads\eac\`:
 - Tier 1-7 reading list in `__README_START_HERE.md`
 
 ## Reproducibility
-Every finding reproducible from the 4 binaries at `C:\Users\user\Downloads\eac\` using pefile + capstone + regex byte-match. Scripts in `extract/stage*.py`. No external claims — all data derives from Sam's own sample files.
+Every finding reproducible from the 4 binaries at `./` using pefile + capstone + regex byte-match. Scripts in `extract/stage*.py`. No external claims — all data derives from the repo's own sample files.

@@ -3,7 +3,7 @@
 import pefile, capstone, re, json
 from collections import Counter
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
+P = r'./EasyAntiCheat_EOS.exe'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 def va_to_off(va):
@@ -13,7 +13,7 @@ def va_to_off(va):
             return rva - s.VirtualAddress + s.PointerToRawData
 
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-fn_data = json.load(open(r'C:\Users\user\Downloads\eac\extract\svc_all_functions.json'))
+fn_data = json.load(open(r'./extract\svc_all_functions.json'))
 
 # IAT trampoline map
 iat_map = {}
@@ -97,7 +97,7 @@ def interpret_fn(info):
 
     return {'calls': calls[:5], 'verdict': verdict, 'size': size, 'insns': info['insns'], 'has_simd': has_simd, 'top_mnems': dict(mnems.most_common(5))}
 
-OUT = r'C:\Users\user\Downloads\eac\SVC_ALL_1341_FUNCTIONS_MANUAL_INTERPRETATIONS.md'
+OUT = r'./SVC_ALL_1341_FUNCTIONS_MANUAL_INTERPRETATIONS.md'
 count = 0
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(f'# svc.exe — ALL 1,341 functions manual-style interpretations\n\n')

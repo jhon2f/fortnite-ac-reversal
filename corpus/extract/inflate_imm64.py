@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Search for immediate 0x14000bb97 anywhere in driver (mov rax, imm64 pattern 48 B8 ...)."""
 import struct
-DRV = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+DRV = r"./EasyAntiCheat_EOS.sys"
 with open(DRV,"rb") as f: data=f.read()
 
 needle = struct.pack("<Q", 0x14000bb97)

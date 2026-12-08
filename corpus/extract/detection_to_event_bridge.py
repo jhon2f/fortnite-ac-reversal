@@ -2,14 +2,14 @@
 """
 Stage 2: detection -> event cross-reference.
 
-Reads every DETECTION_*.md dossier in C:/Users/user/Downloads/eac, extracts
+Reads every DETECTION_*.md dossier in ./, extracts
 every (category_name, VA, primitive_description) row, classifies which PE each
 VA belongs to by ImageBase range (with context-hint disambiguation for the
 140000000 / 180000000 collisions), and cross-references svc.exe VAs against
 the 5 known event-producer sites and the 24 AntiCheat.* event-string .rdata
 range.
 
-Emits:  C:/Users/user/Downloads/eac/DETECTION_CATEGORY_TO_EVENT.md
+Emits:  ./DETECTION_CATEGORY_TO_EVENT.md
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ import re
 from collections import defaultdict
 from typing import Dict, List, Optional, Tuple
 
-EAC_ROOT   = r"C:/Users/user/Downloads/eac"
+EAC_ROOT   = r"./"
 OUT_PATH   = os.path.join(EAC_ROOT, "DETECTION_CATEGORY_TO_EVENT.md")
 
 # -----------------------------------------------------------------------------

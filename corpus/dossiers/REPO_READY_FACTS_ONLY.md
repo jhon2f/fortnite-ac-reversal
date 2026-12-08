@@ -2,7 +2,7 @@
 
 > **AUDIT NOTE (2026-12-03):** Items 10–11 (export `d` = ret stub; .data "encrypted, key derived at runtime") are superseded by `CORRECTIONS_V2.md` (V2-2: `d` is a real function behind a `c3 cc` trap; V2-1: .data not transformed at load). Items 8/27 (Ob handle-rights "do not claim either way") are resolved by `CORRECTIONS.md` Correction 4: identity access transform verified for THIS build (audit, not stripping). See `_AUDIT_REPORT.md`.
 
-**Scope:** Every statement in Section A is byte-verified from the 4 EAC files on disk right now at `C:\Users\user\Downloads\eac\`. Nothing else goes in the GitHub repo.
+**Scope:** Every statement in Section A is byte-verified from the 4 EAC files on disk right now at `./`. Nothing else goes in the GitHub repo.
 
 **Target files:**
 | File | Size | SHA256 |
@@ -12,7 +12,7 @@
 | `EasyAntiCheat_EOS.dll` | 24,245,760 | `c4d06ee450c2770588416228a5692265c68e9ae7cb199b19c19c8af8784b5dc0` |
 | `EasyAntiCheat_EOS.exe` | 1,041,336 | `0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9` |
 
-**All artifacts under** `C:\Users\user\Downloads\eac\extract\` **— every fact below can be rechecked against those files.**
+**All artifacts under** `./extract\` **— every fact below can be rechecked against those files.**
 
 **STRICT RULE:** Sections A and B below can go directly into the GitHub repo. Section C is EXTERNAL CLAIM territory and MUST NOT be pasted into the repo without first re-verifying against our specific sample. Section D is open questions, unverifiable from static analysis.
 
@@ -692,7 +692,7 @@ Everything here is backed by Section A (byte-verified in our 4 files) or Section
 Every fact in Section A can be re-verified by:
 
 ```bash
-cd C:/Users/user/Downloads/eac
+cd ./
 # Re-run full extraction
 python extract/eac_extract.py "EasyAntiCheat_EOS.sys" "extract/driver"
 python extract/eac_extract.py "EasyAntiCheat_EOS.dll" "extract/bdll"

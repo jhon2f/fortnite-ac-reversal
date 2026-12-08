@@ -32,7 +32,7 @@ and flag heartbeats vs. bursts.
 |---|---|---|
 | Elevated PowerShell (Administrator) | ProcMon loads a kernel driver (`PROCMON24.SYS`). Won't run from a non-admin shell. | Right-click PowerShell → *Run as administrator*. |
 | Python 3.8+ on `PATH` | Analyzer + PMC builder. | `python --version` must print 3.8+. |
-| `procmon-parser` Python package | PMC binary serialization. | `python -m pip install procmon-parser` (already installed in Sam's env per probe, version 0.4.0). |
+| `procmon-parser` Python package | PMC binary serialization. | `python -m pip install procmon-parser` (already installed in the repo's env per probe, version 0.4.0). |
 | `Procmon64.exe` reachable | The capture tool. | Script auto-discovers winget / `C:\Program Files\Sysinternals` / `C:\Tools` installs. If none found it downloads `ProcessMonitor.zip` from `https://download.sysinternals.com`, verifies a valid Microsoft Authenticode signature on the extracted binary, and uses that. No `sha256` pin because Sysinternals rev their zip frequently; the signature check is the drift-proof trust path. |
 | Fortnite / EAC running during capture | The whole point. | Launch Fortnite before or during the `/Runtime` window. For a cleaner cadence read, drop into a match and AFK. |
 
@@ -43,7 +43,7 @@ and flag heartbeats vs. bursts.
 Standard run (30 min, filter enabled, auto-analyze):
 
 ```powershell
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 .\G024_capture_procmon.ps1
 ```
 
@@ -173,7 +173,7 @@ for `HWID`, `S-1-5-21-*` SIDs, serial numbers, and the local username.
 - [x] `G024_build_pmc.py` round-trips: `python G024_build_pmc.py` → 1646 bytes, 26 rules → `procmon_parser.load_configuration()` re-parses to 26 rules with the expected columns/relations/actions.
 - [x] `G024_capture_procmon.ps1` passes `System.Management.Automation.Language.Parser::ParseFile` with 0 errors.
 - [x] `G024_analyze_timing.py` passes `ast.parse` and executes end-to-end on a 281-row synthetic ProcMon CSV: produces `G024_result_summary.json`, `G024_result_patterns.csv`, `G024_result_report.txt`; correctly identifies a 100 ms heartbeat (freq=10.0 Hz, cv=0.004) and collapses `eac_usermode_<rand>.dll` into `eac_usermode_*.dll`.
-- [ ] Live 30-min capture against a running Fortnite session — **not run from this session**; Sam executes it when ready.
+- [ ] Live 30-min capture against a running Fortnite session — **not run from this session**; the maintainer executes it when ready.
 
 ---
 
@@ -187,7 +187,7 @@ Right-click PowerShell → *Run as administrator*. ProcMon needs to load
 Means `Procmon64.exe` exited without writing. Usually EULA not accepted
 somewhere earlier (but `/AcceptEula` is on every invocation) or the backing
 file path is inside a protected directory. The script writes under
-`C:\Users\user\Downloads\eac\dynamic_capture\captures\<ts>\`, which is
+`./dynamic_capture\captures\<ts>\`, which is
 user-writable; check for Defender / another EDR blocking the write.
 
 **"procmon CSV export failed"**
@@ -221,5 +221,5 @@ ProcMon writes UTF-16 LE with BOM when the destination filename ends in
   consumed via ProcMon's own CSV export because streaming .pml is slower
   than streaming CSV for 300 MB captures.
 - Related runbook script in repo: `runbook/12-capture-procmon.ps1` — the
-  "unfiltered + prompt-stop" variant Sam already had. G024 adds the filter
+  "unfiltered + prompt-stop" variant the maintainer already had. G024 adds the filter
   config, the automatic timed runtime, and the cadence analyzer.

@@ -117,4 +117,4 @@
 | Workflow runs | 3 |
 | Workflow agents | 54+ (~3.5M tokens combined) |
 
-Every number above is reproducible from the 4 binaries at `C:\Users\user\Downloads\eac\` via `pefile` + `capstone` + regex byte-match. No external claims.
+Every number above is reproducible from the 4 binaries at `./` via `pefile` + `capstone` + regex byte-match. No external claims.

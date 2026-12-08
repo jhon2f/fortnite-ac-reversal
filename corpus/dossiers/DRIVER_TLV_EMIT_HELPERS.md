@@ -1,6 +1,6 @@
 # Driver TLV emit-helper wire-type carve (Stage 31)
 
-PE: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`  
+PE: `./EasyAntiCheat_EOS.sys`  
 Image base: `0x140000000`  
 Dispatcher helper (Stage 22): `0x1400055d0`  
 Helper VA window: `[0x140005000, 0x140007000)`  

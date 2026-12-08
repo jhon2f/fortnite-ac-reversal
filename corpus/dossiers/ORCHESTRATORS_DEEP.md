@@ -126,7 +126,7 @@ them hundreds of times = heavy data copying + stack guard overhead.
 ## §6 Reproducibility
 
 ```bash
-cd C:\Users\user\Downloads\eac\extract
+cd ./extract
 # Rerun the hotspot analysis
 python -c "
 from stage19_full_dossier import *

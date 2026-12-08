@@ -10,7 +10,7 @@ security configurations, capturing the same evidence both times, and diffing
 the result.
 
 Secure Boot is not toggled by any script in this kit (it lives in UEFI
-firmware). Sam can run a secondary matrix in BIOS later; the script-driven
+firmware). the maintainer can run a secondary matrix in BIOS later; the script-driven
 run isolates the one variable it can isolate cleanly: HVCI.
 
 ---
@@ -59,8 +59,8 @@ Total wall-clock: 2 reboots + two game sessions + ~1 min of diffing. Budget
 
 Output lands exclusively under:
 ```
-C:\Users\user\Downloads\eac\dynamic_capture\runs\<yyyyMMdd_HHmmss>_<label>\
-C:\Users\user\Downloads\eac\dynamic_capture\state_backups\
+./dynamic_capture\runs\<yyyyMMdd_HHmmss>_<label>\
+./dynamic_capture\state_backups\
 ```
 Nothing phones home. Nothing writes outside this directory tree.
 
@@ -132,7 +132,7 @@ ProcMon's kernel driver (`PROCMON24.SYS` / `PROCMON25.SYS`) is a well-known
 analysis tool and EAC will likely fingerprint it, either crashing the game
 or marking the account. This kit uses ETW providers that cover the same
 ground (process + image + registry + file events) and leave no visible
-driver. If Sam explicitly wants ProcMon output, run G024 separately from
+driver. If the maintainer explicitly wants ProcMon output, run G024 separately from
 a cold host, understand the risk.
 
 ---
@@ -163,7 +163,7 @@ that provider.
 
 Elevated PowerShell:
 ```powershell
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 
 # Confirm starting state. Look at .CurrentlyRunning and .PersistentEnabled.
 .\G027_toggle_hvci.ps1 -Action Status
@@ -196,7 +196,7 @@ persistent value, and prints the reboot command. Run it:
 shutdown /r /t 0
 ```
 
-**Nothing is automatic.** The reboot is Sam's hand on the keyboard. If
+**Nothing is automatic.** The reboot is the repo's hand on the keyboard. If
 something looks wrong between the toggle and the reboot, open `state_backups\hvci_backup_<ts>.json`
 to see the prior state, or run `-Action Reset` to undo.
 
@@ -204,7 +204,7 @@ to see the prior state, or run `-Action Reset` to undo.
 
 After reboot, open an elevated PowerShell:
 ```powershell
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 
 # This should show the OPPOSITE of step 1.
 .\G027_toggle_hvci.ps1 -Action Status
@@ -219,9 +219,9 @@ Same game-session protocol as step 1.
 
 From any shell (admin not required):
 ```cmd
-python C:\Users\user\Downloads\eac\dynamic_capture\G027_diff_runs.py ^
-    C:\Users\user\Downloads\eac\dynamic_capture\runs\<ts>_HVCI_ON ^
-    C:\Users\user\Downloads\eac\dynamic_capture\runs\<ts>_HVCI_OFF
+python ./dynamic_capture\G027_diff_runs.py ^
+    ./dynamic_capture\runs\<ts>_HVCI_ON ^
+    ./dynamic_capture\runs\<ts>_HVCI_OFF
 ```
 
 Output is a single markdown report:
@@ -260,7 +260,7 @@ may have written. Doesn't touch anything that wasn't in the backup.
 
 ## Secure Boot test matrix (optional second-order experiment)
 
-This kit does not toggle Secure Boot. If Sam wants to answer the second
+This kit does not toggle Secure Boot. If the maintainer wants to answer the second
 half of G027 ("does EAC require Secure Boot?") rigorously:
 
 | Boot | HVCI | Secure Boot | What to capture |
@@ -293,7 +293,7 @@ if the system disk is BitLockered.
 
 ### Known side-effects (NOT irreversible)
 - **Disabling HVCI changes the attack surface of this host.** HVCI is a
-  real mitigation. If Sam leaves it off longer than the experiment, kernel
+  real mitigation. If the maintainer leaves it off longer than the experiment, kernel
   code integrity is weaker. Re-enable with `-Action Enable` + reboot.
 - **Enabling HVCI can expose driver-incompatibility reboots.** If a
   third-party kernel driver on this host is not HVCI-compatible, Windows
@@ -335,7 +335,7 @@ if the system disk is BitLockered.
 ### If the report's Verdict is "No observable EAC behavioral delta"
 EAC runs the same way in both configurations. This is a load-bearing
 negative result for the gap: EAC does not vary its behavior based on HVCI
-state (at least not in the signals this capture measures). Sam can mark
+state (at least not in the signals this capture measures). the maintainer can mark
 G027 closed as `inferred by behavioral diff on <date>`.
 
 ### If the report's Verdict lists signals

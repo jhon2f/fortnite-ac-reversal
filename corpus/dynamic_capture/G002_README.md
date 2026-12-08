@@ -16,7 +16,7 @@
 
 ## Outputs (per run)
 
-All under `C:\Users\user\Downloads\eac\dynamic_capture\`, timestamped `YYYYMMDD_HHMMSS`:
+All under `./dynamic_capture\`, timestamped `YYYYMMDD_HHMMSS`:
 
 | Output | Content |
 |---|---|
@@ -48,7 +48,7 @@ Right-click `G002_capture_adll_live.bat` -> **Run as administrator**, with Fortn
 ### PowerShell, defaults
 ```powershell
 # from an elevated PowerShell
-Set-Location C:\Users\user\Downloads\eac\dynamic_capture
+Set-Location ./dynamic_capture
 .\G002_capture_adll_live.ps1
 ```
 
@@ -57,7 +57,7 @@ Set-Location C:\Users\user\Downloads\eac\dynamic_capture
 .\G002_capture_adll_live.ps1 `
   -ProcessNames 'FortniteClient-Win64-Shipping.exe','EOSSDK-Win64-Shipping.exe' `
   -ModuleName 'EasyAntiCheat.packed.dll' `
-  -OnDiskReference 'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll' `
+  -OnDiskReference './EasyAntiCheat.packed (1).dll' `
   -TimeoutSec 1200
 ```
 
@@ -74,7 +74,7 @@ Set-Location C:\Users\user\Downloads\eac\dynamic_capture
 ### Re-run the diff later on an existing image
 ```powershell
 python .\G002_diff_adll.py `
-  --disk "C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll" `
+  --disk "./EasyAntiCheat.packed (1).dll" `
   --live .\adll_live_20261205_120000.image.bin `
   --out  .\adll_live_20261205_120000.diff.txt `
   --max-report 256
@@ -100,7 +100,7 @@ python .\G002_extract_adll_from_dump.py `
 | Extract + hash image | 1-5 s | 36.7 MB flat buffer. |
 | Diff vs on-disk | 1-3 s | Full compare, chunked 4 KB. |
 
-Total run: typically under **1 minute** once the game is up. Verified end-to-end against `C:\Users\user\Downloads\eac\tools\dumps\adll_loaded.dmp` (78 MB existing dump): extractor identified the adll at base `0x7ffd94a80000`, carved `0x22fd000` bytes, 100% mapped, image sha256 `8c13b31b2e3d76b5924e4284e6ba91f4e231fff7f4b8ee171397e257eb5cfa18`; diff against on-disk `(1).dll` surfaced 25,727 differing bytes grouped as `.data=12863`, `.rdata=12550`, `header_or_gap=314` (ImageBase ASLR patch at RVA 0xaa + inter-section 0xCC padding + runtime IAT fill-in).
+Total run: typically under **1 minute** once the game is up. Verified end-to-end against `./tools\dumps\adll_loaded.dmp` (78 MB existing dump): extractor identified the adll at base `0x7ffd94a80000`, carved `0x22fd000` bytes, 100% mapped, image sha256 `8c13b31b2e3d76b5924e4284e6ba91f4e231fff7f4b8ee171397e257eb5cfa18`; diff against on-disk `(1).dll` surfaced 25,727 differing bytes grouped as `.data=12863`, `.rdata=12550`, `header_or_gap=314` (ImageBase ASLR patch at RVA 0xaa + inter-section 0xCC padding + runtime IAT fill-in).
 
 ## Irreversible risks
 
@@ -108,17 +108,17 @@ Total run: typically under **1 minute** once the game is up. Verified end-to-end
 
 - `procdump -ma -r` uses `PssCaptureSnapshot` (undocumented but stable API) to make a cloned handle without touching the target's control flow. No code injection. No debugger attach. No thread suspend beyond the snapshot window (microseconds).
 - The extractor and diff are pure disk reads.
-- The only filesystem writes land under `C:\Users\user\Downloads\eac\dynamic_capture\`.
+- The only filesystem writes land under `./dynamic_capture\`.
 - The only network call is the one-time procdump zip download from `download.sysinternals.com` — Authenticode-verified Microsoft binary.
 - **No reversal step is needed.** If a run fails partway, just delete the `adll_live_<stamp>.*` artifacts under `dynamic_capture\` and re-run.
 
 To roll back the whole dynamic_capture directory to pristine:
 ```powershell
-Remove-Item -Recurse -Force C:\Users\user\Downloads\eac\dynamic_capture\adll_live_*
-Remove-Item -Recurse -Force C:\Users\user\Downloads\eac\dynamic_capture\procdump_*
-Remove-Item         -Force C:\Users\user\Downloads\eac\dynamic_capture\capture.log
+Remove-Item -Recurse -Force ./dynamic_capture\adll_live_*
+Remove-Item -Recurse -Force ./dynamic_capture\procdump_*
+Remove-Item         -Force ./dynamic_capture\capture.log
 # optionally
-Remove-Item -Recurse -Force C:\Users\user\Downloads\eac\dynamic_capture\tools
+Remove-Item -Recurse -Force ./dynamic_capture\tools
 ```
 
 ## Known limitations (be honest, not cute)

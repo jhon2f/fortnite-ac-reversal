@@ -20,9 +20,9 @@ import os, re, struct, json
 import pefile
 import capstone
 
-DRV_PATH = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
-MD_PATH  = r"C:\Users\user\Downloads\eac\DETECTION_ioctl_semantics.md"
-OUT_PATH = r"C:\Users\user\Downloads\eac\DRIVER_IOCTL_HANDLER_STRUCTS.md"
+DRV_PATH = r"./EasyAntiCheat_EOS.sys"
+MD_PATH  = r"./DETECTION_ioctl_semantics.md"
+OUT_PATH = r"./DRIVER_IOCTL_HANDLER_STRUCTS.md"
 
 DISASM_WINDOW = 0x400  # bytes to examine per handler
 

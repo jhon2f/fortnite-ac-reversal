@@ -5,7 +5,7 @@
 import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-STUB = r"C:\Users\user\Downloads\eac\binaries\eac_usermode_stub.dll"
+STUB = r"./binaries\eac_usermode_stub.dll"
 pe = pefile.PE(STUB, fast_load=True)
 ib = pe.OPTIONAL_HEADER.ImageBase
 

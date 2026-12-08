@@ -24,7 +24,7 @@ byte matches inside MOVABS imm64 fields (16,456 candidate starts vs expected
      is_exit_a_known_handler_start).
   5. Emit per-category counts, top-20 sample VAs, and tail-call breakdown.
 
-Writes: C:/Users/user/Downloads/eac/VMP_HANDLER_STARTS_VERIFIED.md
+Writes: ./VMP_HANDLER_STARTS_VERIFIED.md
 """
 from __future__ import annotations
 
@@ -36,8 +36,8 @@ import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 from capstone.x86 import X86_OP_REG, X86_OP_MEM, X86_OP_IMM
 
-PE_PATH = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
-OUT_MD  = r"C:/Users/user/Downloads/eac/VMP_HANDLER_STARTS_VERIFIED.md"
+PE_PATH = r"./EasyAntiCheat_EOS.sys"
+OUT_MD  = r"./VMP_HANDLER_STARTS_VERIFIED.md"
 
 IMAGE_SCN_MEM_EXECUTE = 0x20000000
 

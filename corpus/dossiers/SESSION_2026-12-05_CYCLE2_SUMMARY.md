@@ -1,6 +1,6 @@
 # EAC gap-close session summary — 2026-12-05 cycle 2 (second pass)
 
-**Audience:** Sam.
+**Audience:** the maintainer.
 **Scope:** everything the second-pass cycle executed against the 9 gaps
 cycle 1 left open plus `META4` (cross-vendor re-verify) and `META8`
 (side-channel surface). Authoritative per-gap record lives in
@@ -15,7 +15,7 @@ only**; cycle 1 is covered by `SESSION_2026-12-05_SUMMARY.md`.
 - **12 gaps touched, 8 closed cleanly, 4 partial** (3 technical + META14
   deferred as non-reverse-engineering).
 - **12 new dossier markdowns** written under
-  `C:\Users\user\Downloads\eac\` — all byte-anchored against raw PE at
+  `./` — all byte-anchored against raw PE at
   on-disk offsets or VAs with disassembly windows.
 - **232 byte-verified anchor claims** across the 12 dossiers.
 - **No live-game execution.** Only pefile + capstone + struct + stdlib +
@@ -34,7 +34,7 @@ only**; cycle 1 is covered by `SESSION_2026-12-05_SUMMARY.md`.
 
 ## What closed cleanly (8)
 
-Dossier paths relative to `C:\Users\user\Downloads\eac\`.
+Dossier paths relative to `./`.
 
 ### Driver / VMP
 
@@ -303,7 +303,7 @@ new byte evidence; not covered this cycle.
 - Every new dossier is byte-anchored. Where a claim could not be
   reproduced from raw bytes it is explicitly labelled `[inferred]` or
   `ASSUME:` inline.
-- No file touched outside `C:\Users\user\Downloads\eac\`.
+- No file touched outside `./`.
 - No live game / driver / service / untrusted binary executed. Only
   `pefile` + `capstone` + `struct` + stdlib hashing + `asn1crypto`.
 - `BYTE_VERIFIED_CLAIMS.md` unchanged this cycle. Publication-safety

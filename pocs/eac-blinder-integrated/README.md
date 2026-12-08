@@ -1,5 +1,17 @@
 # `eac-blinder-integrated` — manual-map integrated EAC blinder
 
+> **Research PoC. Unverified against the current Windows build.** Several
+> signature patterns in this driver — notably the `PiDDBCacheTable`
+> anchor bytes, the `MiLocateVad` prologue scan, and the
+> `MmUnloadedDrivers` traversal pattern — were lifted from older
+> community references and have **not** been rechecked against the
+> installed Windows kernel for your host. Loading an out-of-date pattern
+> against a newer `ntoskrnl.exe` is the standard route to a bugcheck
+> (`KMODE_EXCEPTION_NOT_HANDLED`, `PAGE_FAULT_IN_NONPAGED_AREA`). Re-verify
+> every `0x_PATTERN_*` constant in `blinder.h` against your own kernel
+> image before loading on a host you can't afford to lose. Successful
+> compile does not validate assumptions.
+
 This is the **v0.3 blinder**: `v0.1 eac-kernel-blinder` (4 counter-hooks) + manual-map loader's forensic scrub + DKOM self-hide + **response_faker** (local ban suppression), all in one `.sys` file designed to be manual-mapped by the manual-map mapper (or any MSR-LSTAR / BYOVD manual-mapper using LnvMSRIO.sys / CVE-2025-8061).
 
 **v0.3 additions over v0.2:** `response_faker.c` intercepts the 5 local side-effects that happen when EAC decides to ban or flag you:

@@ -4,7 +4,7 @@
     Purpose
       Record every image-load event (and matching process-start events) system-wide
       while a game session runs, then export the subset where the loaded image name
-      matches 'eac_usermode_*.dll'. The result lets Sam see:
+      matches 'eac_usermode_*.dll'. The result lets the maintainer see:
         * which processes receive the stub (game, launcher, lsass, svchost, ...)
         * when it loads relative to process start (early CRT-time load vs. late
           injection via NtMapViewOfSection)

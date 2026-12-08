@@ -20,7 +20,7 @@
 #
 # Usage:
 #   python G002_diff_adll.py \
-#       --disk "C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll" \
+#       --disk "./EasyAntiCheat.packed (1).dll" \
 #       --live  adll_live_YYYYMMDD_HHMMSS.image.bin \
 #       --out   adll_live_YYYYMMDD_HHMMSS.diff.txt \
 #       --max-report 256

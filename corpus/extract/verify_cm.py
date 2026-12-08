@@ -1,6 +1,6 @@
 import re, hashlib
 
-path = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+path = r"./EasyAntiCheat_EOS.sys"
 with open(path, 'rb') as f:
     data = f.read()
 

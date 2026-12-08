@@ -7,7 +7,7 @@
 No file/registry/service writes. No Fortnite / EAC launch.
 
 Byte evidence lives alongside this file at
-`C:\Users\user\Downloads\eac\extract\live_service_process_state.json`
+`./extract\live_service_process_state.json`
 (437 KB, UTF-8 w/ BOM) — the raw dump used to build everything below.
 
 ---
@@ -238,7 +238,7 @@ RSA4096 SHA384 2021 CA1`.
 
 | Pinned reference | Value |
 |------------------|-------|
-| Path             | `C:\Users\user\Downloads\eac\binaries\eac_usermode_stub.dll` |
+| Path             | `./binaries\eac_usermode_stub.dll` |
 | Length           | `21,432` bytes |
 | SHA-256          | `052C169C1F7384E119A75CA02E12E808237647076AC2522D0487E0A0FC527112` |
 | LastWriteTime    | `2026-12-05T13:47:07.604-05:00` (pinned today) |
@@ -333,7 +333,7 @@ start** (until EAC pushes an update that changes the stub proper).
 
 ## 7. Supporting artifact
 
-- `C:\Users\user\Downloads\eac\extract\live_service_process_state.json`
+- `./extract\live_service_process_state.json`
   — raw PowerShell harvest output (processes with full module lists,
   services, registry, driver ACL, rotating DLL signatures, `sc` output).
   UTF-8-BOM, ~437 KB.

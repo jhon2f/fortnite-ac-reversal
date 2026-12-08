@@ -7,8 +7,8 @@ import struct
 import hashlib
 import pefile
 
-DUMP = r"C:\Users\user\Downloads\eac\tools\dumps\adll__data_runtime.bin"
-OUT  = r"C:\Users\user\Downloads\eac\tools\carved"
+DUMP = r"./tools\dumps\adll__data_runtime.bin"
+OUT  = r"./tools\carved"
 os.makedirs(OUT, exist_ok=True)
 
 data = open(DUMP, 'rb').read()
@@ -16,10 +16,10 @@ print(f"[+] .data runtime dump size: {len(data):,} bytes")
 
 # Also load known EAC binaries for hash comparison
 KNOWN = {
-    'adll': r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll',
-    'bdll': r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll',
-    'sys':  r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys',
-    'svc':  r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe',
+    'adll': r'./EasyAntiCheat.packed (1).dll',
+    'bdll': r'./EasyAntiCheat_EOS.dll',
+    'sys':  r'./EasyAntiCheat_EOS.sys',
+    'svc':  r'./EasyAntiCheat_EOS.exe',
 }
 known_sha = {}
 for k, p in KNOWN.items():

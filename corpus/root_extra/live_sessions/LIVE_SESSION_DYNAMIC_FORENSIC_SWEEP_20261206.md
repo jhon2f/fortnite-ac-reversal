@@ -274,7 +274,7 @@ subsections. Dossier files stay READ-ONLY.
 Burner session uninterrupted throughout. Game process PID 14808 still
 running at end-of-sweep.
 
-## Admin-blocked (still pending Sam's elevated window)
+## Admin-blocked (still pending the repo's elevated window)
 
 | Capture | Gate | Delivers |
 |---|---|---|
@@ -286,7 +286,7 @@ running at end-of-sweep.
 | `handle.exe` over Fortnite PID | SeDebugPrivilege | section handle inventory → section-delivery proof |
 | BCD state (`bcdedit`) | admin | `KdDebuggerEnabled` + HVCI pre-check |
 
-Run block for Sam's elevated window remains the one in
+Run block for the repo's elevated window remains the one in
 `dynamic_capture/LIVE_SESSION_PHASE2.md`.
 
 ## Open items

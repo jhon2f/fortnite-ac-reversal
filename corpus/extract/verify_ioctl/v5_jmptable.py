@@ -1,7 +1,7 @@
 import pefile, struct
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-PATH = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
+PATH = r"./EasyAntiCheat_EOS.sys"
 pe = pefile.PE(PATH, fast_load=True)
 pe.parse_data_directories()
 image_base = pe.OPTIONAL_HEADER.ImageBase

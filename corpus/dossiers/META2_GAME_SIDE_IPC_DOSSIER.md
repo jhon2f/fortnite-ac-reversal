@@ -23,7 +23,7 @@ side of the pipe). This gap is the inverse: how **Fortnite** calls EOSSDK
 1. **EOSSDK-Win64-Shipping.dll pin** (G003) holds; export table
    enumerated directly via `pefile`:
 
-   - `C:\Users\user\Downloads\eac\binaries\EOSSDK-Win64-Shipping.dll`
+   - `./binaries\EOSSDK-Win64-Shipping.dll`
    - SHA-256
      `7c3310271c39c19b140554f7263813853ce3c116636f7cb1c85ba35c056811e2`
    - `IMAGE_FILE_HEADER.Machine = 0x8664`, `ImageBase = 0x180000000`
@@ -66,7 +66,7 @@ side of the pipe). This gap is the inverse: how **Fortnite** calls EOSSDK
 
 ## What takes the gap over the finish line -- recipe landed
 
-The recipe is `C:\Users\user\Downloads\eac\dynamic_capture\`:
+The recipe is `./dynamic_capture\`:
 
 - `META2_capture.ps1`, `META2_capture.bat` -- orchestrator
 - `META2_dump.py` -- native-ctypes live capture of the unpacked Fortnite

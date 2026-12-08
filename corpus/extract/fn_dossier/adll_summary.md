@@ -1,4 +1,4 @@
-# adll (C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll) — all functions summary
+# adll (./EasyAntiCheat.packed (1).dll) — all functions summary
 
 **Total functions**: 689
 

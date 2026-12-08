@@ -46,7 +46,7 @@ from capstone.x86 import (
     X86_REG_RSP,
 )
 
-EAC_DIR   = r"C:\Users\user\Downloads\eac"
+EAC_DIR   = r"./"
 PE_PATH   = os.path.join(EAC_DIR, "EasyAntiCheat_EOS.sys")
 OUT_MD    = os.path.join(EAC_DIR, "DRIVER_TLV_CONSUMER_MAP.md")
 

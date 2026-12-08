@@ -3,7 +3,7 @@
 Single landing page for the full reversal of the Nov 22 2026 EAC-EOS
 build (46 MB kernel driver + 36 MB a.dll launcher + 24 MB b.dll agent
 + 1 MB service). Every file listed is at
-`C:\Users\user\Downloads\eac\` unless noted otherwise.
+`./` unless noted otherwise.
 
 ---
 

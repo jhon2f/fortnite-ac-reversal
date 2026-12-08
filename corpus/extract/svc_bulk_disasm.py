@@ -3,7 +3,7 @@
 import pefile, capstone, re, json
 from collections import Counter
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
+P = r'./EasyAntiCheat_EOS.exe'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 def off_to_va(off):
@@ -113,11 +113,11 @@ print(f'Disassembled {len(fn_data)} functions')
 total_insns = sum(f['insns'] for f in fn_data)
 print(f'Total instructions: {total_insns:,}')
 
-OUT_JSON = r'C:\Users\user\Downloads\eac\extract\svc_all_functions.json'
+OUT_JSON = r'./extract\svc_all_functions.json'
 with open(OUT_JSON, 'w') as f:
     json.dump(fn_data, f)
 
-OUT = r'C:\Users\user\Downloads\eac\SVC_ALL_FUNCTIONS_DISASM.md'
+OUT = r'./SVC_ALL_FUNCTIONS_DISASM.md'
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(f'# svc.exe - all functions byte-identified + disassembled\n\n')
     f.write(f'Function boundaries identified via int3-padding detection in .text section.\n\n')

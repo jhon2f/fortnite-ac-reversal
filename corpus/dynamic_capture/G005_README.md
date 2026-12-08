@@ -10,7 +10,7 @@ stub, so the deep field-access pattern (beyond the first ~0x400 bytes)
 is opaque to static disasm.
 
 Source dossier for the 15 handler VAs:
-`C:\Users\user\Downloads\eac\DRIVER_IOCTL_HANDLER_STRUCTS.md`
+`./DRIVER_IOCTL_HANDLER_STRUCTS.md`
 
 ## What this capture does
 
@@ -154,7 +154,7 @@ out of scope for this capture run.
 
 ## Output destination
 
-Everything lands under `C:\Users\user\Downloads\eac\dynamic_capture\`:
+Everything lands under `./dynamic_capture\`:
 
 | Artifact | Path |
 |----------|------|
@@ -190,14 +190,14 @@ ends up in the IOCTL buffers themselves (which is the research goal).
 
 1. **On the TARGET (one-time setup, admin PowerShell):**
    ```
-   cd C:\Users\user\Downloads\eac\dynamic_capture
+   cd ./dynamic_capture
    .\G005_capture.bat setup-target
    ```
    Note the printed debug key, then reboot the target.
 
 2. **On the HOST (one-time, admin not required):**
    ```
-   cd C:\Users\user\Downloads\eac\dynamic_capture
+   cd ./dynamic_capture
    python G005_generate_windbg_script.py
    ```
    Generates `G005_capture.wdbg`. Re-run after editing
@@ -205,7 +205,7 @@ ends up in the IOCTL buffers themselves (which is the research goal).
 
 3. **On the HOST, with the target rebooted and EAC running:**
    ```
-   cd C:\Users\user\Downloads\eac\dynamic_capture
+   cd ./dynamic_capture
    .\G005_capture.bat capture
    ```
    This launches kd, attaches to the target over net, loads the

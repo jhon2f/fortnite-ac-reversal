@@ -8,8 +8,8 @@ the opcode switch table (type byte at [rec+0x00]).
 import pefile, capstone, re, json, os
 from collections import Counter, defaultdict
 
-EXE = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
-OUT_MD = r'C:\Users\user\Downloads\eac\SVC_WORKITEM_FORMAT.md'
+EXE = r'./EasyAntiCheat_EOS.exe'
+OUT_MD = r'./SVC_WORKITEM_FORMAT.md'
 LOOP_HEADER = 0x4257a0
 LOOP_BACKEDGE = 0x4276b0
 # scan a bit past the backedge jmp to capture its actual bytes

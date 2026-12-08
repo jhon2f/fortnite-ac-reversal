@@ -5,7 +5,7 @@ referenced throughout the dossier. Drift defense: every future "the
 launcher does X" / "EOSSDK exports Y" claim in this repo is verifiable
 against the exact bytes pinned here.
 
-- **Pin root:** `C:\Users\user\Downloads\eac\binaries\`
+- **Pin root:** `./binaries\`
 - **Captured:** 2026-12-05
 - **Gaps closed:** G003 (EOSSDK + launcher pinning). G001 handoff
   (`eac_usermode_stub.dll`) co-landed in the same directory and is
@@ -20,9 +20,9 @@ against the exact bytes pinned here.
 
 | # | Component                                   | Source path                                                                                                       | Pin path                                                                              | Size (bytes) | SHA-256                                                              | Source mtime (UTC)       | Pinned at (UTC)          | Gap  |
 |---|---------------------------------------------|-------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|--------------|----------------------------------------------------------------------|--------------------------|--------------------------|------|
-| 1 | EOSSDK-Win64-Shipping.dll                   | `C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EOSSDK-Win64-Shipping.dll`                      | `C:\Users\user\Downloads\eac\binaries\EOSSDK-Win64-Shipping.dll`                     | 47,839,632   | `7c3310271c39c19b140554f7263813853ce3c116636f7cb1c85ba35c056811e2`   | 2026-11-25T08:07:49Z     | 2026-12-05T18:47:43Z     | G003 |
-| 2 | FortniteClient-Win64-Shipping_EAC_EOS.exe   | `C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\FortniteClient-Win64-Shipping_EAC_EOS.exe`      | `C:\Users\user\Downloads\eac\binaries\FortniteClient-Win64-Shipping_EAC_EOS.exe`     | 5,210,040    | `ece78de48adf5793902f312ea520822530120c2ab240e016531daab21024283b`   | 2026-11-25T08:07:54Z     | 2026-12-05T18:47:43Z     | G003 |
-| 3 | eac_usermode_stub.dll (rotating, aliased)   | `C:\Windows\System32\eac_usermode_5382141413745.dll` *(rotating basename at capture)*                             | `C:\Users\user\Downloads\eac\binaries\eac_usermode_stub.dll`                         | 21,432       | `052c169c1f7384e119a75ca02e12e808237647076ac2522d0487e0a0fc527112`   | 2026-12-03T08:34:46Z     | 2026-12-05T18:47:07Z     | G001 |
+| 1 | EOSSDK-Win64-Shipping.dll                   | `C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EOSSDK-Win64-Shipping.dll`                      | `./binaries\EOSSDK-Win64-Shipping.dll`                     | 47,839,632   | `7c3310271c39c19b140554f7263813853ce3c116636f7cb1c85ba35c056811e2`   | 2026-11-25T08:07:49Z     | 2026-12-05T18:47:43Z     | G003 |
+| 2 | FortniteClient-Win64-Shipping_EAC_EOS.exe   | `C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\FortniteClient-Win64-Shipping_EAC_EOS.exe`      | `./binaries\FortniteClient-Win64-Shipping_EAC_EOS.exe`     | 5,210,040    | `ece78de48adf5793902f312ea520822530120c2ab240e016531daab21024283b`   | 2026-11-25T08:07:54Z     | 2026-12-05T18:47:43Z     | G003 |
+| 3 | eac_usermode_stub.dll (rotating, aliased)   | `C:\Windows\System32\eac_usermode_5382141413745.dll` *(rotating basename at capture)*                             | `./binaries\eac_usermode_stub.dll`                         | 21,432       | `052c169c1f7384e119a75ca02e12e808237647076ac2522d0487e0a0fc527112`   | 2026-12-03T08:34:46Z     | 2026-12-05T18:47:07Z     | G001 |
 
 ---
 
@@ -34,7 +34,7 @@ The dossier's 67 `EOS_AntiCheat_*` API enumeration is sourced from
 this exact binary.
 
 - **Source path:** `C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EOSSDK-Win64-Shipping.dll`
-- **Pin path:** `C:\Users\user\Downloads\eac\binaries\EOSSDK-Win64-Shipping.dll`
+- **Pin path:** `./binaries\EOSSDK-Win64-Shipping.dll`
 - **Size on disk:** `47,839,632` bytes (45.62 MiB)
 - **SHA-256:** `7c3310271c39c19b140554f7263813853ce3c116636f7cb1c85ba35c056811e2`
 - **Source mtime (UTC):** `2026-11-25T08:07:49Z`
@@ -69,7 +69,7 @@ process. DigiCert G4 PEM at file offset `0x35e42c` (per
 exact binary.
 
 - **Source path:** `C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\FortniteClient-Win64-Shipping_EAC_EOS.exe`
-- **Pin path:** `C:\Users\user\Downloads\eac\binaries\FortniteClient-Win64-Shipping_EAC_EOS.exe`
+- **Pin path:** `./binaries\FortniteClient-Win64-Shipping_EAC_EOS.exe`
 - **Size on disk:** `5,210,040` bytes (4.97 MiB)
 - **SHA-256:** `ece78de48adf5793902f312ea520822530120c2ab240e016531daab21024283b`
 - **Source mtime (UTC):** `2026-11-25T08:07:54Z`
@@ -104,7 +104,7 @@ current session's byte image under the stable alias
 rotation.
 
 - **Source path (rotating basename at capture):** `C:\Windows\System32\eac_usermode_5382141413745.dll`
-- **Pin path (stable alias):** `C:\Users\user\Downloads\eac\binaries\eac_usermode_stub.dll`
+- **Pin path (stable alias):** `./binaries\eac_usermode_stub.dll`
 - **Rotating basenames observed in System32 at pin time** (snapshot — set rotates):
   - `eac_usermode_5382141413745.dll`  *(this capture)*
   - `eac_usermode_2969293106727.dll`
@@ -142,9 +142,9 @@ rotation.
 ## Verification recipe (reproduce every row)
 
 ```bat
-certutil -hashfile "C:\Users\user\Downloads\eac\binaries\EOSSDK-Win64-Shipping.dll" SHA256
-certutil -hashfile "C:\Users\user\Downloads\eac\binaries\FortniteClient-Win64-Shipping_EAC_EOS.exe" SHA256
-certutil -hashfile "C:\Users\user\Downloads\eac\binaries\eac_usermode_stub.dll" SHA256
+certutil -hashfile "./binaries\EOSSDK-Win64-Shipping.dll" SHA256
+certutil -hashfile "./binaries\FortniteClient-Win64-Shipping_EAC_EOS.exe" SHA256
+certutil -hashfile "./binaries\eac_usermode_stub.dll" SHA256
 ```
 
 Expected output (any drift = a repo-level invariant violation,
@@ -159,8 +159,8 @@ ece78de48adf5793902f312ea520822530120c2ab240e016531daab21024283b
 PE-identity re-verification (requires Python + pefile):
 
 ```
-python C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\pe_meta.py
-python C:\Users\user\AppData\Local\Temp\claude\cee244da0e0ff925\62f32574-2cfe-475e-8ed3-aed366f2af10\scratchpad\pe_identity.py
+python research/_scripts/pe_meta.py
+python research/_scripts/pe_identity.py
 ```
 
 Both scripts live in the scratchpad; port into `extract/` before
@@ -171,7 +171,7 @@ reboot if you want them durable.
 ## Append protocol for future pins
 
 1. `certutil -hashfile "<src>" SHA256`
-2. Copy to `C:\Users\user\Downloads\eac\binaries\<name>`
+2. Copy to `./binaries\<name>`
 3. `certutil -hashfile "<pin>" SHA256` — assert equals source hash.
 4. Run the pefile metadata script, add a new section following the
    layout above (source path, pin path, size, SHA-256, mtimes, PE
@@ -184,7 +184,7 @@ reboot if you want them durable.
 
 ## Scope note on `AI_STATE.md`
 
-Per task rules (`C:\Users\user\Downloads\eac\CLAUDE.md`), shared
+Per task rules (`./CLAUDE.md`), shared
 state files (`AI_STATE.md`, `AUDIT_2026-12-05_MASTER_GAP_REPORT.md`)
 are owned by the consolidation phase. The three SHA-256 values above
 are the canonical record of these binaries for this session; the

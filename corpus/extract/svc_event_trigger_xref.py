@@ -40,9 +40,9 @@ from collections import defaultdict, OrderedDict
 import pefile
 import capstone
 
-SVC_PATH   = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-SCHEMA_MD  = r"C:\Users\user\Downloads\eac\SVC_FULL_EVENT_SCHEMA.md"
-OUT_MD     = r"C:\Users\user\Downloads\eac\DETECTION_trigger_to_event_xref.md"
+SVC_PATH   = r"./EasyAntiCheat_EOS.exe"
+SCHEMA_MD  = r"./SVC_FULL_EVENT_SCHEMA.md"
+OUT_MD     = r"./DETECTION_trigger_to_event_xref.md"
 
 # Known ground-truth detection channel anchors inside svc (from
 # MASTER_VERIFICATION_STATUS + per-category dossiers). Any producer-caller

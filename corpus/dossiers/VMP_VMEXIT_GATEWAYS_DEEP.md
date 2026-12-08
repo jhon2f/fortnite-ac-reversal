@@ -1,6 +1,6 @@
 # VMP VMEXIT gateway deep-dive
 
-- Binary: `C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys`
+- Binary: `./EasyAntiCheat_EOS.sys`
 - ImageBase: `0x140000000`
 - Gateways analyzed: **23**
 - Linear-disasm window: 800 insns (extended to 3200 for runaway)

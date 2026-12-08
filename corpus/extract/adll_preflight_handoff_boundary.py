@@ -32,14 +32,14 @@ from pathlib import Path
 import capstone
 import pefile
 
-BIN = Path(r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll")
-LABELS_CSV = Path(r"C:\Users\user\Downloads\eac\ADLL_EVERY_FN_LABELED.csv")
-PREFLIGHT_MD = Path(r"C:\Users\user\Downloads\eac\ADLL_PREFLIGHT_CALL_TREE.md")
-OODLE_DISP_MD = Path(r"C:\Users\user\Downloads\eac\ADLL_OODLE_DISPATCHER_DEEP.md")
-POOL_RESOLVED_MD = Path(r"C:\Users\user\Downloads\eac\ADLL_POOL_RESOLVED.md")
-RUNTIME_FUNCS_TXT = Path(r"C:\Users\user\Downloads\eac\RUNTIME_FUNCTIONS_adll.txt")
-CALL_GRAPH_TXT = Path(r"C:\Users\user\Downloads\eac\CALL_GRAPH_adll.txt")
-OUT_MD = Path(r"C:\Users\user\Downloads\eac\ADLL_PREFLIGHT_HANDOFF.md")
+BIN = Path(r"./EasyAntiCheat.packed (1).dll")
+LABELS_CSV = Path(r"./ADLL_EVERY_FN_LABELED.csv")
+PREFLIGHT_MD = Path(r"./ADLL_PREFLIGHT_CALL_TREE.md")
+OODLE_DISP_MD = Path(r"./ADLL_OODLE_DISPATCHER_DEEP.md")
+POOL_RESOLVED_MD = Path(r"./ADLL_POOL_RESOLVED.md")
+RUNTIME_FUNCS_TXT = Path(r"./RUNTIME_FUNCTIONS_adll.txt")
+CALL_GRAPH_TXT = Path(r"./CALL_GRAPH_adll.txt")
+OUT_MD = Path(r"./ADLL_PREFLIGHT_HANDOFF.md")
 
 IB = 0x180000000
 PREFLIGHT_ORCH = 0x18008F1B6  # (per ADLL_PREFLIGHT_CALL_TREE.md Level-0 orchestrator)

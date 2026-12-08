@@ -47,11 +47,11 @@ from capstone.x86 import (
     X86_REG_RIP,
 )
 
-DRIVER = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
-HASH_LIST_TXT = r"C:\Users\user\Downloads\eac\FMIX64_NAME_HASHES.txt"
-TLV_MD        = r"C:\Users\user\Downloads\eac\DRIVER_TLV_CLASSES_119.md"
-EVENT_MD      = r"C:\Users\user\Downloads\eac\SVC_ANTICHEAT_EVENT_NAMES.md"
-OUT_MD        = r"C:\Users\user\Downloads\eac\FMIX64_PREIMAGES_RECOVERED.md"
+DRIVER = r"./EasyAntiCheat_EOS.sys"
+HASH_LIST_TXT = r"./FMIX64_NAME_HASHES.txt"
+TLV_MD        = r"./DRIVER_TLV_CLASSES_119.md"
+EVENT_MD      = r"./SVC_ANTICHEAT_EVENT_NAMES.md"
+OUT_MD        = r"./FMIX64_PREIMAGES_RECOVERED.md"
 
 IMAGE_SCN_MEM_EXECUTE = 0x20000000
 BFS_MAX_DEPTH = 4

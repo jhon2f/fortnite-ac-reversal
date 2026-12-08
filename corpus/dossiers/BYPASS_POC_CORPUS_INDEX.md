@@ -1,4 +1,4 @@
-# Bypass POC Corpus Index — `C:\Users\user\Downloads\eac\more ac\idea bypass\`
+# Bypass POC Corpus Index — `./more ac\idea bypass\`
 
 **Gap:** META6 — index the UC bypass POC corpus sitting unread in the project.
 **Date produced:** 2026-12-05
@@ -18,8 +18,8 @@ into `%TEMP%`.
 
 | Path (absolute) | Size | Type | Verified how |
 |---|---:|---|---|
-| `C:\Users\user\Downloads\eac\more ac\idea bypass\hd2mem(1)_[unknowncheats.me]_.zip` | 213 952 B on disk / 204 468 B compressed per central directory | ZIP archive, "HD2 memory kit" | `zipfile.ZipFile(path).namelist()` — 19 entries (listed below) |
-| `C:\Users\user\Downloads\eac\more ac\idea bypass\read.txt` | ~15 KB | Plain-text copy of UC thread *HELLDIVERS 2 → "potential bypass for eac?"* (thread 785359) and the file-details page for `hd2mem` | `Read` tool, lines 1–362 |
+| `./more ac\idea bypass\hd2mem(1)_[unknowncheats.me]_.zip` | 213 952 B on disk / 204 468 B compressed per central directory | ZIP archive, "HD2 memory kit" | `zipfile.ZipFile(path).namelist()` — 19 entries (listed below) |
+| `./more ac\idea bypass\read.txt` | ~15 KB | Plain-text copy of UC thread *HELLDIVERS 2 → "potential bypass for eac?"* (thread 785359) and the file-details page for `hd2mem` | `Read` tool, lines 1–362 |
 
 `read.txt` is UnknownCheats commentary, not code. Material citations: the
 upload is attributed to `tlandiy` (uploaded by `Luz1ffer` on 2 Dec 2026),

@@ -30,7 +30,7 @@ This script:
   7. Enumerates direct `E8 rel32` callers of 0x1800472bc across the
      whole .text/code section.
 
-Emits C:/Users/user/Downloads/eac/ADLL_VMP_HELPER_472BC_DEEP.md.
+Emits ./ADLL_VMP_HELPER_472BC_DEEP.md.
 """
 from __future__ import annotations
 
@@ -44,9 +44,9 @@ import capstone
 import capstone.x86 as cx
 import pefile
 
-BIN = Path(r"C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll")
-OUT_MD = Path(r"C:\Users\user\Downloads\eac\ADLL_VMP_HELPER_472BC_DEEP.md")
-OUT_JSON = Path(r"C:\Users\user\Downloads\eac\extract\adll_vmp_helper_472bc_deep.json")
+BIN = Path(r"./EasyAntiCheat.packed (1).dll")
+OUT_MD = Path(r"./ADLL_VMP_HELPER_472BC_DEEP.md")
+OUT_JSON = Path(r"./extract\adll_vmp_helper_472bc_deep.json")
 
 IB = 0x180000000
 FN_VA = 0x1800472bc

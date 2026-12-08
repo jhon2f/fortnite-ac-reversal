@@ -8,7 +8,7 @@
 #   capture_manifest.json
 #
 # Resolves EOS_AntiCheat_* exports from the pinned on-disk EOSSDK (via pefile
-# against the pin at C:\Users\user\Downloads\eac\binaries\EOSSDK-Win64-Shipping.dll
+# against the pin at ./binaries\EOSSDK-Win64-Shipping.dll
 # by default; override with --eossdk-pin), then disassembles the Fortnite
 # unpacked image with capstone and locates every call/jump whose target lies
 # inside an EOS_AntiCheat_* export. Each hit is classified into one of four
@@ -45,7 +45,7 @@ try:
 except ImportError:
     sys.exit("capstone is required: pip install capstone")
 
-DEFAULT_EOSSDK_PIN = Path(r"C:\Users\user\Downloads\eac\binaries\EOSSDK-Win64-Shipping.dll")
+DEFAULT_EOSSDK_PIN = Path(r"./binaries\EOSSDK-Win64-Shipping.dll")
 
 # ---------------------------------------------------------------------------
 # Classifier -- contract phase for each EOS_AntiCheat_* export name.

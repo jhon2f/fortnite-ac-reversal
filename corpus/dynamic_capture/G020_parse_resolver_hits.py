@@ -12,7 +12,7 @@
 #      APIs, how often the trampoline returned STATUS_SUCCESS (0x00000000)
 #      vs. a denial (STATUS_ACCESS_DENIED 0xC0000022 / STATUS_INVALID_PARAMETER
 #      0xC000000D / other non-zero). Combined with the caller module, this
-#      gives Sam the live allow/deny matrix per (module, api).
+#      gives the maintainer the live allow/deny matrix per (module, api).
 #
 # Usage
 #   python G020_parse_resolver_hits.py captures\eac_resolver_hits_<pid>_<ts>.jsonl

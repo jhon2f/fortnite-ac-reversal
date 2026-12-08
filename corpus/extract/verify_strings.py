@@ -1,6 +1,6 @@
 import struct
 
-BDLL = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.dll"
+BDLL = r"./EasyAntiCheat_EOS.dll"
 with open(BDLL,"rb") as f: data = f.read()
 pe_off = struct.unpack_from("<I", data, 0x3C)[0]
 image_base = struct.unpack_from("<Q", data, pe_off+24+24)[0]

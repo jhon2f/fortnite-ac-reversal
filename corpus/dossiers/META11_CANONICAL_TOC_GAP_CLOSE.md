@@ -4,7 +4,7 @@
 **Gap ID:** META11 (meta-gap #11 from
 [`AUDIT_2026-12-05_MASTER_GAP_REPORT.md`](./AUDIT_2026-12-05_MASTER_GAP_REPORT.md)
 §"Meta-gaps — MEDIUM & LOW", item 11: "15 INDEX files in root ... no canonical
-TOC. New agent / future-Sam cannot cold-start here.")
+TOC. New agent / future-the maintainer cannot cold-start here.")
 **Severity:** MEDIUM (4h)
 **Status:** CLOSED — canonical TOC shipped at
 [`TABLE_OF_CONTENTS.md`](./TABLE_OF_CONTENTS.md).
@@ -15,7 +15,7 @@ TOC. New agent / future-Sam cannot cold-start here.")
 
 Fifteen navigation files exist in the repo root, each written at a different
 point in the Nov-22/23/24/25 sessions and the Dec-04 audit. A cold-start agent
-hitting `C:\Users\user\Downloads\eac\` has no ordering signal: `MASTER_INDEX`
+hitting `./` has no ordering signal: `MASTER_INDEX`
 and `_MASTER_INDEX` and `_MASTER_INDEX_FINAL` and `MEGA_INDEX_V2` and
 `MEGA_INDEX_V3` and `FINAL_INDEX` and `FINAL_FINAL_INDEX` all look authoritative
 until you read the deprecation banners buried inside them. Byte-level claim
@@ -47,10 +47,10 @@ Fifteen `*INDEX*` files at root (one glob, five returned sets — `*INDEX*`,
 
 Glob commands used:
 ```
-C:\Users\user\Downloads\eac\*INDEX*.md
-C:\Users\user\Downloads\eac\*MASTER*.md
-C:\Users\user\Downloads\eac\MEGA_*.md
-C:\Users\user\Downloads\eac\FINAL_*.md
+./*INDEX*.md
+./*MASTER*.md
+./MEGA_*.md
+./FINAL_*.md
 ```
 
 ## Resolution
@@ -118,7 +118,7 @@ for f in ['EasyAntiCheat_EOS.sys', 'EasyAntiCheat.packed (1).dll',
           'binaries/eac_usermode_stub.dll',
           'binaries/EOSSDK-Win64-Shipping.dll',
           'binaries/FortniteClient-Win64-Shipping_EAC_EOS.exe']:
-    p = os.path.join(r'C:\Users\user\Downloads\eac', f)
+    p = os.path.join(r'./', f)
     d = open(p, 'rb').read()
     print(f'{f}  size={len(d)}  sha256={hashlib.sha256(d).hexdigest()}')
 ```
@@ -183,7 +183,7 @@ AUDIT_2026-12-05_MASTER_GAP_REPORT.md — the consolidation phase does that"):
   meta-gap #11 is updated by the consolidation phase, not this dossier.
 - `AI_STATE.md` is read-only here.
 - The 15 deprecated INDEX files are **not deleted or modified in place** —
-  they are only linked-with-deprecation-reason in §I of the new TOC. If Sam
+  they are only linked-with-deprecation-reason in §I of the new TOC. If the maintainer
   wants them removed, that is a follow-up decision, not this gap-close.
 
 ## Files shipped

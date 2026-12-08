@@ -1,6 +1,6 @@
 import pefile, struct
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
-p = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll"
+p = r"./EasyAntiCheat_EOS.dll"
 pe = pefile.PE(p, fast_load=True)
 ib = pe.OPTIONAL_HEADER.ImageBase
 data = pe.get_memory_mapped_image()

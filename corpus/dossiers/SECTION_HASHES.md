@@ -6,7 +6,7 @@ SHA-256 of every file-raw-size section of every EAC PE.  These are byte-exact re
 
 ## driver
 
-- Path: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`
+- Path: `./EasyAntiCheat_EOS.sys`
 - File size: 46,171,808 bytes
 - Image base: `0x140000000`
 - **SHA-256 of entire file**: `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b`
@@ -25,7 +25,7 @@ SHA-256 of every file-raw-size section of every EAC PE.  These are byte-exact re
 
 ## bdll
 
-- Path: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll`
+- Path: `./EasyAntiCheat_EOS.dll`
 - File size: 24,245,760 bytes
 - Image base: `0x180000000`
 - **SHA-256 of entire file**: `c4d06ee450c2770588416228a5692265c68e9ae7cb199b19c19c8af8784b5dc0`
@@ -43,7 +43,7 @@ SHA-256 of every file-raw-size section of every EAC PE.  These are byte-exact re
 
 ## adll
 
-- Path: `C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll`
+- Path: `./EasyAntiCheat.packed (1).dll`
 - File size: 36,403,128 bytes
 - Image base: `0x180000000`
 - **SHA-256 of entire file**: `28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7`

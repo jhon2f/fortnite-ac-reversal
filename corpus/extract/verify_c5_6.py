@@ -1,6 +1,6 @@
 import struct
 
-SYS = r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys"
+SYS = r"./EasyAntiCheat_EOS.sys"
 with open(SYS,"rb") as f: data = f.read()
 print(f"driver size=0x{len(data):x}")
 

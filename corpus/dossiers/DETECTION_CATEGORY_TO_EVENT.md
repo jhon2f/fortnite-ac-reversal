@@ -824,7 +824,7 @@ resolve.
 | registry_watchlist | `0x1801004dc` | adll | 3.2 Disassembled call site (RegOpenKey + RegQuer | 0x1801004dc  ErrRpt_GameCrashInfo01 |
 | registry_watchlist | `0x180100514` | adll | 3.2 Disassembled call site (RegOpenKey + RegQuer | 0x180100514  ErrRpt_GameCrashInfo10 |
 | registry_watchlist | `0x140000000` | driver | DETECTION_registry_watchlist — byte-verified reg | Image bases: driver / launcher `0x140000000`; bdll / adll / eossdk |
-| syscall_resolution | `0x180000000` | bdll | Headline findings | - Binary: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll` (24,245,760 bytes, Win64 PE, ImageBas |
+| syscall_resolution | `0x180000000` | bdll | Headline findings | - Binary: `./EasyAntiCheat_EOS.dll` (24,245,760 bytes, Win64 PE, ImageBas |
 | syscall_resolution | `0x180001000` | bdll | Headline findings | - **106** in named section `.text` (VA `0x180001000` -- `0x180292C00`). |
 | syscall_resolution | `0x18001916b` | bdll | Full 237-site catalog | 0x18001916b / .text /  / (no-disasm; VMP-mutated) |
 | syscall_resolution | `0x18002701c` | bdll | Enclosing function (contains syscall `0x18002741 | `.pdata` RUNTIME_FUNCTION: begin=`0x18002701C`, end=`0x180027588` (3 syscall sites: `0x1800272F7`, ` |

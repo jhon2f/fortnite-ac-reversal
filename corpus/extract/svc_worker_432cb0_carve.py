@@ -33,7 +33,7 @@ Carve fn 0x432cb0 fully:
 
 Output
 ------
-C:\Users\user\Downloads\eac\SVC_WORKER_432CB0_CARVE.md
+./SVC_WORKER_432CB0_CARVE.md
 
 Key architectural observation
 -----------------------------
@@ -62,8 +62,8 @@ from collections import OrderedDict
 import pefile
 import capstone
 
-SVC   = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT   = r"C:\Users\user\Downloads\eac\SVC_WORKER_432CB0_CARVE.md"
+SVC   = r"./EasyAntiCheat_EOS.exe"
+OUT   = r"./SVC_WORKER_432CB0_CARVE.md"
 
 FN_VA       = 0x00432CB0
 CT_CALL_SITE = 0x0043251C   # CreateThread call that uses 0x432cb0
@@ -576,7 +576,7 @@ def emit_md(fn_va, fn_end, insns, slab, iat_calls, direct_calls,
         )
 
         fh.write("## 10. Reproducibility\n\n```bash\n"
-                 "python C:/Users/user/Downloads/eac/extract/"
+                 "python ./extract/"
                  "svc_worker_432cb0_carve.py\n```\n")
 
 

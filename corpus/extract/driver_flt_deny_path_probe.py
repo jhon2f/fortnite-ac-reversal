@@ -12,7 +12,7 @@ Context recap:
       alternate branch leading to that DENY path.
 
 Approach:
-    1. Load C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.sys (AMD64) for
+    1. Load ./EasyAntiCheat_EOS.sys (AMD64) for
        cross-reference sanity.
     2. Enumerate every prior-art artifact that mentions 0x1403f55b7.
     3. Scan the primary devirt artifact (DEVIRT_CHAIN_1403f55b7.md) for
@@ -39,7 +39,7 @@ try:
 except Exception:  # pragma: no cover - pefile is available in this env
     pefile = None
 
-EAC_ROOT = Path(r"C:/Users/user/Downloads/eac")
+EAC_ROOT = Path(r"./")
 SYS_FILE = EAC_ROOT / "EasyAntiCheat_EOS.sys"
 DEVIRT_MD = EAC_ROOT / "devirt_chains/driver/DEVIRT_CHAIN_1403f55b7.md"
 OUT_MD = EAC_ROOT / "DRIVER_FLT_DENY_PATH_PROBE.md"

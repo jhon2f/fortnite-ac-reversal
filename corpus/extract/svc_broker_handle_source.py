@@ -18,8 +18,8 @@ import os, struct, sys, re
 import pefile
 import capstone
 
-SVC         = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe"
-OUT         = r"C:\Users\user\Downloads\eac\SVC_BROKER_HANDLE_SOURCE.md"
+SVC         = r"./EasyAntiCheat_EOS.exe"
+OUT         = r"./SVC_BROKER_HANDLE_SOURCE.md"
 BROKER      = 0x004d4660
 BROKER_WRITER_FN = 0x0042b650
 IAT_SLOT    = 0x004cc218

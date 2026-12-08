@@ -2,7 +2,7 @@
 
 > **HISTORICAL SNAPSHOT (audit 2026-12-04):** Point-in-time session counts below (618 files) are superseded. Reconciled corpus: 595 root .md dossiers / 662 root files; full tree 172,529 files (~23 GB). See `_AUDIT_REPORT.md` / `_MASTER_INDEX_FINAL.md`.
 
-**Autonomous production for Sam's 20-hour sleep window.**
+**Autonomous production for the repo's 20-hour sleep window.**
 
 ## Totals
 - **618 files** on disk
@@ -85,4 +85,4 @@ Dynamic toolchain installed + ready: pe-sieve, hollows_hunter, mal_unpack, MemPr
 
 ## Reproducibility
 
-Every count reproducible from the 4 binaries at `C:\Users\user\Downloads\eac\` via `pefile` + `capstone` + regex byte-match. Scripts at `extract/stage*.py`. No external claims.
+Every count reproducible from the 4 binaries at `./` via `pefile` + `capstone` + regex byte-match. Scripts at `extract/stage*.py`. No external claims.

@@ -113,7 +113,7 @@ Each VM entry produced a `lifted.ll` file with per-handler LLVM IR:
 | 0x14001d050 | ~50 lines (1 handler) |
 | 0x1400150f0 | ~50 lines (1 handler) |
 
-**All files are at:** `C:\Users\user\Downloads\eac\extract\vmplift_devirt\{VA}\lifted.ll`
+**All files are at:** `./extract\vmplift_devirt\{VA}\lifted.ll`
 
 Example — handler_0 of 0x140004ef0 (first 16 instructions, abridged):
 
@@ -232,11 +232,11 @@ Native .text call → True VM entry (one of 11 above) → handler trampoline (on
 
 ## 8. Reproducing this work
 
-Everything is in `C:\Users\user\Downloads\eac\extract\`:
+Everything is in `./extract\`:
 
 ```bash
 # Set up environment (one-time)
-cd C:\Users\user\Downloads\eac
+cd ./
 export PATH="extract/tools/VMPLift/build:$PATH"
 export PATH="/c/Users/user/AppData/Local/Microsoft/WinGet/Packages/BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe/mingw64/bin:$PATH"
 

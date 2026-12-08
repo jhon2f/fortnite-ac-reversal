@@ -18,7 +18,7 @@
 #      and compute its SHA256.
 #   8. Run byte-diff vs the on-disk packed DLL; emit top-N differing bytes.
 #
-# Outputs land in:  C:\Users\user\Downloads\eac\dynamic_capture\
+# Outputs land in:  ./dynamic_capture\
 #   adll_live_YYYYMMDD_HHMMSS.dmp         (procdump output)
 #   adll_live_YYYYMMDD_HHMMSS.image.bin   (carved module region, size_of_image)
 #   adll_live_YYYYMMDD_HHMMSS.manifest.json
@@ -30,7 +30,7 @@
 #   - PowerShell 5.1+ (shipped with Windows 10/11).
 #   - Python 3.11 (or the install at C:\Program Files\Python311\python.exe).
 #     The Python side needs `pefile` and `minidump` packages. Both are installed
-#     on Sam's box -- a preflight check confirms.
+#     on the research host -- a preflight check confirms.
 #   - Internet access ONLY if procdump64.exe is missing from .\tools\.
 #   - The game (or EOSSDK) must be running when this script fires. It will poll
 #     up to -TimeoutSec seconds.
@@ -47,7 +47,7 @@ param(
         'EasyAntiCheat_EOS.exe'
     ),
     [string]   $ModuleName = 'EasyAntiCheat.packed.dll',
-    [string]   $OnDiskReference = 'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll',
+    [string]   $OnDiskReference = './EasyAntiCheat.packed (1).dll',
     [int]      $TimeoutSec = 600,
     [int]      $PollIntervalSec = 2,
     [switch]   $SkipDiff,

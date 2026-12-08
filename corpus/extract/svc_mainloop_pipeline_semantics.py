@@ -40,8 +40,8 @@ from collections import Counter, defaultdict, OrderedDict
 
 import pefile, capstone
 
-EXE    = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.exe'
-OUT_MD = r'C:\Users\user\Downloads\eac\SVC_MAINLOOP_PIPELINE_SEMANTICS.md'
+EXE    = r'./EasyAntiCheat_EOS.exe'
+OUT_MD = r'./SVC_MAINLOOP_PIPELINE_SEMANTICS.md'
 
 LOOP_START = 0x4257a0
 LOOP_END   = 0x4276b0

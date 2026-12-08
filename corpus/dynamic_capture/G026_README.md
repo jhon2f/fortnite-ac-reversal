@@ -71,7 +71,7 @@ stay in the lobby for 2 minutes. Expect ~30 MB of pcapng in a clean session,
 
 ```powershell
 # From an ELEVATED PowerShell:
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 
 # Capture Epic launcher, let the script spawn it:
 .\G026_capture_tls.ps1 -Target launcher
@@ -198,7 +198,7 @@ pin-check routine).
 Every script writes **only** under:
 
 ```
-C:\Users\user\Downloads\eac\dynamic_capture\captures\<session_id>\
+./dynamic_capture\captures\<session_id>\
     session.json                     <- metadata
     sslkeylog.txt                    <- TLS master secrets (Path A)
     capture.etl / capture.pcapng     <- packet capture (Path A)
@@ -242,12 +242,12 @@ CA is installed but before the revert runs**, use the manual commands above.
 
 | Path | Purpose |
 |------|---------|
-| `C:\Users\user\Downloads\eac\dynamic_capture\G026_capture_tls.ps1`         | Path A — SSLKEYLOGFILE + pktmon capture + tshark decode. |
-| `C:\Users\user\Downloads\eac\dynamic_capture\G026_netsh_wininet.ps1`       | Path B — netsh InternetClient trace + WinINet-Capture ETW. |
-| `C:\Users\user\Downloads\eac\dynamic_capture\G026_mitmproxy_pinbypass.ps1` | Path C — mitmproxy with safe revert. |
-| `C:\Users\user\Downloads\eac\dynamic_capture\G026_launch_target.bat`       | Helper: export SSLKEYLOGFILE in a cmd shell, launch target with inherited env. |
-| `C:\Users\user\Downloads\eac\dynamic_capture\G026_decrypt_and_extract.py`  | Post-processor; triages all three session layouts; writes `detection_rules_candidates.json`. |
-| `C:\Users\user\Downloads\eac\dynamic_capture\G026_README.md`               | This file. |
+| `./dynamic_capture\G026_capture_tls.ps1`         | Path A — SSLKEYLOGFILE + pktmon capture + tshark decode. |
+| `./dynamic_capture\G026_netsh_wininet.ps1`       | Path B — netsh InternetClient trace + WinINet-Capture ETW. |
+| `./dynamic_capture\G026_mitmproxy_pinbypass.ps1` | Path C — mitmproxy with safe revert. |
+| `./dynamic_capture\G026_launch_target.bat`       | Helper: export SSLKEYLOGFILE in a cmd shell, launch target with inherited env. |
+| `./dynamic_capture\G026_decrypt_and_extract.py`  | Post-processor; triages all three session layouts; writes `detection_rules_candidates.json`. |
+| `./dynamic_capture\G026_README.md`               | This file. |
 
 ---
 

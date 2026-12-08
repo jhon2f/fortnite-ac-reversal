@@ -53,12 +53,12 @@ import struct
 from collections import Counter, defaultdict
 from pathlib import Path
 
-BDLL = Path(r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.dll")
-STAGE21 = Path(r"C:/Users/user/Downloads/eac/extract/bdll_ssn_constfold.json")
-STAGE44 = Path(r"C:/Users/user/Downloads/eac/BDLL_CAPABILITY_MAP.md")
-STRINGS = Path(r"C:/Users/user/Downloads/eac/BDLL_ALL_UNIQUE_STRINGS.md")
-DETMAP = Path(r"C:/Users/user/Downloads/eac/EAC_COMPLETE_DETECTION_MAP.md")
-OUT = Path(r"C:/Users/user/Downloads/eac/BDLL_FUNCTIONAL_SYSCALLS_DETECTION_MAP.md")
+BDLL = Path(r"./EasyAntiCheat_EOS.dll")
+STAGE21 = Path(r"./extract/bdll_ssn_constfold.json")
+STAGE44 = Path(r"./BDLL_CAPABILITY_MAP.md")
+STRINGS = Path(r"./BDLL_ALL_UNIQUE_STRINGS.md")
+DETMAP = Path(r"./EAC_COMPLETE_DETECTION_MAP.md")
+OUT = Path(r"./BDLL_FUNCTIONAL_SYSCALLS_DETECTION_MAP.md")
 
 IMAGE_BASE = 0x180000000
 

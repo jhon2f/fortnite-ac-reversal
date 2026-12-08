@@ -1296,7 +1296,7 @@ Result of 27-agent workflow (1.96M tokens, 27min). Each slice covered a range of
 
 **What it does**: Pair of SHA-256 compression-function implementations using Intel SHA extensions (sha256rnds2+sha256msg1/2). Each processes 64-byte message blocks into the running 32-byte digest. The paired VA 0x140243410 is a sibling compiled with the same template (likely mapped IV path).
 
-**Evidence**: 2568B, 549 ins; sha256rnds2:32, paddd:32, pshufd:21, movdqa:45; no calls; Sam's anchor confirms this is SHA-256 instance B; VAs {0x1401737ce,0x140243410}
+**Evidence**: 2568B, 549 ins; sha256rnds2:32, paddd:32, pshufd:21, movdqa:45; no calls; the repo's anchor confirms this is SHA-256 instance B; VAs {0x1401737ce,0x140243410}
 
 ---
 
@@ -1536,7 +1536,7 @@ Result of 27-agent workflow (1.96M tokens, 27min). Each slice covered a range of
 
 **What it does**: Full RFC1951 DEFLATE inflate decoder. Consumes the bitstream via helpers #170-#173, decodes literal/length and distance Huffman codes, performs match copy via memmove_small and literal expansion via memset. Known semantic anchor confirmed.
 
-**Evidence**: 10772B, 2434 ins; known anchor per Sam's notes; dc=11 incl 0x14027bf40 (memmove_small) and 0x14027c200 (memset); fmix64 const; term=jmp; top mnem mov:697 xor:329 imul:253 cmp:168
+**Evidence**: 10772B, 2434 ins; known anchor per the repo's notes; dc=11 incl 0x14027bf40 (memmove_small) and 0x14027c200 (memset); fmix64 const; term=jmp; top mnem mov:697 xor:329 imul:253 cmp:168
 
 ---
 
@@ -1566,7 +1566,7 @@ Result of 27-agent workflow (1.96M tokens, 27min). Each slice covered a range of
 
 ### Cluster #178 `0x14001c5fc` (1 members) — SHA-1 compression (SHA-NI sha1rnds4/sha1nexte/sha1msg1/2) - known anchor [high] 
 
-**What it does**: Single SHA-1 compression function using Intel SHA extensions (sha1rnds4/sha1nexte/sha1msg1/sha1msg2) - processes 64-byte blocks into the 20-byte SHA-1 state. Matches Sam's SHA-1 anchor.
+**What it does**: Single SHA-1 compression function using Intel SHA extensions (sha1rnds4/sha1nexte/sha1msg1/sha1msg2) - processes 64-byte blocks into the 20-byte SHA-1 state. Matches the repo's SHA-1 anchor.
 
 **Evidence**: 703B, 163 ins; sha1rnds4:20, sha1nexte:20, sha1msg1:16, sha1msg2:16, movaps:29, xorps:15; prl sub/movaps/movaps/… (xmm spill); known anchor
 

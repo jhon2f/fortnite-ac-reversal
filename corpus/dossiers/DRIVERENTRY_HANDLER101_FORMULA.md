@@ -35,7 +35,7 @@ or mismatches. The capture includes 49 auxiliary pages and EFLAGS. Machine outpu
 `extract/driverentry_handler101_formula.json`.
 
 ```powershell
-cd C:\Users\user\Downloads\eac
+cd ./
 python extract/lift_captured_handler.py `
   --entry 0x1421E060E --final-jmp 0x1421E188B --next-reg rax `
   --state extract/driverentry_handler101_full_state.bin `

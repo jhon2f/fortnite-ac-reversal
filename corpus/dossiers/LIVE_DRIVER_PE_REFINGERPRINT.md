@@ -2,7 +2,7 @@
 title: Live Driver PE Re-Fingerprint + Drift vs Project Working Copy
 scope: Read-only PE fingerprint of the INSTALLED EAC_EOS kernel driver,
        compared byte-for-byte and field-for-field against the project's
-       working copy in `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys`.
+       working copy in `./EasyAntiCheat_EOS.sys`.
 date: 2026-12-05
 constraint: READ-ONLY. Neither file was written, renamed, or re-signed.
 ---
@@ -14,7 +14,7 @@ constraint: READ-ONLY. Neither file was written, renamed, or re-signed.
 | Property | Value |
 |---|---|
 | Live path  | `C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.sys` |
-| Project path | `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys` |
+| Project path | `./EasyAntiCheat_EOS.sys` |
 | Size (both, bytes) | **46,171,808** (`0x02C09AE0`) |
 | SHA-256 (both)     | `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b` |
 | SHA-1 (both)       | `2eee006faabb99d73379088ad7c25a0af874ae82` |
@@ -23,7 +23,7 @@ constraint: READ-ONLY. Neither file was written, renamed, or re-signed.
 
 Live and project copies are the same binary. No drift to this build.
 
-Supporting JSON: `C:\Users\user\Downloads\eac\extract\live_driver_refingerprint\fingerprint.json`
+Supporting JSON: `./extract\live_driver_refingerprint\fingerprint.json`
 Fingerprinter: `scratchpad/fp.py` (pefile 2024.8.26, asn1crypto, stdlib hashlib/struct)
 
 ---
@@ -194,7 +194,7 @@ This is the entire static import surface. Every other kernel API (PsSetCreatePro
 
 ## 7. Drift table (live installed ↔ project working copy)
 
-| Axis | Live `C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.sys` | Project `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys` | Δ |
+| Axis | Live `C:\Program Files (x86)\EasyAntiCheat_EOS\EasyAntiCheat_EOS.sys` | Project `./EasyAntiCheat_EOS.sys` | Δ |
 |---|---|---|---|
 | File size | 46,171,808 | 46,171,808 | **=** |
 | SHA-256   | `3eabcf…c5d2b` | `3eabcf…c5d2b` | **=** |
@@ -241,6 +241,6 @@ NOT done (and why):
 
 ## 10. Supporting artifacts
 
-- `C:\Users\user\Downloads\eac\extract\live_driver_refingerprint\fingerprint.json` — full machine-readable fingerprint of both files + drift report.
+- `./extract\live_driver_refingerprint\fingerprint.json` — full machine-readable fingerprint of both files + drift report.
 
 End of dossier.

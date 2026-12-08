@@ -5,12 +5,12 @@ from unicorn.x86_const import *
 import pefile, capstone, re, json
 import random
 
-P = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
+P = r'./EasyAntiCheat_EOS.sys'
 pe = pefile.PE(P); IB = pe.OPTIONAL_HEADER.ImageBase
 raw = open(P,'rb').read()
 
 # Load all chain results, pick 100 shortest natural-exit chains
-all_chains = json.load(open(r'C:\Users\user\Downloads\eac\extract\all_driver_chains.json'))
+all_chains = json.load(open(r'./extract\all_driver_chains.json'))
 natural = [c for c in all_chains if c['natural_exit']]
 natural.sort(key=lambda c: c['insns'])
 selected = natural[:100]
@@ -41,7 +41,7 @@ for m in re.finditer(re.escape(pat), raw):
             vmenter_to_first[hex(va)] = (seed, first)
             break
 
-OUT = r'C:\Users\user\Downloads\eac\VMP_100_CHAINS_FULL_DATAFLOW.md'
+OUT = r'./VMP_100_CHAINS_FULL_DATAFLOW.md'
 SCRATCH = 0x1000_0000
 
 with open(OUT, 'w', encoding='utf-8') as f:

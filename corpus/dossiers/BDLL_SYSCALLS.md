@@ -193,7 +193,7 @@ constants) at `extract/bdll_syscalls_resolved.json`.
 
 ---
 
-## §6 Dynamic interception plan (for Sam when awake)
+## §6 Dynamic interception plan (for the maintainer when awake)
 
 ```python
 # Frida Stalker — the ONLY way to intercept these 106 sites without a KD
@@ -230,11 +230,11 @@ g
 ## Reproducibility
 
 ```bash
-cd C:\Users\user\Downloads\eac\extract
+cd ./extract
 python stage21_syscall_resolver.py
 # -> bdll_syscalls_resolved.json with full catalog
 ```
 
 All 106 site VAs + 55 XOR constants + 24 partially-resolved IDs are in
 the JSON. No external claims — every row from byte-level `0F 05`
-match against the sample at `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll`.
+match against the sample at `./EasyAntiCheat_EOS.dll`.

@@ -18,8 +18,8 @@ import capstone
 from unicorn import *
 from unicorn.x86_const import *
 
-BIN = r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys'
-OUT = Path(r'C:\Users\user\Downloads\eac\extract\driver\stage12')
+BIN = r'./EasyAntiCheat_EOS.sys'
+OUT = Path(r'./extract\driver\stage12')
 OUT.mkdir(parents=True, exist_ok=True)
 
 raw = open(BIN,'rb').read()

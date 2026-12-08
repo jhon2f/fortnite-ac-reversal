@@ -1,8 +1,8 @@
 # DRIVER IOCTL handler struct carve (byte-verified)
 
-Target: `C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys` (AMD64, ImageBase 0x140000000)
+Target: `./EasyAntiCheat_EOS.sys` (AMD64, ImageBase 0x140000000)
 Window per handler: first 0x400 bytes, disassembled with capstone CS_MODE_64.
-IOCTL semantics source: `C:\Users\user\Downloads\eac\DETECTION_ioctl_semantics.md`
+IOCTL semantics source: `./DETECTION_ioctl_semantics.md`
 
 All 15 IOCTLs are DeviceType=0x22 (FILE_DEVICE_UNKNOWN), Method=3 (METHOD_NEITHER).
 Under METHOD_NEITHER the I/O manager does NOT probe the caller's buffers;

@@ -58,8 +58,8 @@ from capstone.x86 import (
 )
 
 # ----------------------------------------------------------------------
-PE_PATH  = r"C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.sys"
-OUT_MD   = r"C:\Users\user\Downloads\eac\DRIVER_TLV_NESTED_TREE.md"
+PE_PATH  = r"./EasyAntiCheat_EOS.sys"
+OUT_MD   = r"./DRIVER_TLV_NESTED_TREE.md"
 
 IMAGE_BASE       = 0x140000000
 DISPATCH_HELPER  = 0x1400055D0          # master framer

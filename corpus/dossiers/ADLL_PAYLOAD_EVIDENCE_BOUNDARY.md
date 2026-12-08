@@ -14,7 +14,7 @@ The primary `.data` region at RVA `0x103000`, length 22,272,811 bytes, has:
 Reproduce:
 
 ```powershell
-cd C:\Users\user\Downloads\eac
+cd ./
 python extract/audit_adll_payload_boundary.py
 ```
 

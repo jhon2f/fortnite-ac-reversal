@@ -45,8 +45,8 @@ Discovery pipeline:
      and pick the winner.
 
 Outputs:
-  C:/Users/user/Downloads/eac/EOSSDK_REAL_NOTIFY_MANAGER.md
-  C:/Users/user/Downloads/eac/extract/eossdk_real_notify_manager.json
+  ./EOSSDK_REAL_NOTIFY_MANAGER.md
+  ./extract/eossdk_real_notify_manager.json
 """
 from __future__ import annotations
 
@@ -68,14 +68,14 @@ from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
 
 DLL_CANDIDATES = [
     Path("C:/Program Files/Epic Games/Fortnite/FortniteGame/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
-    Path("C:/Users/user/Downloads/eac/EOSSDK-Win64-Shipping.dll"),
+    Path("./EOSSDK-Win64-Shipping.dll"),
     Path("C:/Program Files/Epic Games/Launcher/Portal/Binaries/Win64/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Users/user/Downloads/Claude/Claude/Workspace/eac-analysis/desire_market/EOSSDK-Win64-Shipping.dll"),
     Path("C:/Users/user/Downloads/desire_market_emu_extract/EOSSDK-Win64-Shipping.dll"),
 ]
-OUTPUT_MD   = Path("C:/Users/user/Downloads/eac/EOSSDK_REAL_NOTIFY_MANAGER.md")
-OUTPUT_JSON = Path("C:/Users/user/Downloads/eac/extract/eossdk_real_notify_manager.json")
-STAGE34_JSON = Path("C:/Users/user/Downloads/eac/extract/eossdk_onaction_final_invoke.json")
+OUTPUT_MD   = Path("./EOSSDK_REAL_NOTIFY_MANAGER.md")
+OUTPUT_JSON = Path("./extract/eossdk_real_notify_manager.json")
+STAGE34_JSON = Path("./extract/eossdk_onaction_final_invoke.json")
 
 HOLDER_VTABLE_VA  = 0x181bb55e8   # Stage 20
 ARENA_SINGLETON_VA = 0x182d41b68  # Stage 29 (NOT the notify-manager)

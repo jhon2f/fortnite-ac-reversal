@@ -8,8 +8,8 @@ import sys
 import collections
 from pathlib import Path
 
-CSV_PATH = Path(r'C:\Users\user\Downloads\eac\traces\EAC_Network_Trace.csv')
-OUT_PATH = Path(r'C:\Users\user\Downloads\eac\traces\EAC_Network_Summary.txt')
+CSV_PATH = Path(r'./traces\EAC_Network_Trace.csv')
+OUT_PATH = Path(r'./traces\EAC_Network_Summary.txt')
 
 EAC_PROCS = {
     'fortniteclient-win64-shipping.exe',

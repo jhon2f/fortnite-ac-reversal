@@ -8,9 +8,9 @@ import os, struct, sys
 from minidump.minidumpfile import MinidumpFile
 import pefile
 
-DUMP = r"C:\Users\user\Downloads\eac\tools\dumps\adll_loaded.dmp"
-RUNTIME_DATA = r"C:\Users\user\Downloads\eac\tools\dumps\adll__data_runtime.bin"
-OUT = r"C:\Users\user\Downloads\eac\ADLL_STUBS_DECODED.md"
+DUMP = r"./tools\dumps\adll_loaded.dmp"
+RUNTIME_DATA = r"./tools\dumps\adll__data_runtime.bin"
+OUT = r"./ADLL_STUBS_DECODED.md"
 
 POOL_OFFSET_IN_DATA = 0x20cd500
 POOL_SCAN_SIZE = 0x30000

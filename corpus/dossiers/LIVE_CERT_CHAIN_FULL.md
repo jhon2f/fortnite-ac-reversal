@@ -15,7 +15,7 @@ installed PEs. Supporting JSON in `extract/live_cert_sig_harvest.json`
 | `C:\Program Files\Epic Games\Fortnite\...\EasyAntiCheat\` | 1 (`EasyAntiCheat_EOS_Setup.exe`) + 15 non-PE assets |
 | Fortnite Win64 root | 2 (launcher shim, EOSSDK) |
 | `C:\Windows\System32\eac_usermode_*.dll` | 7 live copies (names rotate, bytes identical) |
-| Pinned `C:\Users\user\Downloads\eac\binaries\` | 3 |
+| Pinned `./binaries\` | 3 |
 | Total PE subjects | **15** |
 
 Non-PE siblings in the Fortnite `EasyAntiCheat` folder (`DefaultSettings.json`,
@@ -72,7 +72,7 @@ Per-file signing time (RFC3161 `TSTInfo.genTime`, extracted from the
 | 9 | `C:\Windows\System32\eac_usermode_485212454814.dll` | 21,432 | `052c169c...fc527112` | 2026-11-17 05:32:51 | " |
 | 10 | `C:\Windows\System32\eac_usermode_487617582429.dll` | 21,432 | `052c169c...fc527112` | 2026-11-17 05:32:51 | " |
 | 11 | `C:\Windows\System32\eac_usermode_5382141413745.dll` | 21,432 | `052c169c...fc527112` | 2026-11-17 05:32:51 | " |
-| 12 | `C:\Users\user\Downloads\eac\binaries\eac_usermode_stub.dll` (pin) | 21,432 | `052c169c...fc527112` | 2026-11-17 05:32:51 | " |
+| 12 | `./binaries\eac_usermode_stub.dll` (pin) | 21,432 | `052c169c...fc527112` | 2026-11-17 05:32:51 | " |
 
 Pinned copies in the project `binaries\` folder (for drift reference):
 
@@ -194,7 +194,7 @@ offline-safe; `signtool.exe` is not on PATH on this host so
 ## 3. Drift vs META10 / META15
 
 The META10 and META15 documents referenced by the task memo are **not
-present on disk** in `C:\Users\user\Downloads\eac\`. Current META
+present on disk** in `./`. Current META
 series on disk: `META2`, `META3`, `META7`, `META9`, `META11`, `META12`
 only. Drift therefore cannot be compared against those specific
 documents; instead, drift is reported against `19_driver_signature_and_cert_chain.md`
@@ -281,7 +281,7 @@ a content-level refresh.
    thumbprint. Claim of "post-2026-12-05 cycle 2" cert is **not
    corroborated on this box**.
 10. **META10 / META15 missing**: the two documents the task asks us to
-    cross-reference are not present in `C:\Users\user\Downloads\eac\`.
+    cross-reference are not present in `./`.
     Drift analysis above uses the existing `19_driver_signature_and_cert_chain.md`
     plus the pinned `binaries\` folder as the comparison baseline.
 
@@ -299,5 +299,5 @@ a content-level refresh.
   `Fortnite` launcher: out of scope per hard constraints. All signatures
   were read from the on-disk PE's Security Directory.
 - **Nothing was written to any system path.** All outputs are under
-  `C:\Users\user\Downloads\eac\`. No live file was renamed, deleted,
+  `./`. No live file was renamed, deleted,
   overwritten. No service was started or stopped.

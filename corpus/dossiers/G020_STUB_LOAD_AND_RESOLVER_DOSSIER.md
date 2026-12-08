@@ -2,7 +2,7 @@
 
 **Status:** gap requires dynamic capture to close. Static ground-truth is recorded
 here; the runnable capture kit lives at
-`C:\Users\user\Downloads\eac\dynamic_capture\`.
+`./dynamic_capture\`.
 
 ## 1. What the gap is
 
@@ -118,7 +118,7 @@ filenames rotate.
 Full documentation in `dynamic_capture\G020_README.md`. One-line summary:
 
 ```cmd
-cd C:\Users\user\Downloads\eac\dynamic_capture
+cd ./dynamic_capture
 G020_run_all.bat
 ```
 

@@ -116,10 +116,10 @@ def run_binary(lbl, path, primary_disp, base):
     total_insns = sum(r['insns'] for r in results)
     print(f'{lbl}: {len(results)} chains, {natural_count} natural exits in {elapsed:.1f}s, {total_insns:,} insns')
 
-    json_out = rf'C:\Users\user\Downloads\eac\extract\all_{lbl}_chains.json'
+    json_out = rf'./extract\all_{lbl}_chains.json'
     with open(json_out, 'w') as f:
         json.dump(results, f, indent=1)
-    md_out = rf'C:\Users\user\Downloads\eac\{lbl.upper()}_ALL_CHAINS_EXECUTED.md'
+    md_out = rf'./{lbl.upper()}_ALL_CHAINS_EXECUTED.md'
     with open(md_out, 'w', encoding='utf-8') as f:
         f.write(f'# {lbl} - ALL {len(vmenter_sites)} primary VMENTER chains executed\n\n')
         f.write(f'- Chains run: {len(results)}\n')
@@ -134,7 +134,7 @@ def run_binary(lbl, path, primary_disp, base):
             f.write(f'- Min: {nat[0]:,}\n- Max: {nat[-1]:,}\n- Median: {nat[len(nat)//2]:,}\n- Mean: {sum(nat)//len(nat):,}\n')
     return results, natural_count, total_insns
 
-r1, n1, i1 = run_binary('bdll', r'C:\Users\user\Downloads\eac\EasyAntiCheat_EOS.dll', 0x180390136, 0x17fffb669)
-r2, n2, i2 = run_binary('adll', r'C:\Users\user\Downloads\eac\EasyAntiCheat.packed (1).dll', 0x18221a000, 0x17fffbd3d)
+r1, n1, i1 = run_binary('bdll', r'./EasyAntiCheat_EOS.dll', 0x180390136, 0x17fffb669)
+r2, n2, i2 = run_binary('adll', r'./EasyAntiCheat.packed (1).dll', 0x18221a000, 0x17fffbd3d)
 print(f'\nb.dll: {n1}/{len(r1)} natural, {i1:,} insns')
 print(f'a.dll: {n2}/{len(r2)} natural, {i2:,} insns')

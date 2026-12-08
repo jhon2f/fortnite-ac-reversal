@@ -32,9 +32,9 @@ from pathlib import Path
 
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-BDLL = Path(r"C:/Users/user/Downloads/eac/EasyAntiCheat_EOS.dll")
-OUT = Path(r"C:/Users/user/Downloads/eac/BDLL_SEH_ROUTER_DEEP.md")
-SSN_JSON = Path(r"C:/Users/user/Downloads/eac/extract/bdll_ssn_constfold.json")
+BDLL = Path(r"./EasyAntiCheat_EOS.dll")
+OUT = Path(r"./BDLL_SEH_ROUTER_DEEP.md")
+SSN_JSON = Path(r"./extract/bdll_ssn_constfold.json")
 
 IMAGE_BASE = 0x180000000
 FN_VA = 0x18008ccd2
