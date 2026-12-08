@@ -2,7 +2,7 @@
 
 Single-source stub replacement for `EasyAntiCheat_x64.dll`. Satisfies a game's EAC integration contract without running anti-cheat checks.
 
-**Full context + architecture + limits:** [`../../docs/13-eac-emulation.md`](../../docs/13-eac-emulation.md).
+**Full context + architecture + limits:** [`../../docs/60_eac_emulation_reality.md`](../../docs/60_eac_emulation_reality.md).
 
 ---
 
@@ -23,7 +23,7 @@ The stub in this directory replaces the client-side EOS SDK DLL. For complete on
 - [`../eac-service-emu/`](../eac-service-emu/) — service emulator (`EasyAntiCheat_EOSSys`), pipe server, named events, shared memory, 23× `ErrRpt_*` registry values, 6× setup CLI subcommands.
 - [`../eac-launcher-wrapper/`](../eac-launcher-wrapper/) — replacement for `a.dll` (launcher wrapper) with 5 named exports `a,b,c,d,e` matching Nov 20 2026 byte layout.
 
-All three PoCs together recreate the on-host stack. Server-side gate (Epic + EAC backend) still rejects — see [`../../docs/15-protocol-recreation.md`](../../docs/15-protocol-recreation.md) Part 13 for the hard limit.
+All three PoCs together recreate the on-host stack. Server-side gate (Epic + EAC backend) still rejects — see [`../../docs/62_protocol_recreation.md`](../../docs/62_protocol_recreation.md) Part 13 for the hard limit.
 
 ---
 
@@ -37,7 +37,7 @@ All three PoCs together recreate the on-host stack. Server-side gate (Epic + EAC
 ### Run
 
 ```bat
-cd poc\eac-emu-stub
+cd pocs\eac-emu-stub
 build.bat
 ```
 
@@ -71,7 +71,7 @@ dumpbin /exports EasyAntiCheat_x64.dll
    ```
 2. Copy the stub in:
    ```
-   copy <path>\poc\eac-emu-stub\EasyAntiCheat_x64.dll .
+   copy <path>\pocs\eac-emu-stub\EasyAntiCheat_x64.dll .
    ```
 3. Launch via `FortniteClient-Win64-Shipping.exe` **directly**, **not** `FortniteClient-Win64-Shipping_EAC.exe`.
 
@@ -93,11 +93,11 @@ Per-build ordinal matching:
 
 ## Known limits (short version — long version in the doc)
 
-- Current-build Fortnite (2026) verifies an Ed25519 signature on EAC's init callback. A stub can't produce that signature. Fortnite will exit at startup. Bypass requires patching the shipping exe's verification function.
+- Current-build Fortnite (2026) verifies an RSA signature on EAC's init callback. A stub can't produce that signature. Fortnite will exit at startup. Bypass requires patching the shipping exe's verification function. (The earlier public claim that this was Ed25519 is refuted in `FORTNITE_EAC_COMPLETE.md` §25.)
 - Any live-server session is rejected regardless because Epic's backend verifies session signatures the stub can't produce.
 - The kernel driver still loads if the EAC service is running. The stub operates at the DLL layer only.
 
-See [`../../docs/13-eac-emulation.md`](../../docs/13-eac-emulation.md) for the full private-server stack that works around these.
+See [`../../docs/60_eac_emulation_reality.md`](../../docs/60_eac_emulation_reality.md) for the full private-server stack that works around these.
 
 ---
 

@@ -2,7 +2,7 @@
 title: Epic SRE Catalog — Statuspage Tenant Dossier
 status: shipped (Pass D, 2026-12-07)
 date: 2026-12-07
-arc: D (identity + infra)
+
 scope: >
   Full decode of the public Atlassian Statuspage tenant at
   `status.epicgames.com` — fingerprint, component catalog, incident
@@ -515,17 +515,17 @@ with the other Round-5 Statuspage probe artifacts:
 
 | Logical name | Path (expected) |
 |--------------|-----------------|
-| Summary endpoint | `C:/Users/researcher/Downloads/eac/recon/statuspage/summary.json` |
-| Status endpoint | `C:/Users/researcher/Downloads/eac/recon/statuspage/status.json` |
-| Components endpoint | `C:/Users/researcher/Downloads/eac/recon/statuspage/components.json` |
-| Incidents endpoint | `C:/Users/researcher/Downloads/eac/recon/statuspage/incidents.json` |
-| Unresolved incidents | `C:/Users/researcher/Downloads/eac/recon/statuspage/incidents_unresolved.json` |
-| Scheduled maintenances | `C:/Users/researcher/Downloads/eac/recon/statuspage/scheduled_maintenances.json` |
-| Active maintenances | `C:/Users/researcher/Downloads/eac/recon/statuspage/scheduled_maintenances_active.json` |
-| Upcoming maintenances | `C:/Users/researcher/Downloads/eac/recon/statuspage/scheduled_maintenances_upcoming.json` |
-| History (RSS) | `C:/Users/researcher/Downloads/eac/recon/statuspage/history.rss` |
-| History (Atom) | `C:/Users/researcher/Downloads/eac/recon/statuspage/history.atom` |
-| Correlation output | `C:/Users/researcher/Downloads/eac/recon/statuspage/correlation.json` |
+| Summary endpoint | `./recon/statuspage/summary.json` |
+| Status endpoint | `./recon/statuspage/status.json` |
+| Components endpoint | `./recon/statuspage/components.json` |
+| Incidents endpoint | `./recon/statuspage/incidents.json` |
+| Unresolved incidents | `./recon/statuspage/incidents_unresolved.json` |
+| Scheduled maintenances | `./recon/statuspage/scheduled_maintenances.json` |
+| Active maintenances | `./recon/statuspage/scheduled_maintenances_active.json` |
+| Upcoming maintenances | `./recon/statuspage/scheduled_maintenances_upcoming.json` |
+| History (RSS) | `./recon/statuspage/history.rss` |
+| History (Atom) | `./recon/statuspage/history.atom` |
+| Correlation output | `./recon/statuspage/correlation.json` |
 
 Harvest command pattern (document only, for re-run):
 

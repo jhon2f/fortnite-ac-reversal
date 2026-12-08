@@ -9,7 +9,7 @@ evidence_tier: [ext]  (public DNS/TLS/HTTP + local binary strings)
 
 # DRMP — Deep Characterization Dossier
 
-## §0 Thesis
+## Overview
 
 Hostname `drmp-public-service-prod.ol.epicgames.com` is **not** publicly resolvable — three independent recursive resolvers (local, 1.1.1.1, 8.8.8.8) each return `NXDOMAIN`, while five control Epic hosts resolve via the same path. The name's **Argo Schema-A `*-public-service-prod.ol.epicgames.com` shape** is a parse match, not a reachability claim. This dossier was tasked with settling what the DRMP acronym expands to and whether the service is relevant to the EAC research arc. The passive surface — DNS (target + 5 controls + 10 DRM-adjacent siblings), TLS, 30-path HTTP probe, binary string grep across all four EAC/EOS binaries, recursive grep of the internal CT recon corpus, and public knowledge mining — collectively support **classification `UNKNOWN`**.
 

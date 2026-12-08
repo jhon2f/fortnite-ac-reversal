@@ -1,5 +1,5 @@
 /*
- * forensic_scrub.c -- anti-forensic trace removal for the RAGE-integrated blinder.
+ * forensic_scrub.c -- anti-forensic trace removal for the manual-map integrated blinder.
  *
  * Runs once at DriverEntry, BEFORE any of the counter-hook subsystems come
  * online. Walks the vuln-driver + loader name list (BLINDER_SCRUB_NEEDLES)

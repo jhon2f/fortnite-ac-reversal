@@ -1,6 +1,9 @@
-# 12 — Cheat detection surface — what EAC flags & how cheats work
+# 59 — Cheat architectures and detection surface
 
-**Last audit:** 2026-12-05. Build anchors byte-verified against the installed-Fortnite reference host corpus (cycles 1-3): driver `EasyAntiCheat_EOS.sys` TimeDateStamp `0x6AFBE7DD` = 2026-11-20 20:06:21 UTC (SHA256 `3eabcfe9…5c5d2b`, 46,171,808 B); `FortniteClient-Win64-Shipping_EAC_EOS.exe` latest signed 2026-11-26; Fortnite build `++Fortnite+Release-43.11-CL-60803671`. Structural / IOCTL / module-name claims in this doc are community-level unless paired with a byte-anchor; they are carried forward and flagged inline where the current corpus can neither prove nor refute them.
+*Covers: cheat architecture categories (kernel, HV, SMM, UEFI, DMA, kmbox, GPU) with real published exploits + BYOVD history + EAC's detection surface at each layer.*
+
+---
+
 
 The complete map of **what EAC detects** across every cheat category, **how each cheat architecture works** at the technical level, **real published exploits + BYOVD history**, and **the spoofability-vs-detection economics** of each cheat tier.
 

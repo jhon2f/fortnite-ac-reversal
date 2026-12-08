@@ -1,9 +1,9 @@
 # Setup.exe TLS pin wrapper — caller trace
 
 Target: `EasyAntiCheat_EOS_Setup.exe` (PE32, ImageBase 0x400000)
-Binary: `C:\Users\researcher\Downloads\eac\dynamic_capture\collected\b8f03456397d455a63ac36593acc5463fe99287b4088a141b3cb59be54c901f6\EasyAntiCheat_EOS_Setup.exe`
-Analyzer: `C:\Users\researcher\Downloads\eac\pocs\tls_pin\setup_wrapper_callers.py`
-JSON:  `C:\Users\researcher\AppData\Local\Temp\claude\34185b9c8e11551f\ba2ec1fb-1275-4491-a9c1-62192582ec58\scratchpad\setup_wrapper_callers.json`
+Binary: `./dynamic_capture\collected\b8f03456397d455a63ac36593acc5463fe99287b4088a141b3cb59be54c901f6\EasyAntiCheat_EOS_Setup.exe`
+Analyzer: `./pocs\tls_pin\setup_wrapper_callers.py`
+JSON:  `./scratchpad/setup_wrapper_callers.json`
 
 ## Anchors (reconfirmed byte-level)
 
@@ -84,4 +84,4 @@ Caveats on the scan:
 
 1. Setup.exe embeds the CA-pinning plumbing (`Curl_pin_peer_pubkey` + a 3-arg wrapper at 0x43f790) but **does not populate the pin pointer in either of its two candidate struct slots**.
 2. The one caller is gated by `test eax, eax; je`, and because no instruction writes to `+0x9c0` or `+0x9c4` anywhere in `.text`, that branch is unconditionally taken.
-3. **Setup.exe's TLS public-key pin is dead code.** Matches the service.exe finding (prior round2 §D). No literal pin bytes to extract because none are embedded.
+3. **Setup.exe's TLS public-key pin is dead code.** Matches the service.exe finding (prior passive OSINT sweep). No literal pin bytes to extract because none are embedded.

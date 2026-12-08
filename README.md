@@ -6,7 +6,7 @@ the service, the EOS SDK integration, the Fortnite integrity layer on
 top of it, and the HWID and telemetry surfaces the ban decision reads
 from. Nov 2026 build pass, pinned against the shipped sample.
 
-**Last pin:** 2026-12-07.
+**Last pin:** 2026-12-08.
 Driver `EasyAntiCheat_EOS.sys` TimeDateStamp `0x6AFBE7DD` (2026-11-20 20:06:21 UTC).
 Fortnite client signed 2026-11-26.
 Full per-file diary: [`CHANGELOG.md`](CHANGELOG.md).
@@ -42,20 +42,21 @@ The game process reads the agent through a trust path anchored at
 | I want to… | Start here | Then |
 |-|-|-|
 | **See what every file in the repo is for** | [`FORTNITE_EAC_COMPLETE.md`](FORTNITE_EAC_COMPLETE.md) — the master dossier | [`docs/README.md`](docs/README.md) + [`research/README.md`](research/README.md) |
-| **Emulate real hardware** (CPUID, SMBIOS, ACPI, EDID, TPM, PCIe DSN, disk / MAC, firmware) | [`docs/11-hwid-spoofing.md`](docs/11-hwid-spoofing.md) | [`docs/analysis/01-desire-market-emulator.md`](docs/analysis/01-desire-market-emulator.md) — real `spoof.sys` deep dive |
-| **Bypass a ban / dodge a ban wave** | [`docs/10-cleaner-ban-traces.md`](docs/10-cleaner-ban-traces.md) + [`docs/11-hwid-spoofing.md`](docs/11-hwid-spoofing.md) | TPM clear + HWID rotation + BYOVD catalog in `11` Part 3, full forensic-scrub walkthrough in `corpus/root_extra/BYOVD_LOADER_FORENSIC_SCRUB_STAGES.md` |
-| **Remove every on-disk trace EAC / Windows leaves** | [`docs/10-cleaner-ban-traces.md`](docs/10-cleaner-ban-traces.md) | Prefetch, Amcache, Shimcache, BAM, MUICache, SRUM, USN, VSS, WER, Timeline, Shellbags, Thumbcache, UserAssist, DPAPI, LSA, DriverStore, NTFS low-level, kernel dumps |
-| **Emulate EAC on-host (service + launcher + agent stubs)** | [`docs/13-eac-emulation.md`](docs/13-eac-emulation.md) | [`pocs/eac-emu-stub/`](pocs/eac-emu-stub/) + [`pocs/eac-service-emu/`](pocs/eac-service-emu/) + [`pocs/eac-launcher-wrapper/`](pocs/eac-launcher-wrapper/) |
+| **Emulate real hardware** (CPUID, SMBIOS, ACPI, EDID, TPM, PCIe DSN, disk / MAC, firmware) | [`docs/42_hwid_fingerprinting.md`](docs/42_hwid_fingerprinting.md) | [`docs/analysis/01-desire-market-emulator.md`](docs/analysis/01-desire-market-emulator.md) — real `spoof.sys` deep dive |
+| **Bypass a ban / dodge a ban wave** | [`docs/58_cleaner_ban_traces.md`](docs/58_cleaner_ban_traces.md) + [`docs/42_hwid_fingerprinting.md`](docs/42_hwid_fingerprinting.md) | TPM clear + HWID rotation + BYOVD catalog in `42_` Part 2, full forensic-scrub walkthrough in `corpus/root_extra/BYOVD_LOADER_FORENSIC_SCRUB_STAGES.md` |
+| **Remove every on-disk trace EAC / Windows leaves** | [`docs/58_cleaner_ban_traces.md`](docs/58_cleaner_ban_traces.md) | Prefetch, Amcache, Shimcache, BAM, MUICache, SRUM, USN, VSS, WER, Timeline, Shellbags, Thumbcache, UserAssist, DPAPI, LSA, DriverStore, NTFS low-level, kernel dumps |
+| **Emulate EAC on-host (service + launcher + agent stubs)** | [`docs/60_eac_emulation_reality.md`](docs/60_eac_emulation_reality.md) | [`pocs/eac-emu-stub/`](pocs/eac-emu-stub/) + [`pocs/eac-service-emu/`](pocs/eac-service-emu/) + [`pocs/eac-launcher-wrapper/`](pocs/eac-launcher-wrapper/) |
 | **Blind the EAC kernel driver** (local ban suppression) | [`pocs/eac-kernel-blinder/`](pocs/eac-kernel-blinder/) | [`pocs/eac-blinder-integrated/`](pocs/eac-blinder-integrated/) — loader-integrated v0.3 with response faker |
-| **Build a kernel / HV / SMM / UEFI / DMA / kmbox / GPU cheat** | [`docs/12-cheat-detection.md`](docs/12-cheat-detection.md) | BYOVD catalog in `11` Part 3, hypervisor + EPT patterns in `12` Part 3, DMA + MemProcFS in `12` Part 5 |
-| **Reverse the driver byte-by-byte** | [`docs/02-kernel-driver.md`](docs/02-kernel-driver.md) | `corpus/devirt_chains/driver/` — 8,406 per-handler VMProtect chain dumps |
-| **Reverse the user-mode agent (`b.dll`)** | [`docs/04-user-mode-agent.md`](docs/04-user-mode-agent.md) | `corpus/devirt_chains/bdll/` — 4,741 chain dumps |
-| **Understand the pipe protocol / `rules.bin` / `game.bin`** | [`docs/05-pipe-protocol.md`](docs/05-pipe-protocol.md) + [`docs/06-rules-bin.md`](docs/06-rules-bin.md) | [`docs/15-protocol-recreation.md`](docs/15-protocol-recreation.md) — recreate-level dossier |
-| **Defeat VMProtect 3.x in the binaries** | [`docs/08-protection-stack.md`](docs/08-protection-stack.md) | NoVmp + VTIL + unicorn fallback, `corpus/extract/` has 910 extraction scripts |
-| **Fortnite-specific integrity** (UE5, server-authoritative, UEFN, FNCS, cross-play, replay) | [`docs/07-fortnite-integrity.md`](docs/07-fortnite-integrity.md) | — |
+| **Build a kernel / HV / SMM / UEFI / DMA / kmbox / GPU cheat** | [`docs/59_cheat_architectures.md`](docs/59_cheat_architectures.md) | BYOVD catalog in `42_` Part 2, hypervisor + EPT patterns in `59_` Part 3, DMA + MemProcFS in `59_` Part 5 |
+| **Reverse the driver byte-by-byte** | [`docs/10_architecture_overview.md`](docs/10_architecture_overview.md) Part 2 | `corpus/devirt_chains/driver/` — 8,406 per-handler VMProtect chain dumps |
+| **Reverse the user-mode agent (`b.dll`)** | [`docs/30_usermode_module_layout.md`](docs/30_usermode_module_layout.md) Part 2 | `corpus/devirt_chains/bdll/` — 4,741 chain dumps |
+| **Understand the pipe protocol / `rules.bin` / `game.bin`** | [`docs/56_pipe_protocol.md`](docs/56_pipe_protocol.md) + [`docs/57_rules_bin_format.md`](docs/57_rules_bin_format.md) | [`docs/62_protocol_recreation.md`](docs/62_protocol_recreation.md) — recreate-level dossier |
+| **Defeat VMProtect 3.x in the binaries** | [`docs/49_vmp_themida_coverage_map.md`](docs/49_vmp_themida_coverage_map.md) | NoVmp + VTIL + unicorn fallback, `corpus/extract/` has 910 extraction scripts |
+| **Fortnite-specific integrity** (UE5, server-authoritative, UEFN, FNCS, cross-play, replay) | [`docs/38_ue5_antitamper_integration.md`](docs/38_ue5_antitamper_integration.md) | — |
 | **Read third-party reversal corpora** | [`external_research/README.md`](external_research/README.md) | hendev75 Linux-Proton kcore class + hd2mem VBS toggle + eac-eos-UC independent toolchain |
-| **Mirror EAC's detection logic (defender side)** | [`docs/12-cheat-detection.md`](docs/12-cheat-detection.md) | [`docs/04-user-mode-agent.md`](docs/04-user-mode-agent.md) — every scanner + telemetry event |
-| **Build a Fortnite private server / EOS backend** | [`docs/13-eac-emulation.md`](docs/13-eac-emulation.md) Part 4 | `docs/analysis/02-uc-linux-proxy-emulator.md` |
+| **Mirror EAC's detection logic (defender side)** | [`docs/59_cheat_architectures.md`](docs/59_cheat_architectures.md) | [`docs/30_usermode_module_layout.md`](docs/30_usermode_module_layout.md) Part 2 — every scanner + telemetry event |
+| **Build a Fortnite private server / EOS backend** | [`docs/60_eac_emulation_reality.md`](docs/60_eac_emulation_reality.md) Part 4 | [`docs/analysis/02-uc-linux-proxy-emulator.md`](docs/analysis/02-uc-linux-proxy-emulator.md) |
+| **Reproduce the reversal from scratch** | [`docs/61_reversal_workflow.md`](docs/61_reversal_workflow.md) | [`docs/53_external_research_index_and_mcp_re_tooling.md`](docs/53_external_research_index_and_mcp_re_tooling.md) |
 | **Read the raw plain-text teardown** | [`original/fortnite_anticheat_reversed_internals.txt`](original/fortnite_anticheat_reversed_internals.txt) | — |
 
 ---
@@ -68,12 +69,14 @@ The game process reads the agent through a trust path anchored at
 ├── FORTNITE_EAC_RESEARCH_FINAL.txt   plain-text teardown companion
 ├── README.md                    this file
 ├── CHANGELOG.md                 per-file diary of every verified / rotated / corrected claim
-├── CONTRIBUTORS.md              who owns what subtree
+├── CONTRIBUTORS.md              authorship + review credit
 ├── CITATION.cff                 citation metadata
 ├── LICENSE                      MIT
+├── SECURITY.md                  disclosure policy + scope
+├── TOOLS.md                     reproducibility manifest (exact tool versions)
 ├── docs/                        numbered reading order (see docs/README.md)
 ├── research/                    flat research notes by surface (see research/README.md)
-├── pocs/                        five compilable PoCs (+ 3 helper kits)
+├── pocs/                        five compilable PoCs (+ three helper kits)
 ├── external_research/           third-party corpora + public reversal references
 ├── original/                    the raw plain-text teardowns that seeded this pass
 └── corpus/                      ~16 k files of per-handler chain dumps + dossiers + traces
@@ -91,34 +94,29 @@ the bench notebook.
 
 ## The numbered doc set
 
-18 numbered docs sit under `docs/` as the primary reading order. The
-original 00–15 core set is unchanged; the 50–55 range are the Nov 2026
-additions.
+55 numbered docs under `docs/`. The glossary sits at `00_`; kernel surface
+at `10_` – `29_`; user mode at `30_` – `39_`; backend + ban pipeline at
+`40_` – `42_`; historical / references at `43_` – `49_`; Nov 2026
+additions at `50_` – `55_`; protocol / rebuild / history at `56_` – `63_`.
+Full range map and reading paths live in [`docs/README.md`](docs/README.md).
+
+Headline docs for the reading path people land on most:
 
 | # | Doc | What's in it |
 |-|-|-|
-| 00 | [current-build notes](docs/00-current-build-notes.md) | What's new vs historical; BattlEye → dual-stack → EAC-only timeline |
-| 01 | [on-disk inventory](docs/01-on-disk-inventory.md) | Every file EAC + Fortnite ship, every path |
-| 02 | [kernel driver](docs/02-kernel-driver.md) | `EasyAntiCheat_EOS.sys` complete teardown — RVAs, 45-tag manifest, 15 IOCTLs, ETW-TI, VAD walker, ObCallbacks, signature DB |
-| 03 | [user-mode launcher](docs/03-user-mode-launcher.md) | `EasyAntiCheat.exe` — spawn, inject, session token chain |
-| 04 | [user-mode agent](docs/04-user-mode-agent.md) | `EasyAntiCheat_x64.dll` / `b.dll` — every scanner, telemetry endpoints, trust model, pin check, severity taxonomy |
-| 05 | [pipe protocol](docs/05-pipe-protocol.md) | Frame format, opcodes, handshake, REMOTE_MODULE_LOAD |
-| 06 | [rules.bin](docs/06-rules-bin.md) | File format, key derivation, every section type |
-| 07 | [Fortnite integrity](docs/07-fortnite-integrity.md) | UE5 integration, server-authoritative movement / weapons / building, replay, UEFN Verse, FNCS, cross-play, mobile, cosmetics |
-| 08 | [protection stack](docs/08-protection-stack.md) | VMProtect, custom VM, CFG flattening, anti-debug, anti-VM, anti-dump, IAT obfuscation |
-| 09 | [EOS variant delta](docs/09-eos-variant.md) | What's different in `EasyAntiCheat_EOS.*` |
-| 10 | [cleaner & ban traces](docs/10-cleaner-ban-traces.md) | Every on-disk trace Windows + EAC leaves; why cleaning doesn't beat HWID bans |
-| 11 | [HWID spoofing](docs/11-hwid-spoofing.md) | Every hardware identifier + per-field spoofer mechanics + ETW-TI constraints + BYOVD catalog + spoof.sys deep dive |
-| 12 | [cheat detection](docs/12-cheat-detection.md) | Kernel / HV / SMM / UEFI / DMA / kmbox / GPU cheat categories; real published exploits; BYOVD history |
-| 13 | [EAC emulation](docs/13-eac-emulation.md) | Live-server bypass reality (signature-chain analysis); 3 real emulator architectures compared |
-| 14 | [workflow & checklist](docs/14-workflow-and-checklist.md) | Day-by-day reversal plan, environment, tooling, verification checklist, audit of prior claims |
-| 15 | [protocol recreation](docs/15-protocol-recreation.md) | Recreate-level dossier — export tables, IPC surface, `ErrRpt_*` schema, setup CLI, telemetry channels, PKI chain |
-| 50 | [EAC module CDN + on-wire](docs/50_eac_module_cdn_and_onwire_format.md) | How `b.dll` is pulled from `modules-cdn.eac-prod.on.epicgames.com` — URL shape, keyless byte-transform, cache layout |
-| 51 | [EAC-EOS binary internals](docs/51_eac_eos_binary_internals_fresh_reversal.md) | Fresh reversal pass pinned against the Nov 20 2026 driver |
-| 52 | [Linux EAC v2 port](docs/52_linux_eac_v2_port_surface.md) | BPF LSM hook set, systemd socket activation, the pagemap + `/proc/kcore` detection gap |
-| 53 | [external research index](docs/53_external_research_index_and_mcp_re_tooling.md) | Pointer to every external corpus consumed in this pass |
-| 54 | [Fortnite backend client surface](docs/54_fortnite_backend_client_surface.md) | Backend endpoints the Fortnite client calls, as seen on the wire |
-| 55 | [backend fork sprawl + endpoint drift](docs/55_fortnite_backend_fork_sprawl_and_endpoint_drift.md) | Why the fork tree keeps moving + the endpoint drift map |
+| 00 | [glossary](docs/00_glossary.md) | Terms, layers, acronyms |
+| 10 | [architecture overview](docs/10_architecture_overview.md) | Trust boundaries + runtime lifecycle; Part 2 is the full kernel-driver walkthrough (PE, DriverEntry, callbacks, IOCTLs, ETW-TI, VAD walker, 45-tag manifest, hash dispatch, minifilter) |
+| 30 | [user-mode module layout](docs/30_usermode_module_layout.md) | Byte-pinned module tiering; Part 2 is the full user-mode agent walkthrough (scanners, env scans, trust model, pin check, severity, telemetry) |
+| 41 | [ban taxonomy](docs/41_ban_taxonomy.md) | Flag families × severity × enforcement ladder × scoring |
+| 42 | [HWID fingerprinting](docs/42_hwid_fingerprinting.md) | Collection + spoofing + clean-reset — all three sides |
+| 56 | [pipe protocol](docs/56_pipe_protocol.md) | Frame format, opcodes, handshake, `REMOTE_MODULE_LOAD` |
+| 57 | [rules.bin format](docs/57_rules_bin_format.md) | AES-GCM + RSA + per-section-tag decode |
+| 58 | [cleaner & ban traces](docs/58_cleaner_ban_traces.md) | Every on-disk trace Windows + EAC leaves |
+| 59 | [cheat architectures + detection](docs/59_cheat_architectures.md) | Kernel / HV / SMM / UEFI / DMA / kmbox / GPU — with real published exploits + BYOVD history |
+| 60 | [EAC emulation reality](docs/60_eac_emulation_reality.md) | Live-server bypass reality (signature-chain analysis); three real emulator architectures compared |
+| 61 | [reversal workflow](docs/61_reversal_workflow.md) | Day-by-day reversal plan, environment, tooling, verification checklist |
+| 62 | [protocol recreation](docs/62_protocol_recreation.md) | Recreate-level dossier — export tables, IPC surface, `ErrRpt_*` schema, setup CLI, telemetry channels, PKI chain |
+| 63 | [build timeline + history](docs/63_build_timeline_and_history.md) | Fortnite's BattlEye → dual-stack → EAC → EAC-EOS evolution 2017-present |
 
 Plus three `docs/analysis/` write-ups covering the three live emulator
 approaches (`desire_market`, UC Linux-proxy, in-process MCC bypass).
@@ -142,9 +140,10 @@ before trusting any claim.
 | [`pocs/tls_pin/`](pocs/tls_pin/) | TLS pin static-xref harness + setup-wrapper caller walker | Py 3.11 |
 
 None of these bypass server-side session signing — see
-[doc 13](docs/13-eac-emulation.md) Part 2. The emulator track lets you
-run Fortnite against a stand-in local EAC; the server will still
-refuse the handshake because `game.bin` is signed by the private CA.
+[`docs/60_eac_emulation_reality.md`](docs/60_eac_emulation_reality.md)
+Part 2. The emulator track lets you run Fortnite against a stand-in
+local EAC; the server will still refuse the handshake because
+`game.bin` is signed by the private CA.
 
 ---
 
@@ -162,8 +161,8 @@ refuse the handshake because `game.bin` is signed by the private CA.
 
 Constants rotate per build. Always re-derive against your own pulled
 binaries. The verification checklist in
-[doc 14](docs/14-workflow-and-checklist.md#part-4--verification-checklist)
-is the list to lift locally.
+[`docs/61_reversal_workflow.md`](docs/61_reversal_workflow.md) is the
+list to lift locally.
 
 ---
 
@@ -177,7 +176,7 @@ is the list to lift locally.
 `error_case_sensitive_game_path`); tool blacklist (BattlEye, ACE-BASE,
 EchoAC, Cheat Engine, Xenos Injector, HideToolz, WinDbg, LiveKD,
 PCHunter64, PowerTool X64, CPU-Z, WinIO, RWDrv, WinPmem, WinDivert);
-exploit-variant names `SMEP Bypass (B)`/`(C)`; EAC private PKI
+exploit-variant names `SMEP Bypass (B)` / `(C)`; EAC private PKI
 `Anti-Cheat Integrity Intermediate CA1`; `game.bin` per-game hash
 catalog; flag family `0x1Cxx` (environmental anomalies);
 `REMOTE_MODULE_LOAD` pulling from
@@ -225,23 +224,21 @@ You need:
 - WDK 10.0.26100.0 + MSVC 14.51.36231 for the kernel PoCs.
 - Python 3.11 for the extraction scripts in `corpus/extract/`.
 
-If you cannot reproduce a specific claim, open an issue against this
-repo and the owner for that subtree (see `CONTRIBUTORS.md`) will either
-fix the doc or drop the claim.
+Full tool versions, environment variables, and reproduction steps live
+in [`TOOLS.md`](TOOLS.md). If a specific claim won't reproduce, open
+an issue — the author will either fix the doc or drop the claim.
 
 ---
 
-## Scope note
+## Scope
 
-The write-ups here are documentation of a reversal, not attack
-enablement. The PoCs exist to let researchers reason about the surface
-concretely — "the service wants X, the agent wants Y, here's the
-smallest thing that answers both" — and to let the defender side
-(detection teams) see the exact handshake an impostor has to fake.
+Documentation of a reversal. The PoCs exist to let researchers reason
+about the surface concretely — "the service wants X, the agent wants Y,
+here's the smallest thing that answers both" — and to let defender-side
+detection teams see the exact handshake an impostor has to fake.
 Server-side session signing is intact; nothing in this repo breaks it,
-and that part is called out explicitly in doc 13.
+and that fact is called out explicitly in `docs/60_eac_emulation_reality.md`.
 
-If the thing you want is a working cheat, this is not the repo for it.
-If the thing you want is a complete byte-level map of what the current
-EAC-on-Fortnite stack does and what each surface looks like under the
-microscope, read the master dossier and work your way out.
+Working cheats aren't shipped here. A complete byte-level map of what
+the current EAC-on-Fortnite stack does and what each surface looks
+like under the microscope — that is what this repo is.

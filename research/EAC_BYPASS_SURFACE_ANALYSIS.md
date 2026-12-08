@@ -5,7 +5,7 @@ subtitle: >
   Nov 2026 shipped build) client set, paired with the layers that cover
   them. Static facts only; no bypass recipe, no live-match path.
 date: 2026-12-07
-dossier_id: R05_bypass_surface
+
 scope: >
   Defensive-research framing. For each surface the dossier states (a) the
   byte-anchored observation, (b) the compensating layer, (c) what a
@@ -45,7 +45,7 @@ non_goals:
 
 # EAC Detection-Surface Weakness & Research-Angle Analysis
 
-## §0 Thesis — what this document is and is not
+## Overview — what this document is and is not
 
 The preceding 26 dossiers in this folder catalogue **what EAC is**: a 46 MB
 kernel driver, a 24 MB hash-dispatch worker DLL, a 36 MB packed preflight
@@ -708,17 +708,17 @@ re-computed from the files on disk on 2026-12-07.
 
 | Path | Size | Arch | Role | SHA-256 (prefix) | Tier |
 |---|---:|---|---|---|---|
-| `C:\Users\researcher\Downloads\eac\EasyAntiCheat_EOS.sys` | 46,171,808 | AMD64 | Kernel driver | `3EABCFE97E8A2BDE` | [byte] re-hashed |
-| `C:\Users\researcher\Downloads\eac\EasyAntiCheat_EOS.dll` | 24,245,760 | AMD64 | Worker b.dll | `C4D06EE450C27705` | [byte] re-hashed |
-| `C:\Users\researcher\Downloads\eac\EasyAntiCheat_EOS.exe` | 1,041,336 | i386 | Service EXE | `0BBE6D48F45FC155` | [byte] re-hashed |
-| `C:\Users\researcher\Downloads\eac\EasyAntiCheat.packed (1).dll` | 36,403,128 | AMD64 | Preflight a.dll (packed) | `28B0756D2BE21386` | [byte] re-hashed |
-| `C:\Users\researcher\Downloads\eac\binaries\service\EasyAntiCheat_EOS.exe` | 1,041,336 | i386 | Duplicate copy | (same) | [inf] expected duplicate; not re-hashed |
-| `C:\Users\researcher\Downloads\eac\fortnite_side\FortniteClient-Win64-Shipping_EAC_EOS.exe` | 5,210,040 | AMD64 | Game launcher | `70AB63C1…` | [ext] from inventory |
-| `C:\Users\researcher\Downloads\eac\binaries\eossdk\EOSSDK-Win64-Shipping.dll` | 47,839,632 | AMD64 | EOS SDK | `7C331027…11E2` | [ext] from inventory |
-| `C:\Users\researcher\Downloads\eac\binaries\eac_usermode_stub.dll` | 21,432 | AMD64 | Usermode stub | `052C169C…` | [ext] from inventory |
-| `C:\Users\researcher\Downloads\eac\embedded_launcher_cert.der` | — | — | DER cert (launcher embed) | — | [ext] |
-| `C:\Users\researcher\Downloads\eac\epic_games_cert.der` | — | — | DER cert (Epic) | — | [ext] |
-| `C:\Users\researcher\Downloads\eac\tools\dumps\adll_loaded_v2.dmp` | 82,486,617 | AMD64 | Runtime image dump of a.dll | — | [ext] |
+| `./EasyAntiCheat_EOS.sys` | 46,171,808 | AMD64 | Kernel driver | `3EABCFE97E8A2BDE` | [byte] re-hashed |
+| `./EasyAntiCheat_EOS.dll` | 24,245,760 | AMD64 | Worker b.dll | `C4D06EE450C27705` | [byte] re-hashed |
+| `./EasyAntiCheat_EOS.exe` | 1,041,336 | i386 | Service EXE | `0BBE6D48F45FC155` | [byte] re-hashed |
+| `./EasyAntiCheat.packed (1).dll` | 36,403,128 | AMD64 | Preflight a.dll (packed) | `28B0756D2BE21386` | [byte] re-hashed |
+| `./binaries\service\EasyAntiCheat_EOS.exe` | 1,041,336 | i386 | Duplicate copy | (same) | [inf] expected duplicate; not re-hashed |
+| `./fortnite_side\FortniteClient-Win64-Shipping_EAC_EOS.exe` | 5,210,040 | AMD64 | Game launcher | `70AB63C1…` | [ext] from inventory |
+| `./binaries\eossdk\EOSSDK-Win64-Shipping.dll` | 47,839,632 | AMD64 | EOS SDK | `7C331027…11E2` | [ext] from inventory |
+| `./binaries\eac_usermode_stub.dll` | 21,432 | AMD64 | Usermode stub | `052C169C…` | [ext] from inventory |
+| `./embedded_launcher_cert.der` | — | — | DER cert (launcher embed) | — | [ext] |
+| `./epic_games_cert.der` | — | — | DER cert (Epic) | — | [ext] |
+| `./tools\dumps\adll_loaded_v2.dmp` | 82,486,617 | AMD64 | Runtime image dump of a.dll | — | [ext] |
 
 ### §H.1 Setup.exe byte-anchors (referenced by §B) — GAP
 

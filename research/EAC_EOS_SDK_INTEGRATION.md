@@ -1,6 +1,6 @@
 ---
 title: EAC + EOS SDK Integration — Byte-Grounded Dossier
-dossier_id: R04_eos_sdk
+
 status: rework-r1
 revision: 2
 captured: 2026-12-07
@@ -1005,8 +1005,8 @@ under remote attestation*.
   responses to the 13 IOCTLs [inf; 13 IOCTLs cross-ref
   `FORTNITE_EAC_COMPLETE §9`]. Companion user-mode `response_faker`
   keeps the service's view consistent [inf].
-- Local POC: `pocs/eac-blinder-integrated/` (driver `rage_drv.sys`
-  and NULL variant) [inf, factsheet cross-ref — Sam's POC, not EAC].
+- Local POC: `pocs/eac-blinder-integrated/` (driver `blinder.sys`
+  and NULL variant) [inf, factsheet cross-ref — the repo's POCs, not EAC].
 - Fails: blinder must load before EAC's driver (or EAC's driver be
   denied load); 11 of the 13 IOCTLs are VMP-wrapped and must be
   inferred dynamically; any new IOCTL added by an EAC update will
@@ -1044,7 +1044,7 @@ under remote attestation*.
 | 1 SDK-shim                  | `pocs/eac-emu-stub` (partial)                       | yes (kernel active)         | yes                         | low        |
 | 2 Launcher-wrapper          | `pocs/eac-launcher-wrapper`                         | partial (preflight only)    | partial                     | moderate   |
 | 3 Service-emu               | `pocs/eac-service-emu` + `eac-emu-stub`             | partial (telemetry only)    | partial                     | high       |
-| 4 Kernel blinder            | `pocs/eac-blinder-integrated` (Sam's POC)           | works per update cycle      | no (Linux EAC2 TPM)         | very high  |
+| 4 Kernel blinder            | `pocs/eac-blinder-integrated` (the repo's POCs)           | works per update cycle      | no (Linux EAC2 TPM)         | very high  |
 | 5 TPM reset                 | none local                                          | n/a                         | **yes** (defeats)           | hw-moderate|
 | 6 Own-backend               | none local                                          | yes (irrelevant)            | n/a                         | low        |
 

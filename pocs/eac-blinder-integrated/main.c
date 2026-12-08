@@ -1,11 +1,11 @@
 /*
  * main.c — DriverEntry orchestration + IOCTL dispatch for the
- * RAGE-integrated EAC blinder.
+ * manual-map integrated EAC blinder.
  *
  * Sequence inside DriverEntry (ordering is load-bearing):
  *
  *   1. Zero g_blinder, stash self base/size from the DRIVER_OBJECT the
- *      RAGE mapper handed us.
+ *      manual-map mapper handed us.
  *   2. Resolve ntoskrnl exported APIs into ctx->apis.
  *   3. Resolve the undocumented ntoskrnl internals (PiDDB, MmUnloaded,
  *      ci hash bucket, ETW silo, PsLoadedModuleList, our KLDR entry).
@@ -27,7 +27,7 @@
  *      BLINDER_COVER_NAME_W, insert our RUNTIME_FUNCTION table so
  *      RtlLookupFunctionEntry still resolves us.
  *
- * In practice the RAGE loader tears down the vuln driver immediately
+ * In practice the manual-map loader tears down the vuln driver immediately
  * after DriverEntry returns, so BlinderUnload rarely runs in the field.
  * We still implement it correctly for debug sessions driven by
  * sc.exe stop.
@@ -376,7 +376,7 @@ static VOID BlinderUnload(PDRIVER_OBJECT drv)
 /* ===================================================================== */
 
 /* -----------------------------------------------------------------------
- * CRITICAL: RAGE's MSR LSTAR hijack calls DriverEntry from inside the
+ * CRITICAL: the manual-map loader's MSR LSTAR hijack calls DriverEntry from inside the
  * user-mode thread's syscall path (NtAddAtom is hijacked). That means:
  *   - PreviousMode = UserMode on KTHREAD
  *   - Syscall-dispatch state is live (locks held upstream)
@@ -392,7 +392,7 @@ static VOID BlinderUnload(PDRIVER_OBJECT drv)
  *   2. PsCreateSystemThread → run the real install on a clean system
  *      worker thread with PreviousMode=KernelMode, no caller locks,
  *      no user context. Then return STATUS_SUCCESS immediately so
- *      RAGE tears down the vuln driver cleanly.
+ *      manual-map loader tears down the vuln driver cleanly.
  *
  * The system thread does everything: ResolveKernelApis,
  * ResolveKernelInternals, ForensicScrub, 4 hooks, ResponseFaker, DKOM.
@@ -415,7 +415,7 @@ NTSTATUS DriverEntry(PDRIVER_OBJECT drv, PUNICODE_STRING reg_path)
     /* ---------------- 1. zero context + stash our self range ---------- */
     RtlZeroMemory(ctx, sizeof(*ctx));
 
-    /* RAGE's MSR LSTAR hijack calls DriverEntry via raw shellcode with
+    /* the manual-map loader's MSR LSTAR hijack calls DriverEntry via raw shellcode with
      * NULL DriverObject (there's no real I/O-manager object for a
      * manual-mapped driver). Fall back to self-discovery: scan backward
      * from a known-in-image address until we hit the MZ header, then
@@ -568,7 +568,7 @@ static VOID NTAPI BlinderDelayedInstall(PVOID ctx_in)
 #endif
 
     /* ---------------- 6. create user-mode control device -------------- */
-    /* Needs a real DRIVER_OBJECT. Manual-mapped drivers (RAGE / MSR-LSTAR
+    /* Needs a real DRIVER_OBJECT. Manual-mapped drivers (manual-map loader / MSR-LSTAR
      * hijack) pass NULL — skip device + unload in that case; hooks still
      * work, just no user-mode IOCTL control. User can rebuild with a
      * proxy DriverObject later if runtime config is needed. */

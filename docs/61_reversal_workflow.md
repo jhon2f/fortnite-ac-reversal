@@ -531,7 +531,7 @@ The Nov 20 2026 driver build (TDS 0x6AFBE7DD) + Nov 26 2026 Fortnite client buil
 
 **Cheat-side implication (also corrected in [doc 12 Part 2.5](12-cheat-detection.md#part-25--function-unwind--call-stack-detection--frame-counting)):** classic DllMain injection for cheats is **actively detected** by EAC's thread-callback + ETW-TI. Current public injection pattern (stld, thread 736216): BYOVD + manual map + `graphics-hook64.dll+0x42DC8` (OBS) trampoline + pointer-swap to call DllMain (not Windows automatic).
 
-Credit: Sam's reviewer who flagged the original error, verified via UC threads 772331, 736216, 781379 (Nov 2026).
+Credit: the repo's reviewer who flagged the original error, verified via UC threads 772331, 736216, 781379 (Nov 2026).
 
 ### Methodology note
 

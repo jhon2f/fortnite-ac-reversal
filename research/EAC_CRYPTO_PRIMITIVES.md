@@ -81,7 +81,7 @@ python misc_crypto_strings.py     # ASCII literal hunt + PE layouts
 Each is `pefile` + raw `open(..., 'rb').read()` + `bytes.find()` only. No
 disassembler dependency.
 
-### 0.3 Executive one-line verdict
+### 0.3 Verdict
 
 EAC's crypto stack is thin and is almost entirely shape-reused as
 **hash-based control-flow obfuscation**, not confidentiality:
@@ -136,7 +136,7 @@ instead of with `(h >> 33)`. That is: **M1 appears, M2 does not.**
 Scan command (crypto_primitive_scan.py pattern `A_fmix64`):
 
 ```
-python -c "d=open(r'C:\Users\researcher\Downloads\eac\EasyAntiCheat_EOS.sys','rb').read(); \
+python -c "d=open(r'./EasyAntiCheat_EOS.sys','rb').read(); \
     print('M1:',d.count(bytes.fromhex('CD8C55EDD7AF51FF'))); \
     print('M2:',d.count(bytes.fromhex('53EC851AFEB9CEC4')))"
 # M1: 1176
@@ -216,7 +216,7 @@ print(struct.pack('<Q', 0x94d049bb133111eb).hex())"` →
 Scan command (crypto_primitive_scan.py pattern `B_splitmix`):
 
 ```
-python -c "d=open(r'C:\Users\researcher\Downloads\eac\EasyAntiCheat_EOS.dll','rb').read(); \
+python -c "d=open(r'./EasyAntiCheat_EOS.dll','rb').read(); \
     print('full64:',d.count(bytes.fromhex('EB113113BB49D094'))); \
     print('hi32:  ',d.count(bytes.fromhex('BB49D094')))"
 # full64: 0
@@ -227,7 +227,7 @@ Driver full64 one-liner (shows the lone hit location, the one that
 proves full-64 encoding exists in the VMP slab):
 
 ```
-python -c "d=open(r'C:\Users\researcher\Downloads\eac\EasyAntiCheat_EOS.sys','rb').read(); \
+python -c "d=open(r'./EasyAntiCheat_EOS.sys','rb').read(); \
     i=d.find(bytes.fromhex('EB113113BB49D094')); print(hex(i))"
 # 0x265b972
 ```
@@ -425,7 +425,7 @@ Scan command (verified above; see §X for the full one-liner set):
 python -c "import struct; \
 K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5]; \
 pat=b''.join(struct.pack('<I',k) for k in K); \
-d=open(r'C:\Users\researcher\Downloads\eac\EasyAntiCheat_EOS.sys','rb').read(); \
+d=open(r'./EasyAntiCheat_EOS.sys','rb').read(); \
 i=0
 while True:
     i=d.find(pat,i)
@@ -1004,7 +1004,7 @@ witness (see note).
 
 Every row cited in §D, §D2, §D3, §G is reproducible with the
 following `xxd` / `python` one-liners. All paths relative to
-`C:/Users/researcher/Downloads/eac/`.
+`./`.
 
 ### §X.1 SHA-256 K[0..7] (expected prefix `98 2F 8A 42 91 44 37 71`)
 

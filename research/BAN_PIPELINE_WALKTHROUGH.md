@@ -795,7 +795,7 @@ inference, an external contract, or an open dynamic-trace piece of work.
     launcher-side signal feeds server-side ban correlation versus merely
     refusal telemetry is `[ext]` only.
 
-19. **`response_faker.c` interception surface** — Sam's POC is operationally
+19. **`response_faker.c` interception surface** — the repo's POCs is operationally
     documented only in its own README; grep for "response_faker" across
     `source_mds/` returns zero. The dossier corpus documents the real
     client; the POC is out-of-scope for these dossiers.

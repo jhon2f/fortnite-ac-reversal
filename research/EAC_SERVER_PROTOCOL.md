@@ -1,6 +1,6 @@
 ---
 title: EAC Server Protocol — Wire-Level Dossier
-author: Potato (compiled for Sam)
+author: jhon2f
 date: 2026-12-07
 scope: Every byte that leaves the EAC-EOS client bound for an Epic server.
        URL catalog, headers, authentication, transport (libcurl + Schannel),

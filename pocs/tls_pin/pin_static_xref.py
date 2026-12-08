@@ -45,7 +45,7 @@ except ImportError:
 
 
 DEFAULT_BINARY = Path(
-    r"C:\Users\researcher\Downloads\eac\binaries\service\EasyAntiCheat_EOS.exe"
+    r"./binaries\service\EasyAntiCheat_EOS.exe"
 )
 
 # Known from DETECTION_module_sig_verify.md §7 — the three sha256// log

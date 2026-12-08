@@ -56,7 +56,7 @@ imul operand chain in `.text`. Every row below is reproducible with:
 
 ```python
 import pefile, re
-data = open(r'C:\Users\researcher\Downloads\eac\EasyAntiCheat_EOS.dll','rb').read()
+data = open(r'./EasyAntiCheat_EOS.dll','rb').read()
 # All 106 sites in the .text section
 ```
 

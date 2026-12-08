@@ -9,7 +9,7 @@
  * (reachable only via the still-linked InInitializationOrderLinks
  * for anti-"fully-ghost" heuristic cover) names "tcpip.sys".
  *
- * Operations per the RAGE loader STAGE 6 spec:
+ * Operations per the manual-map loader STAGE 6 spec:
  *   1. RtlInsertInvertedFunctionTable(image_base, image_size)
  *      so RtlLookupFunctionEntry keeps resolving our SEH handlers
  *      after we're out of the module list — prevents BSOD on first

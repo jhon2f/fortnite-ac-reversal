@@ -1,6 +1,9 @@
-# 00 — Current-build notes + Fortnite EAC history
+# 63 — Build timeline and history
 
-**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Current reference build = Fortnite shipping exe signed 2026-11-26, driver TimeDateStamp 2026-11-20 20:06:21 UTC (`0x6AFBE7DD`). Unverified claims are marked inline.
+*Covers: Fortnite's BattlEye → dual-stack → EAC → EAC-EOS anti-cheat evolution, 2017-present, with build fingerprints at each transition.*
+
+---
+
 
 Changelog from historical EAC (2018 Fortnite integration) to what's shipping on current Fortnite builds. Read this before the architecture docs so you know which details are new.
 

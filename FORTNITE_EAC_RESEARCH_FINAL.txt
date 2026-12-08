@@ -1914,8 +1914,8 @@ https://anonymcheats.ru/threads/spufer-dlya-igry-rust.17608/
 https://anonymcheats.ru/threads/yest-li-rabochii-spufer-dlya-escape-from-tarkov.573/
 # forum | GameForum 4cheaT: разработка модификаций для игр, рынок онлайн | 4cheaT forum root - RU cheat dev/market, incl. Fortnite 'ancient' cheat
 https://4cheat.org/
-# forum | COLA - new apex cheat - rage & legit - 100% bypass EAC (HWID) | COLA Apex cheat thread claiming full EAC+HWID bypass, tiered pricing
-https://4cheat.org/threads/%F0%9F%94%A5cola-new-apex-cheat%F0%9F%94%A5-rage-legit-100-bypass-eac-hwid.266100/
+# forum | COLA - new apex cheat - manual-map loader & legit - 100% bypass EAC (HWID) | COLA Apex cheat thread claiming full EAC+HWID bypass, tiered pricing
+https://4cheat.org/threads/%F0%9F%94%A5cola-new-apex-cheat%F0%9F%94%A5-manual-map loader-legit-100-bypass-eac-hwid.266100/
 # forum | Читы и гайды Apex Legends - 4cheat.org | Apex Legends cheats & guides subforum index
 https://4cheat.org/forums/%D0%A7%D0%B8%D1%82%D1%8B-%D0%B8-%D0%B3%D0%B0%D0%B9%D0%B4%D1%8B-apex-legends.855/
 # forum | Ancient cheat apex - Читы и гайды Apex Legends | ANCIENT Apex cheat thread by mrly_ancient
@@ -3899,8 +3899,8 @@ http://exploitivzcm5dawzhe6c32bbylyggbjvh5dyvsvb5lkuz5ptmunkmqd.onion/
 # Per-onion crawl report w/ title + body + outbound links + error reasons:
 #   C:\Users\researcher\Downloads\Claude\Claude\Workspace\onion_crawl.txt
 # Classifier kept/dropped JSON (raw structured verdicts, 301 items):
-#   C:\Users\researcher\AppData\Local\Temp\claude\34185b9c8e11551f\559430a6-3d0d-46a9-bae4-1a290fc28714\scratchpad\classified_kept.json
-#   C:\Users\researcher\AppData\Local\Temp\claude\34185b9c8e11551f\559430a6-3d0d-46a9-bae4-1a290fc28714\scratchpad\classified_dropped.json
+#   ./scratchpad/classified_kept.json
+#   ./scratchpad/classified_dropped.json
 # Raw 13,689-address Ahmia /onions/ snapshot (unfiltered, for grep):
 #   C:\Users\researcher\Downloads\Claude\Claude\Workspace\ahmia_onions_dir_full.txt
 

@@ -1,7 +1,7 @@
 /*
  * thread_test.c — spawns a system thread that LITERALLY DOES NOTHING
  * except terminate. Isolates whether PsCreateSystemThread itself from
- * the RAGE hijacked-syscall context triggers 0xE4, vs whether it's
+ * the manual-map loader hijacked-syscall context triggers 0xE4, vs whether it's
  * the work our thread was doing.
  */
 #include <ntifs.h>

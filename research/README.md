@@ -1,91 +1,78 @@
-# research/
+# research/ — flat notebook
 
-Flat research notes that didn't fit the numbered reading order under
-`docs/`. Each file is self-contained — one surface, one write-up. These
-are working documents: the master dossier (`FORTNITE_EAC_COMPLETE.md`)
-rolls their verified findings into the structural reference.
+Flat research notes by surface. Each file is a self-contained dossier,
+cited into from `docs/`, cited into from `FORTNITE_EAC_COMPLETE.md`, and
+cited from `pocs/` where relevant. The numbered `docs/` tree is the
+reading-order view of this evidence; `research/` is the bench notebook.
 
-Think of `docs/` as the reference manual and `research/` as the bench
-notebook pages they were derived from.
+Files are grouped by subject below. Every file is byte-anchored against
+the Nov 20 2026 driver pin + Feb 2026 `b.dll` pin + Nov 20 2026 `a.dll`
+pin unless the YAML front-matter says otherwise.
 
 ---
 
-## EAC — binary + runtime surface
+## EAC — detection surface
 
-| File | What it covers |
+| File | What |
 |-|-|
-| [`EAC_BINARY_ARCHITECTURE.md`](EAC_BINARY_ARCHITECTURE.md) | PE layout of the four shipped EAC components (driver + agent + launcher DLL + service EXE) — sections, sizes, section-level entropy, 7-section vs 11-section layouts, SE handler counts, CFG state, relocation profile |
-| [`EAC_SOURCE_BINARIES_MANIFEST.md`](EAC_SOURCE_BINARIES_MANIFEST.md) | SHA-256 pin of every binary used in this pass, with source (CDN / shipped) and date |
-| [`EAC_OBFUSCATION_LAYERS.md`](EAC_OBFUSCATION_LAYERS.md) | VMProtect layout, the custom second-stage VM interpreter, CFG flattening, anti-dump + anti-debug probes, Themida absence check |
-| [`EAC_HASH_DISPATCH_CATALOG.md`](EAC_HASH_DISPATCH_CATALOG.md) | Every call-site that takes a function-name hash — murmur fmix64 constant, splitmix64 constant, per-module distribution |
-| [`EAC_CRYPTO_PRIMITIVES.md`](EAC_CRYPTO_PRIMITIVES.md) | AES-GCM pipe framer, mbedTLS static link, RSA session signing, SHA-256 catalogue path |
-| [`EAC_STATIC_TOOLKIT.md`](EAC_STATIC_TOOLKIT.md) | The static-analysis pipeline used throughout the pass — Ghidra project layout, NoVmp, VTIL fallback, capa signatures |
-| [`EAC_DYNAMIC_TOOLKIT.md`](EAC_DYNAMIC_TOOLKIT.md) | Live-capture pipeline — ETW, ProcMon, mitm, pipe sniffing, VAD walker |
+| [`EAC_DETECTION_SURFACE.md`](EAC_DETECTION_SURFACE.md) | Canonical detection atlas — §A kernel observation points, §B user-mode scanner surface, §C.1 hook integrity, §C.2 memory integrity, §D enumeration surface, §E encrypted named-object probes |
+| [`EAC_NAMED_OBJECT_DETECTIONS.md`](EAC_DETECTION_SURFACE.md#E-encrypted-named-object-probes) | *(absorbed into `EAC_DETECTION_SURFACE.md` §E)* |
 
-## EAC — detection + enforcement
+## EAC — obfuscation and dispatch
 
-| File | What it covers |
+| File | What |
 |-|-|
-| [`EAC_KERNEL_DETECTION_MAP.md`](EAC_KERNEL_DETECTION_MAP.md) | Every kernel-side observation point: callbacks, filter driver hooks, ETW-TI subscription, VAD walker, module-load trap |
-| [`EAC_USERMODE_DETECTION_MAP.md`](EAC_USERMODE_DETECTION_MAP.md) | Every user-mode scanner the agent runs, with trigger cadence and the `REPORT_*` opcode it drives |
-| [`EAC_HOOK_DETECTION.md`](EAC_HOOK_DETECTION.md) | The `.text` / IAT / EAT / VEH integrity checks plus per-module inline-hook baseline |
-| [`EAC_MEMORY_INTEGRITY.md`](EAC_MEMORY_INTEGRITY.md) | VAD type check, mapped-vs-disk section SHA, reflective-DLL class, RWX VadPrivate + MZ/PE catch |
-| [`EAC_PROCESS_ENUMERATION.md`](EAC_PROCESS_ENUMERATION.md) | How the service enumerates adjacent processes — parent, token, parent-image, suspicious-DLL set |
-| [`EAC_NAMED_OBJECT_DETECTIONS.md`](EAC_NAMED_OBJECT_DETECTIONS.md) | Named-event / named-pipe / shared-memory inventory the scanner enumerates and flags on |
-| [`EAC_BAN_TRIGGERS_CATALOG.md`](EAC_BAN_TRIGGERS_CATALOG.md) | Full list of what causes a ban, with the flag family (`0x10xx`–`0x1Dxx`) and severity each produces |
-| [`EAC_BYPASS_SURFACE_ANALYSIS.md`](EAC_BYPASS_SURFACE_ANALYSIS.md) | What survives each check — external read paths, signed-module code caves, DMA, Linux-Proton kcore read class |
-| [`EAC_SESSION_LIFECYCLE.md`](EAC_SESSION_LIFECYCLE.md) | Session token + nonce + challenge/response chain, service handshake, PsCreateProcess re-attach path |
-| [`EAC_EMULATION_SPEC.md`](EAC_EMULATION_SPEC.md) | What the five PoCs must satisfy to look like a real EAC install to Fortnite |
-| [`EAC_SERVER_PROTOCOL.md`](EAC_SERVER_PROTOCOL.md) | What goes on the wire to `api.epicgames.dev` — report shape, correlation IDs, flag encoding, retry curves |
-| [`EAC_EOS_SDK_INTEGRATION.md`](EAC_EOS_SDK_INTEGRATION.md) | EOS SDK touchpoints the game calls — `EOS_AntiCheatClient_*` export walk + the deferred `PollStatus` loop |
-| [`BAN_PIPELINE_WALKTHROUGH.md`](BAN_PIPELINE_WALKTHROUGH.md) | End-to-end trace of a single ban event — client signal → service → telemetry → backend verdict → kick / queue |
+| [`EAC_OBFUSCATION_AND_DISPATCH.md`](EAC_OBFUSCATION_AND_DISPATCH.md) | §A obfuscation layers (VMProtect, custom VM, CFG flattening, anti-debug, anti-dump); §B hash-dispatch (MurmurHash3-style fmix64 + splitmix64 catalog) |
 
-## Launcher `a.dll`
+## EAC — pipeline and lifecycle
 
-| File | What it covers |
+| File | What |
 |-|-|
-| [`ADLL_FRIDA_PLAYBOOK.md`](ADLL_FRIDA_PLAYBOOK.md) | Frida hook scripts for the 5 named exports + the 3 VMP trap trampolines |
-| [`ADLL_NAMEDOBJ_INVENTORY.md`](ADLL_NAMEDOBJ_INVENTORY.md) | Every named kernel object `a.dll` touches during pre-flight |
-| [`DRMP_DOSSIER.md`](DRMP_DOSSIER.md) | The `.data` payload (34 MB) — a custom VM bytecode blob, not Oodle |
+| [`BAN_PIPELINE_WALKTHROUGH.md`](BAN_PIPELINE_WALKTHROUGH.md) | Vertical trace — one detection, kernel scan → agent report → service pipe → backend verdict → banner |
+| [`EAC_BAN_TRIGGERS_CATALOG.md`](EAC_BAN_TRIGGERS_CATALOG.md) | The signal catalog `BAN_PIPELINE_WALKTHROUGH` iterates against. Scoring model + signal weights per master §16.4/§16.5 |
+| [`EAC_SESSION_LIFECYCLE.md`](EAC_SESSION_LIFECYCLE.md) | Horizontal counterpart — one session, cold start → handshake → steady-state → teardown |
+| [`EAC_SERVER_PROTOCOL.md`](EAC_SERVER_PROTOCOL.md) | Wire-level dossier for the service ↔ backend protocol |
+| [`EAC_BYPASS_SURFACE_ANALYSIS.md`](EAC_BYPASS_SURFACE_ANALYSIS.md) | Statically-observable brittle points, fresh-reversal (2026-12-07 pass). Distinct from `docs/23_`/`docs/44_` historical surface |
 
-## TLS pinning
+## EAC — binaries, crypto, emulation
 
-| File | What it covers |
+| File | What |
 |-|-|
-| [`TLS_PIN_HARNESS.md`](TLS_PIN_HARNESS.md) | Standalone harness to walk the pin check |
-| [`TLS_PIN_HARNESS_CONSOLIDATED.md`](TLS_PIN_HARNESS_CONSOLIDATED.md) | Consolidated harness + call-site map |
-| [`CT_RETRY_DELTA.md`](CT_RETRY_DELTA.md) | Retry behaviour deltas observed across pin + CT handshake |
+| [`EAC_SOURCE_BINARIES_MANIFEST.md`](EAC_SOURCE_BINARIES_MANIFEST.md) | The authoritative file manifest every other dossier derives VA + timestamp + size claims from |
+| [`EAC_BINARY_ARCHITECTURE.md`](EAC_BINARY_ARCHITECTURE.md) | PE forensics for every shipped image |
+| [`EAC_CRYPTO_PRIMITIVES.md`](EAC_CRYPTO_PRIMITIVES.md) | Primitive scan across all four binaries (SHA sites, AES, RSA, TPM, TLS, Zstd) |
+| [`EAC_EMULATION_SPEC.md`](EAC_EMULATION_SPEC.md) | Faithful emulator spec — what a stand-in service + launcher + agent must minimally answer for the stack to boot |
+| [`EAC_EOS_SDK_INTEGRATION.md`](EAC_EOS_SDK_INTEGRATION.md) | Full EOS SDK wire-up — 55+ `EOS_AntiCheat*` exports, delta vs classic EAC |
 
-## Epic adjacent surface
+## EAC — tooling and harnesses
 
-| File | What it covers |
+| File | What |
 |-|-|
-| [`EPIC_ADJACENT_SURFACES.md`](EPIC_ADJACENT_SURFACES.md) | Epic services whose health matters to EAC's trust path |
-| [`EPIC_AI_SURFACE.md`](EPIC_AI_SURFACE.md) | Where Epic has active ML/AI (matchmaking, replay, text moderation) that touches the AC stack |
-| [`EPIC_IDENTITY_PLANES.md`](EPIC_IDENTITY_PLANES.md) | Account / device / session identity planes + how EAC consumes each |
-| [`EPIC_INFRA_INVENTORY.md`](EPIC_INFRA_INVENTORY.md) | Known infra hosts, regions, DNS shape |
-| [`EPIC_SRE_CATALOG.md`](EPIC_SRE_CATALOG.md) | SRE services the stack depends on + their failure modes |
-| [`OKTA_CLIENTID_CATALOG.md`](OKTA_CLIENTID_CATALOG.md) | Okta client IDs that show up in the Epic auth path |
-| [`ULP_WORKFORCE_AUDIT.md`](ULP_WORKFORCE_AUDIT.md) | User / workforce identity leakage audit from the telemetry replay |
-| [`ACCREDIBLE_FAVICON_PIVOT.md`](ACCREDIBLE_FAVICON_PIVOT.md) | Favicon-based host pivot over the adjacent cert surface |
-| [`ACTUATOR_REVERIFY_ADDENDUM.md`](ACTUATOR_REVERIFY_ADDENDUM.md) | Reverification notes after an actuator probe drift |
-| [`ARGO_SERVICE_TAXONOMY.md`](ARGO_SERVICE_TAXONOMY.md) | ArgoCD service taxonomy visible from the client surface |
+| [`EAC_TOOLKIT.md`](EAC_TOOLKIT.md) | §A static tooling (Ghidra, NoVmp, capa, pefile); §B dynamic tooling (Frida, Unicorn, ETW, ProcMon, mitm) |
+| [`TLS_PIN_HARNESS.md`](TLS_PIN_HARNESS.md) | TLS pin static-xref harness + setup-wrapper caller walker + install-time telemetry capture |
+| [`ADLL_NAMEDOBJ.md`](ADLL_NAMEDOBJ.md) | §A static inventory of the 4 encrypted probes at `adll @ 0x18009bd6d..0x18009bea2`; §B Frida runtime harness |
 
-## FAB / content
+## Epic — external surface
 
-| File | What it covers |
+| File | What |
 |-|-|
-| [`FAB_DNS_DEAD_REPORT.md`](FAB_DNS_DEAD_REPORT.md) | Dead-DNS observations in the FAB plane |
-| [`FAB_LIVE12_AUTH_INVENTORY.md`](FAB_LIVE12_AUTH_INVENTORY.md) | Live-12 auth surface inventory |
-| [`FAB_WS_CORS_PROBE.md`](FAB_WS_CORS_PROBE.md) | WebSocket + CORS probe results across FAB |
-| [`OL_ZONE_ENUMERATION.md`](OL_ZONE_ENUMERATION.md) | OpenLights zone enumeration from the chat/presence surface |
-| [`CREDENTIALDIRECTORY_FINGERPRINT.md`](CREDENTIALDIRECTORY_FINGERPRINT.md) | CredentialDirectory server fingerprinting |
-| [`CREDENTIAL_SIBLING_FINGERPRINT.md`](CREDENTIAL_SIBLING_FINGERPRINT.md) | Sibling-host fingerprinting across the credential service pool |
+| [`EPIC_EXTERNAL_SURFACE.md`](EPIC_EXTERNAL_SURFACE.md) | Consolidated — §A zone inventory + CT retry delta; §B identity backbones (Okta, Cloudflare Access, ALB OIDC, client-id catalog, workforce-credential posture); §C deployment taxonomy (Argo-CD, .ol-zone); §D adjacent vanity sweep |
+| [`EPIC_SRE_CATALOG.md`](EPIC_SRE_CATALOG.md) | Statuspage decode — 594 lines of self-contained Statuspage correlation; cross-cited from `EPIC_EXTERNAL_SURFACE.md` §C |
+| [`EPIC_AI_SURFACE.md`](EPIC_AI_SURFACE.md) | Epic's internal AI platform — Claude Code deployment, Portkey LLM gateway, art-ops tier, canary / live / staging split |
+| [`EPIC_FAB_CREDENTIAL_SURFACE.md`](EPIC_FAB_CREDENTIAL_SURFACE.md) | §A FAB plane (DNS state, live-12 auth, WebSocket + CORS); §B Accredible credential vendor (Spotlight, Credential Viewer, favicon pivot) |
+| [`DRMP_DOSSIER.md`](DRMP_DOSSIER.md) | Small self-contained probe dossier for one unclassified Epic subdomain (status: `UNKNOWN`, every claim cited) |
 
-## Meta
+---
 
-| File | What it covers |
-|-|-|
-| [`EAC_RESEARCH_ARC.md`](EAC_RESEARCH_ARC.md) | The arc the research followed in this cycle — what was pulled first, what was left for last |
-| [`EAC_HANDBOOK_HONEST_GAPS.md`](EAC_HANDBOOK_HONEST_GAPS.md) | What we don't know yet, what needs another pull, what needs server-side cooperation |
-| [`EAC_HANDBOOK_MASTER_INDEX.md`](EAC_HANDBOOK_MASTER_INDEX.md) | Master index across the handbook family |
+## Relation to `docs/`
+
+`docs/` is the reading-order split of the master dossier
+(`FORTNITE_EAC_COMPLETE.md`). `research/` is where each surface was
+first written up before being folded into the numbered set. A doc in
+`docs/` that cites a file here is citing the primary source; a research
+file that overlaps a `docs/` file is the extended version, usually with
+more raw traces and less narration.
+
+If a claim conflicts between a `docs/` file and a `research/` file, the
+shipped-binary bytes are ground truth; cite the one that includes the
+VA, not the one that doesn't.

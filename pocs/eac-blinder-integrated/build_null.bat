@@ -18,10 +18,10 @@ echo [cl] null_entry.c
 cl %CFLAGS% %INCLUDES% null_entry.c
 if errorlevel 1 exit /b 1
 
-echo [link] rage_drv_NULL.sys
-link /nologo /DRIVER /ENTRY:DriverEntry /SUBSYSTEM:NATIVE,10.0 /NODEFAULTLIB /INCREMENTAL:NO /RELEASE /OPT:REF,ICF /MACHINE:X64 /STACK:0x40000,0x1000 /ALIGN:0x1000 null_entry.obj %LIBS% /OUT:rage_drv_NULL.sys
+echo [link] blinder_NULL.sys
+link /nologo /DRIVER /ENTRY:DriverEntry /SUBSYSTEM:NATIVE,10.0 /NODEFAULTLIB /INCREMENTAL:NO /RELEASE /OPT:REF,ICF /MACHINE:X64 /STACK:0x40000,0x1000 /ALIGN:0x1000 null_entry.obj %LIBS% /OUT:blinder_NULL.sys
 if errorlevel 1 exit /b 1
 
-del /q null_entry.obj rage_drv_NULL.exp rage_drv_NULL.lib 2>nul
-echo Built rage_drv_NULL.sys
-dir /b rage_drv_NULL.sys
+del /q null_entry.obj blinder_NULL.exp blinder_NULL.lib 2>nul
+echo Built blinder_NULL.sys
+dir /b blinder_NULL.sys

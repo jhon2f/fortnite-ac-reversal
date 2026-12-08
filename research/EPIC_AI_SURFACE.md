@@ -15,7 +15,7 @@ confidence: high for host existence + auth posture; moderate for functional
 
 # Epic AI Surface
 
-## §0 Thesis
+## Overview
 
 Epic operates a dedicated `*.ai.epicgames.com` zone with **18 public
 hostnames**, all terminated on AWS ELB, and all returning HTTP 403 for

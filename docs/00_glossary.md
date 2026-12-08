@@ -15,7 +15,7 @@ kernel module" vs "EAC driver" vs "EasyAntiCheat.sys"), the version in
 this file is the one used across the set. Terms are grouped by layer;
 within a group they are alphabetical. For the full reading order and
 per-file topic index see
-[`./01_reading_order.md`](./01_reading_order.md); for the master
+[`./README.md`](./README.md); for the master
 bibliography see
 [`./45_references_and_sources.md`](./45_references_and_sources.md).
 

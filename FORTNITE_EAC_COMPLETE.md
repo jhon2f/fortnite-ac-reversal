@@ -1,7 +1,7 @@
 # Fortnite EasyAntiCheat (EAC-EOS) — Complete Reversal Dossier
 
 **Target:** EasyAntiCheat Easy-Online-Services variant protecting Fortnite (Nov 2026 build).
-**Corpus:** `C:\Users\researcher\Downloads\eac\` — 187,485 files · 20,855 directories · 38.64 GB.
+**Corpus:** internal research tree (~188 k files, ~39 GB across binary samples, chain dumps, live captures).
 **Pinned binaries (SHA-256 prefixes):** driver `3EABCFE9…`, service `0BBE6D48…`, b.dll `C4D06EE4…`, a.dll (packed) `28B0756D…`, launcher `70AB63C1…`, EOSSDK `7C331027…`, usermode stub `052C169C…`, Fortnite shipping EXE `451F6188…`.
 **Capture date:** 2026-12-05 (LiveDump) · 2026-12-07 (fresh reversal pass).
 **Scope:** every structural fact extracted from the research tree — binary internals, kernel driver, user-mode scanner, launcher, service EXE, EOSSDK integration, backend plane, network, HWID stack, VMProtect devirt, IPC lifecycle, detection taxonomy, bypass surface.
@@ -1854,4 +1854,4 @@ MinaMeow, MichButChina, yardiuu, Hug (Dread admin), Alex Ionescu, vmcall (secret
 
 ---
 
-**Document end. Every structural fact extracted from the research tree is above. Reproduce any claim by searching the corresponding file under `C:\Users\researcher\Downloads\eac\` — numbered dossiers `10–55`, `_folder_analysis_sections/01–08`, `workflow_dossier/00–15`, `traces/*.txt`, `recon/*.md`, `docs/*.md`, or the raw binary extracts under `extract/`.**
+**Document end. Every structural fact extracted from the research pass is above. Reproduce any claim by pulling the matching EAC install, matching the pinned SHA-256 prefixes at line 5, and following the cite in the relevant numbered doc under `docs/` or the flat notebook under `research/`. The five PoCs under `pocs/` demonstrate the specific checks a replacement stack has to satisfy. External corroboration lives in `external_research/`.**

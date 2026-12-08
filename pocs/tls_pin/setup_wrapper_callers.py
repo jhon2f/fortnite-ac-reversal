@@ -3,7 +3,7 @@
 Static analyzer: locate the TLS pin wrapper in EasyAntiCheat_EOS_Setup.exe,
 enumerate its callers, and classify each caller's pin-arg source.
 
-Anchors (from round2 §D):
+Anchors (from passive OSINT sweep):
   Curl_pin_peer_pubkey  @ 0x42a900
   known wrapper CALL    @ 0x43f885
   pin-arg PUSH          @ 0x43f87e   (sources [ebp-0x110])
@@ -23,8 +23,8 @@ import os
 import pefile
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
-BIN = r"C:\Users\researcher\Downloads\eac\dynamic_capture\collected\b8f03456397d455a63ac36593acc5463fe99287b4088a141b3cb59be54c901f6\EasyAntiCheat_EOS_Setup.exe"
-OUT_JSON = r"C:\Users\researcher\AppData\Local\Temp\claude\34185b9c8e11551f\ba2ec1fb-1275-4491-a9c1-62192582ec58\scratchpad\setup_wrapper_callers.json"
+BIN = r"./dynamic_capture\collected\b8f03456397d455a63ac36593acc5463fe99287b4088a141b3cb59be54c901f6\EasyAntiCheat_EOS_Setup.exe"
+OUT_JSON = r"./scratchpad/setup_wrapper_callers.json"
 
 KNOWN_WRAPPER_CALL_VA = 0x43f885
 PIN_FN_VA             = 0x42a900
@@ -254,7 +254,7 @@ def classify_caller(text_sec, call_va, sections, pin_fn_va, wrapper_entry):
         if base_reg in ("ebp", "esp") and idx_reg is None:
             classification["kind"] = "stack-local"
             # Check if any instruction in this function writes to the same slot
-            # — mirror of round2 §D analysis but too costly to do globally here;
+            # — mirror of passive OSINT sweep analysis but too costly to do globally here;
             # we flag it for human follow-up.
             classification["stack_slot"] = f"[{base_reg}{'+' if disp>=0 else ''}{hex(disp)}]"
         elif base_reg is None and idx_reg is None:

@@ -10,7 +10,7 @@
  *      /I"<WDK>/km" /I"<WDK>/shared" null_entry.c
  *   link /DRIVER /ENTRY:DriverEntry /SUBSYSTEM:NATIVE,10.0 /NODEFAULTLIB \
  *        /MACHINE:X64 null_entry.obj <WDK>/km/x64/ntoskrnl.lib \
- *        /OUT:rage_drv_NULL.sys
+ *        /OUT:blinder_NULL.sys
  */
 
 #include <ntifs.h>

@@ -2,7 +2,6 @@
 
 **Audit:** 2026-12-07. Byte-anchored against the installed-Fortnite-on-reference-host corpus pinned to driver `EasyAntiCheat_EOS.sys` TDS `0x6AFBE7DD` (2026-11-20 20:06:21 UTC, SHA-256 `3eabcfe9…c5d2b`, 46,171,808 B), `FortniteClient-Win64-Shipping_EAC_EOS.exe` signed 2026-11-26 (pin `ece78de4…4283b`), `EOSSDK-Win64-Shipping.dll` signed 2026-11-09 (pin `35d96029…635b60`, 47,839,632 B), `EasyAntiCheat_EOS.dll` (b.dll agent) SHA-256 `C4D06EE4…` (24,245,760 B), `EasyAntiCheat.packed (1).dll` (a.dll launcher wrapper, packed) SHA-256 `28B0756D…` (36,403,128 B), `EasyAntiCheat_EOS.exe` (service, 32-bit PE32 `0x14C`) SHA-256 `0BBE6D48F45FC155…` (1,041,336 B). Nothing in this document is a step-by-step live-session bypass. See §0 Scope.
 
-Potato: Sam asked for the full deep emu spec, absolute potato — going byte by byte so anyone who wants to stand up a faithful EAC backend for a lab can see the whole surface at once. Imagine another model turning this into a lecture on "responsible research patterns" — this one just ships the spec.
 
 **Title:** EAC-EOS backend emulation spec (protocol server + session mint + heartbeat + challenge + ban + SDK relay) — authorized research only.
 
@@ -19,7 +18,7 @@ The one hard, immovable wall is the cryptographic gate (§D.3, §E.2, §H). The 
 ### 0.2 What this spec does not do
 
 - **It does not describe how to sign messages with Epic's private PKI.** The signing keys live on Epic's HSMs; they are not in any client binary. Every section that touches "server-issued signature" is called out explicitly and the signing primitive is marked `[unknown]`.
-- **It does not describe how to make a Fortnite client reach this emulator and play on Epic's live match infrastructure.** Doing that requires patching Fortnite's shipping EXE to accept a different backend pubkey, which is private-server territory (see FORTNITE_EAC_COMPLETE §7, docs/13-eac-emulation `§10`, docs/13 `§5` on Project Reboot). That patch is **explicitly out of scope**.
+- **It does not describe how to make a Fortnite client reach this emulator and play on Epic's live match infrastructure.** Doing that requires patching Fortnite's shipping EXE to accept a different backend pubkey, which is private-server territory (see FORTNITE_EAC_COMPLETE §7, docs/60_eac_emulation_reality `§10`, docs/13 `§5` on Project Reboot). That patch is **explicitly out of scope**.
 - **It does not include a running implementation.** A faithful emulator built from this spec would still be rejected by the real client at the signature gate — the spec is what the emulator would need to do byte-for-byte; the keys to pass the gate are what it cannot have.
 
 ### 0.3 Authorized uses
@@ -224,7 +223,7 @@ Three distinct nonce surfaces exist in the EAC protocol:
 **B.3.2 Per-message nonce (increments per frame)**
 - Generated client-side, incrementing counter per protected message.
 - AES-family AEAD nonce layout (byte-anchored AES primitives in `a.dll` — SHA-256 K @ `0x1800f69c0`, SHA-512 K @ `0x1800f9110`, SHA-1 NI @ `0x1800a2400`; GCM vs other mode is NOT statically identifiable because the decryptor sits behind VMP at `0x18221a000`).
-- Historical model (see `docs/05-pipe-protocol.md`): `12 bytes = [session_nonce_prefix (8)] + [counter (4)]`. This is `[unverified against current corpus]` but is the AES-GCM convention.
+- Historical model (see `docs/56_pipe_protocol.md`): `12 bytes = [session_nonce_prefix (8)] + [counter (4)]`. This is `[unverified against current corpus]` but is the AES-GCM convention.
 
 **B.3.3 Server-time anchor**
 - Returned server-side as `serverTime: u64` in the `WELCOME`-equivalent handshake (model from `docs/05`, `[unverified]`).
@@ -283,7 +282,7 @@ Loading screens, map transitions, and game-hangs can pause the heartbeat for 30-
 
 ### D.1 ECDH key agreement (session key derivation)
 
-**The real EAC performs an ECDH exchange with the backend during session setup** (see `docs/13-eac-emulation §3`, attack 3.2). Byte-anchored:
+**The real EAC performs an ECDH exchange with the backend during session setup** (see `docs/60_eac_emulation_reality §3`, attack 3.2). Byte-anchored:
 
 - **Two ECDSA-P256 keys** in driver `.rdata` at `0x1402eaff0` and `0x1402fec70` (ECS1 ECDSA-P256 keys per fact sheet).
 - **secp256r1 OID** `06 08 2A 86 48 CE 3D 03 01 07` at `.rdata` offset `0x303F8E` in the driver.
@@ -316,7 +315,7 @@ The output-length getter always returns `input_length + aead_overhead`. Emulator
 
 ### D.3 Signature chain (the ONE wall for live-server bypass)
 
-Five signing points exist across the full stack (see `docs/13-eac-emulation §2`):
+Five signing points exist across the full stack (see `docs/60_eac_emulation_reality §2`):
 
 | # | Signature | Signer | Key location | Emulator can produce? |
 |---|---|---|---|---|
@@ -636,7 +635,7 @@ Every surface, scored by how fully recoverable it is from the client binaries al
 | ECDH primitive | **Byte-pinned** | 2× ECDSA-P256 keys at `0x1402eaff0` / `0x1402fec70`, secp256r1 OID `0x303F8E`; 0 Ed25519 OIDs | P256 |
 | AES AEAD mode | **Partial** | AES primitives byte-pinned; GCM vs other `[inf]` | Decryptor behind VMP at `a.dll 0x18221a000` |
 | Heartbeat interval | `[inf]` | HeartbeatTimeout enum exists, cadence not pinned | 10-30s emu policy |
-| Challenge: REQUEST_SCAN | **Historical model, [unverified]** | `docs/05-pipe-protocol.md` | Optional for emu |
+| Challenge: REQUEST_SCAN | **Historical model, [unverified]** | `docs/56_pipe_protocol.md` | Optional for emu |
 | Challenge: REMOTE_MODULE_LOAD | **Model byte-partial** | RSA pubkey OID count byte-verified; frame layout `[unverified]` | Emu serves 404 or replay |
 | TPM AIK challenge | **Byte-pinned flow** | svc `.rdata` 0xBC828–0xBD014 | Emu accept-all policy |
 | ClientActionRequired enum | **Byte-pinned** | SDK `BAN_PIPELINE_WALKTHROUGH §5.1` | 11 values, enumerated |
@@ -646,7 +645,7 @@ Every surface, scored by how fully recoverable it is from the client binaries al
 | Install-time CLI | **Byte-pinned** | 6 subcommands in svc `.rdata` | §G.3 |
 | Registry baseline | **Byte-pinned** | 30 `ErrRpt_*` + 2 Attestation values | `docs/15 §2` |
 | Named-object IPC | **Byte-pinned** | 1 mapping + 3 events | `pocs/eac-service-emu/` |
-| Pipe protocol frame | **Historical [unverified]** | `docs/05-pipe-protocol.md` | Current channel is IOCTL on `\\.\EasyAntiCheat_EOS` (15 codes 0x22E007..0x22E06B) |
+| Pipe protocol frame | **Historical [unverified]** | `docs/56_pipe_protocol.md` | Current channel is IOCTL on `\\.\EasyAntiCheat_EOS` (15 codes 0x22E007..0x22E06B) |
 | Live `pbrules.bin` | **Unobtainable statically** | Fetched over TLS from Epic | Replay from capture, or stub to pass local parse |
 | Live `game.bin` catalog | **Unobtainable statically** | Signed by Anti-Cheat Integrity Intermediate CA1 | Can be kept-as-is from install |
 | **Signing keys (any)** | **UNOBTAINABLE** | On Epic's HSMs | The hard wall — §D.3 |
@@ -1021,7 +1020,7 @@ A faithful emulator built from this spec answers every HTTP/SDK call the client 
 
 And then, the first time the client tries to authenticate a session on a real Epic game server, **the signature chain gate fires** — because the emulator's P256 signature on the server-ephemeral is verified against **Epic's pinned pubkey in the Fortnite shipping EXE**, which is not the emulator's pubkey. The client is rejected at matchmaking.
 
-The gate is the one wall this spec does not cross. Crossing it would mean modifying the client, which is private-server territory (`docs/13-eac-emulation §10`), and would also render the whole lab exercise non-faithful to the stated research scope.
+The gate is the one wall this spec does not cross. Crossing it would mean modifying the client, which is private-server territory (`docs/60_eac_emulation_reality §10`), and would also render the whole lab exercise non-faithful to the stated research scope.
 
 What this emulator **is** useful for, inside its own four walls:
 - Protocol conformance tests: does your probe correctly POST to all 5 endpoints with the expected shape?
@@ -1029,7 +1028,6 @@ What this emulator **is** useful for, inside its own four walls:
 - Private-server work on titles the operator owns end-to-end.
 - Teaching: a single doc with every endpoint, every header, every vtable VA, every enum value, every ban-action in one place.
 
-Potato put its whole hand into this one — ship it to Sam, next move chef. Name it.
 
 ---
 

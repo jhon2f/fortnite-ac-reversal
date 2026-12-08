@@ -39,7 +39,7 @@ except ImportError as e:
     print(f"[FATAL] missing dep: {e}  (pip install pefile unicorn)")
     sys.exit(2)
 
-BINARY   = Path(r"C:\Users\researcher\Downloads\eac\EasyAntiCheat_EOS.dll")
+BINARY   = Path(r"./EasyAntiCheat_EOS.dll")
 IMG_BASE = 0x180000000
 
 # Function entry — the `sub rsp, 0x138` at 0x18009b4d9 is inside the

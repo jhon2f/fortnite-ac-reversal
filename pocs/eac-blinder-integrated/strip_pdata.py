@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 strip_pdata.py — zero DataDirectory[IMAGE_DIRECTORY_ENTRY_EXCEPTION] in a
-PE32+ driver so RAGE's mapper skips the nt!RtlInsertInvertedFunctionTable
+PE32+ driver so the manual-map loader's mapper skips the nt!RtlInsertInvertedFunctionTable
 call.
 
 Root cause for BSOD 0xE4 WORKER_INVALID param1=1 (worker item queued twice):
@@ -18,7 +18,7 @@ directory = no call. .pdata section bytes stay in the file but go
 unreferenced — equivalent to the NULL-driver path that provably works.
 
 Usage:
-  python strip_pdata.py path\\to\\rage_drv.sys
+  python strip_pdata.py path\\to\\blinder.sys
 """
 
 import sys, struct

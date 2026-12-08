@@ -62,14 +62,14 @@ Implication for Fortnite: **doesn't work for Fortnite specifically.** Fortnite d
 
 **EOS integrity validation is a user-mode function in `EOSSDK-Win64-Shipping.dll` that can be short-circuited with a RET.** Specific to EOS SDK (not EAC-protected titles that use the full EAC kernel driver stack). MCC uses EOS for matchmaking but doesn't have EAC's kernel driver component, which is why the bypass works.
 
-Implication for Fortnite: doesn't apply — Fortnite ships EAC's full kernel driver stack, not just the EOS SDK. The equivalent function in current Fortnite EAC would be the Ed25519 signature check on EAC init (per [13 — EAC emulation](../13-eac-emulation.md)), which has to not just return "success" but produce a cryptographically-valid signature.
+Implication for Fortnite: doesn't apply — Fortnite ships EAC's full kernel driver stack, not just the EOS SDK. The equivalent function in current Fortnite EAC would be the RSA signature check on EAC init (per [13 — EAC emulation](../13-eac-emulation.md)), which has to not just return "success" but produce a cryptographically-valid signature. (The master dossier refuted the earlier public claim that this used Ed25519 — see `FORTNITE_EAC_COMPLETE.md` §25 "Corrected from prior public docs".)
 
 ---
 
 ## What none of these do
 
 - **None play on live Fortnite servers.** Each either (a) runs against a controlled backend, (b) proxies through weaker Linux EAC, or (c) targets a game with weaker integrity (MCC via EOS without kernel EAC).
-- **None defeat current-build Fortnite's Ed25519 signature check on EAC init.**
+- **None defeat current-build Fortnite's RSA signature check on EAC init.**
 - **None spoof Fortnite's HWID binding to the backend ban list.**
 
 The pattern: **full Fortnite live-server bypass requires Epic's private keys**, which nobody has. What the real projects do is either run a parallel infrastructure (Project Reboot style private servers) or target games where the client's own integrity check can be short-circuited (MCC).

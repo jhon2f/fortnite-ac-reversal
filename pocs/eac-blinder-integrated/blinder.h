@@ -1,7 +1,7 @@
 /*
- * blinder.h — shared types for RAGE-integrated EAC blinder
+ * blinder.h — shared types for manual-map integrated EAC blinder
  *
- * This version is designed to be loaded by the RAGE mapper (or any
+ * This version is designed to be loaded by the manual-map mapper (or any
  * MSR-LSTAR / manual-map loader using a BYOVD like LnvMSRIO.sys).
  * DriverEntry runs forensic-scrub + DKOM-hide BEFORE installing the
  * counter-hook subsystems, so by the time EAC's service starts and
@@ -16,7 +16,7 @@
  *      function table, rename to tcpip.sys)
  *   4. Install NtHooks + ObCallback + Etwti + VadFilter
  *   5. Create \\.\eac_blinder_ctl device for user-mode IOCTL
- *   6. Return SUCCESS — rage_drv init is done, EAC can start now
+ *   6. Return SUCCESS — blinder init is done, EAC can start now
  */
 
 #ifndef EAC_BLINDER_INTEGRATED_H
@@ -33,7 +33,7 @@
 /* -------------------------- version / build ----------------------------- */
 
 #define BLINDER_VERSION_MAJOR  0
-#define BLINDER_VERSION_MINOR  2    /* v0.2 = RAGE-integrated */
+#define BLINDER_VERSION_MINOR  2    /* v0.2 = manual-map integrated */
 #define BLINDER_POOL_TAG       'IdcE'   /* "EcdI" — integrated */
 
 /* Cover name we masquerade as in PsLoadedModuleList after DKOM.
@@ -66,13 +66,13 @@ static const GUID EAC_ETWTI_PROVIDER_GUID = {
 #define BLINDER_SCRUB_NEEDLE_COUNT 8
 static const PCWSTR BLINDER_SCRUB_NEEDLES[BLINDER_SCRUB_NEEDLE_COUNT] = {
     L"LnvMSRIO.sys",
-    L"WinMsrDev",          /* RAGE's renamed service name for LnvMSRIO */
+    L"WinMsrDev",          /* the manual-map loader's renamed service name for LnvMSRIO */
     L"RTCore64.sys",
     L"iqvw64e.sys",
     L"dbutil_2_3.sys",
     L"mapper.exe",
     L"fw_updater.exe",
-    L"rage_drv.sys",       /* our own name pre-rename */
+    L"blinder.sys",       /* our own name pre-rename */
 };
 
 /* -------------------------- resolved kernel APIs ------------------------ */

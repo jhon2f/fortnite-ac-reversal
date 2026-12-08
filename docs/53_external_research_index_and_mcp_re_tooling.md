@@ -31,19 +31,19 @@ extends: 45_references_and_sources
 ### NeverSight/NeverD — D-side bypass research — linked from gmh5225 index
 
 - Defeat-side half. Manual-maps a VEH-registering DLL into a protected target, uses page-protection remap to blunt anti-debug reads, and documents a Vulkan implicit-layer injection path through `VkLayer_callisto_spvswap`.
-- Unique contribution: three primitives not in Sam's 30-series. (1) VEH-first manual map — DLL registers a vectored exception handler before returning to loader so the first first-chance exception hands control back to attacker code even if the loader is stripped. (2) "Bypass Remap Memory" / force-page-protection — remap the page holding the anti-debug probe with a second view at different protections so reads come from the shadow. (3) Vulkan implicit-layer injection — register a JSON under `HKLM\Software\Khronos\Vulkan\ImplicitLayers` pointing at the attacker DLL; the Vulkan loader signs the parent, loads the layer.
+- Unique contribution: three primitives not in the repo's 30-series. (1) VEH-first manual map — DLL registers a vectored exception handler before returning to loader so the first first-chance exception hands control back to attacker code even if the loader is stripped. (2) "Bypass Remap Memory" / force-page-protection — remap the page holding the anti-debug probe with a second view at different protections so reads come from the shadow. (3) Vulkan implicit-layer injection — register a JSON under `HKLM\Software\Khronos\Vulkan\ImplicitLayers` pointing at the attacker DLL; the Vulkan loader signs the parent, loads the layer.
 - Cross-ref: extends `30_usermode_module_layout`, `31_usermode_hooks`, `35_dxgi_and_gpu_surface`, `44_historical_bypass_surface_usermode`.
 
 ### KACE — Kernel-mode Ring-3 Driver Emulator — linked from gmh5225 index
 
 - Loads an unmodified `*.sys` image into a ring-3 process and emulates enough of the NT kernel surface (IoCreateDevice, IoCompleteRequest, ExAllocatePoolWithTag, KeInitializeDpc, the critical ObRegister / PsSetCreateProcessNotifyRoutineEx / CmRegisterCallback stubs) to let the driver initialize and respond to synthesized IRPs without ever loading it into the real kernel.
-- Unique contribution: *no BYOVD required*. Where Sam's historical bypass surface (`23_historical_bypass_surface_kernel`) assumes an attacker ring-0 primitive from a signed-but-vulnerable third-party driver, KACE sidesteps that by letting a researcher exercise the EAC driver's dispatch table (the 0x22E04B SESSION_AUTH path from `27_ioctl_handlers_full_walk`, the minifilter extension table from `28_minifilter_extension_table`) from ring-3 against emulated kernel objects. For fuzzing IOCTL surfaces or diffing callback registration order across EAC builds, this is faster and safer than a VM round-trip.
+- Unique contribution: *no BYOVD required*. Where the repo's historical bypass surface (`23_historical_bypass_surface_kernel`) assumes an attacker ring-0 primitive from a signed-but-vulnerable third-party driver, KACE sidesteps that by letting a researcher exercise the EAC driver's dispatch table (the 0x22E04B SESSION_AUTH path from `27_ioctl_handlers_full_walk`, the minifilter extension table from `28_minifilter_extension_table`) from ring-3 against emulated kernel objects. For fuzzing IOCTL surfaces or diffing callback registration order across EAC builds, this is faster and safer than a VM round-trip.
 - Cross-ref: complements `21_ioctl_surface`, `27_ioctl_handlers_full_walk`, `28_minifilter_extension_table`, replaces some use cases of `23_historical_bypass_surface_kernel`.
 
 ### Tencent ACE research via powervm — linked from gmh5225 index
 
 - `powervm` and sibling writeups document Tencent ACE's hypervisor-adjacent protected-process design: how ACE wraps the game process behind a lightweight VMX layer, intercepts cross-ring reads, and mirrors protected pages. A separate thread covers ACE-protected-process behavior, the shared-memory IPC between game and `ACE-*.sys`, and the detection cadence.
-- Unique contribution: gap-fill. Sam's corpus is EAC-first with a `43_battleye_coexistence` side-channel; it does not cover ACE. Tencent ACE is the Asian-market analogue that increasingly gets cross-pollination from EAC/BE architecture (see `17_patchguard_interaction` and `16_hypervisor_detection` — ACE pushed the hypervisor-presence detection path years before EAC did). Useful for forward-looking comparison, not day-one kernel work.
+- Unique contribution: gap-fill. the repo's corpus is EAC-first with a `43_battleye_coexistence` side-channel; it does not cover ACE. Tencent ACE is the Asian-market analogue that increasingly gets cross-pollination from EAC/BE architecture (see `17_patchguard_interaction` and `16_hypervisor_detection` — ACE pushed the hypervisor-presence detection path years before EAC did). Useful for forward-looking comparison, not day-one kernel work.
 - Cross-ref: orthogonal to EAC core; adjacent to `16_hypervisor_detection`, `17_patchguard_interaction`.
 
 ### MCP-for-RE cluster — linked from gmh5225 index
@@ -55,14 +55,14 @@ extends: 45_references_and_sources
 ### Thirteen `.claude/skills` from gmh5225 — bundled in the repo
 
 - `anti-cheat-systems`, `windows-kernel-security`, `dma-attack-techniques`, `graphics-api-hooking`, `game-hacking-techniques`, `reverse-engineering-tools`, `game-security-research-rigor`, plus kernel-debugging, pe-format, and pattern-scanning adjacents.
-- Unique contribution: agent prompts, not research. Dropping `.claude/skills/` into Sam's workspace gives every subsequent session the right vocabulary and escalation checklist for AC/kernel work.
-- Cross-ref: operational layer over `01_reading_order`.
+- Unique contribution: agent prompts, not research. Dropping `.claude/skills/` into the repo's workspace gives every subsequent session the right vocabulary and escalation checklist for AC/kernel work.
+- Cross-ref: operational layer over the numbered reading order in `./README.md`.
 
 ## Synthesis — what emerges across these repos
 
 Four concrete primitives surface that the 10–49 corpus either does not name or names only in passing.
 
-First, **ring-3 driver emulation** (KACE) collapses a class of bypass research. Any kernel-side dispatch Sam has catalogued — the SESSION_AUTH 0x22E04B handler in `27_ioctl_handlers_full_walk`, the minifilter extensions in `28_minifilter_extension_table`, callback registration order in `12_kernel_callbacks` — can be exercised from usermode with emulated `IRP`/`IO_STACK_LOCATION`/`DEVICE_OBJECT`. This flips the attacker model in `23_historical_bypass_surface_kernel` from "obtain ring-0 via BYOVD" to "emulate ring-0 against a frozen copy of the driver." For diff-across-builds it is strictly faster.
+First, **ring-3 driver emulation** (KACE) collapses a class of bypass research. Any kernel-side dispatch we have catalogued — the SESSION_AUTH 0x22E04B handler in `27_ioctl_handlers_full_walk`, the minifilter extensions in `28_minifilter_extension_table`, callback registration order in `12_kernel_callbacks` — can be exercised from usermode with emulated `IRP`/`IO_STACK_LOCATION`/`DEVICE_OBJECT`. This flips the attacker model in `23_historical_bypass_surface_kernel` from "obtain ring-0 via BYOVD" to "emulate ring-0 against a frozen copy of the driver." For diff-across-builds it is strictly faster.
 
 Second, **VEH-first manual-map + page-protection remap + Vulkan implicit-layer injection** (NeverD) are three composable usermode landing primitives. VEH-first defeats a loader that strips the module list; remap defeats page-read probes looking for `INT3`/patches; the Vulkan implicit layer gives signed-adjacent code execution inside the renderer without hooking Direct3D. `30_usermode_module_layout` through `35_dxgi_and_gpu_surface` describe EAC's defensive surface against these; NeverD documents the attacker primitive cleaner than the forum posts in `46_unknowncheats_thread_catalog`.
 
@@ -70,7 +70,7 @@ Third, the **MCP RE cluster** turns the corpus into a live query surface. Pointe
 
 Fourth, the **Tencent ACE gap** is the one net-new research axis. EAC has been catching up to ACE on hypervisor-presence detection (`16_hypervisor_detection`) and process-protection ergonomics; `powervm` shows where that road ends.
 
-The cross-cutting non-finding: **nothing in the gmh5225 index covers VAC, Hyperion, PunkBuster, XignCode, nProtect at depth**. Sam's EAC-first scope stays intact.
+The cross-cutting non-finding: **nothing in the gmh5225 index covers VAC, Hyperion, PunkBuster, XignCode, nProtect at depth**. the repo's EAC-first scope stays intact.
 
 ## Cross-reference to existing corpus
 
@@ -82,7 +82,7 @@ The cross-cutting non-finding: **nothing in the gmh5225 index covers VAC, Hyperi
 - If you care about EOSSDK and launcher surface automation, see `36_launcher_and_easy_services`, `37_eos_sdk_touchpoints`, `47_eossdk_full_export_walk`; drive them with GhidraMCP or ida-pro-mcp.
 - If you care about scanner internals and dispatch hashing, see `24_murmur_fmix64_dispatch_catalog`, `25_splitmix64_clustering_bdll`, `26_bdll_syscall_table`; CE-MCP is the live-process complement.
 - If you care about hypervisor-presence detection evolution, see `16_hypervisor_detection`, `17_patchguard_interaction`; Tencent ACE via `powervm` is the forward reference.
-- If you care about agent-driven workflow over the whole corpus, see `01_reading_order`; `.claude/skills/` from gmh5225 is the operational layer.
+- If you care about agent-driven workflow over the whole corpus, see the numbered reading order in `./README.md`; `.claude/skills/` from gmh5225 is the operational layer.
 
 ## What to extract if you want to go deeper
 

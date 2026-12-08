@@ -1,7 +1,7 @@
 # EAC_SOURCE_BINARIES_MANIFEST.md
 
 **Role:** authoritative file-level manifest of every EAC binary on disk in
-`C:/Users/researcher/Downloads/eac/`. Every number below is re-derived from
+`./`. Every number below is re-derived from
 `manifest_probe.py` (pefile 2024.8.26, Python 3.11) + PowerShell
 `Get-AuthenticodeSignature` in this pass. Timestamps re-decoded from the raw
 32-bit COFF `TimeDateStamp` hex via `datetime.fromtimestamp(ts, tz=UTC)`.
@@ -27,7 +27,7 @@ Tool: `scratchpad/manifest_probe.py` (pefile + hashlib SHA-256 +
 
 ---
 
-## §2 — Canonical binary set (top-level `C:/Users/researcher/Downloads/eac/`)
+## §2 — Canonical binary set (top-level `./`)
 
 The four files directly in the `eac/` root are the pinned, byte-for-byte
 reference copies every other dossier cites by name.
@@ -36,7 +36,7 @@ reference copies every other dossier cites by name.
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Path | `C:/Users/researcher/Downloads/eac/EasyAntiCheat_EOS.exe` | [byte] |
+| Path | `./EasyAntiCheat_EOS.exe` | [byte] |
 | Size | 1,041,336 B (0.993 MiB) | [byte] |
 | SHA-256 | `0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9` | [byte] |
 | PE Magic | `0x10b` (PE32) | [byte] |
@@ -85,7 +85,7 @@ GlobalSign EasyAntiCheat Oy cert.
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Path | `C:/Users/researcher/Downloads/eac/EasyAntiCheat_EOS.dll` | [byte] |
+| Path | `./EasyAntiCheat_EOS.dll` | [byte] |
 | Size | 24,245,760 B (23.123 MiB) | [byte] |
 | SHA-256 | `c4d06ee450c2770588416228a5692265c68e9ae7cb199b19c19c8af8784b5dc0` | [byte] |
 | PE Magic | `0x20b` (PE32+) | [byte] |
@@ -133,7 +133,7 @@ useless without the packer's resolver running.
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Path | `C:/Users/researcher/Downloads/eac/EasyAntiCheat_EOS.sys` | [byte] |
+| Path | `./EasyAntiCheat_EOS.sys` | [byte] |
 | Size | 46,171,808 B (44.033 MiB) | [byte] |
 | SHA-256 | `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b` | [byte] |
 | PE Magic | `0x20b` (PE32+) | [byte] |
@@ -186,7 +186,7 @@ Reconciles with EAC_BINARY_ARCHITECTURE.md §207 claim (serial
 
 | Field | Value | Source |
 |-------|-------|--------|
-| Path | `C:/Users/researcher/Downloads/eac/EasyAntiCheat.packed (1).dll` | [byte] |
+| Path | `./EasyAntiCheat.packed (1).dll` | [byte] |
 | Size | 36,403,128 B (34.717 MiB) | [byte] |
 | SHA-256 | `28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7` | [byte] |
 | PE Magic | `0x20b` (PE32+) | [byte] |

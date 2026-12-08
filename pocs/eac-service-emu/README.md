@@ -18,11 +18,11 @@ Companion to [`eac-emu-stub`](../eac-emu-stub) (the agent DLL replacement). That
 
 ## What it does not provide
 
-- Driver (`\Device\EasyAntiCheat_EOS` creation requires a kernel driver — see `docs/02-kernel-driver.md`)
+- Driver (`\Device\EasyAntiCheat_EOS` creation requires a kernel driver — see `docs/10_architecture_overview.md`)
 - TPM attestation — only stubs the status values; a real TPM quote requires `Microsoft Platform Crypto Provider` + a provisioned AIK
-- EventLog subscription — the strings are documented in `docs/15-protocol-recreation.md` Part 5 but not reimplemented here
+- EventLog subscription — the strings are documented in `docs/62_protocol_recreation.md` Part 5 but not reimplemented here
 - Real crypto on the pipe frames — frames are echoed as success
-- Chain to EOS backend — see `docs/15-protocol-recreation.md` Part 13
+- Chain to EOS backend — see `docs/62_protocol_recreation.md` Part 13
 
 ## Build + install
 
@@ -67,8 +67,8 @@ HANDLE p = CreateFileW(L"\\\\.\\pipe\\EasyAntiCheat_EOS",
 
 ## See also
 
-- `docs/15-protocol-recreation.md` — complete recreation dossier (byte-verified service internals)
-- `docs/02-kernel-driver.md` — IOCTL surface for the driver side
-- `docs/05-pipe-protocol.md` — pipe frame format
+- `docs/62_protocol_recreation.md` — complete recreation dossier (byte-verified service internals)
+- `docs/10_architecture_overview.md` — IOCTL surface for the driver side
+- `docs/56_pipe_protocol.md` — pipe frame format
 - `../eac-emu-stub/` — client-side agent replacement (ordinals + EOS SDK)
 - `../eac-launcher-wrapper/` — launcher wrapper replacement (`a.dll` exports)

@@ -115,7 +115,7 @@ Requirements:
 ### What mapper qualifies
 
 A good mapper for this PoC needs:
-- **Not** in EAC's `DRIVER_LIST` IOCTL response (verify first — see [doc 02 Part 4](../../docs/02-kernel-driver.md))
+- **Not** in EAC's `DRIVER_LIST` IOCTL response (verify first — see [doc 02 Part 4](../../docs/10_architecture_overview.md))
 - **Not** in Microsoft WDAC Vulnerable Driver block-list (`Get-MpPreference | Select-Object -Expand ExclusionPath`)
 - Capable of providing kernel-mode arbitrary read + write OR raw page-table write
 - Can call `MmMapIoSpace` or equivalent to map our blinder's image into non-paged pool
@@ -136,7 +136,7 @@ Private mappers using drivers Microsoft hasn't added to the block-list yet. Thes
 ### Alternative load paths
 
 If you don't want to deal with BYOVD:
-- **DMA card** — map via PCIe DMA from a second PC (no mapper needed on target). See [doc 12 Part 5](../../docs/12-cheat-detection.md).
+- **DMA card** — map via PCIe DMA from a second PC (no mapper needed on target). See [doc 12 Part 5](../../docs/59_cheat_architectures.md).
 - **DSE disabled via testsigning** — only works on your own test machine; EAC refuses to launch if `bcdedit /enum` shows testsigning on.
 - **Hyper-V-based mapping** — host OS has kernel access by virtue of being the hypervisor; guest is Fortnite. Setup project in itself.
 
@@ -226,10 +226,10 @@ Define the IOCTL codes exactly as `main.c` does (same `CTL_CODE` triplet).
 
 ## See also
 
-- [doc 02 — Kernel driver](../../docs/02-kernel-driver.md) — EAC's driver internals that this blinder hooks
-- [doc 11 — HWID spoofing](../../docs/11-hwid-spoofing.md) — the ETW-TI constraint this blinder's subsystem 3 removes
-- [doc 12 — Cheat detection](../../docs/12-cheat-detection.md) — full BYOVD catalog + what's detected
-- [doc 13 — EAC emulation reality](../../docs/13-eac-emulation.md) — why this is one of several bypass architectures
+- [doc 02 — Kernel driver](../../docs/10_architecture_overview.md) — EAC's driver internals that this blinder hooks
+- [doc 11 — HWID spoofing](../../docs/42_hwid_fingerprinting.md) — the ETW-TI constraint this blinder's subsystem 3 removes
+- [doc 12 — Cheat detection](../../docs/59_cheat_architectures.md) — full BYOVD catalog + what's detected
+- [doc 13 — EAC emulation reality](../../docs/60_eac_emulation_reality.md) — why this is one of several bypass architectures
 - `../eac-emu-stub/` — client-side agent replacement (different pattern — this one keeps real EAC running)
 - `../eac-service-emu/` — service emulator (replaces EAC's service; this blinder leaves EAC's service running)
 

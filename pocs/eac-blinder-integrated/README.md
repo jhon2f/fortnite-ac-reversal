@@ -1,6 +1,6 @@
-# `eac-blinder-integrated` — RAGE-integrated EAC blinder
+# `eac-blinder-integrated` — manual-map integrated EAC blinder
 
-This is the **v0.3 blinder**: `v0.1 eac-kernel-blinder` (4 counter-hooks) + RAGE loader's forensic scrub + DKOM self-hide + **response_faker** (local ban suppression), all in one `.sys` file designed to be manual-mapped by the RAGE mapper (or any MSR-LSTAR / BYOVD manual-mapper using LnvMSRIO.sys / CVE-2025-8061).
+This is the **v0.3 blinder**: `v0.1 eac-kernel-blinder` (4 counter-hooks) + manual-map loader's forensic scrub + DKOM self-hide + **response_faker** (local ban suppression), all in one `.sys` file designed to be manual-mapped by the manual-map mapper (or any MSR-LSTAR / BYOVD manual-mapper using LnvMSRIO.sys / CVE-2025-8061).
 
 **v0.3 additions over v0.2:** `response_faker.c` intercepts the 5 local side-effects that happen when EAC decides to ban or flag you:
 
@@ -20,13 +20,13 @@ Active bitmask bit 6 (0x40) reports response_faker installed.
 
 ## Why this version
 
-The standalone `eac-kernel-blinder` had two gaps that the RAGE loader notes (`C:\Users\researcher\Downloads\eac\New Text Document.txt`) expose:
+The standalone `eac-kernel-blinder` had two gaps that the manual-map loader notes (`./New Text Document.txt`) expose:
 
 1. **Load traces** — even if you blind EAC post-load, PiDDBCacheTable + MmUnloadedDrivers + ci.dll hash bucket + ETW ring buffer all keep records of LnvMSRIO's load/unload cycle. If EAC's service ever starts and scans these, the game's up.
 
 2. **Self-visibility** — the standalone blinder lives visibly in `PsLoadedModuleList`. Even if it's not registered as a service, EAC's module walker would find it on scan.
 
-This integrated version fixes both. The RAGE loader's `rage_drv.sys` architecture is cloned: forensic scrub all 5 artifact channels for 8 known needles, then DKOM-hide self with the inverted-function-table trick, THEN install the 4 counter-hooks.
+This integrated version fixes both. The manual-map loader's `blinder.sys` architecture is cloned: forensic scrub all 5 artifact channels for 8 known needles, then DKOM-hide self with the inverted-function-table trick, THEN install the 4 counter-hooks.
 
 ---
 
@@ -86,16 +86,16 @@ poc/eac-blinder-integrated/
    — KEEP InInitializationOrderLinks intact
    — set ctx->active bit 0x20
 10. DbgPrintEx: integrated init complete, active bitmask
-11. return STATUS_SUCCESS → control returns to RAGE mapper
+11. return STATUS_SUCCESS → control returns to manual-map mapper
 ```
 
 ---
 
-## Full flow with RAGE mapper
+## Full flow with manual-map mapper
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│ STAGE 0-3 (RAGE loader side, from New Text Document.txt)            │
+│ STAGE 0-3 (manual-map loader side, from New Text Document.txt)            │
 │                                                                     │
 │ launcher.exe:                                                       │
 │   • Pre-flight scrub: stop+delete known BYOVD services from SCM     │
@@ -106,15 +106,15 @@ poc/eac-blinder-integrated/
 │   • Open \\.\WinMsrDev                                              │
 │   • Read IA32_LSTAR MSR → nt!KiSystemCall64 address                 │
 │   • Superfetch PFN walk → find target physical address              │
-│   • Build usermode trampoline, write rage_drv payload via phys-W    │
+│   • Build usermode trampoline, write blinder payload via phys-W    │
 │   • Overwrite IA32_LSTAR with trampoline pointer                    │
 │   • syscall from usermode → CPU jumps into trampoline               │
-│   • Trampoline calls rage_drv's DriverEntry at PASSIVE_LEVEL        │
+│   • Trampoline calls blinder's DriverEntry at PASSIVE_LEVEL        │
 │   • Restore IA32_LSTAR immediately                                  │
 │                                                                     │
 │ ───────────────────── INTEGRATED BLINDER STARTS HERE ─────────────  │
 │                                                                     │
-│ rage_drv.sys DriverEntry (this PoC):                                │
+│ blinder.sys DriverEntry (this PoC):                                │
 │   1-4. Resolve APIs + kernel internals                              │
 │   5.   ForensicScrub_All — wipe LnvMSRIO traces from every channel  │
 │          before anything else happens                               │
@@ -145,8 +145,8 @@ poc/eac-blinder-integrated/
 │     silent                                                          │
 │   • Runs DRIVER_LIST scan on PsLoadedModuleList:                    │
 │       - LnvMSRIO entry gone (scrubbed from MmUnloaded)              │
-│       - rage_drv not in InLoadOrder/InMemoryOrder (DKOM)            │
-│       - rage_drv's RtlLookupFunctionEntry works (inverted FT)       │
+│       - blinder not in InLoadOrder/InMemoryOrder (DKOM)            │
+│       - blinder's RtlLookupFunctionEntry works (inverted FT)       │
 │       - Any walker finding its remnant sees "tcpip.sys" (cover)     │
 │   • Starts scanning Fortnite memory:                                │
 │       - NtReadVM/MmCopyVM hooks lie about hidden ranges             │
@@ -173,7 +173,7 @@ cd poc\eac-blinder-integrated
 build.bat
 ```
 
-Output: `rage_drv.sys` (unsigned, meant to be manual-mapped — NOT `sc create`'d).
+Output: `blinder.sys` (unsigned, meant to be manual-mapped — NOT `sc create`'d).
 
 ---
 
@@ -181,19 +181,19 @@ Output: `rage_drv.sys` (unsigned, meant to be manual-mapped — NOT `sc create`'
 
 1. **Prereqs:**
    - Windows 10 22H2 or Windows 11 (anything newer than 10 21H2 EAC refuses)
-   - HVCI OFF (`bcdedit /set hypervisorlaunchtype off` — RAGE mapper's prereq)
+   - HVCI OFF (`bcdedit /set hypervisorlaunchtype off` — manual-map mapper's prereq)
    - Secure Boot can be on (doesn't matter for BYOVD if HVCI off)
    - Defender OFF or at minimum `WdFilter.sys` neutered (Defender has its own ETW AutoLogger that captures LnvMSRIO load independent of EAC — see note in research)
    - EAC service NOT running (`sc query EasyAntiCheat_EOSSys` should show STOPPED or non-existent)
    - Fortnite NOT running
 
-2. **Deploy RAGE mapper + this blinder:**
+2. **Deploy manual-map mapper + this blinder:**
    ```
    loader_final\
      launcher.exe             (your pre-flight scrub + service orchestrator)
      mapper\fw_updater.exe    (the MSR-LSTAR mapper)
      deploy\LnvMSRIO.sys      (the vuln BYOVD)
-     deploy\rage_drv.sys      ← YOUR built blinder goes here
+     deploy\blinder.sys      ← YOUR built blinder goes here
    ```
 
 3. **Run:**
@@ -233,9 +233,9 @@ Output: `rage_drv.sys` (unsigned, meant to be manual-mapped — NOT `sc create`'
 
 ### Byte-verified complete
 
-- RAGE loader flow (from your `New Text Document.txt`)
+- manual-map loader flow (from your `New Text Document.txt`)
 - Forensic scrub technique (standard PiDDB/MmUnloaded/ci-hash patterns from public rootkit research)
-- DKOM self-hide pattern with inverted function table (RAGE technique, documented)
+- DKOM self-hide pattern with inverted function table (manual-map loader technique, documented)
 - ETW-TI provider GUID (from doc 02 Part 6)
 - EAC's DRIVER_LIST scan mechanism (from doc 02 Part 4)
 
@@ -253,11 +253,11 @@ Output: `rage_drv.sys` (unsigned, meant to be manual-mapped — NOT `sc create`'
 
 ---
 
-## Residual leak surface (per RAGE's own residual list)
+## Residual leak surface (per the manual-map loader's own residual list)
 
 - **TPM PCR 7** — hardware records LnvMSRIO measured-boot load. Unspoofable. WBCL software scrub covers the LOG but not the PCR. Latent: EAC doesn't currently deep-correlate PCR 7 against expected drivers, but could.
 - **HVCI off requirement** — can't be defeated from kernel side. If the user (or IT policy) enables HVCI, LnvMSRIO.sys blocks at CI level before any of this runs.
-- **LnvMSRIO.sys on disk** — RAGE launcher leaves `deploy\LnvMSRIO.sys` in place for next session. Zero-fill + delete post-session if you want zero file-system footprint.
+- **LnvMSRIO.sys on disk** — manual-map loader launcher leaves `deploy\LnvMSRIO.sys` in place for next session. Zero-fill + delete post-session if you want zero file-system footprint.
 - **Defender cloud telemetry** — if Defender is active, `WdFilter.sys`'s DefenderApiLogger captures LnvMSRIO's load and ships to Microsoft cloud BEFORE our scrub runs. Not EAC-visible directly, but a cross-forensic signal.
 
 ---
@@ -274,8 +274,8 @@ Output: `rage_drv.sys` (unsigned, meant to be manual-mapped — NOT `sc create`'
 | Cover rename | ✗ | ✓ (tcpip.sys) |
 | ETW-TI provider mute | ✓ | ✓ (consolidated with scrub) |
 | ETW Kernel-Logger ring scrub | ✗ | ✓ |
-| Designed for RAGE loader | ✗ | ✓ |
-| Compile output name | eac_blinder.sys | rage_drv.sys |
+| Designed for manual-map loader | ✗ | ✓ |
+| Compile output name | eac_blinder.sys | blinder.sys |
 
 Use v0.2 (`eac-blinder-integrated`) for Fortnite. Keep v0.1 (`eac-kernel-blinder`) as a reference for the pure counter-hook pattern.
 
@@ -284,11 +284,11 @@ Use v0.2 (`eac-blinder-integrated`) for Fortnite. Keep v0.1 (`eac-kernel-blinder
 ## See also
 
 - [`../eac-kernel-blinder/`](../eac-kernel-blinder/) — v0.1 counter-hooks only
-- [`docs/02-kernel-driver.md`](../../docs/02-kernel-driver.md) — EAC driver internals
-- [`docs/11-hwid-spoofing.md`](../../docs/11-hwid-spoofing.md) — ETW-TI constraint
-- RAGE loader: `C:\Users\researcher\Downloads\eac\New Text Document.txt` — the architecture this integrates against
-- RAGE mapper source: `C:\Users\researcher\Downloads\loader_final\mapper\` — the MSR-LSTAR hijack implementation
+- [`docs/10_architecture_overview.md`](../../docs/10_architecture_overview.md) — EAC driver internals
+- [`docs/42_hwid_fingerprinting.md`](../../docs/42_hwid_fingerprinting.md) — ETW-TI constraint
+- manual-map loader: `./New Text Document.txt` — the architecture this integrates against
+- manual-map mapper source: `<the mapper's build tree>/` — the MSR-LSTAR hijack implementation
 
 ---
 
-**Ready to test.** Build, drop as `rage_drv.sys` into your RAGE deploy dir, run the launcher, verify DebugView shows the init sequence, launch Fortnite.
+**Ready to test.** Build, drop as `blinder.sys` into your manual-map loader deploy dir, run the launcher, verify DebugView shows the init sequence, launch Fortnite.

@@ -1,7 +1,7 @@
 ---
 title: EAC Binary Architecture — byte-anchored PE forensics for every EAC image on disk
 date: 2026-12-07
-scope: PE headers, section layout, imports/exports, TLS, debug, signing, and loader hierarchy for every EasyAntiCheat-EOS binary in C:/Users/researcher/Downloads/eac/
+scope: PE headers, section layout, imports/exports, TLS, debug, signing, and loader hierarchy for every EasyAntiCheat-EOS binary in ./
 sources:
   - Fresh pefile 2024.8.26 parse of each image (scratchpad/pe_dossier.json)
   - hashlib SHA-256 of each image
@@ -11,7 +11,7 @@ evidence_tier: byte-anchored-primary (every VA, size and hash was re-derived fro
 confidence: high for everything marked [byte]; medium for [inf] inferences; low for anything marked [open]
 ---
 
-# §0 Thesis
+# Overview
 
 EAC-EOS on disk is ten PE images (seven unique bodies, three re-signed launcher clones) plus two DER certs, split across four roles — kernel minifilter, user-mode service (binary-identical to the installer), packed preflight / unpacked worker pair, and the game-side launcher / SDK / IPC stub — with a compile-time choice (`EasyAntiCheat_EOS_Setup.pdb`) that fuses the installer and the service into the same monolithic source tree, and a run-time choice (a.dll unpacks → b.dll) that keeps every detection path IAT-less, syscall-direct, and zero-PDB.
 
@@ -21,21 +21,21 @@ EAC-EOS on disk is ten PE images (seven unique bodies, three re-signed launcher 
 
 | # | Role | Path on disk | Size (B) | Arch | SHA-256 |
 |---|---|---|---|---|---|
-| 1 | Kernel driver (minifilter) | `C:\Users\researcher\Downloads\eac\EasyAntiCheat_EOS.sys` | 46,171,808 | AMD64 | `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b` |
-| 2 | Service DLL (b.dll, unpacked) | `C:\Users\researcher\Downloads\eac\EasyAntiCheat_EOS.dll` | 24,245,760 | AMD64 | `c4d06ee450c2770588416228a5692265c68e9ae7cb199b19c19c8af8784b5dc0` |
-| 3 | Service EXE / installer | `C:\Users\researcher\Downloads\eac\EasyAntiCheat_EOS.exe` | 1,041,336 | i386 | `0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9` |
-| 3b | Service EXE (duplicate copy) | `C:\Users\researcher\Downloads\eac\binaries\service\EasyAntiCheat_EOS.exe` | 1,041,336 | i386 | **byte-identical to #3** |
-| 4 | Preflight DLL (a.dll, packed) | `C:\Users\researcher\Downloads\eac\EasyAntiCheat.packed (1).dll` | 36,403,128 | AMD64 | `28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7` |
-| 5 | Launcher (Fortnite side) | `C:\Users\researcher\Downloads\eac\fortnite_side\FortniteClient-Win64-Shipping_EAC_EOS.exe` | 5,210,040 | AMD64 | `70ab63c198397e4627c2c71f191455c07057cee9b63c3c99a4ebea916910150b` |
-| 5a | Launcher (collected copy) | `C:\Users\researcher\Downloads\eac\binaries\launcher\FortniteClient-Win64-Shipping_EAC_EOS.exe` | 5,210,040 | AMD64 | `623c2d5ab02d9b2addea963ae9028baa39aeaa424248287f700b9bced48b2e02` |
-| 5b | Launcher (binaries root copy) | `C:\Users\researcher\Downloads\eac\binaries\FortniteClient-Win64-Shipping_EAC_EOS.exe` | 5,210,040 | AMD64 | `ece78de48adf5793902f312ea520822530120c2ab240e016531daab21024283b` |
-| 6 | EOS SDK (new) | `C:\Users\researcher\Downloads\eac\binaries\eossdk\EOSSDK-Win64-Shipping.dll` | 47,891,344 | AMD64 | `35d960292e1c4d379d744913ef19169aca3bf479683fb104cfcd270079635b60` |
-| 6a | EOS SDK (pinned / older) | `C:\Users\researcher\Downloads\eac\binaries\EOSSDK-Win64-Shipping.dll` | 47,839,632 | AMD64 | `7c3310271c39c19b140554f7263813853ce3c116636f7cb1c85ba35c056811e2` |
-| 7 | Usermode IPC stub | `C:\Users\researcher\Downloads\eac\binaries\eac_usermode_stub.dll` | 21,432 | AMD64 | `052c169c1f7384e119a75ca02e12e808237647076ac2522d0487e0a0fc527112` |
-| 7b | Usermode stub (runtime drop) | `C:\Users\researcher\Downloads\eac\binaries\eac_usermode\eac_usermode_485212454814.dll` | 21,432 | AMD64 | **byte-identical to #7** |
-| 8 | Setup.exe (older build) | `C:\Users\researcher\Downloads\eac\dynamic_capture\collected\b8f03456.../EasyAntiCheat_EOS_Setup.exe` | 985,896 | i386 | `b8f03456397d455a63ac36593acc5463fe99287b4088a141b3cb59be54c901f6` |
-| 9 | Launcher trust anchor | `C:\Users\researcher\Downloads\eac\embedded_launcher_cert.der` | 1,428 | DER x509 | — |
-| 10 | Epic Games signer cert | `C:\Users\researcher\Downloads\eac\epic_games_cert.der` | 1,992 | DER x509 | — |
+| 1 | Kernel driver (minifilter) | `./EasyAntiCheat_EOS.sys` | 46,171,808 | AMD64 | `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b` |
+| 2 | Service DLL (b.dll, unpacked) | `./EasyAntiCheat_EOS.dll` | 24,245,760 | AMD64 | `c4d06ee450c2770588416228a5692265c68e9ae7cb199b19c19c8af8784b5dc0` |
+| 3 | Service EXE / installer | `./EasyAntiCheat_EOS.exe` | 1,041,336 | i386 | `0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9` |
+| 3b | Service EXE (duplicate copy) | `./binaries\service\EasyAntiCheat_EOS.exe` | 1,041,336 | i386 | **byte-identical to #3** |
+| 4 | Preflight DLL (a.dll, packed) | `./EasyAntiCheat.packed (1).dll` | 36,403,128 | AMD64 | `28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7` |
+| 5 | Launcher (Fortnite side) | `./fortnite_side\FortniteClient-Win64-Shipping_EAC_EOS.exe` | 5,210,040 | AMD64 | `70ab63c198397e4627c2c71f191455c07057cee9b63c3c99a4ebea916910150b` |
+| 5a | Launcher (collected copy) | `./binaries\launcher\FortniteClient-Win64-Shipping_EAC_EOS.exe` | 5,210,040 | AMD64 | `623c2d5ab02d9b2addea963ae9028baa39aeaa424248287f700b9bced48b2e02` |
+| 5b | Launcher (binaries root copy) | `./binaries\FortniteClient-Win64-Shipping_EAC_EOS.exe` | 5,210,040 | AMD64 | `ece78de48adf5793902f312ea520822530120c2ab240e016531daab21024283b` |
+| 6 | EOS SDK (new) | `./binaries\eossdk\EOSSDK-Win64-Shipping.dll` | 47,891,344 | AMD64 | `35d960292e1c4d379d744913ef19169aca3bf479683fb104cfcd270079635b60` |
+| 6a | EOS SDK (pinned / older) | `./binaries\EOSSDK-Win64-Shipping.dll` | 47,839,632 | AMD64 | `7c3310271c39c19b140554f7263813853ce3c116636f7cb1c85ba35c056811e2` |
+| 7 | Usermode IPC stub | `./binaries\eac_usermode_stub.dll` | 21,432 | AMD64 | `052c169c1f7384e119a75ca02e12e808237647076ac2522d0487e0a0fc527112` |
+| 7b | Usermode stub (runtime drop) | `./binaries\eac_usermode\eac_usermode_485212454814.dll` | 21,432 | AMD64 | **byte-identical to #7** |
+| 8 | Setup.exe (older build) | `./dynamic_capture\collected\b8f03456.../EasyAntiCheat_EOS_Setup.exe` | 985,896 | i386 | `b8f03456397d455a63ac36593acc5463fe99287b4088a141b3cb59be54c901f6` |
+| 9 | Launcher trust anchor | `./embedded_launcher_cert.der` | 1,428 | DER x509 | — |
+| 10 | Epic Games signer cert | `./epic_games_cert.der` | 1,992 | DER x509 | — |
 
 All sizes and SHA-256s re-derived in this pass. [byte]
 
@@ -127,7 +127,7 @@ Every VA in this section is cited at byte-level: re-derive by loading the named 
 
 | Field | Value | Tier |
 |---|---|---|
-| Path | `C:\Users\researcher\Downloads\eac\EasyAntiCheat_EOS.sys` | [byte] |
+| Path | `./EasyAntiCheat_EOS.sys` | [byte] |
 | Size | 46,171,808 B | [byte] |
 | SHA-256 | `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b` | [byte] |
 | Machine | AMD64 (`PE32+`) | [byte] |
@@ -219,7 +219,7 @@ The PDB name **`Core.pdb`** is leaked. Symbol-server retrieval key is `Core.pdb/
 
 | Field | Value | Tier |
 |---|---|---|
-| Path | `C:\Users\researcher\Downloads\eac\EasyAntiCheat_EOS.dll` | [byte] |
+| Path | `./EasyAntiCheat_EOS.dll` | [byte] |
 | Size | 24,245,760 B | [byte] |
 | SHA-256 | `c4d06ee450c2770588416228a5692265c68e9ae7cb199b19c19c8af8784b5dc0` | [byte] |
 | Machine | AMD64 (`PE32+`) | [byte] |
@@ -293,7 +293,7 @@ CV guid/age: 000000000000000000000000000000001
 
 | Field | Value | Tier |
 |---|---|---|
-| Path | `C:\Users\researcher\Downloads\eac\EasyAntiCheat_EOS.exe` (AND `...\binaries\service\EasyAntiCheat_EOS.exe` — byte-identical) | [byte] |
+| Path | `./EasyAntiCheat_EOS.exe` (AND `...\binaries\service\EasyAntiCheat_EOS.exe` — byte-identical) | [byte] |
 | Size | 1,041,336 B | [byte] |
 | SHA-256 | `0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9` | [byte] |
 | Machine | i386 (`PE32`) | [byte] |
@@ -391,7 +391,7 @@ CV guid+age: 709AA6EF801018104C4C44205044422E1
 
 | Field | Value | Tier |
 |---|---|---|
-| Path | `C:\Users\researcher\Downloads\eac\EasyAntiCheat.packed (1).dll` | [byte] |
+| Path | `./EasyAntiCheat.packed (1).dll` | [byte] |
 | Size | 36,403,128 B | [byte] |
 | SHA-256 | `28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7` | [byte] |
 | Machine | AMD64 | [byte] |
@@ -555,7 +555,7 @@ Load Config / CFG [byte]:
 
 | Field | Value | Tier |
 |---|---|---|
-| Path | `C:\Users\researcher\Downloads\eac\binaries\EOSSDK-Win64-Shipping.dll` | [byte] |
+| Path | `./binaries\EOSSDK-Win64-Shipping.dll` | [byte] |
 | Size | 47,839,632 B | [byte] |
 | SHA-256 | `7c3310271c39c19b140554f7263813853ce3c116636f7cb1c85ba35c056811e2` | [byte] |
 | Machine | AMD64 | [byte] |
@@ -590,7 +590,7 @@ TLS directory [byte]:
 
 | Field | Value | Tier |
 |---|---|---|
-| Path | `C:\Users\researcher\Downloads\eac\binaries\eossdk\EOSSDK-Win64-Shipping.dll` | [byte] |
+| Path | `./binaries\eossdk\EOSSDK-Win64-Shipping.dll` | [byte] |
 | Size | 47,891,344 B (+51,712 B vs pinned build) | [byte] |
 | SHA-256 | `35d960292e1c4d379d744913ef19169aca3bf479683fb104cfcd270079635b60` | [byte] |
 | Entry VA | `0x181a77ca0` | [byte] |
@@ -720,7 +720,7 @@ Load Config [byte]:
 
 | Field | Value | Tier |
 |---|---|---|
-| Path | `C:\Users\researcher\Downloads\eac\binaries\eac_usermode_stub.dll` (AND runtime copy `...\binaries\eac_usermode\eac_usermode_485212454814.dll` — byte-identical) | [byte] |
+| Path | `./binaries\eac_usermode_stub.dll` (AND runtime copy `...\binaries\eac_usermode\eac_usermode_485212454814.dll` — byte-identical) | [byte] |
 | Size | 21,432 B | [byte] |
 | SHA-256 | `052c169c1f7384e119a75ca02e12e808237647076ac2522d0487e0a0fc527112` | [byte] |
 | Machine | AMD64 | [byte] |
@@ -758,7 +758,7 @@ Prior dossier `source_mds/EAC_USERMODE_STUB_IPC_DISPATCHER.md` concludes the lat
 
 | Field | Value | Tier |
 |---|---|---|
-| Path | `C:\Users\researcher\Downloads\eac\dynamic_capture\collected\b8f03456397d455a63ac36593acc5463fe99287b4088a141b3cb59be54c901f6\EasyAntiCheat_EOS_Setup.exe` | [byte] |
+| Path | `./dynamic_capture\collected\b8f03456397d455a63ac36593acc5463fe99287b4088a141b3cb59be54c901f6\EasyAntiCheat_EOS_Setup.exe` | [byte] |
 | Size | 985,896 B (55,440 B smaller than the service EXE) | [byte] |
 | SHA-256 | `b8f03456397d455a63ac36593acc5463fe99287b4088a141b3cb59be54c901f6` | [byte] |
 | Machine | i386 | [byte] |
@@ -806,8 +806,8 @@ Load Config [byte]:
 
 | Path | Size | Purpose | Tier |
 |---|---|---|---|
-| `C:\Users\researcher\Downloads\eac\embedded_launcher_cert.der` | 1,428 B | Launcher trust anchor (from prior extraction) | [inf] |
-| `C:\Users\researcher\Downloads\eac\epic_games_cert.der` | 1,992 B | Epic Games signer leaf (extracted from a signed image's Authenticode blob) | [inf] |
+| `./embedded_launcher_cert.der` | 1,428 B | Launcher trust anchor (from prior extraction) | [inf] |
+| `./epic_games_cert.der` | 1,992 B | Epic Games signer leaf (extracted from a signed image's Authenticode blob) | [inf] |
 
 Not re-parsed here — see prior dossier work. The driver's authoritative chain information is: **DigiCertTrustedG4CodeSigningRSA4096SHA3842021CA1 → EasyAntiCheat Oy** per HANDBOOK fact-sheet, serial `098C9339B51A60B6D52F36B70B5FAAA7`, SHA-256 fingerprint `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8`. [net]
 
@@ -1020,19 +1020,19 @@ All byte-level facts in this dossier can be reproduced with:
 # scratchpad script that generated pe_dossier.json
 cd /c/Users/researcher/AppData/Local/Temp/claude/34185b9c8e11551f/ba2ec1fb-1275-4491-a9c1-62192582ec58/scratchpad
 python pe_dossier.py \
-  "C:/Users/researcher/Downloads/eac/EasyAntiCheat_EOS.sys" \
-  "C:/Users/researcher/Downloads/eac/EasyAntiCheat_EOS.dll" \
-  "C:/Users/researcher/Downloads/eac/EasyAntiCheat_EOS.exe" \
-  "C:/Users/researcher/Downloads/eac/EasyAntiCheat.packed (1).dll" \
-  "C:/Users/researcher/Downloads/eac/binaries/service/EasyAntiCheat_EOS.exe" \
-  "C:/Users/researcher/Downloads/eac/binaries/launcher/FortniteClient-Win64-Shipping_EAC_EOS.exe" \
-  "C:/Users/researcher/Downloads/eac/binaries/FortniteClient-Win64-Shipping_EAC_EOS.exe" \
-  "C:/Users/researcher/Downloads/eac/fortnite_side/FortniteClient-Win64-Shipping_EAC_EOS.exe" \
-  "C:/Users/researcher/Downloads/eac/binaries/eossdk/EOSSDK-Win64-Shipping.dll" \
-  "C:/Users/researcher/Downloads/eac/binaries/EOSSDK-Win64-Shipping.dll" \
-  "C:/Users/researcher/Downloads/eac/binaries/eac_usermode_stub.dll" \
-  "C:/Users/researcher/Downloads/eac/binaries/eac_usermode/eac_usermode_485212454814.dll" \
-  "C:/Users/researcher/Downloads/eac/dynamic_capture/collected/b8f03456397d455a63ac36593acc5463fe99287b4088a141b3cb59be54c901f6/EasyAntiCheat_EOS_Setup.exe" \
+  "./EasyAntiCheat_EOS.sys" \
+  "./EasyAntiCheat_EOS.dll" \
+  "./EasyAntiCheat_EOS.exe" \
+  "./EasyAntiCheat.packed (1).dll" \
+  "./binaries/service/EasyAntiCheat_EOS.exe" \
+  "./binaries/launcher/FortniteClient-Win64-Shipping_EAC_EOS.exe" \
+  "./binaries/FortniteClient-Win64-Shipping_EAC_EOS.exe" \
+  "./fortnite_side/FortniteClient-Win64-Shipping_EAC_EOS.exe" \
+  "./binaries/eossdk/EOSSDK-Win64-Shipping.dll" \
+  "./binaries/EOSSDK-Win64-Shipping.dll" \
+  "./binaries/eac_usermode_stub.dll" \
+  "./binaries/eac_usermode/eac_usermode_485212454814.dll" \
+  "./dynamic_capture/collected/b8f03456397d455a63ac36593acc5463fe99287b4088a141b3cb59be54c901f6/EasyAntiCheat_EOS_Setup.exe" \
   > pe_dossier.json
 ```
 
