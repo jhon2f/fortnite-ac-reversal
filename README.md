@@ -1,10 +1,23 @@
 # fortnite-ac-reversal
 
-Byte-verified reverse engineering of Fortnite's full anti-cheat stack —
-EasyAntiCheat_EOS driver, the manually-mapped agent, the launcher DLL,
-the service, the EOS SDK integration, the Fortnite integrity layer on
-top of it, and the HWID and telemetry surfaces the ban decision reads
-from. Nov 2026 build pass, pinned against the shipped sample.
+Reverse engineering of Fortnite's EasyAntiCheat-EOS stack — the driver,
+the manually-mapped agent, the launcher DLL, the service, the EOS SDK
+integration, the Fortnite integrity layer, and the HWID + telemetry
+surfaces the ban decision reads from. Nov 2026 build pass, pinned
+against the shipped sample.
+
+> **Evidence spectrum.** Some claims in this repo are **byte-verified**
+> (structural PE walk, byte-level string scan, section-table confirmation
+> on the pinned sample). Others are **reconstructed** (disassembly +
+> prior public RE), **inferred** (behaviour, structural analogy, no
+> direct byte anchor), **community** (carried over from prior public
+> notes and not independently re-verified), or **unresolved** (flagged
+> for a future pass; evidence insufficient as of this audit). **The
+> status of every load-bearing claim lives in
+> [`STATUS.md`](STATUS.md) — read that before citing anything here as
+> fact.** Treat "byte-verified" as a per-row property, not a repo-wide
+> property; the full-stack phrasing on prior drafts of this README was
+> too strong for the evidence.
 
 > **Project framing (honest).** This is **offensive** anti-cheat research:
 > teardown of EAC internals plus proof-of-concept emulators, blinders, and

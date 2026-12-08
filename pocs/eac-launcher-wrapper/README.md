@@ -1,6 +1,30 @@
-# `eac-launcher-wrapper` — launcher wrapper replacement (`a.dll`)
+# `eac-launcher-wrapper` — launcher wrapper **mock** (`a.dll`)
 
-Replacement for `EasyAntiCheat.packed (1).dll` (internal name `a.dll`) — the pre-flight + game-launch DLL.
+> **Status: mock, not a drop-in launcher replacement (review round 5).**
+> This directory produces a `EasyAntiCheat.dll` with the same export
+> table **shape** as the real `a.dll` (5 named exports at the same
+> ordinals and matching per-export RVA clustering), so a caller that
+> links against the name can load this DLL. It **does not reproduce**
+> the real launcher's:
+>
+> - Pre-flight environment checks (`error_dtrace_enabled`,
+>   `error_dotlocal`, `error_patched_boot_loader`, etc. — see
+>   `docs/59_cheat_architectures.md`).
+> - Game-process lifecycle behaviour (the real `d` export waits for the
+>   game or returns according to lifecycle rules; this mock returns
+>   immediately after `CreateProcessW`).
+> - Cleanup semantics (the real `e` export has a defined teardown
+>   contract; this mock closes the process handle without proving the
+>   game has exited).
+>
+> The export **names and ordinals** are byte-verified against the
+> export table of the current `a.dll`. The export **roles and
+> signatures** are inferred from RVA clustering and prior community
+> RE; the `d` export's calling convention is explicitly unverified
+> (see "Known limits" below). Treat this as a shape-compatible mock,
+> not an ABI-faithful replacement.
+
+Mock replacement for `EasyAntiCheat.packed (1).dll` (internal name `a.dll`) — the pre-flight + game-launch DLL.
 
 ## Why a separate PoC
 
@@ -13,7 +37,7 @@ The agent (`b.dll`) and the launcher wrapper (`a.dll`) are two different DLLs wi
 
 The launcher wrapper is where the long error-code list lives (`error_dtrace_enabled`, `error_dotlocal`, `error_patched_boot_loader`, etc. — see `docs/59_cheat_architectures.md`). Replacing it bypasses the pre-launch environment checks.
 
-## Byte-verified ordinal map (Nov 20 2026 build)
+## Export-table shape (Nov 17 2026 PE build; file-system mtime ~Nov 20 2026) — ordinals + RVAs byte-verified, function **roles** inferred
 
 ```
 ord 1 'a'  RVA 0xC7837   — status getter (small, in cluster)

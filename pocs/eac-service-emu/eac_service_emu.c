@@ -19,8 +19,16 @@
  *      /link advapi32.lib kernel32.lib user32.lib
  *
  * Install as service (as Administrator):
- *   sc create EasyAntiCheat_EOSSys binPath= "<fullpath>\EasyAntiCheat_EOS.exe"
- *   sc start EasyAntiCheat_EOSSys
+ *   sc create EasyAntiCheat_EOS binPath= "<fullpath>\EasyAntiCheat_EOS.exe"
+ *   sc start EasyAntiCheat_EOS
+ *
+ * Service-identity note (review round 5): `EasyAntiCheat_EOS` is the
+ * user-mode service name in the real product architecture.
+ * `EasyAntiCheat_EOSSys` is the *kernel-driver* service name (transient,
+ * loaded via NtLoadDriver at game launch — see docs/63 line 75). Prior
+ * drafts of this file registered the SCM name `EasyAntiCheat_EOSSys`,
+ * which is wrong: this is a user-mode WIN32_OWN_PROCESS emulator, not a
+ * kernel driver. Fixed to `EasyAntiCheat_EOS` to match the architecture.
  *
  * Install CLI mode (matches real EasyAntiCheat_EOS_Setup.exe):
  *   EasyAntiCheat_EOS.exe install <productId>
@@ -39,7 +47,7 @@
 #include <string.h>
 #include <stdint.h>
 
-#define SERVICE_NAME       L"EasyAntiCheat_EOSSys"
+#define SERVICE_NAME       L"EasyAntiCheat_EOS"   /* user-mode service (see identity note at top) */
 #define PIPE_NAME          L"\\\\.\\pipe\\EasyAntiCheat_EOS"
 #define SM_NAME            L"Global\\EasyAntiCheat_EOSBin"
 #define EV_DRIVER          L"Global\\EasyAntiCheat_EOSEventDriver"
@@ -119,37 +127,57 @@ static LONG probe_value(HKEY root, const wchar_t* subkey, const wchar_t* name)
     return r;
 }
 
-/* Write the 30 ErrRpt_* values (11 top-level + 5 GameCrash* + 14 GameCrashInfo01..14) + 2 TPM-attestation status values. All zeroed except timestamps and the install-time product id. */
-static void seed_registry_baseline(void)
+/* Write the 30 ErrRpt_* values (25 byte-confirmed + 5 inferred) + 2 TPM-attestation
+ * status values. Returns the number of registry writes that failed; 0 means every
+ * write succeeded. Review round 5 — previously `void`; callers (install, repair,
+ * service start-up) could report success after partial failure. */
+static int seed_registry_baseline(void)
 {
+    int fail = 0;
+    #define SB_DW(subkey, name, val)  do { if (set_dword(HKEY_LOCAL_MACHINE, (subkey), (name), (val)) != ERROR_SUCCESS) fail++; } while (0)
+    #define SB_QW(subkey, name, val)  do { if (set_qword(HKEY_LOCAL_MACHINE, (subkey), (name), (val)) != ERROR_SUCCESS) fail++; } while (0)
+    #define SB_SZ(subkey, name, val)  do { if (set_str  (HKEY_LOCAL_MACHINE, (subkey), (name), (val)) != ERROR_SUCCESS) fail++; } while (0)
+
     uint64_t now;
     FILETIME ft;
     GetSystemTimeAsFileTime(&ft);
     now = ((uint64_t)ft.dwHighDateTime << 32) | ft.dwLowDateTime;
 
     /* Session-state baseline */
-    set_dword(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_ServiceState",       1);  /* 1=running */
-    set_dword(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_GameState",          0);
-    set_qword(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_LastInitTime",       now);
-    set_qword(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_LastUnloadDuration", 0);
+    SB_DW(REG_ROOT, L"ErrRpt_ServiceState",       1);  /* 1=running */
+    SB_DW(REG_ROOT, L"ErrRpt_GameState",          0);
+    SB_QW(REG_ROOT, L"ErrRpt_LastInitTime",       now);
+    SB_QW(REG_ROOT, L"ErrRpt_LastUnloadDuration", 0);
 
-    /* Last-session identifiers — write once at install, keep constant */
-    set_str  (HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_LastInitProductId",
+    /* Last-session identifiers — synthetic placeholders, review round 5.
+       The ProductId is the Fortnite anti-cheat product ID commonly reported
+       in public EOS SDK traces; DeploymentId / SandboxId / BuildId are
+       deliberate `"stub"` / `"0.0.0.0"` placeholders so a reader scanning
+       the registry can see at a glance that this is not a live installation
+       baseline. Prior drafts omitted this distinction and could be misread
+       as fingerprinted values from a real host. */
+    SB_SZ(REG_ROOT, L"ErrRpt_LastInitProductId",
               L"95e760e6a6a447c28dc50db3e78d060f");
-    set_str  (HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_LastInitDeploymentId", L"stub");
-    set_str  (HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_LastInitSandboxId",    L"stub");
-    set_str  (HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_LastInitBuildId",      L"0.0.0.0");
-    set_str  (HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_LastProductId",
+    SB_SZ(REG_ROOT, L"ErrRpt_LastInitDeploymentId", L"stub");
+    SB_SZ(REG_ROOT, L"ErrRpt_LastInitSandboxId",    L"stub");
+    SB_SZ(REG_ROOT, L"ErrRpt_LastInitBuildId",      L"0.0.0.0");
+    SB_SZ(REG_ROOT, L"ErrRpt_LastProductId",
               L"95e760e6a6a447c28dc50db3e78d060f");
-    set_dword(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_LastInitInfo1",       0);
-    set_dword(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_LastInitInfo2",       0);
+    /* LastInitInfo1 / LastInitInfo2 — live protocol dossier identifies these
+       as 64-bit values carrying the last driver kernel VA and the loaded
+       image size (e.g. 0xFFFFF80674450000 + 0x02C57000). We write zero DWORDs
+       as placeholders because the emulator does not load a kernel driver and
+       so there is no VA to report. Readers should not treat these as a
+       live-baseline snapshot. */
+    SB_DW(REG_ROOT, L"ErrRpt_LastInitInfo1",       0);
+    SB_DW(REG_ROOT, L"ErrRpt_LastInitInfo2",       0);
 
     /* Crash slots — all zero means "no prior crash" */
-    set_qword(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_GameCrashCreateTime", 0);
-    set_qword(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_GameCrashExitTime",   0);
-    set_dword(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_GameCrashExitStatus", 0);
-    set_dword(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_GameCrashPID",        0);
-    set_str  (HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_GameCrashProductId",  L"");
+    SB_QW(REG_ROOT, L"ErrRpt_GameCrashCreateTime", 0);
+    SB_QW(REG_ROOT, L"ErrRpt_GameCrashExitTime",   0);
+    SB_DW(REG_ROOT, L"ErrRpt_GameCrashExitStatus", 0);
+    SB_DW(REG_ROOT, L"ErrRpt_GameCrashPID",        0);
+    SB_SZ(REG_ROOT, L"ErrRpt_GameCrashProductId",  L"");
     /* GameCrashInfo01..14 — 14 slot values.
        Byte-confirmed in the 8-binary string-scan: Info01 + Info07..14 (9 slots).
        INFERRED (not byte-confirmed): Info02..Info06 (5 slots). The gap between
@@ -162,17 +190,22 @@ static void seed_registry_baseline(void)
     for (int i = 1; i <= 14; i++) {
         wchar_t name[64];
         wsprintfW(name, L"ErrRpt_GameCrashInfo%02d", i);
-        set_dword(HKEY_LOCAL_MACHINE, REG_ROOT, name, 0);
+        SB_DW(REG_ROOT, name, 0);
     }
 
     /* TPM attestation stubs.
-       Live-reference value per docs/60 and protocol dossier §B.7: the service
+       Live-reference value per docs/60 and protocol dossier Section B.7: the service
        writes `QuoteKeyStatus = 0x2` for a provisioned AIK (status enum, not a
-       boolean). Prior emulator drafts wrote `1` with a "/* 1=ok */" comment
-       which is wrong — 1 is "key present but not yet quoted"; 2 is the
+       boolean). Prior emulator drafts wrote `1` with an "ok" comment which is
+       wrong -- 1 is "key present but not yet quoted"; 2 is the
        "AIK provisioned + quote ready" state the launcher polls for. */
-    set_dword(HKEY_LOCAL_MACHINE, REG_ATTEST, L"QuoteKeyStatus",     2);  /* 2 = provisioned AIK */
-    set_dword(HKEY_LOCAL_MACHINE, REG_ATTEST, L"QuoteKeyStatusCode", 0);  /* 0 = no error */
+    SB_DW(REG_ATTEST, L"QuoteKeyStatus",     2);  /* 2 = provisioned AIK */
+    SB_DW(REG_ATTEST, L"QuoteKeyStatusCode", 0);  /* 0 = no error */
+
+    #undef SB_DW
+    #undef SB_QW
+    #undef SB_SZ
+    return fail;
 }
 
 /* -------------------------- IPC primitives ------------------------------- */
@@ -214,11 +247,27 @@ static int create_ipc_objects(void)
                                      PAGE_READWRITE, 0, SM_SIZE, SM_NAME);
     if (!g_sm_handle) {
         fprintf(stderr, "CreateFileMapping failed: %lu\n", GetLastError());
+        LocalFree(psd);
+        return 0;
+    }
+    /* Detect an already-existing named mapping and refuse to overwrite it.
+       Without this check (review round 5), a second emu instance — or the
+       real EAC service running concurrently — would have its shared-memory
+       header silently zeroed by ZeroMemory below. */
+    if (GetLastError() == ERROR_ALREADY_EXISTS) {
+        fprintf(stderr,
+                "CreateFileMapping: Global\\EasyAntiCheat_EOSBin already exists. "
+                "Another EAC service (real or emulator) is running. Refusing to "
+                "re-initialise shared memory.\n");
+        CloseHandle(g_sm_handle); g_sm_handle = NULL;
+        LocalFree(psd);
         return 0;
     }
     g_sm_view = MapViewOfFile(g_sm_handle, FILE_MAP_ALL_ACCESS, 0, 0, SM_SIZE);
     if (!g_sm_view) {
         fprintf(stderr, "MapViewOfFile failed: %lu\n", GetLastError());
+        CloseHandle(g_sm_handle); g_sm_handle = NULL;
+        LocalFree(psd);
         return 0;
     }
     ZeroMemory(g_sm_view, SM_SIZE);
@@ -244,6 +293,70 @@ static int create_ipc_objects(void)
        descriptor here without affecting the already-created handles. */
     LocalFree(psd);
     return 1;
+}
+
+/* Worker-thread tracking ring — review round 5.
+   Bounded slot count keeps memory and handle usage predictable. 64 is an
+   overprovision for a PoC; real EAC's pipe handler fan-out rarely exceeds
+   a few. Slots are CAS-free because the pipe_server loop is the only
+   writer and the shutdown path is the only reader. */
+#define WORKER_SLOT_COUNT 64
+static HANDLE   g_worker_slots[WORKER_SLOT_COUNT];
+static SRWLOCK  g_worker_lock = SRWLOCK_INIT;
+
+/* Try to insert `t` into a free slot. If every slot is busy, first sweep
+   for completed workers (WaitForSingleObject(..., 0) == WAIT_OBJECT_0)
+   and reclaim them, then retry. Returns 1 on insert, 0 on ring-full. */
+static int track_worker(HANDLE t)
+{
+    AcquireSRWLockExclusive(&g_worker_lock);
+    for (int pass = 0; pass < 2; pass++) {
+        for (int i = 0; i < WORKER_SLOT_COUNT; i++) {
+            if (!g_worker_slots[i]) {
+                g_worker_slots[i] = t;
+                ReleaseSRWLockExclusive(&g_worker_lock);
+                return 1;
+            }
+        }
+        /* Full on first pass — reap completed slots and retry. */
+        for (int i = 0; i < WORKER_SLOT_COUNT; i++) {
+            if (g_worker_slots[i]
+                && WaitForSingleObject(g_worker_slots[i], 0) == WAIT_OBJECT_0) {
+                CloseHandle(g_worker_slots[i]);
+                g_worker_slots[i] = NULL;
+            }
+        }
+    }
+    ReleaseSRWLockExclusive(&g_worker_lock);
+    return 0;
+}
+
+/* Wait on every tracked worker. `budget_ms` is the hard per-slot budget;
+   if a worker misses, we issue CancelSynchronousIo + wait a further
+   `cancel_ms`, then give up and leak the handle (logged). Returns 1
+   iff every slot exited cleanly, 0 if any were abandoned. */
+static BOOL join_workers(DWORD budget_ms, DWORD cancel_ms)
+{
+    BOOL clean = TRUE;
+    AcquireSRWLockExclusive(&g_worker_lock);
+    for (int i = 0; i < WORKER_SLOT_COUNT; i++) {
+        HANDLE w = g_worker_slots[i];
+        if (!w) continue;
+        DWORD r = WaitForSingleObject(w, budget_ms);
+        if (r != WAIT_OBJECT_0) {
+            CancelSynchronousIo(w);
+            r = WaitForSingleObject(w, cancel_ms);
+        }
+        if (r == WAIT_OBJECT_0) {
+            CloseHandle(w);
+        } else {
+            fprintf(stderr, "worker slot %d did not exit; handle leaked\n", i);
+            clean = FALSE;
+        }
+        g_worker_slots[i] = NULL;
+    }
+    ReleaseSRWLockExclusive(&g_worker_lock);
+    return clean;
 }
 
 static void destroy_ipc_objects(void)
@@ -299,6 +412,22 @@ static DWORD WINAPI pipe_worker(LPVOID param)
 static DWORD WINAPI pipe_server(LPVOID unused)
 {
     (void)unused;
+    /* Pipe DACL — review round 5. Prior drafts passed `NULL` for the pipe's
+       SECURITY_ATTRIBUTES, which gives the default DACL (process token owner
+       only). That's inconsistent with the shared-memory + event DACL
+       (LocalSystem + Admins full; Interactive + AC minimum bits). Use the
+       same SDDL + add PIPE_REJECT_REMOTE_CLIENTS at CreateNamedPipeW below. */
+    PSECURITY_DESCRIPTOR pipe_psd = NULL;
+    SECURITY_ATTRIBUTES  pipe_sa  = { sizeof(pipe_sa), NULL, FALSE };
+    static const wchar_t SDDL_PIPE_DACL[] =
+        L"O:SYG:SYD:(A;;GA;;;SY)(A;;GA;;;BA)(A;;GRGWSYNC;;;IU)(A;;GRGWSYNC;;;AC)";
+    if (!ConvertStringSecurityDescriptorToSecurityDescriptorW(
+            SDDL_PIPE_DACL, SDDL_REVISION_1, &pipe_psd, NULL)) {
+        fprintf(stderr, "pipe DACL build failed: %lu\n", GetLastError());
+        return 1;
+    }
+    pipe_sa.lpSecurityDescriptor = pipe_psd;
+
     while (WaitForSingleObject(g_stop_event, 0) != WAIT_OBJECT_0) {
         /* No FILE_FLAG_OVERLAPPED — the worker below issues blocking
            ReadFile/WriteFile with a NULL OVERLAPPED, which would otherwise
@@ -306,15 +435,24 @@ static DWORD WINAPI pipe_server(LPVOID unused)
            worker would exit before echoing a single frame. */
         HANDLE pipe = CreateNamedPipeW(
             PIPE_NAME,
-            PIPE_ACCESS_DUPLEX,
-            PIPE_TYPE_MESSAGE | PIPE_READMODE_MESSAGE | PIPE_WAIT,
+            PIPE_ACCESS_DUPLEX | FILE_FLAG_FIRST_PIPE_INSTANCE,
+            PIPE_TYPE_MESSAGE | PIPE_READMODE_MESSAGE | PIPE_WAIT
+                | PIPE_REJECT_REMOTE_CLIENTS,
             PIPE_UNLIMITED_INSTANCES,
             0x10000, 0x10000,
             0,
-            NULL);
+            &pipe_sa);
         if (pipe == INVALID_HANDLE_VALUE) {
-            Sleep(100);
-            continue;
+            /* FILE_FLAG_FIRST_PIPE_INSTANCE on the first create; drop it on
+               retries so subsequent instances can share the name. */
+            if (GetLastError() == ERROR_ACCESS_DENIED) {
+                pipe = CreateNamedPipeW(
+                    PIPE_NAME, PIPE_ACCESS_DUPLEX,
+                    PIPE_TYPE_MESSAGE | PIPE_READMODE_MESSAGE | PIPE_WAIT
+                        | PIPE_REJECT_REMOTE_CLIENTS,
+                    PIPE_UNLIMITED_INSTANCES, 0x10000, 0x10000, 0, &pipe_sa);
+            }
+            if (pipe == INVALID_HANDLE_VALUE) { Sleep(100); continue; }
         }
         if (!ConnectNamedPipe(pipe, NULL)
             && GetLastError() != ERROR_PIPE_CONNECTED) {
@@ -322,8 +460,30 @@ static DWORD WINAPI pipe_server(LPVOID unused)
             continue;
         }
         HANDLE t = CreateThread(NULL, 0, pipe_worker, pipe, 0, NULL);
-        if (t) CloseHandle(t);
+        if (!t) {
+            /* Review round 5: CreateThread failure path previously leaked
+               the connected pipe. Disconnect and close explicitly. */
+            fprintf(stderr, "worker CreateThread failed: %lu\n", GetLastError());
+            DisconnectNamedPipe(pipe);
+            CloseHandle(pipe);
+            Sleep(100);
+            continue;
+        }
+        /* Track the worker-thread handle so shutdown can wait on it.
+           Prior drafts closed the handle here, leaving workers untracked —
+           the service's teardown then destroyed shared IPC objects while
+           workers could still be mid-ReadFile. g_worker_slots is a small
+           ring; full ring reclaims completed workers via WaitForSingleObject
+           with a 0 timeout before taking an open slot. */
+        if (!track_worker(t)) {
+            /* Ring full and no workers finished yet — detach and close the
+               handle (worst-case regression to pre-fix behaviour, but we
+               log it). */
+            fprintf(stderr, "worker ring exhausted; detaching thread handle\n");
+            CloseHandle(t);
+        }
     }
+    LocalFree(pipe_psd);
     return 0;
 }
 
@@ -349,6 +509,12 @@ static void WINAPI svc_main(DWORD argc, LPWSTR* argv)
 {
     (void)argc; (void)argv;
 
+    HANDLE t = NULL;
+    BOOL   dispatcher_exited = TRUE;   /* vacuous when start-up aborts before
+                                           the thread is created */
+    BOOL   all_workers_exited = TRUE;
+    DWORD  exit_code = 0;
+
     g_status_handle = RegisterServiceCtrlHandlerW(SERVICE_NAME, svc_ctrl);
     if (!g_status_handle) return;
 
@@ -358,13 +524,24 @@ static void WINAPI svc_main(DWORD argc, LPWSTR* argv)
     SetServiceStatus(g_status_handle, &g_status);
 
     g_stop_event = CreateEventW(NULL, TRUE, FALSE, NULL);
-    if (!g_stop_event) goto fail;
+    if (!g_stop_event) { exit_code = GetLastError(); goto fail; }
 
-    seed_registry_baseline();
-    if (!create_ipc_objects()) goto fail;
+    {
+        int baseline_fails = seed_registry_baseline();
+        if (baseline_fails > 0) {
+            /* Partial baseline means a downstream reader will get stale or
+               missing values. Refuse to come up. */
+            fprintf(stderr, "svc_main: seed_registry_baseline reported %d "
+                    "failed writes; refusing to start\n", baseline_fails);
+            exit_code = ERROR_SERVICE_START_HANG;
+            goto fail;
+        }
+    }
+    if (!create_ipc_objects()) { exit_code = ERROR_SERVICE_START_HANG; goto fail; }
 
-    HANDLE t = CreateThread(NULL, 0, pipe_server, NULL, 0, NULL);
-    if (!t) goto fail;
+    t = CreateThread(NULL, 0, pipe_server, NULL, 0, NULL);
+    if (!t) { exit_code = GetLastError(); goto fail; }
+    dispatcher_exited = FALSE;         /* has the thread; must be joined */
 
     g_status.dwCurrentState       = SERVICE_RUNNING;
     g_status.dwControlsAccepted   = SERVICE_ACCEPT_STOP | SERVICE_ACCEPT_SHUTDOWN;
@@ -390,21 +567,36 @@ static void WINAPI svc_main(DWORD argc, LPWSTR* argv)
             CloseHandle(wake);
         }
     }
-    DWORD joined = WaitForSingleObject(t, 5000);
-    if (joined == WAIT_TIMEOUT) {
-        /* Last-ditch: the thread refused to wind down inside the budget.
-         * Cancel any pending synchronous I/O on it, then wait another
-         * second before giving up and leaking the handle. */
-        CancelSynchronousIo(t);
-        WaitForSingleObject(t, 1000);
+    {
+        DWORD joined = WaitForSingleObject(t, 5000);
+        dispatcher_exited = (joined == WAIT_OBJECT_0);
+        if (joined == WAIT_TIMEOUT) {
+            /* Last-ditch: the thread refused to wind down inside the budget.
+             * Cancel any pending synchronous I/O on it, then wait another
+             * second before giving up and leaking the handle. */
+            CancelSynchronousIo(t);
+            DWORD joined2 = WaitForSingleObject(t, 1000);
+            dispatcher_exited = (joined2 == WAIT_OBJECT_0);
+        }
+        CloseHandle(t);
+        t = NULL;
     }
-    CloseHandle(t);
+
+    /* Review round 5: now wait on every tracked worker thread too, so
+       destroy_ipc_objects() below doesn't free shared-mem / events while a
+       worker is still mid-ReadFile. Bounded 5s + 1s cancel/wait budget per
+       slot. If any worker refuses to exit, report it via dwWin32ExitCode
+       below instead of claiming clean shutdown. */
+    all_workers_exited = join_workers(5000, 1000);
 
 fail:
+    if (t) CloseHandle(t);
     destroy_ipc_objects();
     if (g_stop_event) CloseHandle(g_stop_event);
     g_status.dwCurrentState  = SERVICE_STOPPED;
-    g_status.dwWin32ExitCode = 0;
+    g_status.dwWin32ExitCode = (dispatcher_exited && all_workers_exited && exit_code == 0)
+                                ? 0
+                                : (exit_code ? exit_code : ERROR_SERVICE_NOT_ACTIVE);
     SetServiceStatus(g_status_handle, &g_status);
 }
 
@@ -442,7 +634,11 @@ fail:
  */
 static int cli_install(const wchar_t* pid)
 {
-    seed_registry_baseline();
+    int fails = seed_registry_baseline();
+    if (fails > 0) {
+        fwprintf(stderr, L"install failed: %d baseline write(s) returned non-success\n", fails);
+        return 2;
+    }
     if (pid && *pid) {
         LONG r1 = set_str(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_LastInitProductId", pid);
         LONG r2 = set_str(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_LastProductId",     pid);
@@ -462,14 +658,96 @@ static int cli_uninstall(const wchar_t* pid)
        service, does NOT remove any dropped binary — see cli_install
        scope warning. A real EAC uninstall also issues
        DeleteService("EasyAntiCheat_EOS") + DeleteService("EasyAntiCheat_EOSSys")
-       and unlinks the dropped PEs under C:\Program Files (x86)\EasyAntiCheat_EOS\. */
-    RegDeleteTreeW(HKEY_LOCAL_MACHINE, REG_ROOT);
-    RegDeleteTreeW(HKEY_LOCAL_MACHINE, REG_ATTEST);
-    wprintf(L"uninstall ok (registry skeleton only)\n");
+       and unlinks the dropped PEs under C:\Program Files (x86)\EasyAntiCheat_EOS\.
+
+       Registry-view fix (review round 5): the set and probe_value helpers
+       all use KEY_WOW64_32KEY (REG_ACCESS_WOW32 / REG_READ_WOW32) because
+       the real service is 32-bit. RegDeleteTreeW does not accept a
+       KEY_WOW64_32KEY flag directly -- we must RegOpenKeyExW the view
+       first, then delete everything under the open handle. Prior drafts
+       called RegDeleteTreeW on HKEY_LOCAL_MACHINE directly and left the
+       32-bit subtree behind. */
+    int err = 0;
+    HKEY h;
+    LONG r;
+    r = RegOpenKeyExW(HKEY_LOCAL_MACHINE, REG_ROOT, 0,
+                      KEY_ALL_ACCESS | KEY_WOW64_32KEY, &h);
+    if (r == ERROR_SUCCESS) {
+        LONG d = RegDeleteTreeW(h, NULL);          /* empties the subkey */
+        RegCloseKey(h);
+        if (d == ERROR_SUCCESS) {
+            RegDeleteKeyExW(HKEY_LOCAL_MACHINE, REG_ROOT,
+                            KEY_WOW64_32KEY, 0);   /* then deletes it */
+        } else {
+            fwprintf(stderr, L"uninstall: RegDeleteTree(REG_ROOT) returned %ld\n", d);
+            err++;
+        }
+    } else if (r != ERROR_FILE_NOT_FOUND) {
+        fwprintf(stderr, L"uninstall: RegOpenKeyEx(REG_ROOT) returned %ld\n", r);
+        err++;
+    }
+    r = RegOpenKeyExW(HKEY_LOCAL_MACHINE, REG_ATTEST, 0,
+                      KEY_ALL_ACCESS | KEY_WOW64_32KEY, &h);
+    if (r == ERROR_SUCCESS) {
+        LONG d = RegDeleteTreeW(h, NULL);
+        RegCloseKey(h);
+        if (d == ERROR_SUCCESS) {
+            RegDeleteKeyExW(HKEY_LOCAL_MACHINE, REG_ATTEST,
+                            KEY_WOW64_32KEY, 0);
+        } else {
+            fwprintf(stderr, L"uninstall: RegDeleteTree(REG_ATTEST) returned %ld\n", d);
+            err++;
+        }
+    } else if (r != ERROR_FILE_NOT_FOUND) {
+        fwprintf(stderr, L"uninstall: RegOpenKeyEx(REG_ATTEST) returned %ld\n", r);
+        err++;
+    }
+    if (err) {
+        fwprintf(stderr, L"uninstall: %d subtree(s) reported errors\n", err);
+        return 7;
+    }
+    wprintf(L"uninstall ok (registry skeleton only — SCM services and dropped binaries are untouched)\n");
     return 0;
 }
 
-static int cli_repair(void) { seed_registry_baseline(); wprintf(L"repair ok\n"); return 0; }
+/* cli_repair — SCOPE WARNING (review round 5):
+ * This command *does not* validate or repair the installed SCM services,
+ * driver image, service executable, Authenticode signature, TPM key
+ * provisioning, or any run-time state. It re-seeds the ErrRpt_* / TPM
+ * registry skeleton under the WOW6432Node view. Call this a "registry
+ * reseed," not a full repair.
+ *
+ * Returns the number of registry writes that failed (0 = all written). */
+static int cli_repair(void)
+{
+    int fails = seed_registry_baseline();
+    if (fails > 0) {
+        fwprintf(stderr, L"repair (reseed) failed: %d write(s) returned non-success\n", fails);
+        return 6;
+    }
+    wprintf(L"repair ok (registry reseed only — SCM services, driver image, and TPM provisioning are not checked)\n");
+    return 0;
+}
+
+/* cli_verify_and_install — review round 5 real semantics.
+ * Prior drafts dispatched this directly to cli_install, regardless of whether
+ * a prior install existed. The documented upstream verb runs verification
+ * first and only invokes install when verification reports a missing or
+ * inconsistent state. Match that now:
+ *   1. cli_verify(pid) — real registry-state check (exit codes 4-8).
+ *   2. If verify returns 0 → nothing to do; echo "already-installed ok".
+ *   3. Otherwise → cli_install(pid) and report its exit code. */
+static int cli_verify(const wchar_t* pid);  /* fwd-decl */
+static int cli_verify_and_install(const wchar_t* pid)
+{
+    int v = cli_verify(pid);
+    if (v == 0) {
+        wprintf(L"verify-and-install: already installed (verify returned 0); no changes made\n");
+        return 0;
+    }
+    wprintf(L"verify-and-install: verify returned %d; running install\n", v);
+    return cli_install(pid);
+}
 
 static int cli_verify(const wchar_t* pid)
 {
@@ -535,7 +813,7 @@ static int wmain(int argc, wchar_t** argv)
     if (!wcscmp(argv[1], L"install") && argc >= 3)              return cli_install(argv[2]);
     if (!wcscmp(argv[1], L"uninstall") && argc >= 3)            return cli_uninstall(argv[2]);
     if (!wcscmp(argv[1], L"repair"))                            return cli_repair();
-    if (!wcscmp(argv[1], L"verify-and-install") && argc >= 3)   return cli_install(argv[2]);
+    if (!wcscmp(argv[1], L"verify-and-install") && argc >= 3)   return cli_verify_and_install(argv[2]);
     if (!wcscmp(argv[1], L"verify-installation") && argc >= 3)  return cli_verify(argv[2]);
     if (!wcscmp(argv[1], L"qa-factory-reset"))                  return cli_factory_reset();
 

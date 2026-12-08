@@ -39,7 +39,7 @@
 
 This is the **v0.3 blinder**: `v0.1 eac-kernel-blinder` (4 counter-hooks) + manual-map loader's forensic scrub + DKOM self-hide + **response_faker** (local ban suppression), all in one `.sys` file designed to be manual-mapped by the manual-map mapper (or any MSR-LSTAR / BYOVD manual-mapper using LnvMSRIO.sys / CVE-2025-8061).
 
-**v0.3 additions over v0.2:** `response_faker.c` intercepts the 5 local side-effects that happen when EAC decides to ban or flag you:
+**v0.3 additions over v0.2:** `response_faker.c` implements **4 of the 5** local side-effects that happen when EAC decides to ban or flag you. The fifth (TPM quote request suppression) is a planned-but-unwired stub; see table and status banner below.
 
 | Side-effect | Interception |
 |-|-|
@@ -47,7 +47,26 @@ This is the **v0.3 blinder**: `v0.1 eac-kernel-blinder` (4 counter-hooks) + manu
 | `OnClientIntegrityViolated` callback → game disconnect | Pattern-scan EAC agent dispatch, inline-hook to short-circuit when violation flag set |
 | `EOS_AntiCheatClient_PollStatus` returning ban msg | Deferred user-mode patch of EOS SDK export in Fortnite (PsCreateProcess notify) → always returns EOS_NOT_FOUND |
 | `ErrRpt_*` registry writes recording violation | `NtSetValueKey` hook rewrites violation-flavored values to clean (QuoteKeyStatus→2, ErrRpt_GameState→0, GameCrash→0) |
-| TPM quote request | Documented in README; faker stub ready to extend |
+| TPM quote request | **Unimplemented stub.** Planned: `tbs.dll!Tbsip_Submit_Command` filter returning `TPM_RC_FAILURE` for the `TPM2_Quote` CC. Not wired; the hook structure exists but the hook body is a no-op. |
+
+> **Lifetime / teardown hazards (review round 5).** Two safety notes
+> that `response_faker.c` and the integrated teardown path do not yet
+> fully resolve:
+>
+> - **Process-object lifetime.** `g_rf.fortnite_eproc_ptr` caches an
+>   EPROCESS pointer taken inside the process-create notify callback
+>   without calling `ObReferenceObject`. Once the notify returns the
+>   pointer can become stale under process-teardown races. The fix is
+>   `ObReferenceObject` at store time + `ObDereferenceObject` at
+>   unload. Treated as a kernel-memory-safety TODO; do not run this
+>   on a host whose state you can't afford to lose.
+> - **In-process shim is not reversed on unload.** The user-mode patch
+>   of `EOS_AntiCheatClient_PollStatus` is a one-way write into
+>   Fortnite's address space; the uninstall path explicitly says it
+>   leaves the shim installed until the Fortnite process exits. Full
+>   reversibility requires saving + restoring the original prologue
+>   at install/teardown. The current code implements neither save
+>   nor restore.
 
 > **AFD-layer telemetry match is unreliable (review round 3).** The URL/AppID
 > needle match in `response_faker.c` lives at the `NtDeviceIoControlFile` hook

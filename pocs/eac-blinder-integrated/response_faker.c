@@ -17,21 +17,64 @@
  *   5. On some BK / AttestationLevel paths the service requests a
  *      fresh TPM quote so the Theia backend can correlate boxes.
  *
- * This file is the "quiet failure" subsystem: four independent hook
- * paths that make each of those effects silently no-op from the
- * kernel side. Any one of them succeeding is still a partial win --
- * every hook is installed and torn down independently and reports
- * its own status.
+ * This file installs FOUR independent hook paths; the FIFTH side-effect
+ * (the TPM quote request, bullet 5 above) is tracked as an unfinished
+ * stub -- see PATH 5 note at the bottom of this header and
+ * `fake_tpm_quote_installed` in this file (unused). Advertised count:
+ * 4 implemented paths, 1 planned-but-not-wired stub. Any one of the
+ * four implemented paths succeeding is still a partial win -- every
+ * hook is installed and torn down independently and reports its own
+ * status.
  *
  *   PATH 1 : NtDeviceIoControlFile hook on AFD -- drops send() to
  *            api.epicgames.dev containing the telemetry URL needles.
+ *            **AFD-layer URL/AppID match is unreliable against real
+ *            HTTPS/Schannel telemetry (encrypted TLS records never
+ *            substring-match plaintext needles); this path is a
+ *            plaintext-fallback backstop only. See the README's
+ *            Schannel disclaimer.**
  *   PATH 2 : Inline hook of EAC agent's integrity-violation dispatcher
  *            -- short-circuits before the game callback fires.
  *   PATH 3 : User-mode patch of EOS_AntiCheatClient_PollStatus inside
- *            Fortnite (via kernel-queued APC) -- forces EOS_NOT_FOUND.
+ *            Fortnite. **Previously documented as "via kernel-queued
+ *            APC" — that description is inaccurate for what this file
+ *            implements.** The PoC skips the full `KeInitializeApc` +
+ *            `KeInsertQueueApc` plumbing (which would be the correct,
+ *            thread-targeted way to do a user-mode patch) and instead
+ *            does `KeStackAttachProcess` → `ProbeAndWrite` → detach
+ *            from the kernel thread running the process-create notify.
+ *            That is **structurally different** — the stack-attach
+ *            approach is simpler but riskier (no thread-local
+ *            serialisation; relies on Fortnite not being mid-syscall
+ *            on the same page). Treat this as a shortcut the author
+ *            would like to replace with the real APC approach.
  *   PATH 4 : NtSetValueKey filter on EAC's ErrRpt_* / QuoteKeyStatus.
+ *   PATH 5 (unimplemented): TPM quote request suppression (effect 5
+ *            above). Stub only — the plan is a `tbs.dll!Tbsip_Submit_Command`
+ *            or TPM device-stack-level filter that returns `TPM_RC_FAILURE`
+ *            for the specific `TPM2_Quote` CC. Not wired.
  *
  * Idempotent; LIFO uninstall; owns ctx->active bit 6 (0x40).
+ *
+ * Process-object lifetime — review round 5 note (reviewer finding 59):
+ * `g_rf.fortnite_eproc_ptr` is a cached pointer into the Fortnite
+ * `EPROCESS` without an explicit reference taken. The process-create
+ * notify that populated it holds its own transient reference for the
+ * duration of the notify callback; once the notify returns, the pointer
+ * can become stale under PsTerminateSystemThread + process teardown
+ * races. The correct fix is `ObReferenceObject` at store time and
+ * `ObDereferenceObject` at teardown. **This is a kernel-memory-safety
+ * TODO; do not treat the current code as production-safe.**
+ *
+ * In-process shim — review round 5 note (reviewer finding 60):
+ * The user-mode patch of `EOS_AntiCheatClient_PollStatus` is written
+ * into Fortnite's address space. The uninstall path does **not**
+ * restore the overwritten prologue — the patch stays in the process
+ * until the process exits. Full reversibility requires either (a)
+ * saving the original 14-byte prologue at install and re-attaching to
+ * ProbeAndWrite the original back on uninstall, or (b) accepting that
+ * the shim is a one-way change until Fortnite exits. (a) is the
+ * correct behaviour; this file implements neither.
  */
 
 #include "blinder.h"

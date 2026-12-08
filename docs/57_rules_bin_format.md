@@ -1,6 +1,6 @@
 # 57 — `pbrules.bin` (current) / `rules.bin` (historical)
 
-**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). The `pbrules.bin` / `rules.bin` file itself is still **not present** in the extracted artifact set (driver TDS `0x6AFBE7DD` = 2026-11-20, FortniteClient_EAC_EOS.exe latest signed 2026-11-26). Layout below is reconstructed from prior public RE + byte-level analysis of the crypto primitives present in the shipped PEs. Mark every unverified claim as such.
+**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). The `pbrules.bin` / `rules.bin` file itself is still **not present** in the extracted artifact set (driver TDS `0x6AFBE7DD` = 2026-11-17 (PE TDS; file-system mtime ~2026-11-20), FortniteClient_EAC_EOS.exe latest signed 2026-11-26). Layout below is reconstructed from prior public RE + byte-level analysis of the crypto primitives present in the shipped PEs. Mark every unverified claim as such.
 
 The one high-value asset you can extract in human-readable form. Most of what EAC "knows about" lives here.
 
@@ -12,7 +12,7 @@ Loaded at agent init, decrypted, parsed into a series of sections indexed by rul
 
 ```c
 // APPROXIMATE / reconstructed from older RE + partial new-build analysis.
-// Exact header layout in the current build (driver TDS 2026-11-20,
+// Exact header layout in the current build (driver TDS 2026-11-17 (PE TDS; file-system mtime ~2026-11-20),
 // FortniteClient_EAC_EOS.exe signed 2026-11-26) has NOT been byte-verified
 // against a shipped pbrules.bin — no such file is present in the extracted
 // artifact set.
@@ -83,7 +83,7 @@ Spot-check: the HKDF-SHA256 inside is recognizable from HMAC inner/outer pad con
 
 ### Locating the RSA / ECDSA pubkey (corrected)
 
-Previous revisions said "Locating the Ed25519 pubkey" — that was wrong. In the current build (driver TDS 2026-11-20):
+Previous revisions said "Locating the Ed25519 pubkey" — that was wrong. In the current build (driver TDS 2026-11-17 (PE TDS; file-system mtime ~2026-11-20)):
 
 - Driver `.rdata` contains multiple RSA public-key OID (`06 09 2A 86 48 86 F7 0D 01 01 01`) matches. These are the Epic + Anti-Cheat Integrity CA pubkeys. (Exact in-file offsets historically reported — e.g. `0x2C035B6` — carry over from prior community notes and were not re-fingerprinted against the current driver image for this audit.)
 - Driver also carries an `secp256r1` OID (`06 08 2A 86 48 CE 3D 03 01 07`) — ECDSA support present. (Offset `0x303F8E` is a legacy community-note anchor, not re-verified in this audit.)

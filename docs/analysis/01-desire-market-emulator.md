@@ -101,11 +101,27 @@ This is EAC's own cert catalog format. Magic `EAC\0` + version `0x05`. The bundl
   "sandbox_id": "389dd1abe82249ecaeed050b0d4b1a46",
   "deployment_id": "e01426dbd3fd4703a48a6c29c90c3dde",
   "client_id": "xyza7891a3fgfxTlNDJuQBjdJT43Mx1I",
-  "client_secret": "969HzLYH8MMooC2bk+SmxvFEeVDshJT2T7twH1evECI",
+  "client_secret": "<REDACTED — 43-char Base64URL; see provenance note below>",
   "server_client_id": "xyza7891tlrtamRbnOSNoM2rsUqgNGlU",
-  "server_client_secret": "CiYGWiMPETkg1MhCscPU4pc2od7Th/+0mHv6rJCuw/Q"
+  "server_client_secret": "<REDACTED — 43-char Base64URL; see provenance note below>"
 }
 ```
+
+> **Credential redaction (review round 5).** `client_secret` and
+> `server_client_secret` are **redacted** here. Prior drafts of this
+> page republished them verbatim on the grounds that the bundle was
+> publicly circulated and the credentials had reportedly been
+> Epic-matchmaker-rejected. That is **not** a safe reason to
+> redistribute — "publicly circulated elsewhere" is not a license to
+> redistribute from this repo, and "reportedly rejected" is not an
+> independently established fact (we have no way to prove, from the
+> bundle alone, that Epic revoked them). What survives above (the
+> IDs, the client-ID prefix `xyza7891`, the identity-triplet
+> explanation, the architecture takeaway) is sufficient to understand
+> the self-provisioning mechanism without the actual secrets.
+> Anyone who legitimately needs the full `eos.json` can fetch it
+> from the original upstream `desire-market` bundle on the public
+> internet — this repo will not be the redistribution channel.
 
 ### What this means
 

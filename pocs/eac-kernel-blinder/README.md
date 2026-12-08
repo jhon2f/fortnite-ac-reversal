@@ -15,7 +15,7 @@ This is the "base layer" from the EAC-blinder architecture discussion. It's the 
 | [`blinder.h`](blinder.h) | 202 | Shared types, EAC target constants, resolved-API struct, subsystem prototypes |
 | [`main.c`](main.c) | 315 | `DriverEntry` / `DriverUnload` / IOCTL dispatch for user-mode control |
 | [`nt_hooks.c`](nt_hooks.c) | 411 | Inline hooks on `NtReadVirtualMemory` + `MmCopyVirtualMemory` with CR0.WP toggle + trampolines |
-| [`ob_callback.c`](ob_callback.c) | 285 | `ObRegisterCallbacks` at altitude 395000 — restores handle rights EAC stripped |
+| [`ob_callback.c`](ob_callback.c) | 285 | `ObRegisterCallbacks` at altitude 395000 *[unverified — legacy community value; see STATUS.md I.1]* — restores handle rights EAC stripped |
 | [`etwti.c`](etwti.c) | 378 | Detaches EAC's ETW-Threat-Intelligence subscription by zeroing EnableMask |
 | [`vad_filter.c`](vad_filter.c) | 349 | Inline hook on `MiLocateVad` — blanks hidden ranges from EAC's walker |
 | [`utils.c`](utils.c) | 337 | Module/process resolution, API resolve, pattern scan, caller identity check |
@@ -147,7 +147,7 @@ If you don't want to deal with BYOVD:
 ### Fully real + working infrastructure
 
 - Inline hook pattern (CR0.WP toggle + trampoline + 12-byte abs-jmp)
-- `ObRegisterCallbacks` registration at altitude 395000
+- `ObRegisterCallbacks` registration at altitude 395000 *[unverified — legacy community value; see STATUS.md I.1]*
 - ETW-TI subscription detach via `EtwpDebuggerData[0x60]` → GUID hash walk
 - `MiLocateVad` pattern scan + inline hook
 - Runtime API resolution via `MmGetSystemRoutineAddress` + pattern scan
@@ -179,7 +179,7 @@ If you don't want to deal with BYOVD:
 |-|-|-|
 | Public BYOVD mapper detected | **Critical** | Use private / undetected mapper (see above) |
 | CR0.WP toggle traced by PatchGuard | High | Keep WP-cleared window under 1000 cycles; use IRQL raise + CLI |
-| ObCallback at altitude 395000 may collide with newer AV | Medium | Enumerate existing callbacks first; pick next-free altitude |
+| ObCallback at altitude 395000 *[unverified — legacy community value; see STATUS.md I.1]* may collide with newer AV | Medium | Enumerate existing callbacks first; pick next-free altitude |
 | EAC may add ETW-TI reconnect heuristic | Medium | Monitor doc 00 for new build notes; hook `EtwRegister` as fallback |
 | Hot-unload race against in-flight detour frames | Medium | Uninstall clears `active` first + `KeMemoryBarrier` before byte-restore |
 | Blinder's own pool allocations visible to EAC | Low | Pool tag is random-ish (`BdcE`); add tag rotation if it starts flagging |

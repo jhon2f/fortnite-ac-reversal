@@ -1,6 +1,27 @@
-# eac-emu-stub — EAC client-side emulation PoC
+# eac-emu-stub — EAC client-side **mock** DLL
 
-Single-source stub replacement for `EasyAntiCheat_x64.dll`. Satisfies a game's EAC integration contract without running anti-cheat checks.
+> **Status: mock, not a verified EOS/EAC replacement (review round 5).**
+> This directory produces a `EasyAntiCheat_x64.dll` with the public
+> EOS AntiCheat Client interface + classic EAC client export names
+> present. Every function returns success without performing the
+> expected operation — `EOS_Platform_GetAntiCheatClientInterface`
+> returns a dummy opaque pointer; `EOS_AntiCheatClient_PollStatus`
+> and the rest of the SDK verbs are no-ops.
+>
+> The export **names and ordinals** are byte-verified against the
+> export table of the current pinned `b.dll` (for the ordinal-only
+> stub) and against the public EOS SDK header layout (for the named
+> exports). The SDK **structure sizes, field offsets, enum values,
+> and ABI contracts** are not independently validated against a
+> pinned official EOS SDK header set in this repo — the stub defines
+> its own types rather than demonstrating compatibility with a
+> specific SDK version. If you need ABI-faithful behaviour, pin the
+> exact EOS SDK release you're targeting first.
+>
+> Treat this as an interface mock. "The DLL loads and exports the
+> expected names" ≠ "the DLL implements the EAC contract".
+
+Single-source **mock** replacement for `EasyAntiCheat_x64.dll`. Satisfies the *shape* of a game's EAC integration contract (loads, exposes the right names, returns success) without running anti-cheat checks or demonstrating runtime compatibility.
 
 **Full context + architecture + limits:** [`../../docs/60_eac_emulation_reality.md`](../../docs/60_eac_emulation_reality.md).
 
@@ -20,7 +41,7 @@ Single-source stub replacement for `EasyAntiCheat_x64.dll`. Satisfies a game's E
 
 The stub in this directory replaces the client-side EOS SDK DLL. For complete on-host emulation:
 
-- [`../eac-service-emu/`](../eac-service-emu/) — service emulator (`EasyAntiCheat_EOSSys`), pipe server, named events, shared memory, 30× `ErrRpt_*` registry values (11 top-level + 5 `GameCrash*` + 14 `GameCrashInfo01..14`), 6× setup CLI subcommands.
+- [`../eac-service-emu/`](../eac-service-emu/) — service emulator (user-mode SCM name `EasyAntiCheat_EOS`; the previous `_EOSSys` name was wrong — see service-emu source's identity note), pipe server with synthetic 4-field wire format (not the `EACP` historical frame), named events, shared memory, 30× `ErrRpt_*` registry values (25 byte-confirmed + 5 inferred — see STATUS.md G.4), 6× setup CLI subcommands with scope caveats.
 - [`../eac-launcher-wrapper/`](../eac-launcher-wrapper/) — replacement for `a.dll` (launcher wrapper) with 5 named exports `a,b,c,d,e` matching Nov 17 2026 PE byte layout (TDS `2026-11-17 13:34:50 UTC`; file-system mtime ~Nov 20 2026).
 
 All three PoCs together recreate the on-host stack. Server-side gate (Epic + EAC backend) still rejects — see [`../../docs/62_protocol_recreation.md`](../../docs/62_protocol_recreation.md) Part 13 for the hard limit.

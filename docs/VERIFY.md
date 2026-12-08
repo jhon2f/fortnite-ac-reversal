@@ -1,17 +1,46 @@
 # Verifying claims in this repo
 
-Every byte-anchored claim in this repo is re-derivable from the
-shipped EAC + Fortnite binaries. This doc is the standing procedure
-for verifying one.
+**Scope of reproducibility (review round 5 downgrade).** Byte-anchored
+claims marked `VERIFIED` in [`STATUS.md`](STATUS.md) are re-derivable
+from the shipped EAC + Fortnite binaries with the recipes below.
+Everything else — `PARTIAL`, `RECONSTRUCTED`, `INFERRED`, `COMMUNITY`,
+`UNRESOLVED`, `WAITING` — is **not** fully reproducible from this repo
+alone. In particular:
+
+- The **live named-pipe protocol** cannot be reproduced from the
+  repository. No live-protocol tracer is included (see §3 below).
+- The **capture directory** `corpus/captures/` is not populated with
+  the per-session captures some claims would need.
+- The `pbrules.bin` / `game.bin` artifacts are **missing** from the
+  extracted artifact set (see `docs/57`).
+- The current `a.dll` + `b.dll` byte-for-byte hashes are **not
+  independently published here**; the pin is the PE TimeDateStamp
+  plus prefix-SHA in `STATUS.md` row A.2–A.3.
+- Some findings depend on **unpublished local research material**
+  (chain dumps, VMP devirt traces, kernel-live sweeps on the
+  reference host) that stays local because of OPSEC / size.
+
+If your claim depends on one of the above, the right status is
+`WAITING` / `UNRESOLVED` / `COMMUNITY`, not `VERIFIED`. Use the
+recipes below only for claims that genuinely re-derive from the
+shipped sample; do not interpret this doc as a repo-wide
+reproducibility promise.
+
+The rest of this file is the standing procedure for verifying one
+claim at a time.
 
 ## 0. Prerequisites
 
 Pin the sample:
 
 - `EasyAntiCheat_EOS.sys` — `TimeDateStamp 0x6AFBE7DD` (2026-11-17 05:36:29 UTC), SHA256 `3eabcfe9…c5d2b`, 46,171,808 B.
-- `EasyAntiCheat_EOS.dll` — Nov 20 2026 build.
-- `a.dll`, `b.dll` — Feb / Nov 2026 pins; see
-  `research/EAC_SOURCE_BINARIES_MANIFEST.md` for full table.
+- `EasyAntiCheat_EOS.dll` — Nov 17 2026 PE build (file-system mtime ~Nov 20 2026).
+- `a.dll`, `b.dll` — Nov 17 2026 PE builds (TDS `2026-11-17 13:34:50 UTC`
+  and `2026-11-17 13:40:14 UTC` respectively; file-system mtime ~Nov 20).
+  See `STATUS.md` rows A.2 + A.3 and `pocs/README.md`
+  "Sample-pin reconciliation" for the full table. The **Feb 2026 b.dll**
+  is retained as a secondary RVA-layout reference only (export shape
+  structurally stable since Feb); the current anchor is the Nov-17 PE.
 
 If your pulled sample doesn't match the pin, record the new
 TimeDateStamp + SHA256 in your issue when flagging a claim that
@@ -85,9 +114,29 @@ rather than `[byte]` when citing.
 
 ## 4. Backend endpoint claims
 
-Any claim naming a host under `api.epicgames.dev` /
-`modules-cdn.eac-prod.on.epicgames.com` / `account-public-service-prod.ol.epicgames.com`
-is live-verifiable via `curl`:
+**Scope of what the `curl -I` recipe below proves.** `curl -sI` against
+the CDN root establishes **only**: (a) the DNS name resolves, (b) TLS
+handshakes complete and the leaf cert chains to a well-known CA, and
+(c) the server returns an HTTP status (usually a 403, 404, or
+redirect at the root path — the specific status doesn't matter for
+our purpose). It **does not** prove:
+
+- That the specific endpoint path referenced in a claim actually
+  accepts the documented request shape.
+- That the authentication requirements the claim describes are
+  correct.
+- That the payload format on either direction matches the claim.
+- That the backend behaviour (session scoping, rate limits, error
+  codes) is what the claim says.
+
+In other words, this check is **DNS + TLS + connectivity**, not
+backend protocol verification. Full backend-protocol claims would
+require authenticated session flows against an authorised test
+sandbox (which this repo does not conduct — see `SECURITY.md`
+"out of scope"). Keep endpoint-reachability claims separate from
+endpoint-semantics claims in-doc.
+
+Reachability check:
 
 ```bash
 curl -sI https://modules-cdn.eac-prod.on.epicgames.com/
