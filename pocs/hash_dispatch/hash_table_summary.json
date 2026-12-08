@@ -1,0 +1,216 @@
+{
+  "binaries_scanned": {
+    "driver": 50646,
+    "bdll": 54300,
+    "svc": 3600
+  },
+  "total_sites": 108546,
+  "total_exports": 9265,
+  "total_hash_entries": 92650,
+  "resolved_hits": 0,
+  "resolved_unique_apis": 0,
+  "group_totals": {},
+  "group_apis": {},
+  "unresolved_top50": [
+    {
+      "imm_hex": "0x94d049bb133111eb",
+      "count": 1973
+    },
+    {
+      "imm_hex": "0x0000ffffffffffff",
+      "count": 652
+    },
+    {
+      "imm_hex": "0xd6ff004cd6ff004c",
+      "count": 148
+    },
+    {
+      "imm_hex": "0xcf1bbcdcbf9b0000",
+      "count": 140
+    },
+    {
+      "imm_hex": "0xcf1bbcdcbb000000",
+      "count": 138
+    },
+    {
+      "imm_hex": "0x0003ffffffffffff",
+      "count": 120
+    },
+    {
+      "imm_hex": "0x0000000fffffffff",
+      "count": 105
+    },
+    {
+      "imm_hex": "0x000fffffffffffff",
+      "count": 96
+    },
+    {
+      "imm_hex": "0xcf1bbcdcb7a56463",
+      "count": 94
+    },
+    {
+      "imm_hex": "0x000000ffffffffff",
+      "count": 85
+    },
+    {
+      "imm_hex": "0x000003ffffffffff",
+      "count": 82
+    },
+    {
+      "imm_hex": "0xcf1bbcdcbfa56300",
+      "count": 79
+    },
+    {
+      "imm_hex": "0x0fffffffffffffff",
+      "count": 77
+    },
+    {
+      "imm_hex": "0x00ffffffffffffff",
+      "count": 75
+    },
+    {
+      "imm_hex": "0x000001ffffffffff",
+      "count": 70
+    },
+    {
+      "imm_hex": "0x0000007fffffffff",
+      "count": 68
+    },
+    {
+      "imm_hex": "0x03ffffffffffffff",
+      "count": 61
+    },
+    {
+      "imm_hex": "0x01ffffffffffffff",
+      "count": 53
+    },
+    {
+      "imm_hex": "0x3fffffffffffffff",
+      "count": 50
+    },
+    {
+      "imm_hex": "0x00000003ffffffff",
+      "count": 48
+    },
+    {
+      "imm_hex": "0x003fffffffffffff",
+      "count": 48
+    },
+    {
+      "imm_hex": "0x00000001ffffffff",
+      "count": 47
+    },
+    {
+      "imm_hex": "0x000007ffffffffff",
+      "count": 45
+    },
+    {
+      "imm_hex": "0x0000001bd6ff004c",
+      "count": 45
+    },
+    {
+      "imm_hex": "0x6e0ef6515c7010d0",
+      "count": 38
+    },
+    {
+      "imm_hex": "0x00003fffffffffff",
+      "count": 37
+    },
+    {
+      "imm_hex": "0x07ffffffffffffff",
+      "count": 37
+    },
+    {
+      "imm_hex": "0x0000001fffffffff",
+      "count": 36
+    },
+    {
+      "imm_hex": "0xc5ad92e19395ade2",
+      "count": 35
+    },
+    {
+      "imm_hex": "0x00000007ffffffff",
+      "count": 34
+    },
+    {
+      "imm_hex": "0x0000003fffffffff",
+      "count": 33
+    },
+    {
+      "imm_hex": "0x88e3da824b0326e1",
+      "count": 33
+    },
+    {
+      "imm_hex": "0xf9d79f5c3c96b3d3",
+      "count": 33
+    },
+    {
+      "imm_hex": "0x60e964e65308a526",
+      "count": 33
+    },
+    {
+      "imm_hex": "0x00000fffffffffff",
+      "count": 32
+    },
+    {
+      "imm_hex": "0xdcd0f325207ba01f",
+      "count": 31
+    },
+    {
+      "imm_hex": "0xbb9714381cf24942",
+      "count": 29
+    },
+    {
+      "imm_hex": "0x4dc5869fbacc020b",
+      "count": 29
+    },
+    {
+      "imm_hex": "0x0001ffffffffffff",
+      "count": 27
+    },
+    {
+      "imm_hex": "0x0007ffffffffffff",
+      "count": 27
+    },
+    {
+      "imm_hex": "0xc21f753a1b83f4da",
+      "count": 27
+    },
+    {
+      "imm_hex": "0xc2fdbcd9d03ca810",
+      "count": 26
+    },
+    {
+      "imm_hex": "0x78bb7aeabba68be2",
+      "count": 25
+    },
+    {
+      "imm_hex": "0x00001fffffffffff",
+      "count": 25
+    },
+    {
+      "imm_hex": "0xba4c48c664bd9258",
+      "count": 24
+    },
+    {
+      "imm_hex": "0x4ed4b826576fbaee",
+      "count": 20
+    },
+    {
+      "imm_hex": "0x3df726215ca24dea",
+      "count": 20
+    },
+    {
+      "imm_hex": "0x886c85c4707aaea7",
+      "count": 19
+    },
+    {
+      "imm_hex": "0xcc4b69a0788b3b04",
+      "count": 19
+    },
+    {
+      "imm_hex": "0x4e7b5beff6ad82e7",
+      "count": 19
+    }
+  ]
+}

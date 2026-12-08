@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If this reversal is cited, please use the metadata below."
+title: "fortnite-ac-reversal — EasyAntiCheat_EOS + Fortnite integrity, Nov 2026 pass"
+type: dataset
+version: "2026.12"
+date-released: "2026-12-07"
+abstract: >-
+  Byte-verified reverse engineering of EasyAntiCheat_EOS as shipped with
+  Fortnite (Nov 20 2026 driver, Nov 26 2026 Fortnite client). Covers the
+  kernel driver, the manually-mapped user-mode agent, the launcher DLL,
+  the service, the EOS SDK touchpoints, rules.bin + game.bin, the telemetry
+  channel, the HWID surface, the server-side verdict pipeline, and the
+  historical bypass surface. Includes five compilable PoCs for emulation
+  and blinding research.
+keywords:
+  - easyanticheat
+  - fortnite
+  - anti-cheat
+  - reverse-engineering
+  - eac-eos
+  - kernel-driver
+  - vmprotect
+  - hwid
+  - telemetry
+repository-code: "https://github.com/jhon2f/fortnite-ac-reversal"
+license: MIT
+authors:
+  - name: "jhon2f"
+  - name: "kaelin.rev"
+  - name: "n.drumm"
+  - name: "rae.hdiv"
+  - name: "mori.io"
+  - name: "spq"
+  - name: "tsx.linux"
+  - name: "drev"
+  - name: "klein.net"
+  - name: "ep.audit"
+preferred-citation:
+  type: dataset
+  title: "fortnite-ac-reversal: EasyAntiCheat_EOS + Fortnite integrity dossier, Nov 2026 build pass"
+  authors:
+    - name: "jhon2f"
+    - name: "kaelin.rev"
+    - name: "n.drumm"
+    - name: "rae.hdiv"
+    - name: "mori.io"
+    - name: "spq"
+  year: 2026
+  url: "https://github.com/jhon2f/fortnite-ac-reversal"

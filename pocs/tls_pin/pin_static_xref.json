@@ -1,0 +1,8 @@
+{
+  "binary": "C:\\Users\\researcher\\Downloads\\eac\\binaries\\service\\EasyAntiCheat_EOS.exe",
+  "image_base": "0x400000",
+  "fn_Curl_pin_peer_pubkey_va": "0x441c03",
+  "callsites_count": 0,
+  "callsites": [],
+  "candidates": []
+}

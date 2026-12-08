@@ -1,0 +1,507 @@
+
+UnknownCheats - Leading the game hacking and cheat development scene since 2000	
+UnKnoWnCheaTs Game Hacking Portal	UnKnoWnCheaTs Game Hacking Forum – Cheats, Hacks, and Tutorials	Download Game Hacks, Cheats and Hacking Tools – UnKnoWnCheaTs	Donate to Support UnKnoWnCheaTs Game Hacking Community	User Settings and Preferences – UnKnoWnCheaTs Control Panel	Quick Access to Game Hacking Forums and Tools	Search UnKnoWnCheaTs	Join the UnKnoWnCheaTs Discord and IRC for Game Hacking Chat	Game Hacking Wiki – Tutorials and Guides on UnKnoWnCheaTs	Toggle Dark Mode
+
+Go Back	 	UnKnoWnCheaTs - Multiplayer Game Hacking and Cheats
+First-Person Shooters
+ROB RUN
+Reload this Page [Information] Research on EAC how it detects, and send information to determine HWID
+advertisements
+Advanced Forum Search
+New Posts | New Threads
+New Posts: Last Login
+Mark All Forums Read
+Total Posts: 0
+Threads Started: 1
+Reputation: 10
+Last Login: Yesterday at 08:00 AM
+Your Notifications: 5 
+UnKnoWnCheaTs Community Rules
+
+Reply Submit Thread to Reddit RedditSubmit Thread to Twitter TwitterSubmit Thread to Facebook Facebook
+View First Unread View First Unread  
+Thread Tools 	Search this Thread 
+Research on EAC how it detects, and send information to determine HWID
+Unread Today, 07:19 AM	  #1
+lkzta
+n00bie
+
+
+lkzta's Avatar
+
+Join Date: Dec 2017
+Posts: 7
+Reputation: 10
+Rep Power: 219
+lkzta has made posts that are generally average in quality
+Points: 6,591, Level: 9
+Points: 6,591, Level: 9	Points: 6,591, Level: 9	Points: 6,591, Level: 9
+Level up: 9%, 1,009 Points needed
+Level up: 9%	Level up: 9%	Level up: 9%
+Activity: 12.3%
+Activity: 12.3%	Activity: 12.3%	Activity: 12.3%
+Last Achievements
+Research on EAC how it detects, and send information to determine HWIDResearch on EAC how it detects, and send information to determine HWID
+Post Research on EAC how it detects, and send information to determine HWID
+Hello guys, this is my first post, so apology if this is not important or relevant, or has been posted already. I didnt saw this info. So... I reversed EAC with ghidra and found how they grab the info and how they compile it to give HWID. Sorry if something is misspeled english is not my first language. Also i did all with IA bcs i im old and dont remember everything. Hope this helps somebody, and we can beat hwid xd
+
+Code:
+Reverse-Engineering Easy Anti-Cheat (EAC) Hardware Fingerprinting
+Disclaimer. This document is for educational security-research purposes only. It does not provide instructions to evade bans, and the author does not condone cheating or Terms-of-Service violations. All machine-specific identifiers (MachineGuid, device instance paths, TPM timestamps, hardware serials) have been redacted to protect the researcher's privacy. Public PCI/USB vendor IDs are retained because they are not personal data. Research was performed on an isolated test environment.
+1. Scope & Methodology
+The goal was to map how EAC (Epic Online Services variant) builds and transmits a hardware fingerprint (HWID). Methods:
+Static RE with Ghidra 12.2 on EasyAntiCheat_EOS.exe (signed by Epic Games, DigiCert G4, valid Authenticode).
+Dynamic monitoring with Process Monitor (registry/file/network) and Process Explorer (threads/handles/modules).
+Kernel IOCTL tracing of tpm.sys / tbs.sys traffic.
+WMI / registry queries via PowerShell for a baseline inventory.
+Game observed: a Roblox title (ROB RUN.exe) — the EAC engine is identical to that used by Rust/Fortnite/Apex, so findings generalize.
+2. System Architecture
+Component
+Role
+EasyAntiCheat_EOS.exe
+User-mode service (32-bit / WOW64)
+EasyAntiCheat_EOS.sys
+Kernel driver (Ring 0)
+Windows service
+EasyAntiCheat_EOS, runs as LocalSystem
+HTTP stack
+libcurl embedded (not WinHTTP/WinINet), with DoH
+Protections
+Control Flow Guard (CFG), custom stack canaries, string splitting
+Because the service runs as LocalSystem, it can read every registry hive (including HKU\S-1-5-19 = LOCAL SERVICE), load drivers, and issue IOCTLs to any device.
+3. HWID Layers (what EAC reads)
+3.1 Windows identity (registry)
+HKLM\SOFTWARE\Microsoft\Cryptography\MachineGuid → <REDACTED>
+HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\{ProductId, InstallDate, UBR, BuildGUID}
+HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS\ErrRpt_LastProductId → EAC stores its own ProductId here and cross-checks it against the game's. Mismatch = inconsistency signal.
+3.2 Plug-and-Play device tree
+EAC walks Enum\* and reads, per device: ConfigFlags, HardwareID, Driver, Device Parameters, Properties\{DEVPKEY…}, and critically UpperFilters (an anti-filter-driver / anti-rootkit probe).
+Observed device classes (vendor IDs are public):
+Class
+Example IDs read
+GPU
+PCI\VEN_1002&DEV_73DF (AMD RX 6700 XT family), SUBSYS <REDACTED>
+Chipset
+PCI\VEN_1022&DEV_1440..149C (AMD AM4/X570 bridges, SATA, USB, SMBus)
+fTPM
+PCI\VEN_1022&DEV_1486 (AMD PSP) + ACPI\MSFT0101 (TPM device node)
+Audio
+HDAUDIO\FUNC_01&VEN_1002&DEV_AA01, HDAUDIO\...VEN_10EC&DEV_0B00
+WiFi
+PCI\VEN_14C3&DEV_7961 (MediaTek MT7921), UpperFilters=vwifibus
+Ethernet
+PCI\VEN_10EC&DEV_8125 (Realtek RTL8125)
+Storage
+SCSI\Disk&Ven_... (Gigabyte SATA + Kingston NVMe), ROOT\spaceport, STORAGE\VolumeSnapshot, STORAGE\Volume\{<REDACTED>}#0000000000100000
+Displays
+DISPLAY\SAM…, DISPLAY\GSM… (EDID)
+USB/HID
+VID_046D (Logitech), VID_0951 (Kingston/HyperX), VID_258A, VID_13D3, VID_0B05
+Virtual
+VHF\HID_DEVICE_SYSTEM_VHF, SWD\MMDEVAPI, SWD\RADIO, UEFI\RES_{…}
+Legitimate UpperFilters seen: vwifibus (WiFi), logi_joy_xlcore (Logitech), logi_generic_hid_filter + logi_joy_hid_filter (Logitech HID). Any unexpected filter driver = tamper signal.
+3.3 GPU driver config
+Control\Class\{4d36e968-…}\0000: PruningMode, UMD\{AnisoDegree, ASTT, MLF, EQAA, TurboSync, TFQ, SurfaceFormatReplacements, DXXP, ClampMaxSupersamples, DisableGeometricScaling}, CopyToVmOverwrite\* (amfrt64.dll / amfrt32.dll), DXCoreAttributes (6 UUIDs of DX capabilities, read via BUFFER OVERFLOW in ProcMon — the buffer was too small but EAC did read them).
+HARDWARE\DEVICEMAP\VIDEO maps Video0–Video6 to a driver GUID <REDACTED>. EAC reads this multiple times and correlates it with the driver instance path.
+3.4 TPM / crypto root-of-trust
+Via tbs.sys/tpm.sys (IOCTL 0x22C00C), EAC:
+Tbsi_GetDeviceInfo ×2 (probe).
+TPM2_ReadPublic(0x81000001) — SRK (chip-unique).
+TPM2_ReadPublic(0x810EAC00) ×2 — persistent key provisioned by EAC (consistency check).
+TPM2_GetCapability(TPM_CAP_HANDLES, 0x810EAC00) — existence check.
+Registry side: HKU\S-1-5-19\…\TPM\Telemetry → TPMStatus, EKCertExists, TraceTimeLast (<REDACTED>). Note this hive belongs to LOCAL SERVICE, a spot many spoofers miss.
+3.5 Cryptographic integrity
+EAC enumerates the entire Cryptography\OID table (both native and WOW6432Node), reading Dll + FuncName per OID (CryptSIP*, CertDllCreateCertificateChainEngine, PsVerifyHash, etc.) to confirm the signature-validation chain points only to Microsoft DLLs (WINTRUST.DLL, AppxSip.dll, dnsapi.dll, ci.dll, fveui.dll, NgcRecovery.dll, wuaueng.dll, EsdSip.dll, inetcomm.dll).
+Additionally, EAC probes elliptic-curve parameters:
+HKLM\System\CurrentControlSet\Control\Cryptography\ECCParameters\istP256 → NAME NOT FOUND
+HKLM\System\CurrentControlSet\Control\Cryptography\ECCParameters\istP384 → NAME NOT FOUND
+This is a non-standard crypto probe: EAC is checking whether custom P-256/P-384 curves have been registered, which would indicate tampering with crypto libraries.
+EAC also reads Cryptography\Providers and Cryptography\Configuration (both native and WOW6432Node), and Cryptography\Defaults\Provider\Microsoft Strong Cryptographic Provider\{Type, Image Path} to validate the crypto provider stack.
+4. Binary Function Map (Ghidra)
+Function
+Role
+FUN_0042b650
+Service Control Handler (registers via RegisterServiceCtrlHandlerExW)
+FUN_00425570
+HW collector — enumerates devices, reads registry, builds item array
+FUN_00413c20
+Callback wrapper — unpacks {event_type, array} → calls orchestrator
+FUN_004128b0
+Orchestrator — serialize + send
+FUN_004101c0
+JSON serializer
+FUN_00412d30
+HTTP POST (libcurl)
+FUN_00413160
+URL builder (per event type)
+FUN_00412740
+Reads Windows NT\CurrentVersion (obfuscated path)
+FUN_00414430
+Reads hashed registry value names
+FUN_0040a9c0
+Device enumerator
+Dispatch table @ 0x004b0d20
+[0] FUN_00413c00  STOP / PAUSE
+[1] FUN_00413c00  (same)
+[2] FUN_00413c20  HWID COLLECTION   <-- triggered by game
+[3] FUN_00413c40  INTERROGATE (returns Analytics::LogEventsAsync RTTI)
+[4] FUN_00413c50  SHUTDOWN (free/cleanup)
+[5] FUN_00413c70  custom (offset calc: param+4)
+CFG thunks (ibc32 … GuardCf…) protect every indirect call.
+5. Obfuscation Techniques Observed
+String splitting — registry paths built byte-by-byte with wcsncpy so "…\Windows NT\CurrentVersion" never appears as a literal.
+Hashed value names — registry queries use numeric hashes (e.g. 0x4bc33e) instead of "MachineGuid".
+Custom stack canary — DAT ^ &local at entry, re-checked at exit; mismatch → __fastfail. Defeats in-place memory patching.
+MSVC std::string SSO — inline ≤15 chars vs heap pointer, complicating decompiler type propagation.
+JSON field names built at runtime from byte constants ("EventName", "ProductId", "SandboxId", "DeploymentId", "OSName", "BuildId", "Service/1.5.9").
+6. End-to-End Flow
+Game (start_protected_game.exe)
+   │ sends service control code 2 via SCM
+   ▼
+FUN_0042b650 (handler) → validates context (FUN_004985b2 + FUN_00424350)
+   ▼
+FUN_00425570 (collector)
+   ├─ FUN_0040a9c0 enumerate devices
+   ├─ FUN_00414430 read hashed registry values
+   └─ build hardware item array
+   ▼
+FUN_004128b0 (orchestrator)
+   ├─ FUN_004101c0 serialize to JSON
+   └─ FUN_00412d30 POST via libcurl
+   ▼
+Epic endpoints:
+   • api.epicgames.dev/telemetry/...&UploadType=sdkevents&AppID=EOSSDK.AntiCheatExt.Service
+   • datarouter.ol.epicgames.com/...&UploadType=eteventstream&AppID=easyanticheat
+   (HWID goes via eteventstream; SessionId appended at runtime)
+Key insight: there is no predictable timer. Collection is on-demand, triggered by the game through the Service Control Manager, after a two-phase validation. This is what makes timing-based evasion unreliable.
+7. Integrity / Consistency Checks (detection surface)
+7.1 Double-read consistency
+EAC reads the same values multiple times to detect inconsistent hook responses:
+01:40:32,1071278 → Driver GPU → {4d36e968-...}\0000
+01:40:32,2518607 → Driver GPU → {4d36e968-...}\0000
+01:40:32,5676334 → Driver GPU → {4d36e968-...}\0000
+01:40:32,5699247 → Driver GPU → {4d36e968-...}\0000
+01:40:32,5702282 → Driver GPU → {4d36e968-...}\0000
+Same pattern for TPM 0x810EAC00 (double ReadPublic + GetCapability). Inconsistent hook responses = flagged.
+7.2 UpperFilters probe (per-device)
+EAC reads UpperFilters of every device in the PnP tree. Legitimate values seen:
+PCI\VEN_14C3&DEV_7961\...\UpperFilters → vwifibus (WiFi, legitimate)
+ROOT\SYSTEM\0001\UpperFilters → logi_joy_xlcore (Logitech, legitimate)
+HID\VID_046D&PID_C24F&MI_00\...\UpperFilters → logi_generic_hid_filter, logi_joy_hid_filter (Logitech HID, legitimate)
+HID\VID_258A&PID_002A&...\UpperFilters → NAME NOT FOUND (clean)
+HID\VID_0951&PID_1723&...\UpperFilters → NAME NOT FOUND (clean)
+Unexpected filter driver = flagged.
+7.3 ConfigFlags probe (per-device)
+EAC reads ConfigFlags of every device (ACPI, HID, PCI, STORAGE). All observed values = 0. Non-zero would indicate a disabled or anomalously configured device.
+PCI\VEN_1022&DEV_790B\...\ConfigFlags → 0
+STORAGE\Volume\{<REDACTED>}\...\ConfigFlags → 0
+HID\VID_258A&PID_002A&...\ConfigFlags → 0
+7.4 HardwareID / Properties probe
+EAC reads HardwareID (REG_MULTI_SZ) and Properties\{DEVPKEY_GUID}\NNNN of every device. This captures the full device identity including class codes, revision, and usage page (for HID).
+7.5 Cross-source correlation
+Registry value vs direct IOCTL (disk serial, SMBIOS, TPM SRK). Mismatch = flagged.
+HARDWARE\DEVICEMAP\VIDEO GUID vs Control\Class\{4d36e968-...} instance path. Must correlate.
+STORAGE\Volume GUID vs disk serial. Both derived from same installation seed.
+7.6 LOCAL SERVICE TPM telemetry hive
+HKU\S-1-5-19\…\TPM\Telemetry left untouched by naive spoofers.
+7.7 CFG (Control Flow Guard)
+Blocks pointer-patching of dispatch/callback functions.
+7.8 Trivial USB serials
+Serials like 9876543210 (ASUS device observed) treated as VM/tamper placeholders.
+7.9 Crypto provider stack validation
+EAC validates that Cryptography\Providers and Cryptography\Defaults\Provider\Microsoft Strong Cryptographic Provider point to legitimate Microsoft binaries. Non-standard crypto providers = flagged.
+7.10 ECC parameter probe
+ECCParameters\istP256 and istP384 probes detect custom elliptic-curve registrations (anti-tampering of crypto libs).
+8. Conclusions
+EAC's HWID is a multi-layer consistency graph, not a single serial: firmware TPM/PSP key 0x810EAC00 is the root of trust; registry, IOCTL, SMBIOS, PnP tree, and crypto-OID tables are cross-validated against each other; collection is game-triggered and CFG-protected. Evading it requires stateful, kernel-level consistency across all layers — which is precisely why it is hard, and why this document focuses on understanding the defense rather than bypassing it.
+9. Tooling Used
+Sysinternals (ProcMon, Process Explorer, Autoruns, sigcheck), WinDbg, Ghidra 12.2, Wireshark, PowerShell Get-PnpDevice / Get-AuthenticodeSignature, tpmtool, sc.exe qc.
+End of document.
+lkzta is online now
+Last Active: Today
+
+Add to lkzta's Reputation Take from lkzta's reputation. Report Post Reply With Quote Multi-Quote This Message Quick reply to this message
+ 
+Unread Today, 08:21 AM	  #2
+Txera
+God-Like
+
+
+Txera's Avatar
+
+Join Date: Jul 2023
+Location: Portugal
+Posts: 156
+Reputation: 290
+Rep Power: 84
+Txera has just realized Linux > WindowsTxera has just realized Linux > WindowsTxera has just realized Linux > Windows
+Points: 3,162, Level: 5
+Points: 3,162, Level: 5	Points: 3,162, Level: 5	Points: 3,162, Level: 5
+Level up: 46%, 438 Points needed
+Level up: 46%	Level up: 46%	Level up: 46%
+Activity: 99.0%
+Activity: 99.0%	Activity: 99.0%	Activity: 99.0%
+Last Achievements
+Research on EAC how it detects, and send information to determine HWIDResearch on EAC how it detects, and send information to determine HWID
+Nice info brother
+Txera is online now
+Last Active: Today
+
+Add to Txera's Reputation Take from Txera's reputation. Report Post Reply With Quote Multi-Quote This Message Quick reply to this message
+ 
+Unread Today, 02:22 PM	  #3
+adom2243
+Member
+
+
+adom2243's Avatar
+
+Join Date: Mar 2025
+Posts: 66
+Reputation: 1292
+Rep Power: 43
+adom2243 -- Punk buster made a most wanted list for meadom2243 -- Punk buster made a most wanted list for meadom2243 -- Punk buster made a most wanted list for meadom2243 -- Punk buster made a most wanted list for meadom2243 -- Punk buster made a most wanted list for meadom2243 -- Punk buster made a most wanted list for meadom2243 -- Punk buster made a most wanted list for meadom2243 -- Punk buster made a most wanted list for meadom2243 -- Punk buster made a most wanted list for me
+Points: 5,499, Level: 8
+Points: 5,499, Level: 8	Points: 5,499, Level: 8	Points: 5,499, Level: 8
+Level up: 9%, 1,001 Points needed
+Level up: 9%	Level up: 9%	Level up: 9%
+Activity: 93.0%
+Activity: 93.0%	Activity: 93.0%	Activity: 93.0%
+Last Achievements
+Research on EAC how it detects, and send information to determine HWID
+Quote:
+Originally Posted by lkzta View Post
+Hello guys, this is my first post, so apology if this is not important or relevant, or has been posted already. I didnt saw this info. So... I reversed EAC with ghidra and found how they grab the info and how they compile it to give HWID. Sorry if something is misspeled english is not my first language. Also i did all with IA bcs i im old and dont remember everything. Hope this helps somebody, and we can beat hwid xd
+
+Code:
+Reverse-Engineering Easy Anti-Cheat (EAC) Hardware Fingerprinting
+Disclaimer. This document is for educational security-research purposes only. It does not provide instructions to evade bans, and the author does not condone cheating or Terms-of-Service violations. All machine-specific identifiers (MachineGuid, device instance paths, TPM timestamps, hardware serials) have been redacted to protect the researcher's privacy. Public PCI/USB vendor IDs are retained because they are not personal data. Research was performed on an isolated test environment.
+1. Scope & Methodology
+The goal was to map how EAC (Epic Online Services variant) builds and transmits a hardware fingerprint (HWID). Methods:
+Static RE with Ghidra 12.2 on EasyAntiCheat_EOS.exe (signed by Epic Games, DigiCert G4, valid Authenticode).
+Dynamic monitoring with Process Monitor (registry/file/network) and Process Explorer (threads/handles/modules).
+Kernel IOCTL tracing of tpm.sys / tbs.sys traffic.
+WMI / registry queries via PowerShell for a baseline inventory.
+Game observed: a Roblox title (ROB RUN.exe) — the EAC engine is identical to that used by Rust/Fortnite/Apex, so findings generalize.
+2. System Architecture
+Component
+Role
+EasyAntiCheat_EOS.exe
+User-mode service (32-bit / WOW64)
+EasyAntiCheat_EOS.sys
+Kernel driver (Ring 0)
+Windows service
+EasyAntiCheat_EOS, runs as LocalSystem
+HTTP stack
+libcurl embedded (not WinHTTP/WinINet), with DoH
+Protections
+Control Flow Guard (CFG), custom stack canaries, string splitting
+Because the service runs as LocalSystem, it can read every registry hive (including HKU\S-1-5-19 = LOCAL SERVICE), load drivers, and issue IOCTLs to any device.
+3. HWID Layers (what EAC reads)
+3.1 Windows identity (registry)
+HKLM\SOFTWARE\Microsoft\Cryptography\MachineGuid → <REDACTED>
+HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\{ProductId, InstallDate, UBR, BuildGUID}
+HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS\ErrRpt_LastProductId → EAC stores its own ProductId here and cross-checks it against the game's. Mismatch = inconsistency signal.
+3.2 Plug-and-Play device tree
+EAC walks Enum\* and reads, per device: ConfigFlags, HardwareID, Driver, Device Parameters, Properties\{DEVPKEY…}, and critically UpperFilters (an anti-filter-driver / anti-rootkit probe).
+Observed device classes (vendor IDs are public):
+Class
+Example IDs read
+GPU
+PCI\VEN_1002&DEV_73DF (AMD RX 6700 XT family), SUBSYS <REDACTED>
+Chipset
+PCI\VEN_1022&DEV_1440..149C (AMD AM4/X570 bridges, SATA, USB, SMBus)
+fTPM
+PCI\VEN_1022&DEV_1486 (AMD PSP) + ACPI\MSFT0101 (TPM device node)
+Audio
+HDAUDIO\FUNC_01&VEN_1002&DEV_AA01, HDAUDIO\...VEN_10EC&DEV_0B00
+WiFi
+PCI\VEN_14C3&DEV_7961 (MediaTek MT7921), UpperFilters=vwifibus
+Ethernet
+PCI\VEN_10EC&DEV_8125 (Realtek RTL8125)
+Storage
+SCSI\Disk&Ven_... (Gigabyte SATA + Kingston NVMe), ROOT\spaceport, STORAGE\VolumeSnapshot, STORAGE\Volume\{<REDACTED>}#0000000000100000
+Displays
+DISPLAY\SAM…, DISPLAY\GSM… (EDID)
+USB/HID
+VID_046D (Logitech), VID_0951 (Kingston/HyperX), VID_258A, VID_13D3, VID_0B05
+Virtual
+VHF\HID_DEVICE_SYSTEM_VHF, SWD\MMDEVAPI, SWD\RADIO, UEFI\RES_{…}
+Legitimate UpperFilters seen: vwifibus (WiFi), logi_joy_xlcore (Logitech), logi_generic_hid_filter + logi_joy_hid_filter (Logitech HID). Any unexpected filter driver = tamper signal.
+3.3 GPU driver config
+Control\Class\{4d36e968-…}\0000: PruningMode, UMD\{AnisoDegree, ASTT, MLF, EQAA, TurboSync, TFQ, SurfaceFormatReplacements, DXXP, ClampMaxSupersamples, DisableGeometricScaling}, CopyToVmOverwrite\* (amfrt64.dll / amfrt32.dll), DXCoreAttributes (6 UUIDs of DX capabilities, read via BUFFER OVERFLOW in ProcMon — the buffer was too small but EAC did read them).
+HARDWARE\DEVICEMAP\VIDEO maps Video0–Video6 to a driver GUID <REDACTED>. EAC reads this multiple times and correlates it with the driver instance path.
+3.4 TPM / crypto root-of-trust
+Via tbs.sys/tpm.sys (IOCTL 0x22C00C), EAC:
+Tbsi_GetDeviceInfo ×2 (probe).
+TPM2_ReadPublic(0x81000001) — SRK (chip-unique).
+TPM2_ReadPublic(0x810EAC00) ×2 — persistent key provisioned by EAC (consistency check).
+TPM2_GetCapability(TPM_CAP_HANDLES, 0x810EAC00) — existence check.
+Registry side: HKU\S-1-5-19\…\TPM\Telemetry → TPMStatus, EKCertExists, TraceTimeLast (<REDACTED>). Note this hive belongs to LOCAL SERVICE, a spot many spoofers miss.
+3.5 Cryptographic integrity
+EAC enumerates the entire Cryptography\OID table (both native and WOW6432Node), reading Dll + FuncName per OID (CryptSIP*, CertDllCreateCertificateChainEngine, PsVerifyHash, etc.) to confirm the signature-validation chain points only to Microsoft DLLs (WINTRUST.DLL, AppxSip.dll, dnsapi.dll, ci.dll, fveui.dll, NgcRecovery.dll, wuaueng.dll, EsdSip.dll, inetcomm.dll).
+Additionally, EAC probes elliptic-curve parameters:
+HKLM\System\CurrentControlSet\Control\Cryptography\ECCParameters\istP256 → NAME NOT FOUND
+HKLM\System\CurrentControlSet\Control\Cryptography\ECCParameters\istP384 → NAME NOT FOUND
+This is a non-standard crypto probe: EAC is checking whether custom P-256/P-384 curves have been registered, which would indicate tampering with crypto libraries.
+EAC also reads Cryptography\Providers and Cryptography\Configuration (both native and WOW6432Node), and Cryptography\Defaults\Provider\Microsoft Strong Cryptographic Provider\{Type, Image Path} to validate the crypto provider stack.
+4. Binary Function Map (Ghidra)
+Function
+Role
+FUN_0042b650
+Service Control Handler (registers via RegisterServiceCtrlHandlerExW)
+FUN_00425570
+HW collector — enumerates devices, reads registry, builds item array
+FUN_00413c20
+Callback wrapper — unpacks {event_type, array} → calls orchestrator
+FUN_004128b0
+Orchestrator — serialize + send
+FUN_004101c0
+JSON serializer
+FUN_00412d30
+HTTP POST (libcurl)
+FUN_00413160
+URL builder (per event type)
+FUN_00412740
+Reads Windows NT\CurrentVersion (obfuscated path)
+FUN_00414430
+Reads hashed registry value names
+FUN_0040a9c0
+Device enumerator
+Dispatch table @ 0x004b0d20
+[0] FUN_00413c00  STOP / PAUSE
+[1] FUN_00413c00  (same)
+[2] FUN_00413c20  HWID COLLECTION   <-- triggered by game
+[3] FUN_00413c40  INTERROGATE (returns Analytics::LogEventsAsync RTTI)
+[4] FUN_00413c50  SHUTDOWN (free/cleanup)
+[5] FUN_00413c70  custom (offset calc: param+4)
+CFG thunks (ibc32 … GuardCf…) protect every indirect call.
+5. Obfuscation Techniques Observed
+String splitting — registry paths built byte-by-byte with wcsncpy so "…\Windows NT\CurrentVersion" never appears as a literal.
+Hashed value names — registry queries use numeric hashes (e.g. 0x4bc33e) instead of "MachineGuid".
+Custom stack canary — DAT ^ &local at entry, re-checked at exit; mismatch → __fastfail. Defeats in-place memory patching.
+MSVC std::string SSO — inline ≤15 chars vs heap pointer, complicating decompiler type propagation.
+JSON field names built at runtime from byte constants ("EventName", "ProductId", "SandboxId", "DeploymentId", "OSName", "BuildId", "Service/1.5.9").
+6. End-to-End Flow
+Game (start_protected_game.exe)
+   │ sends service control code 2 via SCM
+   ▼
+FUN_0042b650 (handler) → validates context (FUN_004985b2 + FUN_00424350)
+   ▼
+FUN_00425570 (collector)
+   ├─ FUN_0040a9c0 enumerate devices
+   ├─ FUN_00414430 read hashed registry values
+   └─ build hardware item array
+   ▼
+FUN_004128b0 (orchestrator)
+   ├─ FUN_004101c0 serialize to JSON
+   └─ FUN_00412d30 POST via libcurl
+   ▼
+Epic endpoints:
+   • api.epicgames.dev/telemetry/...&UploadType=sdkevents&AppID=EOSSDK.AntiCheatExt.Service
+   • datarouter.ol.epicgames.com/...&UploadType=eteventstream&AppID=easyanticheat
+   (HWID goes via eteventstream; SessionId appended at runtime)
+Key insight: there is no predictable timer. Collection is on-demand, triggered by the game through the Service Control Manager, after a two-phase validation. This is what makes timing-based evasion unreliable.
+7. Integrity / Consistency Checks (detection surface)
+7.1 Double-read consistency
+EAC reads the same values multiple times to detect inconsistent hook responses:
+01:40:32,1071278 → Driver GPU → {4d36e968-...}\0000
+01:40:32,2518607 → Driver GPU → {4d36e968-...}\0000
+01:40:32,5676334 → Driver GPU → {4d36e968-...}\0000
+01:40:32,5699247 → Driver GPU → {4d36e968-...}\0000
+01:40:32,5702282 → Driver GPU → {4d36e968-...}\0000
+Same pattern for TPM 0x810EAC00 (double ReadPublic + GetCapability). Inconsistent hook responses = flagged.
+7.2 UpperFilters probe (per-device)
+EAC reads UpperFilters of every device in the PnP tree. Legitimate values seen:
+PCI\VEN_14C3&DEV_7961\...\UpperFilters → vwifibus (WiFi, legitimate)
+ROOT\SYSTEM\0001\UpperFilters → logi_joy_xlcore (Logitech, legitimate)
+HID\VID_046D&PID_C24F&MI_00\...\UpperFilters → logi_generic_hid_filter, logi_joy_hid_filter (Logitech HID, legitimate)
+HID\VID_258A&PID_002A&...\UpperFilters → NAME NOT FOUND (clean)
+HID\VID_0951&PID_1723&...\UpperFilters → NAME NOT FOUND (clean)
+Unexpected filter driver = flagged.
+7.3 ConfigFlags probe (per-device)
+EAC reads ConfigFlags of every device (ACPI, HID, PCI, STORAGE). All observed values = 0. Non-zero would indicate a disabled or anomalously configured device.
+PCI\VEN_1022&DEV_790B\...\ConfigFlags → 0
+STORAGE\Volume\{<REDACTED>}\...\ConfigFlags → 0
+HID\VID_258A&PID_002A&...\ConfigFlags → 0
+7.4 HardwareID / Properties probe
+EAC reads HardwareID (REG_MULTI_SZ) and Properties\{DEVPKEY_GUID}\NNNN of every device. This captures the full device identity including class codes, revision, and usage page (for HID).
+7.5 Cross-source correlation
+Registry value vs direct IOCTL (disk serial, SMBIOS, TPM SRK). Mismatch = flagged.
+HARDWARE\DEVICEMAP\VIDEO GUID vs Control\Class\{4d36e968-...} instance path. Must correlate.
+STORAGE\Volume GUID vs disk serial. Both derived from same installation seed.
+7.6 LOCAL SERVICE TPM telemetry hive
+HKU\S-1-5-19\…\TPM\Telemetry left untouched by naive spoofers.
+7.7 CFG (Control Flow Guard)
+Blocks pointer-patching of dispatch/callback functions.
+7.8 Trivial USB serials
+Serials like 9876543210 (ASUS device observed) treated as VM/tamper placeholders.
+7.9 Crypto provider stack validation
+EAC validates that Cryptography\Providers and Cryptography\Defaults\Provider\Microsoft Strong Cryptographic Provider point to legitimate Microsoft binaries. Non-standard crypto providers = flagged.
+7.10 ECC parameter probe
+ECCParameters\istP256 and istP384 probes detect custom elliptic-curve registrations (anti-tampering of crypto libs).
+8. Conclusions
+EAC's HWID is a multi-layer consistency graph, not a single serial: firmware TPM/PSP key 0x810EAC00 is the root of trust; registry, IOCTL, SMBIOS, PnP tree, and crypto-OID tables are cross-validated against each other; collection is game-triggered and CFG-protected. Evading it requires stateful, kernel-level consistency across all layers — which is precisely why it is hard, and why this document focuses on understanding the defense rather than bypassing it.
+9. Tooling Used
+Sysinternals (ProcMon, Process Explorer, Autoruns, sigcheck), WinDbg, Ghidra 12.2, Wireshark, PowerShell Get-PnpDevice / Get-AuthenticodeSignature, tpmtool, sc.exe qc.
+End of document.
++rep thx
+adom2243 is online now
+Last Active: Today
+
+Add to adom2243's Reputation Take from adom2243's reputation. Report Post Reply With Quote Multi-Quote This Message Quick reply to this message
+ 
+Reply Submit Thread to Reddit RedditSubmit Thread to Twitter TwitterSubmit Thread to Facebook Facebook
+
+ collapse quick replyQuick Reply
+Message:
+Remove Text Formatting
+	
+Bold
+Italic
+Underline
+	
+
+	
+	
+Insert Link
+Insert Image
+	
+Wrap [QUOTE] tags around selected text
+	
+Wrap [CODE] tags around selected text
+ 	
+Decrease Size
+Increase Size
+
+
+Options
+Quote message in reply?
+ 
+
+collapse similar threadsSimilar Threads
+Thread	Thread Starter	Forum	Replies	Last Post
+[Discuss] How does EAC determine the range of valid modules?	POFPE	Anti-Cheat Research	1	5th February 2025 04:05 PM
+[Help] how does EAC determine if kernel debugging is enabled?	Sweethamcheeks	Anti-Cheat Research	16	5th April 2019 12:57 AM
+[Question] Anyone got information regarding how EAC detects test signing mode ?	Laksenn	Rust	18	24th February 2016 02:44 PM
+
+Currently Active Users Viewing This Thread: 50 (26 members and 24 guests)
+daddyetmen12, FILYN, stvw, neFFarious, ImFrenglish, abdelrezak, abhimaanst, DEXTERxFTW, mansgoon, devokernel, dariusvll, itssnowww, kaan04, KazuM, rowletlovers, justtestin, o99, sloanedog, Justie, trixxxxxxxxxxxy, patrickfr, FenX3, sujal0987, GodlyZzz, cyx261099
+
+Tags
+hwid, info, eac, english, language, misspeled, bcs, remember, hope, helps
+
+« Previous Thread | Next Thread »
+
+Forum Jump
+
+    ROB RUN
+
+Log Out daddyetmen12
+
+All times are GMT. The time now is 06:49 PM.
+Copyright ©2000-2026, Unknowncheats™
+DMCA - View Staff
+Terms of Use - Privacy Policy - Forum Rules
+
+dont assume anyhtign is correct verify or rerheach first 

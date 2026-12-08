@@ -1,5 +1,91 @@
 # CHANGELOG
 
+## 2026-12-07 — Nov 2026 pass rollup: numbered 50–55, research/, external_research/, pocs/
+
+Rolled the full Dec 1–7 research cycle into the repo. The additions are the
+work this cycle produced after the Dec 6 verification pass closed — organised
+so the numbered reading order, the flat research notebook, and the external
+corpora each have their own place and the master dossier still sits at the
+repo root.
+
+**Added at the root:**
+- `FORTNITE_EAC_COMPLETE.md` — the Nov 2026 master dossier (113 KB). Every
+  structural claim in the repo, one file, with the full `[byte]`/`[emu]`/
+  `[dyn]`/`[inf]`/`[ext]`/`[verify]` evidence-tier tagging. Rolls up all
+  findings from the `research/` flat notebook plus the numbered set.
+- `FORTNITE_EAC_RESEARCH_FINAL.txt` — plain-text teardown companion.
+- `CONTRIBUTORS.md` — who owns which subtree.
+- `CITATION.cff` — citation metadata.
+- `LICENSE` — MIT.
+
+**Added under `docs/`:**
+- Numbered 50 — EAC module CDN and on-wire module format (how `b.dll` is
+  pulled from `modules-cdn.eac-prod.on.epicgames.com`, the keyless
+  byte-transform, the local cache layout).
+- Numbered 51 — EAC-EOS binary internals, fresh reversal pinned against
+  the Nov 20 2026 driver + Feb 2026 `b.dll` + Nov 20 2026 `a.dll`.
+- Numbered 52 — Linux EAC v2 port surface (BPF LSM hook set, systemd
+  socket activation, the `/proc/kcore` + pagemap gap class that
+  hendev75-style external readers exploit).
+- Numbered 53 — external research index + MCP RE tooling.
+- Numbered 54 — Fortnite backend client surface (every endpoint the client
+  hits during a session, with method, shape, and purpose).
+- Numbered 55 — backend fork sprawl + endpoint drift (why the Epic service
+  mesh keeps moving and how to track it).
+- `docs/README.md` — reading-path map across the 00–55 range.
+
+**Added under `research/` (46 flat notes):**
+Research-notebook pages that fed the numbered docs, grouped by surface:
+EAC binary architecture + crypto + obfuscation layers + hash dispatch;
+kernel + user-mode detection maps; hook / memory integrity / process
+enumeration / named-object detections; ban trigger catalog + bypass surface
+analysis + session lifecycle + emulation spec; server protocol +
+EOS SDK integration + ban pipeline walkthrough; the launcher `a.dll`
+frida playbook + named-object inventory + DRMP dossier; TLS pin
+harnesses + CT retry delta; Epic adjacent surfaces (Okta, identity
+planes, SRE catalog, infra inventory, AI surface); FAB observations
+(DNS, auth, CORS); credential service fingerprints; and the research
+arc / honest-gaps / master-index meta files.
+
+**Added under `external_research/`:**
+- `hendev75-fortnite-linux-cheat.md` — analysis of the Linux-Proton
+  external-read class that exploits the `/proc/kcore` + pagemap gap in
+  EAC Linux v2.
+- `hd2mem-bypass-pattern/` — README + RECOVERY only (pattern reference,
+  no vendored binaries).
+- `eac-eos-fortnite-analysis-UC/` — pointer to the independent toolchain
+  reversal (Unicorn-heavy vs this repo's VMPLift-heavy pipeline).
+- `notes/` — two UC thread captures (HWID detection + hd2mem).
+- `external_research/README.md` — index + why each item is kept.
+
+**Added under `pocs/`:**
+- `eac-blinder-integrated/` v0.3 — upgraded from v0.2. Response faker
+  now intercepts five EAC ban side-effects (telemetry POST, the
+  `OnClientIntegrityViolated` callback, `EOS_AntiCheatClient_PollStatus`
+  ban-return, `ErrRpt_*` registry writes, TPM quote stub).
+- `eac-emu-stub/` + `eac-service-emu/` + `eac-launcher-wrapper/` +
+  `eac-kernel-blinder/` — carried forward with byte-verified ordinals
+  pinned to the Nov 20 2026 builds.
+- `adll_namedobj/` — decrypt kit for the launcher's named-object table.
+- `hash_dispatch/` — call-site enumerator for the murmur fmix64 /
+  splitmix64 dispatch sites.
+- `tls_pin/` — pin static-xref harness + setup-wrapper caller walker.
+- `pocs/README.md` — composition matrix (full emulation vs blinding vs
+  hybrid) + build environment + offset-tuning warning.
+
+**Removed:** the old `poc/` directory; its five PoCs moved to `pocs/`
+with updated READMEs. `corpus/_prior_repo_clone/` remains untouched —
+still the verbatim history snapshot.
+
+**OPSEC:** full blacklist sweep over the new tree before this push.
+Zero remaining live-value hits for the personal-identifier set
+(Windows username in paths, HWID GUIDs, Epic AccountId / exchange code,
+local tool names, host IP, COMPUTERNAMEs, API key prefixes,
+`AUTH_PASSWORD`). Rewrite rules applied via a staging-only redactor
+script; source tree untouched.
+
+---
+
 ## 2026-12-06 — second stop-hook pass: deeper verification
 
 Stop-hook flagged three remaining concerns. Addressed each with
@@ -29,7 +115,7 @@ Recombined SHA256 = `MEGA_DUMPS_MANIFEST.md` `Concat SHA256` column
 
 Discovered the recombined hash does NOT match the unscrubbed local
 eac/ original (byte-length differs by ~200 B due to OPSEC
-substitutions like `Vblak` → `user`). This is correct — the shipped
+substitutions like `researcher` → `user`). This is correct — the shipped
 chunks are the OPSEC-scrubbed version. `MEGA_DUMPS_MANIFEST.md`
 grew a **Hash semantics** paragraph that calls this out explicitly:
 the manifest's SHA256 is of the shipped-scrubbed content, not of
@@ -68,13 +154,13 @@ pass closes that gap genuinely.
 across 40 files:**
 
 - 63 in `corpus/traces/EAC_FILENAMES.txt` — all residual
-  `62a9473a2dca46b29ccf17577fcf42d7` per-install cache tokens in
-  `anticheatlauncher-backup-*.log` path rows (the `Vblak` path prefix
+  `<redacted-deployment-id>` per-install cache tokens in
+  `anticheatlauncher-backup-*.log` path rows (the `researcher` path prefix
   had been scrubbed in an earlier pass, but the cache GUID in the
   same rows had not).
 - 35 across 34 dossiers / `dynamic_capture/` scripts / `fortnite_side/`
   settings JSONs / `more_ac/` community-published analysis — mix of
-  residual `Vblak` path strings and `62a9473a...` cache tokens.
+  residual `researcher` path strings and `62a9473a...` cache tokens.
 - 61 across audit docs (`OPSEC_VERIFY.md`, `OPSEC_AUDIT.md`,
   `HANDS_ON_RUNBOOK_OPSEC_VERIFY.md`, `GITHUB_SIZE_LIMITED.md`,
   `CHANGELOG.md`) — classified-safe meta-references.
@@ -134,19 +220,19 @@ that didn't appear by name. Breakdown and resolution:
   `corpus/root_extra/obj/` so a reader can diff their rebuild's
   intermediates against ours if they suspect toolchain drift.
 
-**OPSEC re-grep** on all new additions caught 3 raw `Vblak` path
-leaks + 1 raw Epic AccountId `bb430023e7044db7b7b6679536fc778a`
-leak + 1 per-install cache GUID `62a9473a2dca46b29ccf17577fcf42d7`.
+**OPSEC re-grep** on all new additions caught 3 raw `researcher` path
+leaks + 1 raw Epic AccountId `<redacted-epic-account-id>`
+leak + 1 per-install cache GUID `<redacted-deployment-id>`.
 All five scrubbed in-place:
 
 - `corpus/root_extra/live_sessions/LIVE_SESSION_DYNAMIC_FORENSIC_SWEEP_20261206.md` —
-  `Vblak` → `user`, raw AccountId → `<32-hex Epic AccountId>`,
+  `researcher` → `user`, raw AccountId → `<32-hex Epic AccountId>`,
   per-install cache GUID → `<32-hex-session-token>` (with its
   descriptor line updated accordingly).
 - `corpus/root_extra/network/NETWORK_POLICY_FEED_AUDIT.md` —
-  `Vblak` → `user`.
+  `researcher` → `user`.
 - `corpus/root_extra/driver_sig/DRIVER_SIGNATURE_SECUREKERNEL_FULL_SCAN.md` —
-  `Vblak` → `user`.
+  `researcher` → `user`.
 
 Post-scrub re-grep across the full 16-literal OPSEC blacklist on all
 additions: zero live leaks.
