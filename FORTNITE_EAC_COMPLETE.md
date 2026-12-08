@@ -385,7 +385,7 @@ Detection:
 
 ## 2.5 Scanner strings in b.dll
 
-- `Anti-Cheat Integrity CA11`, `Anti-Cheat Integrity Intermediate CA1`, `Anti-Cheat Integrity Intermediate CA10`
+- `Anti-Cheat Integrity Intermediate CA1`, `Anti-Cheat Integrity Intermediate CA10` *(prior drafts listed `Anti-Cheat Integrity CA11`; that string was an ASN.1 adjacency artifact — the byte after `CA1` is `0x31` which some parsers rendered as a trailing `1`)*
 - `EAC index certificate revoked`, `EasyAntiCheat/Certificates/`
 - `Corrupt Easy Anti-Cheat Hash Catalogue`, `Easy Anti-Cheat Hash Catalogue not found`
 - `Forbidden module`, `Forbidden tool`, `Unknown game file`, `Untrusted system file`
@@ -1238,10 +1238,12 @@ Firmware: spoof 4 SMBIOS tables + DMI UUID (firmware/HV); new disk serials (NVMe
 
 ---
 
-# 14. Private PKI — Anti-Cheat Integrity CA11
+# 14. Private PKI — Anti-Cheat Integrity Intermediate CA1
+
+> **CA11 correction (2026-12-05):** earlier drafts named the root `Anti-Cheat Integrity CA11`. That string was an ASN.1 parsing artifact — the byte after the `Anti-Cheat Integrity CA1` CN encoding is `0x31` (part of the next ASN.1 field's length / set-marker), which some parsers rendered as a trailing `1`. The canonical CN is `Anti-Cheat Integrity Intermediate CA1`; the parent/root is currently believed to be `Anti-Cheat Integrity CA` (offline, hash-pinned) but the exact root CN is not byte-anchored in corpus.
 
 ### Hierarchy
-- **Root:** `Anti-Cheat Integrity CA11` (offline; SPKI SHA-256 hash-pinned; NOT embedded)
+- **Root:** `Anti-Cheat Integrity CA` (offline; SPKI SHA-256 hash-pinned; NOT embedded; exact CN pending byte-anchor)
 - **Intermediate:** `Anti-Cheat Integrity Intermediate CA1` (embedded in scanner binaries)
 - **Intermediate:** `Anti-Cheat Integrity Intermediate CA10` (purpose-segregated issuer)
 - **Leaf signers:** catalogue signer (game.bin), module signer, session/attestation signer
@@ -1255,7 +1257,7 @@ Firmware: spoof 4 SMBIOS tables + DMI UUID (firmware/HV); new disk serials (NVMe
 ### Root
 - 80-year validity 2020-07-02 → 2100-07-02
 - Hash-pinned; NOT in Windows cert store
-- Subject: Epic Games / Online Services / North Carolina / Anti-Cheat Integrity CA11
+- Subject: Epic Games / Online Services / North Carolina / Anti-Cheat Integrity CA *(exact CN pending byte-anchor; prior `CA11` was a parser artifact — see correction banner above)*
 
 ### Leaf `base.cer` (Fortnite)
 - Path `C:\Program Files\Epic Games\Fortnite\FortniteGame\Binaries\Win64\EasyAntiCheat\Certificates\base.cer`

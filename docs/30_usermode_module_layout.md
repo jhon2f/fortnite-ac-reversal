@@ -219,7 +219,7 @@ Path: `FortniteGame\Binaries\Win64\EasyAntiCheat_EOS\`
 |-|-|
 | `EasyAntiCheat_EOS.exe` | EOS launcher variant. |
 | `EasyAntiCheat_EOS_x64.dll` | EOS user-mode agent. |
-| `EasyAntiCheat_EOS.sys` | EOS kernel driver. 46,171,808 bytes in the current build (SHA256 `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b`, `TimeDateStamp 0x6AFBE7DD` = 2026-11-20 20:06:21 UTC). `DllCharacteristics` 0x01E0 (HIGH_ENTROPY_VA + DYNAMIC_BASE + FORCE_INTEGRITY + NX_COMPAT); `GUARD_CF` and `WDM_DRIVER` not set. `LoadConfig.GuardFlags` = 0x100 (IMAGE_GUARD_RF_INSTRUMENTED), `GuardCFFunctionCount` = 0 — CFG target table absent, CFG not enforced. Only static import is `FLTMGR.SYS!FltRegisterFilter`; everything else resolves via a VMProtect unpack stub. Historically smaller than the classic driver; current build is substantially larger. Byte-verified cycle 3. |
+| `EasyAntiCheat_EOS.sys` | EOS kernel driver. 46,171,808 bytes in the current build (SHA256 `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b`, `TimeDateStamp 0x6AFBE7DD` = 2026-11-17 05:36:29 UTC). `DllCharacteristics` 0x01E0 (HIGH_ENTROPY_VA + DYNAMIC_BASE + FORCE_INTEGRITY + NX_COMPAT); `GUARD_CF` and `WDM_DRIVER` not set. `LoadConfig.GuardFlags` = 0x100 (IMAGE_GUARD_RF_INSTRUMENTED), `GuardCFFunctionCount` = 0 — CFG target table absent, CFG not enforced. Only static import is `FLTMGR.SYS!FltRegisterFilter`; everything else resolves via a VMProtect unpack stub. Historically smaller than the classic driver; current build is substantially larger. Byte-verified cycle 3. |
 | `Certificates\` | Pinned certs (shared with EOS SDK's set). |
 | `SplashScreen.png` | Version marker. |
 
@@ -1105,7 +1105,7 @@ Direct observation from EAC-driver reversal:
 
 ## Part 18 — Driver ↔ service frame protocol
 
-[unverified against current corpus — carried over from prior community notes] Every offset and magic value in this section was pulled from an earlier driver build. The current driver (TimeDateStamp `0x6AFBE7DD` = 2026-11-20 20:06:21 UTC) has not been refingerprinted against this layout by the current corpus cycles. Expect per-build drift on the specific VAs; the overall big-endian-payload / little-endian-envelope split has been structurally stable across EAC versions and is the piece most likely to survive.
+[unverified against current corpus — carried over from prior community notes] Every offset and magic value in this section was pulled from an earlier driver build. The current driver (TimeDateStamp `0x6AFBE7DD` = 2026-11-17 05:36:29 UTC) has not been refingerprinted against this layout by the current corpus cycles. Expect per-build drift on the specific VAs; the overall big-endian-payload / little-endian-envelope split has been structurally stable across EAC versions and is the piece most likely to survive.
 
 Lives at the very beginning of the driver's `.text` (`0x1000 – 0x1200`) and in a couple of RAW gap functions.
 

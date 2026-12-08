@@ -397,9 +397,9 @@ https://zh-hans.martincid.com/technology-zh-hans/%E3%80%8A%E5%A0%A1%E5%9E%92%E4%
 # ─────────────────────────────────────────────
 https://github.com/jhon2f/fortnite-ac-reversal
 https://github.com/jhon2f/fortnite-ac-reversal/blob/main/docs/analysis/00-index.md
-https://github.com/jhon2f/fortnite-ac-reversal/blob/main/docs/13-eac-emulation.md
-https://github.com/jhon2f/fortnite-ac-reversal/blob/main/docs/07-fortnite-integrity.md
-https://github.com/jhon2f/fortnite-ac-reversal/blob/main/poc/eac-emu-stub/README.md
+https://github.com/jhon2f/fortnite-ac-reversal/blob/main/docs/60_eac_emulation_reality.md
+https://github.com/jhon2f/fortnite-ac-reversal/blob/main/docs/38_ue5_antitamper_integration.md
+https://github.com/jhon2f/fortnite-ac-reversal/blob/main/pocs/eac-emu-stub/README.md
 https://github.com/toreto67/fortnite-ac-reversal
 https://github.com/BishopTopG/all-about-eac
 https://github.com/EntityRealm/EACKernelReversal/blob/main/EAC_Complete_Spoofing_Guide.md
@@ -680,8 +680,8 @@ https://cheatsfortnite.com/
 # ─────────────────────────────────────────────
 # GITHUB — fresh RE repos (late-2026), EAC emulation, kernel packet killers, DMA utils
 # ─────────────────────────────────────────────
-https://github.com/jhon2f/fortnite-ac-reversal/blob/main/docs/07-fortnite-integrity.md
-https://github.com/jhon2f/fortnite-ac-reversal/blob/main/docs/14-workflow-and-checklist.md
+https://github.com/jhon2f/fortnite-ac-reversal/blob/main/docs/38_ue5_antitamper_integration.md
+https://github.com/jhon2f/fortnite-ac-reversal/blob/main/docs/61_reversal_workflow.md
 https://github.com/NextrixVFX/fortnite-ac-reversal
 https://github.com/tylerkenyon/eac-eos-fortnite-analysis
 https://github.com/adamvalves/easyanticheat-kernel-driver-re

@@ -1,6 +1,6 @@
 # 14 — Workflow, verification checklist, and audit corrections
 
-**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Driver TimeDateStamp 0x6AFBE7DD = 2026-11-20 20:06:21 UTC; `FortniteClient-Win64-Shipping_EAC_EOS.exe` latest signed 2026-11-26; EOSSDK latest signed 2026-11-09.
+**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Driver TimeDateStamp 0x6AFBE7DD = 2026-11-17 05:36:29 UTC; `FortniteClient-Win64-Shipping_EAC_EOS.exe` latest signed 2026-11-26; EOSSDK latest signed 2026-11-09.
 
 How to approach reversing EAC against Fortnite, the environment setup, the specific values you must verify against your pulled binaries, and an audit of specific claims elsewhere in this repo.
 
@@ -193,7 +193,7 @@ Everything in the docs is a map. The specific values you MUST pull from your own
 - [ ] List of modules the integrity timer hashes
 - [ ] List of modules the hook detector compares against
 
-### Rules.bin ([06](06-rules-bin.md))
+### Rules.bin ([57](57_rules_bin_format.md))
 
 - [ ] Magic, version
 - [ ] Salt behavior
@@ -202,7 +202,7 @@ Everything in the docs is a map. The specific values you MUST pull from your own
 - [ ] Signing public key (RSA, 2048-bit or 4096-bit — resolve via sig-size check; possible ECDSA-P256 alternate)
 - [ ] Section type numbers (may rotate)
 
-### Pipe protocol ([05](05-pipe-protocol.md))
+### Pipe protocol ([56](56_pipe_protocol.md))
 
 - [ ] Pipe magic
 - [ ] Opcode numeric values

@@ -1,4 +1,4 @@
-# 06 — `pbrules.bin` (current) / `rules.bin` (historical)
+# 57 — `pbrules.bin` (current) / `rules.bin` (historical)
 
 **Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). The `pbrules.bin` / `rules.bin` file itself is still **not present** in the extracted artifact set (driver TDS `0x6AFBE7DD` = 2026-11-20, FortniteClient_EAC_EOS.exe latest signed 2026-11-26). Layout below is reconstructed from prior public RE + byte-level analysis of the crypto primitives present in the shipped PEs. Mark every unverified claim as such.
 

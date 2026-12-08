@@ -1,6 +1,6 @@
 # EAC-EOS Emulation Spec — faithful backend recreation for authorized research
 
-**Audit:** 2026-12-07. Byte-anchored against the installed-Fortnite-on-reference-host corpus pinned to driver `EasyAntiCheat_EOS.sys` TDS `0x6AFBE7DD` (2026-11-20 20:06:21 UTC, SHA-256 `3eabcfe9…c5d2b`, 46,171,808 B), `FortniteClient-Win64-Shipping_EAC_EOS.exe` signed 2026-11-26 (pin `ece78de4…4283b`), `EOSSDK-Win64-Shipping.dll` signed 2026-11-09 (pin `35d96029…635b60`, 47,839,632 B), `EasyAntiCheat_EOS.dll` (b.dll agent) SHA-256 `C4D06EE4…` (24,245,760 B), `EasyAntiCheat.packed (1).dll` (a.dll launcher wrapper, packed) SHA-256 `28B0756D…` (36,403,128 B), `EasyAntiCheat_EOS.exe` (service, 32-bit PE32 `0x14C`) SHA-256 `0BBE6D48F45FC155…` (1,041,336 B). Nothing in this document is a step-by-step live-session bypass. See §0 Scope.
+**Audit:** 2026-12-07. Byte-anchored against the installed-Fortnite-on-reference-host corpus pinned to driver `EasyAntiCheat_EOS.sys` TDS `0x6AFBE7DD` (2026-11-17 05:36:29 UTC, SHA-256 `3eabcfe9…c5d2b`, 46,171,808 B), `FortniteClient-Win64-Shipping_EAC_EOS.exe` signed 2026-11-26 (pin `ece78de4…4283b`), `EOSSDK-Win64-Shipping.dll` signed 2026-11-09 (pin `35d96029…635b60`, 47,839,632 B), `EasyAntiCheat_EOS.dll` (b.dll agent) SHA-256 `C4D06EE4…` (24,245,760 B), `EasyAntiCheat.packed (1).dll` (a.dll launcher wrapper, packed) SHA-256 `28B0756D…` (36,403,128 B), `EasyAntiCheat_EOS.exe` (service, 32-bit PE32 `0x14C`) SHA-256 `0BBE6D48F45FC155…` (1,041,336 B). Nothing in this document is a step-by-step live-session bypass. See §0 Scope.
 
 
 **Title:** EAC-EOS backend emulation spec (protocol server + session mint + heartbeat + challenge + ban + SDK relay) — authorized research only.
@@ -1031,4 +1031,4 @@ What this emulator **is** useful for, inside its own four walls:
 
 ---
 
-**Snapshot anchor:** 2026-12-07 against driver TDS 2026-11-20 20:06:21 UTC / client signed 2026-11-26 / EOSSDK signed 2026-11-09. Any line not tagged `[inf]` is byte-pinned to that corpus.
+**Snapshot anchor:** 2026-12-07 against driver TDS 2026-11-17 05:36:29 UTC / client signed 2026-11-26 / EOSSDK signed 2026-11-09. Any line not tagged `[inf]` is byte-pinned to that corpus.

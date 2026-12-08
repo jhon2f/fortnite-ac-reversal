@@ -8,7 +8,7 @@ for verifying one.
 
 Pin the sample:
 
-- `EasyAntiCheat_EOS.sys` — `TimeDateStamp 0x6AFBE7DD` (2026-11-20 20:06:21 UTC), SHA256 `3eabcfe9…c5d2b`, 46,171,808 B.
+- `EasyAntiCheat_EOS.sys` — `TimeDateStamp 0x6AFBE7DD` (2026-11-17 05:36:29 UTC), SHA256 `3eabcfe9…c5d2b`, 46,171,808 B.
 - `EasyAntiCheat_EOS.dll` — Nov 20 2026 build.
 - `a.dll`, `b.dll` — Feb / Nov 2026 pins; see
   `research/EAC_SOURCE_BINARIES_MANIFEST.md` for full table.

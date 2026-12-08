@@ -15,7 +15,7 @@ Includes Fortnite-specific EAC history (BattlEye → dual-stack → EAC-only →
 
 | Artifact | Size (B) | SHA256 | PE TimeDateStamp |
 |-|-|-|-|
-| `EasyAntiCheat_EOS.sys` (kernel driver) | 46,171,808 | `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b` | `0x6AFBE7DD` = 2026-11-20 20:06:21 UTC |
+| `EasyAntiCheat_EOS.sys` (kernel driver) | 46,171,808 | `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b` | `0x6AFBE7DD` = 2026-11-17 05:36:29 UTC |
 | `FortniteClient-Win64-Shipping_EAC_EOS.exe` (game-side EAC-aware launcher) | — | `ece78de48adf5793902f312ea520822530120c2ab240e016531daab21024283b` | signed 2026-11-26 |
 | `EOSSDK-Win64-Shipping.dll` (pinned reference build; current live DLL post-Nov-26 drifted) | 47,891,344 (latest signed) | `35d96029...635b60` (latest signed 2026-11-09); pinned pre-Nov-26 build `7c3310271c39c19b140554f7263813853ce3c116636f7cb1c85ba35c056811e2` | MSVC link.exe; VERSIONINFO leaks Perforce changelist `59613098@Fortnite` |
 | `eac_usermode_<13-digit>.dll` (rotating usermode stub, 8 Nt*VirtualMemory hooks) | 21,432 | `052c169c1f7384e119a75ca02e12e808237647076ac2522d0487e0a0fc527112` | signed by EasyAntiCheat Oy via DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1 |
@@ -212,7 +212,7 @@ Agent DLL contains strings referencing a `game.bin` file. Semantic (reported): p
 
 ### Fortnite-side
 
-- **UE5-current integration.** *[unverified against current corpus — carried over.]* Prior notes: `IOnlineAntiCheatCommon` and `IAntiCheatModularFeature` interfaces, same binding pattern. Current Fortnite build anchor (from `HKCU GPUAnalytics`): `++Fortnite+Release-43.11-CL-60803671-9C5D6FBE79B813D4645D66236884A2D88B573B80`.
+- **UE5-current integration.** *[unverified against current corpus — carried over.]* Prior notes: `IOnlineAntiCheatCommon` and `IAntiCheatModularFeature` interfaces, same binding pattern. The pinned Fortnite build anchor is in root `README.md` under "Current-build anchors" (`++Fortnite+Release-44.00-CL-61084164`); the older `43.11-CL-60803671-9C5D6FBE…` anchor appears in some legacy `HKCU GPUAnalytics` captures from the prior reversal cycle and is retained here only for cross-reference.
 - **Shipping exe signature-check on EAC init callback.** *[unverified against current corpus — carried over.]* Reported: current builds verify both that EAC's init returned success and that the init callback carried an RSA/ECDSA signature over session state that only the real EAC can produce.
 
 ---

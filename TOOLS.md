@@ -18,7 +18,7 @@ or substitute a documented alternative and expect ±1 cycle of drift.
 
 | Tool | Version | Scope |
 |-|-|-|
-| MSVC `cl.exe` | 14.51.36231 (VS 2022 17.14 Preview 1) | All user-mode PoCs |
+| MSVC `cl.exe` | 14.51.36231 (Visual Studio 2026 — the 14.51 toolset ships with the 2026 generation; the earlier VS 2022 17.14 Preview claim was a toolset-mislabel against Microsoft's current mapping) | All user-mode PoCs |
 | Windows SDK | 10.0.26100.0 | Headers, lib, dumpbin, mt |
 | WDK | 10.0.26100.0 | Both kernel PoCs (eac-kernel-blinder, eac-blinder-integrated) |
 | `cmake` | 3.30.4 | Where PoC `build.bat` falls through to cmake |

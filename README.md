@@ -7,7 +7,7 @@ top of it, and the HWID and telemetry surfaces the ban decision reads
 from. Nov 2026 build pass, pinned against the shipped sample.
 
 **Last pin:** 2026-12-08.
-Driver `EasyAntiCheat_EOS.sys` TimeDateStamp `0x6AFBE7DD` (2026-11-20 20:06:21 UTC).
+Driver `EasyAntiCheat_EOS.sys` TimeDateStamp `0x6AFBE7DD` (2026-11-17 05:36:29 UTC).
 Fortnite client signed 2026-11-26.
 Full per-file diary: [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -17,9 +17,14 @@ Full per-file diary: [`CHANGELOG.md`](CHANGELOG.md).
          │  NtDeviceIoControl / 15 IOCTLs 0x22E007 – 0x22E06B
          │
       service EXE  ──┐
-         │           │  named pipe \\.\pipe\EasyAntiCheat_EOS
+         │           │  primary channel: DeviceIoControl on \Device\EasyAntiCheat_EOS
+         │           │  (15 IOCTLs 0x22E007..0x22E06B — byte-verified)
+         │           │  legacy / fallback: named pipe at \\.\pipe\EasyAntiCheat_EOS
+         │           │  (current-sample reverification pending — see docs/56)
          │           │  3 named events, 64 KB shared memory
-         │           │  AES-GCM framed, RSA session signing
+         │           │  framing: AES-GCM + RSA session signing (structurally
+         │           │  confirmed; exact AEAD mode and pipe-name variant are
+         │           │  still being reverified against the Nov 2026 build)
       launcher DLL  (a.dll, 36 MB, 5 named exports a..e)
          │
          │  manual-map into the game process
@@ -32,8 +37,18 @@ Full per-file diary: [`CHANGELOG.md`](CHANGELOG.md).
 ```
 
 The game process reads the agent through a trust path anchored at
-`Anti-Cheat Integrity CA11` (private PKI, Epic-owned), a per-build
-`game.bin` catalogue, and `rules.bin` AES-GCM + RSA-signed.
+`Anti-Cheat Integrity Intermediate CA1` (private PKI, Epic-owned —
+the once-widely-cited `CA11` label is an ASN.1 adjacency artifact,
+not a real CA name; see the Nov 2026 "Corrected from prior public
+docs" block below for the full correction). A per-build `game.bin`
+catalogue sits under that trust path, and `rules.bin` appears to be
+AES-GCM + RSA-signed based on the pbrules section-tag inventory in
+master dossier §15.4 — the full header / magic / signature-length
+decode is in `docs/57_rules_bin_format.md` with explicit callouts
+where the current-sample bytes are not yet in the extracted artifact
+set. Treat the rules-file crypto description as structurally
+confirmed (AES-GCM + RSA) and byte-pinned-on-sections only; the
+outer header is still inferred.
 
 ---
 
@@ -149,7 +164,7 @@ local EAC; the server will still refuse the handshake because
 
 ## Current-build anchors (byte-verified)
 
-- Driver `EasyAntiCheat_EOS.sys` — TimeDateStamp `0x6AFBE7DD` = **2026-11-20 20:06:21 UTC**, SHA256 `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b`, 46,171,808 B
+- Driver `EasyAntiCheat_EOS.sys` — TimeDateStamp `0x6AFBE7DD` = **2026-11-17 05:36:29 UTC**, SHA256 `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b`, 46,171,808 B
 - `FortniteClient-Win64-Shipping_EAC_EOS.exe` — signed **2026-11-26**, SHA256 `ece78de48adf5793902f312ea520822530120c2ab240e016531daab21024283b`
 - Fortnite build — `++Fortnite+Release-44.00-CL-61084164` (UE5)
 - Signing leaf — "Epic Games Inc." THP `3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8`, DigiCert G4 CodeSigning CA1 → DigiCert Trusted Root G4, HSM-backed EV, one key signs all six live Epic PEs

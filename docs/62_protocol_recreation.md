@@ -1,6 +1,6 @@
-# 15 — Protocol recreation dossier (deep reversal)
+# 62 — Protocol recreation dossier (deep reversal)
 
-**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1–3). Current binary anchors: driver `EasyAntiCheat_EOS.sys` TimeDateStamp `0x6AFBE7DD` = 2026-11-20 20:06:21 UTC (SHA256 `3eabcfe9…c5d2b`, 46,171,808 B); `FortniteClient-Win64-Shipping_EAC_EOS.exe` signed 2026-11-26 (pin `ece78de4…4283b`); EOSSDK latest signed 2026-11-09 (pin `35d96029…635b60`).
+**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1–3). Current binary anchors: driver `EasyAntiCheat_EOS.sys` TimeDateStamp `0x6AFBE7DD` = 2026-11-17 05:36:29 UTC (SHA256 `3eabcfe9…c5d2b`, 46,171,808 B); `FortniteClient-Win64-Shipping_EAC_EOS.exe` signed 2026-11-26 (pin `ece78de4…4283b`); EOSSDK latest signed 2026-11-09 (pin `35d96029…635b60`).
 
 **Read this if you lost every other doc.** This is the "rebuild EAC from zero on the host side" dossier — every subsystem that has to exist for the local stack to run, byte-verified against the current Fortnite EAC binaries wherever possible. Where something is reconstructed vs. byte-confirmed is called out explicitly.
 
@@ -585,6 +585,6 @@ The on-host stack is fully recreatable from this dossier. The **server-side** st
 ## See also
 
 - Companion PoCs updated to current-build ordinals:
-  - [`poc/eac-emu-stub/`](../poc/eac-emu-stub/) — agent DLL replacement, now with the verified 5 b.dll ordinal RVAs
-  - [`poc/eac-service-emu/`](../poc/eac-service-emu/) — service emulator skeleton
-  - [`poc/eac-launcher-wrapper/`](../poc/eac-launcher-wrapper/) — launcher wrapper replacement
+  - [`pocs/eac-emu-stub/`](../pocs/eac-emu-stub/) — agent DLL replacement, now with the verified 5 b.dll ordinal RVAs
+  - [`pocs/eac-service-emu/`](../pocs/eac-service-emu/) — service emulator skeleton
+  - [`pocs/eac-launcher-wrapper/`](../pocs/eac-launcher-wrapper/) — launcher wrapper replacement

@@ -1,10 +1,10 @@
 # 13 — EAC emulation + live-server bypass reality
 
-**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Driver TimeDateStamp pinned to `0x6AFBE7DD` = 2026-11-20 20:06:21 UTC; `FortniteClient-Win64-Shipping_EAC_EOS.exe` signed 2026-11-26; EOSSDK latest signed 2026-11-09.
+**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Driver TimeDateStamp pinned to `0x6AFBE7DD` = 2026-11-17 05:36:29 UTC; `FortniteClient-Win64-Shipping_EAC_EOS.exe` signed 2026-11-26; EOSSDK latest signed 2026-11-09.
 
 What emulating EAC means, what live-server bypass would **actually** require (cryptographic signature chain analysis), what real private-server projects do (Project Reboot catalog), the three analyzed emulator architectures, and a working PoC of a stub EAC client.
 
-**Code lives in [`poc/eac-emu-stub/`](../poc/eac-emu-stub/).**
+**Code lives in [`pocs/eac-emu-stub/`](../pocs/eac-emu-stub/).**
 
 This doc consolidates: emulator architecture concepts, live-server bypass reality, private server implementations, and comparison across the three analyzed real-world emulators.
 
@@ -305,12 +305,12 @@ The PoC in this repo is a **(1) client-side stub** approach.
 
 ---
 
-## Part 8 — The PoC — what's in [`poc/eac-emu-stub/`](../poc/eac-emu-stub/)
+## Part 8 — The PoC — what's in [`pocs/eac-emu-stub/`](../pocs/eac-emu-stub/)
 
-- [`eac_emu_stub.c`](../poc/eac-emu-stub/eac_emu_stub.c) — single C file implementing the stub.
-- [`eac_emu_stub.def`](../poc/eac-emu-stub/eac_emu_stub.def) — module definition file assigning ordinals.
-- [`build.bat`](../poc/eac-emu-stub/build.bat) — MSVC build script.
-- [`README.md`](../poc/eac-emu-stub/README.md) — PoC-specific notes.
+- [`eac_emu_stub.c`](../pocs/eac-emu-stub/eac_emu_stub.c) — single C file implementing the stub.
+- [`eac_emu_stub.def`](../pocs/eac-emu-stub/eac_emu_stub.def) — module definition file assigning ordinals.
+- [`build.bat`](../pocs/eac-emu-stub/build.bat) — MSVC build script.
+- [`README.md`](../pocs/eac-emu-stub/README.md) — PoC-specific notes.
 
 ### Build
 

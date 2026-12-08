@@ -5,8 +5,13 @@
  *   - Pipe server on \\.\pipe\EasyAntiCheat_EOS
  *   - Named events in Global\ namespace (Driver/Game/Module)
  *   - Shared memory mapping Global\EasyAntiCheat_EOSBin (64KB)
- *   - 26 ErrRpt_* registry values under HKLM\Software\EasyAntiCheat_EOS
- *     (7 LastInit*, 5 GameCrash*, 14 GameCrashInfo01..14)
+ *   - 30 ErrRpt_* registry values under HKLM\Software\EasyAntiCheat_EOS
+ *     (11 top-level: ServiceState, GameState, LastInitTime,
+ *      LastUnloadDuration, LastInitProductId, LastInitDeploymentId,
+ *      LastInitSandboxId, LastInitBuildId, LastProductId,
+ *      LastInitInfo1, LastInitInfo2;
+ *      5 GameCrash*: CreateTime, ExitTime, ExitStatus, PID, ProductId;
+ *      14 GameCrashInfo01..14).
  *   - TPM status stubs under HKLM\SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS\Attestation
  *
  * Build (as Administrator, 64-bit):
@@ -22,7 +27,7 @@
  *   EasyAntiCheat_EOS.exe verify-installation <productId>
  *
  * This is on-host emulation only. Server-side gate (Epic / EAC backend)
- * will reject any session this creates — see docs/15-protocol-recreation.md
+ * will reject any session this creates — see docs/62_protocol_recreation.md
  * Part 13 for the hard limit.
  */
 
@@ -57,10 +62,23 @@ static HANDLE                 g_ev_module = NULL;
 
 /* -------------------------- registry helpers ----------------------------- */
 
+/*
+ * The real service EXE is a 32-bit PE32 (`0x14C`) and therefore writes under
+ * the WOW64 32-bit view of HKLM — the actual on-disk key when the service
+ * runs is HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS. To match that
+ * footprint from this 64-bit emulator we force the 32-bit view on every
+ * open with `KEY_WOW64_32KEY`. Without this flag a 64-bit process writes
+ * under HKLM\SOFTWARE\EasyAntiCheat_EOS, which does NOT match the real
+ * service's registry footprint and will not be observed by a 32-bit
+ * consumer walking its own view.
+ */
+#define REG_ACCESS_WOW32   (KEY_SET_VALUE | KEY_WOW64_32KEY)
+#define REG_READ_WOW32     (KEY_QUERY_VALUE | KEY_WOW64_32KEY)
+
 static LONG set_dword(HKEY root, const wchar_t* subkey, const wchar_t* name, DWORD val)
 {
     HKEY h;
-    LONG r = RegCreateKeyExW(root, subkey, 0, NULL, 0, KEY_SET_VALUE, NULL, &h, NULL);
+    LONG r = RegCreateKeyExW(root, subkey, 0, NULL, 0, REG_ACCESS_WOW32, NULL, &h, NULL);
     if (r != ERROR_SUCCESS) return r;
     r = RegSetValueExW(h, name, 0, REG_DWORD, (BYTE*)&val, sizeof(val));
     RegCloseKey(h);
@@ -70,7 +88,7 @@ static LONG set_dword(HKEY root, const wchar_t* subkey, const wchar_t* name, DWO
 static LONG set_qword(HKEY root, const wchar_t* subkey, const wchar_t* name, uint64_t val)
 {
     HKEY h;
-    LONG r = RegCreateKeyExW(root, subkey, 0, NULL, 0, KEY_SET_VALUE, NULL, &h, NULL);
+    LONG r = RegCreateKeyExW(root, subkey, 0, NULL, 0, REG_ACCESS_WOW32, NULL, &h, NULL);
     if (r != ERROR_SUCCESS) return r;
     r = RegSetValueExW(h, name, 0, REG_QWORD, (BYTE*)&val, sizeof(val));
     RegCloseKey(h);
@@ -80,7 +98,7 @@ static LONG set_qword(HKEY root, const wchar_t* subkey, const wchar_t* name, uin
 static LONG set_str(HKEY root, const wchar_t* subkey, const wchar_t* name, const wchar_t* val)
 {
     HKEY h;
-    LONG r = RegCreateKeyExW(root, subkey, 0, NULL, 0, KEY_SET_VALUE, NULL, &h, NULL);
+    LONG r = RegCreateKeyExW(root, subkey, 0, NULL, 0, REG_ACCESS_WOW32, NULL, &h, NULL);
     if (r != ERROR_SUCCESS) return r;
     r = RegSetValueExW(h, name, 0, REG_SZ, (BYTE*)val,
                        (DWORD)((wcslen(val) + 1) * sizeof(wchar_t)));
@@ -88,7 +106,20 @@ static LONG set_str(HKEY root, const wchar_t* subkey, const wchar_t* name, const
     return r;
 }
 
-/* Write the 26 ErrRpt_* values (7 LastInit* + 5 GameCrash* + 14 GameCrashInfo01..14) + TPM status. All zeroed except timestamps and the install-time product id. */
+/* Verify that an expected value exists under the 32-bit view. Returns
+ * ERROR_SUCCESS on hit, ERROR_FILE_NOT_FOUND on miss. */
+static LONG probe_value(HKEY root, const wchar_t* subkey, const wchar_t* name)
+{
+    HKEY h;
+    LONG r = RegOpenKeyExW(root, subkey, 0, REG_READ_WOW32, &h);
+    if (r != ERROR_SUCCESS) return r;
+    DWORD sz = 0;
+    r = RegQueryValueExW(h, name, NULL, NULL, NULL, &sz);
+    RegCloseKey(h);
+    return r;
+}
+
+/* Write the 30 ErrRpt_* values (11 top-level + 5 GameCrash* + 14 GameCrashInfo01..14) + 2 TPM-attestation status values. All zeroed except timestamps and the install-time product id. */
 static void seed_registry_baseline(void)
 {
     uint64_t now;
@@ -198,7 +229,7 @@ static void destroy_ipc_objects(void)
 
 /* -------------------------- pipe server --------------------------------- */
 
-/* Minimum pipe frame reply — see docs/05-pipe-protocol.md.
+/* Minimum pipe frame reply — see docs/56_pipe_protocol.md.
  * This stub echoes a success envelope for any request.
  * Real format (not byte-verified exact):
  *   struct { uint32_t len; uint32_t seq; uint32_t opcode; uint32_t flags; uint8_t body[len]; };
@@ -312,6 +343,33 @@ static void WINAPI svc_main(DWORD argc, LPWSTR* argv)
     SetServiceStatus(g_status_handle, &g_status);
 
     WaitForSingleObject(g_stop_event, INFINITE);
+
+    /*
+     * Shutdown — the pipe_server thread is blocked in ConnectNamedPipe
+     * because the pipe was created without FILE_FLAG_OVERLAPPED (see the
+     * rationale above pipe_server where PIPE_WAIT + blocking worker is
+     * deliberate). To wake it, open a throwaway client connection against
+     * our own pipe name; ConnectNamedPipe returns, the loop condition
+     * re-checks g_stop_event, sees it signalled, and the thread exits.
+     * Then wait on the thread handle before closing it so the service
+     * shutdown is actually synchronous.
+     */
+    {
+        HANDLE wake = CreateFileW(PIPE_NAME,
+                                  GENERIC_READ | GENERIC_WRITE,
+                                  0, NULL, OPEN_EXISTING, 0, NULL);
+        if (wake != INVALID_HANDLE_VALUE) {
+            CloseHandle(wake);
+        }
+    }
+    DWORD joined = WaitForSingleObject(t, 5000);
+    if (joined == WAIT_TIMEOUT) {
+        /* Last-ditch: the thread refused to wind down inside the budget.
+         * Cancel any pending synchronous I/O on it, then wait another
+         * second before giving up and leaking the handle. */
+        CancelSynchronousIo(t);
+        WaitForSingleObject(t, 1000);
+    }
     CloseHandle(t);
 
 fail:
@@ -324,10 +382,25 @@ fail:
 
 /* -------------------------- CLI mode ------------------------------------- */
 
+/*
+ * Install writes the caller-supplied product id into ErrRpt_LastInitProductId
+ * + ErrRpt_LastProductId, not the stub seed. Verify re-reads them and
+ * confirms they match the id passed on the command line; a missing /
+ * mismatched / unreadable id is a non-zero exit so a batch script can
+ * actually tell success from failure.
+ */
+
 static int cli_install(const wchar_t* pid)
 {
-    (void)pid;
     seed_registry_baseline();
+    if (pid && *pid) {
+        LONG r1 = set_str(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_LastInitProductId", pid);
+        LONG r2 = set_str(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_LastProductId",     pid);
+        if (r1 != ERROR_SUCCESS || r2 != ERROR_SUCCESS) {
+            fwprintf(stderr, L"install failed: productId write returned %ld / %ld\n", r1, r2);
+            return 3;
+        }
+    }
     wprintf(L"install ok\n");
     return 0;
 }
@@ -342,7 +415,51 @@ static int cli_uninstall(const wchar_t* pid)
 }
 
 static int cli_repair(void) { seed_registry_baseline(); wprintf(L"repair ok\n"); return 0; }
-static int cli_verify (const wchar_t* pid) { (void)pid; wprintf(L"verify ok\n"); return 0; }
+
+static int cli_verify(const wchar_t* pid)
+{
+    /* 1. Baseline presence check — any one of the expected top-level values
+     *    must exist. Picks the one most likely to survive a partial install. */
+    if (probe_value(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_ServiceState") != ERROR_SUCCESS) {
+        fwprintf(stderr, L"verify failed: ErrRpt_ServiceState missing (did install run?)\n");
+        return 4;
+    }
+
+    /* 2. Product-id match — the value stored at install time must equal the
+     *    id passed on the verify command line. Empty / NULL verify arg is
+     *    treated as "any id is acceptable" and only the baseline check fires. */
+    if (pid && *pid) {
+        HKEY h;
+        LONG r = RegOpenKeyExW(HKEY_LOCAL_MACHINE, REG_ROOT, 0, REG_READ_WOW32, &h);
+        if (r != ERROR_SUCCESS) {
+            fwprintf(stderr, L"verify failed: cannot open %ls (err=%ld)\n", REG_ROOT, r);
+            return 5;
+        }
+        wchar_t stored[256];
+        DWORD sz = sizeof(stored);
+        DWORD type = 0;
+        r = RegQueryValueExW(h, L"ErrRpt_LastInitProductId", NULL, &type, (BYTE*)stored, &sz);
+        RegCloseKey(h);
+        if (r != ERROR_SUCCESS || type != REG_SZ) {
+            fwprintf(stderr, L"verify failed: ErrRpt_LastInitProductId read err=%ld type=%lu\n", r, (unsigned long)type);
+            return 6;
+        }
+        if (wcscmp(stored, pid) != 0) {
+            fwprintf(stderr, L"verify failed: productId mismatch — stored=%ls requested=%ls\n", stored, pid);
+            return 7;
+        }
+    }
+
+    /* 3. TPM attestation stub — must have been seeded under REG_ATTEST. */
+    if (probe_value(HKEY_LOCAL_MACHINE, REG_ATTEST, L"QuoteKeyStatus") != ERROR_SUCCESS) {
+        fwprintf(stderr, L"verify failed: TPM QuoteKeyStatus missing\n");
+        return 8;
+    }
+
+    wprintf(L"verify ok\n");
+    return 0;
+}
+
 static int cli_factory_reset(void) { cli_uninstall(L""); wprintf(L"qa-factory-reset ok\n"); return 0; }
 
 static int wmain(int argc, wchar_t** argv)

@@ -1,6 +1,6 @@
-# 05 — Pipe protocol
+# 56 — Pipe protocol
 
-**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Driver TimeDateStamp 0x6AFBE7DD = 2026-11-20 20:06:21 UTC; FortniteClient-Win64-Shipping_EAC_EOS.exe current signed build 2026-11-26.
+**Last audit:** 2026-12-05. Byte-verified against installed-Fortnite-on-reference-host corpus (cycles 1-3). Driver TimeDateStamp 0x6AFBE7DD = 2026-11-17 05:36:29 UTC; FortniteClient-Win64-Shipping_EAC_EOS.exe current signed build 2026-11-26.
 
 > **Scope note (important).** This document describes the historical user-mode **named-pipe** IPC between an `EasyAntiCheat.*.exe` service process and the injected agent DLL as it was understood in prior community notes. **The primary IPC channel in the current EasyAntiCheat_EOS build is not this pipe — it is a DeviceIoControl surface against the kernel driver's control device `\\.\EasyAntiCheat_EOS` with IOCTLs in the range `0x22E007..0x22E06B` (15 codes, METHOD_NEITHER, FILE_DEVICE_UNKNOWN).** The usermode stub `eac_usermode_<13-digits>.dll` opens that device per call via `CreateFileW` from its IPC dispatcher at VA `0x180002902` and submits a 40-byte record on IOCTL `0x22E043` (the NtVirtualMemory arbitrate channel, byte-proven cycle 1 G010). See docs 02 and the IOCTL dossier for the byte-anchored evidence.
 >

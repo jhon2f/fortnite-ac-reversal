@@ -186,7 +186,7 @@ This doc is **the complete kernel-side reversal.** Byte-level offsets, every cal
 
 ### Build fingerprint
 
-Current build (Nov 26 2026 Fortnite client PE; driver PE TimeDateStamp `0x6AFBE7DD` = 2026-11-20 20:06:21 UTC — live-verified cycle 3 `LIVE_DRIVER_PE_REFINGERPRINT.md`):
+Current build (Nov 26 2026 Fortnite client PE; driver PE TimeDateStamp `0x6AFBE7DD` = 2026-11-17 05:36:29 UTC — live-verified cycle 3 `LIVE_DRIVER_PE_REFINGERPRINT.md`):
 
 ```
 File size      : 46,171,808 bytes (~46 MB on disk)
@@ -194,7 +194,7 @@ Sections       : 9 (unchanged from v3.2.0.0)
 Entry point    : 0x27C438 (moved from 0x26F738 in v3.2.0.0)
 ImageBase      : 0x140000000
 SHA256         : 3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b
-PE TimeDateStamp: 0x6AFBE7DD  (2026-11-20 20:06:21 UTC)
+PE TimeDateStamp: 0x6AFBE7DD  (2026-11-17 05:36:29 UTC)
 Signer (leaf)  : Epic Games Inc.
 Sign thumbprint: 3CD980E3BACD8FB6FB3F532AFF62753FB7DE47A8
 Serial         : 098C9339B51A60B6D52F36B70B5FAAA7

@@ -60,11 +60,24 @@ DataRouter endpoints are DigiCert CRL / OCSP URIs inside the
 Authenticode blob, not operational URIs (`ARCHITECTURAL_FACTS.md`
 §4).
 
-### Private PKI: Anti-Cheat Integrity CA11 **[byte]**
+### Private PKI: Anti-Cheat Integrity Intermediate CA1 **[byte]**
+
+> **CA11 correction (2026-12-05 audit):** every "CA11" below is a
+> byte-scan rendering artifact. The actual ASN.1-encoded CN in the
+> embedded intermediate cert is `Anti-Cheat Integrity Intermediate
+> CA1`; the byte immediately after that CN is `0x31` (a length/set
+> marker for the next ASN.1 field), which some ASCII-dumping tools
+> render as a trailing `1`. The canonical name of the intermediate
+> is **CA1**, not **CA11**. The root CN is similarly `Anti-Cheat
+> Integrity CA` (exact form pending byte-anchor against current
+> corpus). References below that say "CA11" are quoting what the
+> upstream corpus analysis rendered — the underlying bytes decode to
+> CA1.
 
 The build additionally ships a **second, private** two-tier PKI whose
-root is referenced across the corpus as the *"Anti-Cheat Integrity
-CA11"* chain. Details below are from `ARCHITECTURAL_FACTS.md` §9,
+root is referenced across the upstream corpus as the *"Anti-Cheat
+Integrity CA11"* chain (actual CN: `Anti-Cheat Integrity CA` — see
+correction banner above). Details below are from `ARCHITECTURAL_FACTS.md` §9,
 `EAC_FINAL_DOSSIER.md` §certificate-validation, and
 `EAC_MASTER_DOSSIER.md` §13 ("EAC Private PKI — Anti-Cheat Integrity
 CA11"):

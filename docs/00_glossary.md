@@ -131,10 +131,16 @@ bibliography see
   Driver bytes sit at offset `+0x1C`; magic check
   `*(DWORD*)mapped XOR r15d == 0x9B9BDCD5`. Primary IPC artefact for the
   svc ↔ driver handshake path.
-- **Anti-Cheat Integrity CA10 / CA11** — the two-tier private PKI. **CA11**
-  is the root (SPKI SHA-256 hash-pinned, not shipped as a full cert);
-  **CA1** and **CA10** are the role-segregated intermediates. CA1 is
-  embedded byte-identical in `a.dll:0xf4d50` and `b.dll:0x2f46c0`.
+- **Anti-Cheat Integrity CA / CA1 / CA10** — the two-tier private PKI.
+  **CA** (exact CN pending byte-anchor; upstream analysis renders the
+  string as `CA11`, which is a parser artifact — the byte after the
+  CN encoding is `0x31`) is the root (SPKI SHA-256 hash-pinned, not
+  shipped as a full cert); **CA1** (canonical CN
+  `Anti-Cheat Integrity Intermediate CA1`) and **CA10** are the
+  role-segregated intermediates. CA1 is embedded byte-identical in
+  `a.dll:0xf4d50` and `b.dll:0x2f46c0`. Older corpus references to
+  "CA11" refer to the CA root; see `docs/19_driver_signature_and_cert_chain.md`
+  for the full ASN.1-adjacency explanation.
 
 ### User-mode-layer terms (defined here so partner docs can reference)
 

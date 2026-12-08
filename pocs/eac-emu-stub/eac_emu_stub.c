@@ -13,7 +13,7 @@
  * uses (ordinals must match the game's IAT). Lift the ordinal table
  * from the real EAC_x64.dll via CFF Explorer.
  *
- * See ../../docs/13-eac-emulation.md for full context.
+ * See ../../docs/60_eac_emulation_reality.md for full context.
  */
 
 #include <windows.h>

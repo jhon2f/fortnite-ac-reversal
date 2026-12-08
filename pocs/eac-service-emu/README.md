@@ -14,7 +14,7 @@ Companion to [`eac-emu-stub`](../eac-emu-stub) (the agent DLL replacement). That
 | Named event (driver → UM) | `Global\EasyAntiCheat_EOSEventDriver` |
 | Named event (service → game) | `Global\EasyAntiCheat_EOSEventGame` |
 | Named event (agent → service) | `Global\EasyAntiCheat_EOSEventModule` |
-| Registry values | 26× `HKLM\Software\EasyAntiCheat_EOS\ErrRpt_*` (7 `LastInit*` + 5 `GameCrash*` + 14 `GameCrashInfo01..14`) |
+| Registry values | 30× `HKLM\Software\EasyAntiCheat_EOS\ErrRpt_*` (11 top-level + 5 `GameCrash*` + 14 `GameCrashInfo01..14`)
 | TPM status stubs | `HKLM\SYSTEM\...\EasyAntiCheat_EOS\Attestation\QuoteKey*` |
 | CLI subcommands | `install`, `uninstall`, `repair`, `verify-and-install`, `verify-installation`, `qa-factory-reset` |
 
@@ -50,7 +50,7 @@ When running, use Process Explorer to verify:
 - Service process has handles to all 3 named events
 - `Global\EasyAntiCheat_EOSBin` appears in `\BaseNamedObjects\Global`
 - `\Device\NamedPipe\EasyAntiCheat_EOS` appears in Named Pipes
-- `HKLM\Software\EasyAntiCheat_EOS` contains the 26 `ErrRpt_*` values
+- `HKLM\Software\EasyAntiCheat_EOS` contains the 30 `ErrRpt_*` values
 
 To probe the pipe from another process:
 

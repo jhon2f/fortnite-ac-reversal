@@ -488,7 +488,7 @@ The corrections above are backed by the following byte-verified reference dossie
 - `META10` — zero `.vmp*` section-name hits across all 7 Epic/EAC PEs; 3-toolchain split (MSVC / `lld-link` / post-stripped); `bdll` unsigned loaded from service ciphertext; launcher 20d 18h signing delay vs TimeDateStamp anomaly.
 
 **Cycle 3 — live-verified against installed-Fortnite reference-host:**
-- `LIVE_DRIVER_PE_REFINGERPRINT.md` — driver SHA256 `3eabcfe9...5c5d2b`, 46,171,808 B, TDS `0x6AFBE7DD` = 2026-11-20 20:06:21 UTC, `DllCharacteristics 0x01E0`, `GuardFlags 0x100`, `GuardCFFunctionCount 0`, sole static import `FLTMGR.SYS!FltRegisterFilter`.
+- `LIVE_DRIVER_PE_REFINGERPRINT.md` — driver SHA256 `3eabcfe9...5c5d2b`, 46,171,808 B, TDS `0x6AFBE7DD` = 2026-11-17 05:36:29 UTC, `DllCharacteristics 0x01E0`, `GuardFlags 0x100`, `GuardCFFunctionCount 0`, sole static import `FLTMGR.SYS!FltRegisterFilter`.
 - `LIVE_CERT_CHAIN.md` — current leaf `Epic Games Inc.` (THP `3CD980E3...47A8`, serial `098C9339...AAA7`, NB `2026-02-02`, NA `2029-02-01`, chain to DigiCert Trusted Root G4, TSA `DigiCert Timestamp Responder 2026 1`, OID `2.23.140.1.3`, HSM-backed EV CS, one key signs all 6 Epic PEs); legacy `EasyAntiCheat Oy` leaf only on `EasyAntiCheat_EOS_Setup.exe`, expired `2026-10-29`.
 - `LIVE_SERVICE_CONFIG.md` — kernel service non-persistence (transient `NtLoadDriver`); user-mode service `EasyAntiCheat_EOS` `WIN32_OWN_PROCESS` / `WOW64=0x14C` / `DEMAND_START` / `LocalSystem` / `PROTECTION_LEVEL=NONE` / `SERVICE_SID_TYPE=NONE`; SDDL `(A;;RPWPRC;;;WD)` Everyone-start ACE.
 - `LIVE_REGISTRY_ANCHORS.md` — `HKLM\SOFTWARE\WOW6432Node\EasyAntiCheat_EOS\ErrRpt_LastInitInfo1 = 0xFFFFF80674450000`, `ErrRpt_LastInitInfo2 = 0x02C57000`, `Attestation\QuoteKeyStatus = 0x2`, `QuoteKeyStatusCode = 0x0`. AppCompatCache Win11 10ts format, 567 entries.
@@ -644,7 +644,7 @@ the same single-author shape.
 | Audit date | 2026-12-08 |
 | Files merged | 20 |
 | Files deleted | 5 (3 meta + `TLS_PIN_HARNESS.md` superseded + `01_reading_order.md`) |
-| Files newly created | 14 (8 docs/ promotes + 6 research/ consolidations + 3 top-level: `SECURITY.md`, `TOOLS.md`, `docs/VERIFY.md`) |
+| Files newly created | 17 (8 `docs/` promotes + 6 `research/` consolidation targets + 3 top-level files `SECURITY.md`, `TOOLS.md`, `docs/VERIFY.md`) |
 | Cross-link retargets | ≈ 70 across `README.md`, `docs/`, `pocs/`, `external_research/`, `research/` |
 | Persona leak matches after pass | 0 across non-`corpus/` tree |
 | OPSEC blacklist leak matches | 0 across non-`corpus/` tree |

@@ -12,7 +12,7 @@ Source: `eac-emulator_[unknowncheats.me]_.zip`. Third-party author handles prese
 
 ### Why this design exists
 
-EAC has three target platforms: Windows native, Linux native, and Linux-via-Proton. The Linux-under-Proton variant exists for Steam Deck compatibility. **It runs without a kernel-mode component** — Wine does not expose a real Windows kernel to load drivers into, so the Linux EAC client is a user-mode integrity checker rather than the Windows minifilter + driver surface we characterize elsewhere in this repo (see `03-driver-fingerprint.md` for the current Windows driver, TimeDateStamp 0x6AFBE7DD = 2026-11-20 20:06:21 UTC, FLT_REGISTRATION at 0x140311e00, DllCharacteristics 0x01E0).
+EAC has three target platforms: Windows native, Linux native, and Linux-via-Proton. The Linux-under-Proton variant exists for Steam Deck compatibility. **It runs without a kernel-mode component** — Wine does not expose a real Windows kernel to load drivers into, so the Linux EAC client is a user-mode integrity checker rather than the Windows minifilter + driver surface we characterize elsewhere in this repo (see `03-driver-fingerprint.md` for the current Windows driver, TimeDateStamp 0x6AFBE7DD = 2026-11-17 05:36:29 UTC, FLT_REGISTRATION at 0x140311e00, DllCharacteristics 0x01E0).
 
 Defender-relevant consequence: titles that ship *both* a Windows kernel-driver EAC target *and* a Proton user-mode EAC target have an integrity asymmetry across their own platforms. The emulator described here is one public exploitation of that asymmetry; telemetry teams on affected titles typically address it via session/platform correlation on the backend rather than on either client.
 

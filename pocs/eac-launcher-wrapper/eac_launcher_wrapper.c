@@ -19,7 +19,7 @@
  *      /link /DEF:eac_launcher_wrapper.def kernel32.lib
  *
  * Function roles are inferred from RVA cluster patterns (small-exports-plus-
- * one-big-export convention — see docs/15-protocol-recreation.md Part 1).
+ * one-big-export convention — see docs/62_protocol_recreation.md Part 1).
  * Not byte-verified; confirm by setting breakpoints at each RVA in the real
  * binary and observing call patterns from the game launcher.
  */
