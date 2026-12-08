@@ -1,5 +1,30 @@
 # `eac-blinder-integrated` — manual-map integrated EAC blinder
 
+> **Status: scaffolding + infrastructure, not a finished blinder.** The
+> following pieces are explicitly incomplete as of this commit and are
+> load-bearing for the advertised functionality:
+>
+> - `filter_memory_buffer()` in `nt_hooks.c` — **"which pages are cheat?"
+>   policy is TODO**; the hook infrastructure routes every NtReadVirtualMemory
+>   and MmCopyVirtualMemory through this gate but the gate itself currently
+>   lets everything through.
+> - Caller-whitelist narrowing in `ob_callback.c` — **currently restores
+>   handle rights to ALL non-EAC callers**; this is too broad and will
+>   restore rights to processes that aren't the cheat too.
+> - VAD hide-range registration in `vad_filter.c` — **no ranges wired up by
+>   default**; the hook table is live but populated only via an IOCTL that
+>   the loader must call after module-map. If the IOCTL is never issued,
+>   no VAD ranges are hidden.
+> - ETW primary/fallback resolution in `etwti.c` — **PATH A fallback not
+>   byte-anchored**; PATH B (primary) works, but if it ever fails the
+>   fallback is best-effort.
+> - Current-Windows pattern verification — **not done**; see the paragraph
+>   below.
+>
+> "The infrastructure compiles" ≠ "the blinder works." Treat this directory
+> as a scaffolding project whose core policy layers you must implement
+> before it does anything useful at runtime.
+
 > **Research PoC. Unverified against the current Windows build.** Several
 > signature patterns in this driver — notably the `PiDDBCacheTable`
 > anchor bytes, the `MiLocateVad` prologue scan, and the

@@ -150,6 +150,15 @@ static void seed_registry_baseline(void)
     set_dword(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_GameCrashExitStatus", 0);
     set_dword(HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_GameCrashPID",        0);
     set_str  (HKEY_LOCAL_MACHINE, REG_ROOT, L"ErrRpt_GameCrashProductId",  L"");
+    /* GameCrashInfo01..14 — 14 slot values.
+       Byte-confirmed in the 8-binary string-scan: Info01 + Info07..14 (9 slots).
+       INFERRED (not byte-confirmed): Info02..Info06 (5 slots). The gap between
+       `01` and `07` is not backed by a direct string match in the shipped PEs
+       as of the master dossier §4.5 audit. These are written anyway because a
+       real EAC crash-info writer fills a contiguous range (slot number = crash
+       frame index), and leaving them absent would be a visible drift the
+       launcher could flag. If you need a strictly byte-faithful emulation,
+       write only Info01 + Info07..14 and drop Info02..06. */
     for (int i = 1; i <= 14; i++) {
         wchar_t name[64];
         wsprintfW(name, L"ErrRpt_GameCrashInfo%02d", i);
@@ -409,6 +418,28 @@ fail:
  * actually tell success from failure.
  */
 
+/* cli_install / cli_uninstall — SCOPE WARNING (review round 4):
+ *
+ * The real EasyAntiCheat_EOS_Setup.exe performs a full two-service install:
+ *   1. CreateServiceW("EasyAntiCheat_EOS")     — user-mode service (SERVICE_WIN32_OWN_PROCESS, LocalSystem)
+ *   2. CreateServiceW("EasyAntiCheat_EOSSys")  — kernel driver   (SERVICE_KERNEL_DRIVER, DEMAND_START)
+ * plus:
+ *   3. Drop the signed EasyAntiCheat_EOS.sys into C:\Program Files (x86)\EasyAntiCheat_EOS\
+ *   4. Drop the signed EasyAntiCheat_EOS.exe into the same directory
+ *   5. Register the SCM descriptors, ImagePath, Type, Start, ErrorControl, LoadOrderGroup
+ *   6. Seed the Attestation subkey tree (magic 0x1eac92f3, QuoteKeyStatus handling)
+ *   7. Seed the HKLM\Software\EasyAntiCheat_EOS\ErrRpt_* skeleton (what we do here)
+ *
+ * This emulator implements ONLY step 7 (and partial step 6 via the TPM stubs
+ * in seed_registry_baseline). It does NOT register SCM services, does NOT
+ * drop driver/service binaries, does NOT configure LoadOrderGroup, does NOT
+ * wire up Attestation magic beyond the QuoteKeyStatus/Code pair.
+ *
+ * Naming this `cli_install` matches the upstream setup-CLI verb table but
+ * does not reproduce the upstream installation effect. Treat it as
+ * "registry-skeleton seed for an already-present service shell," not as a
+ * drop-in replacement for the real setup process.
+ */
 static int cli_install(const wchar_t* pid)
 {
     seed_registry_baseline();
@@ -420,16 +451,21 @@ static int cli_install(const wchar_t* pid)
             return 3;
         }
     }
-    wprintf(L"install ok\n");
+    wprintf(L"install ok (registry skeleton only — see cli_install scope warning in source)\n");
     return 0;
 }
 
 static int cli_uninstall(const wchar_t* pid)
 {
     (void)pid;
+    /* Only removes the registry subtrees. Does NOT stop/delete any SCM
+       service, does NOT remove any dropped binary — see cli_install
+       scope warning. A real EAC uninstall also issues
+       DeleteService("EasyAntiCheat_EOS") + DeleteService("EasyAntiCheat_EOSSys")
+       and unlinks the dropped PEs under C:\Program Files (x86)\EasyAntiCheat_EOS\. */
     RegDeleteTreeW(HKEY_LOCAL_MACHINE, REG_ROOT);
     RegDeleteTreeW(HKEY_LOCAL_MACHINE, REG_ATTEST);
-    wprintf(L"uninstall ok\n");
+    wprintf(L"uninstall ok (registry skeleton only)\n");
     return 0;
 }
 

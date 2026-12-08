@@ -84,16 +84,41 @@ local tool names, host IP, COMPUTERNAMEs, API key prefixes,
 `AUTH_PASSWORD`). Rewrite rules applied via a staging-only redactor
 script; source tree untouched.
 
-> **Scope limitation (acknowledged 2026-12-08, review round 3):** the
-> December 8 pass's zero-match result **excluded `corpus/` and
-> `original/`** (both pre-redacted in earlier rounds via `scratchpad/
-> corpus_scrub_fast.py` with a 500 KB per-file cap). The "clean" result
-> therefore applies to the **published-doc + PoC surface only**, not to
-> every byte under version control. Sensitive-identifier re-verification
-> of `corpus/*` and `original/*` uses a generic OPSEC scanner
-> (TruffleHog / Gitleaks / detect-secrets) against the published tree
-> on GitHub rather than a byte-identical repeat of the custom redactor.
-> See `corpus/GITHUB_SIZE_LIMITED.md` and `corpus/_manifests/OPSEC_VERIFY.md`.
+> **Scope limitation (acknowledged 2026-12-08, review rounds 3 + 4).**
+> The December 8 identifier-scan pass's zero-match result is **not** a
+> whole-repo clean bill of health. The actual coverage:
+>
+> - **First-pass redactor (initial Phase 1-2 push):** scoped to
+>   `docs/`, `pocs/`, `research/`, `external_research/`, the top-level
+>   dossiers, and `CHANGELOG.md`. Excluded `corpus/` and `original/`
+>   entirely. Rule-set redacted every entry on the personal-identifier
+>   blacklist against live values.
+> - **Second-pass redactor (`scratchpad/corpus_scrub_fast.py`):** applied
+>   to `corpus/` text subtrees with a **500 KB per-file cap**. Binary
+>   dumps, chain-dumps, VMP trace exports, and any other single file
+>   over 500 KB were **skipped** to keep the pass bounded (the first
+>   unbounded run hit 727 MB in memory before being killed).
+> - **Reproducibility.** The custom redactor's rule file is held
+>   outside the repository (it contains the literal blacklist tokens
+>   it redacts against — publishing it would re-expose the values).
+>   Readers can **not** independently repeat the exact custom scan from
+>   the published tree. They **can** reproduce coverage of the usual
+>   high-entropy secret classes (API keys, GitHub PATs, AWS access keys,
+>   JWTs) by running generic scanners — TruffleHog, Gitleaks,
+>   detect-secrets — against the published tree. For the project-specific
+>   identifier classes (Windows username in paths, HWID GUIDs, Epic
+>   AccountId/exchange code, local tool names, host IP, COMPUTERNAMEs),
+>   the reproducibility recipe is: grep the published tree for any of the
+>   generic placeholders (`<WINDOWS-USER>`, `<MACHINE-ID>`,
+>   `<ACCOUNT-ID>`, etc.) and confirm the only hits are the explicit
+>   placeholder forms — no hit with a live value shape (UUIDv4 for the
+>   ID classes, 32-char hex for the Epic classes).
+>
+> **Net:** the zero-match result applies to the published-doc + PoC
+> surface only; not to every byte under version control; and the
+> literal rule set used by the author is not reproducible from the
+> published repository alone. See `corpus/GITHUB_SIZE_LIMITED.md` and
+> `corpus/_manifests/OPSEC_VERIFY.md` for the per-class recipe.
 
 ---
 

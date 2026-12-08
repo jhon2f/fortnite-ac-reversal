@@ -29,7 +29,7 @@
 **Service registry:** `HKLM\SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS` + `…\EasyAntiCheat_EOSSys`
 **Attestation registry:** `HKLM\SYSTEM\CurrentControlSet\Services\EasyAntiCheat_EOS\Attestation` magic `0x1eac92f3`, TPM persistent handle `0x810eac00`
 **TPM quote keys:** `HKLM\SYSTEM\CurrentControlSet\Services\Tpm\PlatformQuoteKeys\EacQuoteKey`
-**ErrRpt_ state:** `HKLM\Software\EasyAntiCheat_EOS` (25 values, see §4.4)
+**ErrRpt_ state:** `HKLM\Software\EasyAntiCheat_EOS` (25 byte-confirmed + 5 inferred = 30 total, see §4.5)
 **Named kernel section:** `Global\EasyAntiCheat_EOSBin` — 96 MiB (0x6000000) pagefile-backed; driver image at `+0x1C`
 **Named events:** `Global\EasyAntiCheat_EOSEventDriver` / `EOSEventGame` / `EOSEventModule`
 **Device:** `\Device\EasyAntiCheat_EOS` symlinked `\DosDevices\EasyAntiCheat_EOS` (`\\.\EasyAntiCheat_EOS`)
@@ -207,7 +207,7 @@ The driver has ONE import. Every other kernel API is reached through runtime has
 - Primary dispatcher `0x14038D063` — 9,191 call sites
 - Alt dispatcher `0x14038D2B0` — 2,865 sites, inner helper `0x14038D3BB`
 - Other dispatchers: `0x1403902AD` (343), `0x14038E90F` (275), `0x14038D18E` (191 epilog), `0x14038D3D8` (70 alt epilog)
-- Total VMENTER sites **12,956** driver (100% 0x1C0 stack delta)
+- Total VMENTER sites **12,056** driver (100% 0x1C0 stack delta) — matches §23 cross-binary table
 - Dispatcher-base `0x140003dc3` installed via helper `0x14038D171`
 - Universal VMENTER signature: `lea rsp, [rsp-0x1c0] ; call <dispatcher>` (448 byte stack reserve)
 - 5,007 unique K3 opcodes in primary dispatcher
@@ -268,7 +268,7 @@ The driver has ONE import. Every other kernel API is reached through runtime has
 - VM device/pipe probes: `\\.\VBoxMiniRdrDN`, `\\.\pipe\VBoxTrayIPC`, `\\.\vmci`, `\\.\prl_pci`
 
 ## 1.12 PatchGuard coexistence
-Uses only documented callbacks + minifilter. No SSDT/IDT/`MSR_LSTAR`/`ObTypeIndexTable`/`PsInvertedFunctionTable` writes. Deliberately avoids resolving PG-internal symbols. Relies on self-hash + callback-table walker + VMProtect handler fingerprinting (18,844 VMENTER sites) + 14-slot context verifier.
+Uses only documented callbacks + minifilter. No SSDT/IDT/`MSR_LSTAR`/`ObTypeIndexTable`/`PsInvertedFunctionTable` writes. Deliberately avoids resolving PG-internal symbols. Relies on self-hash + callback-table walker + VMProtect handler fingerprinting (12,056 driver VMENTER sites; the 18,844 total reported in §23 is the cross-binary sum over `.sys` + `a.dll` + `b.dll`) + 14-slot context verifier.
 
 ## 1.13 Driver signing
 Public Authenticode chain:
@@ -538,15 +538,16 @@ Service description via `ChangeServiceConfig2W` @ `0x41eea2`: `"Provides securit
 
 Service singleton VA `0x4d45e0` (readers 6); SERVICE_STATUS at `0x004d4670..0x4d4688` (ServiceType / CurrentState [1=STOPPED, 4=RUNNING set at `0x42b728`] / ControlsAccepted=1 SERVICE_ACCEPT_STOP / Win32ExitCode / ServiceSpecificExit / CheckPoint / WaitHint=`0x1388`=5000ms).
 
-## 4.5 25 ErrRpt_ registry values (`HKLM\Software\EasyAntiCheat_EOS`)
+## 4.5 ErrRpt_ registry values (`HKLM\Software\EasyAntiCheat_EOS`) — 25 byte-confirmed, 30 with inferred
 
 Builder fn `0x00407a00` (19 RegQueryValueExW reads, 0 direct writers across 8 binaries):
 
-**Init slots (11):**
+**Init slots (11 — byte-confirmed):**
 `ErrRpt_GameState`, `ErrRpt_ServiceState`, `ErrRpt_LastInitTime`, `ErrRpt_LastInitInfo1`, `ErrRpt_LastInitInfo2`, `ErrRpt_LastInitProductId`, `ErrRpt_LastInitSandboxId`, `ErrRpt_LastInitDeploymentId`, `ErrRpt_LastInitBuildId`, `ErrRpt_LastUnloadDuration`, `ErrRpt_LastProductId`
 
-**Crash slots (14):**
-`ErrRpt_GameCrashProductId`, `ErrRpt_GameCrashPID`, `ErrRpt_GameCrashCreateTime`, `ErrRpt_GameCrashExitTime`, `ErrRpt_GameCrashExitStatus`, `ErrRpt_GameCrashInfo01`, `ErrRpt_GameCrashInfo07..14` (8 slots)
+**Crash slots (14 total — 9 byte-confirmed + 5 inferred):**
+- Byte-confirmed (9): `ErrRpt_GameCrashProductId`, `ErrRpt_GameCrashPID`, `ErrRpt_GameCrashCreateTime`, `ErrRpt_GameCrashExitTime`, `ErrRpt_GameCrashExitStatus`, `ErrRpt_GameCrashInfo01`, `ErrRpt_GameCrashInfo07`, `ErrRpt_GameCrashInfo08..14` (seven more)
+- **Inferred, not byte-confirmed (5): `ErrRpt_GameCrashInfo02`, `…03`, `…04`, `…05`, `…06`** — the string-scan of the 8 binaries produced `Info01` and `Info07..14` as explicit matches; the gap between `01` and `07` is **not** backed by a direct string match in the shipped PEs. The service emulator (`pocs/eac-service-emu/`) nevertheless creates `Info02..06` because a real EAC crash-info writer would almost certainly fill a contiguous range (the slot numbers derive from a crash-frame index, not a sparse dispatch table), and leaving the 5 slots absent would produce a visible drift the launcher could flag. **Treat the existence of `Info02..06` as inferred, not byte-confirmed.** This is the source of the 25-vs-30 count discrepancy between this master dossier (which counts byte-confirmed only) and `docs/62_protocol_recreation.md` + the service emulator (which include the inferred 5).
 
 ## 4.6 Shared memory + events
 
@@ -1241,11 +1242,13 @@ Firmware: spoof 4 SMBIOS tables + DMI UUID (firmware/HV); new disk serials (NVMe
 # 14. Private PKI — Anti-Cheat Integrity Intermediate CA1
 
 > **CA11 correction (2026-12-05):** earlier drafts named the root `Anti-Cheat Integrity CA11`. That string was an ASN.1 parsing artifact — the byte after the `Anti-Cheat Integrity CA1` CN encoding is `0x31` (part of the next ASN.1 field's length / set-marker), which some parsers rendered as a trailing `1`. The canonical CN is `Anti-Cheat Integrity Intermediate CA1`; the parent/root is currently believed to be `Anti-Cheat Integrity CA` (offline, hash-pinned) but the exact root CN is not byte-anchored in corpus.
+>
+> **CA10 re-check pending (2026-12-08):** the `Anti-Cheat Integrity Intermediate CA10` CN below may be a **second ASN.1-adjacency artifact** of the same class. The CN byte-string for the primary intermediate in the embedded cert ends `...CA1`; the byte sequence `...CA1` followed by `0x30` (a standard ASN.1 SEQUENCE marker for the next field) is observationally similar to `...CA10`, and one of the two upstream string-scans that originally reported "CA10" and "CA11" simultaneously almost certainly misread at least one of them. **The CA10 label below is carried over from upstream analysis and has not been byte-anchored against the current driver sample.** It may represent a genuinely separate purpose-segregated intermediate (probable interpretation; aligns with the two role-segregated signing contexts EAC uses), OR it may be the same `CA1` CN with a trailing ASN.1 marker rendered as `0`. Treat the two-intermediate claim (CA1 + CA10) as **probable but not byte-anchored** pending a hex-level re-dump of the embedded cert's issuer field.
 
 ### Hierarchy
 - **Root:** `Anti-Cheat Integrity CA` (offline; SPKI SHA-256 hash-pinned; NOT embedded; exact CN pending byte-anchor)
-- **Intermediate:** `Anti-Cheat Integrity Intermediate CA1` (embedded in scanner binaries)
-- **Intermediate:** `Anti-Cheat Integrity Intermediate CA10` (purpose-segregated issuer)
+- **Intermediate:** `Anti-Cheat Integrity Intermediate CA1` (embedded in scanner binaries; byte-anchored in `a.dll` at `0xf4d50` and `b.dll` at `0x2f46c0`)
+- **Intermediate (probable, not byte-anchored):** `Anti-Cheat Integrity Intermediate CA10` (purpose-segregated issuer per upstream analysis — see CA10 re-check pending note above)
 - **Leaf signers:** catalogue signer (game.bin), module signer, session/attestation signer
 
 ### Embedded cert locations

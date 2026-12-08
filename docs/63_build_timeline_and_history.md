@@ -11,7 +11,7 @@ Includes Fortnite-specific EAC history (BattlEye → dual-stack → EAC-only →
 
 ---
 
-## Current build fingerprint (driver TDS 2026-11-20, client signed 2026-11-26)
+## Current build fingerprint (driver PE TimeDateStamp 2026-11-17; file-system mtime ~2026-11-20; client signed 2026-11-26)
 
 | Artifact | Size (B) | SHA256 | PE TimeDateStamp |
 |-|-|-|-|
@@ -195,7 +195,7 @@ Agent DLL contains strings referencing a `game.bin` file. Semantic (reported): p
 
 ### Current build — kernel driver structural deltas vs v3.2.0.0
 
-*[unverified against current corpus — carried over from prior community notes; the specific RVAs below were measured against the previous build and have not been re-extracted since the 2026-11-20 TDS driver landed.]*
+*[unverified against current corpus — carried over from prior community notes; the specific RVAs below were measured against the previous build and have not been re-extracted since the 2026-11-17 PE TimeDateStamp driver (file-system mtime ~2026-11-20) landed.]*
 
 - `.text` grew ~54 KB (`0x26F764 → 0x27C464`)
 - Entry point RVA moved (`0x26F738 → 0x27C438`)

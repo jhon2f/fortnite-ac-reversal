@@ -6,7 +6,27 @@ the service, the EOS SDK integration, the Fortnite integrity layer on
 top of it, and the HWID and telemetry surfaces the ban decision reads
 from. Nov 2026 build pass, pinned against the shipped sample.
 
-**Last pin:** 2026-12-08.
+> **Project framing (honest).** This is **offensive** anti-cheat research:
+> teardown of EAC internals plus proof-of-concept emulators, blinders, and
+> response-fakers that implement real evasion primitives (DKOM self-hide,
+> kernel-callback neutering, telemetry suppression, forensic-channel
+> scrubbing). Prior drafts of the per-PoC READMEs used a "defensive /
+> interop RE" framing inherited from the upstream research corpus — the
+> C sources under `pocs/eac-blinder-integrated/` (`response_faker.c`,
+> `dkom_hide.c`, `nt_hooks.c`, `forensic_scrub.c`) implement evasion, not
+> defense. If the defensive-framing language appears in a sub-README, read
+> it as inaccurate residual phrasing; the project as it stands is a
+> working-set of offensive primitives whose integration layer is explicitly
+> incomplete (see each PoC's status banner). The one wall is content that
+> would serve an active credential-theft or in-market commercial cheat
+> pipeline; no live creds, no license-check scaffolding, no account-takeover
+> helpers are in-scope.
+
+**Last pin:** 2026-12-08 (documentation consolidation + review-round fixes;
+**the last fresh technical audit against the Nov 17 PE sample was
+2026-12-05** — every `docs/` top-of-file "Last audit" date pins that; the
+2026-12-08 revision is scope-consolidation and review-response work, not a
+re-anchor of the byte-level claims).
 Driver `EasyAntiCheat_EOS.sys` TimeDateStamp `0x6AFBE7DD` (2026-11-17 05:36:29 UTC).
 Fortnite client signed 2026-11-26.
 Full per-file diary: [`CHANGELOG.md`](CHANGELOG.md).
