@@ -37,7 +37,19 @@ The agent (`b.dll`) and the launcher wrapper (`a.dll`) are two different DLLs wi
 
 The launcher wrapper is where the long error-code list lives (`error_dtrace_enabled`, `error_dotlocal`, `error_patched_boot_loader`, etc. — see `docs/59_cheat_architectures.md`). Replacing it bypasses the pre-launch environment checks.
 
-## Export-table shape (Nov 17 2026 PE build; file-system mtime ~Nov 20 2026) — ordinals + RVAs byte-verified, function **roles** inferred
+## Export-table shape — ordinals + RVAs byte-verified, function **roles** inferred
+
+**Dec 2026 drop (primary pin, PE TDS 2026-12-07, `a.dll` 37,152,184 B):**
+
+```
+ord 1 'a'  RVA 0xCCCAA   — status getter (small, in cluster)
+ord 2 'b'  RVA 0xCCD15   — error getter (small, in cluster)
+ord 3 'c'  RVA 0xCCD49   — product state getter (small, in cluster)
+ord 4 'd'  RVA 0x4D9AA   — pre-flight + launch game  ← HEAVY
+ord 5 'e'  RVA 0xCCD86   — cleanup (small, in cluster)
+```
+
+**Nov 17 2026 PE build (SUPERSEDED, retained for diff reference, 36,403,128 B):**
 
 ```
 ord 1 'a'  RVA 0xC7837   — status getter (small, in cluster)
@@ -46,6 +58,12 @@ ord 3 'c'  RVA 0xC78C1   — product state getter (small, in cluster)
 ord 4 'd'  RVA 0x2DDB2   — pre-flight + launch game  ← HEAVY
 ord 5 'e'  RVA 0xC78F3   — cleanup (small, in cluster)
 ```
+
+The export **names + ordinal numbers** are invariant across both drops; the
+RVA values rotate every PE drop. Re-derive RVAs against your own sample
+before trusting any address. See `docs/64_dec_2026_update_delta.md` §6 for
+the full byte-level delta and `pocs/eac_launcher_wrapper.c` (source-level
+RVA constants, Nov-pin baked).
 
 This stub uses the same ordinals + names. Drop-in order compatible.
 

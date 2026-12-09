@@ -11,17 +11,40 @@ Includes Fortnite-specific EAC history (BattlEye → dual-stack → EAC-only →
 
 ---
 
-## Current build fingerprint (driver PE TimeDateStamp 2026-11-17; file-system mtime ~2026-11-20; client signed 2026-11-26)
+## Current build fingerprint (two-stage Dec 2026 drop: service 1.6.0 PE TDS 2026-11-23; driver + a.dll + b.dll PE TDS 2026-12-07)
+
+> **Delta against the prior pin** (driver PE TDS 2026-11-17; file-system mtime ~2026-11-20; client signed 2026-11-26) is captured byte-for-byte in `docs/64_dec_2026_update_delta.md`. The prior-pin rows below are retained for diff reference and marked SUPERSEDED where the Dec sample moved the field.
+
+### Current sample set (Dec 2026 drop — primary pin)
+
+| Artifact | Size (B) | SHA256 (prefix) | PE TimeDateStamp | Version |
+|-|-|-|-|-|
+| `EasyAntiCheat_EOS.sys` (kernel driver) | 46,965,920 | *(Dec-7 corpus, see `docs/64` §1)* | 2026-12-07 | — |
+| `EasyAntiCheat.packed.dll` (`a.dll`, launcher wrapper) | 37,152,184 | *(Dec-7 corpus)* | 2026-12-07 | — |
+| `EasyAntiCheat_EOS.dll` (`b.dll`, bundled scanner) | 24,872,960 | *(Dec-7 corpus; unsigned, null RSDS GUID)* | 2026-12-07 | — |
+| `EasyAntiCheat_EOS.exe` (user-mode service, 32-bit PE32) | 1,043,896 | *(Nov-23 corpus)* | 2026-11-23 | **1.6.0** (was 1.5.9) |
+
+Primary deltas (full table in `docs/64`):
+- **Driver EP**: `0x27C438` → `0x2A37F8` *[SUPERSEDED / VERIFIED]*
+- **Driver sections**: 9 → **8** (VM-section consolidation)
+- **Driver `.pdata` function count**: 5,632 → **5,546** (−86)
+- **b.dll `.pdata` function count**: prior → **+299 vs Nov**
+- **Hash-dispatch constant (M1)**: `0xFF51AFD7ED558CCD` → **`0xE56C1A3F52D83A47`** (LE: `47 3A D8 52 3F 1A 6C E5`)
+- **Module manifest file offset**: `0x303530` → **`0x334AE0`**
+- **Service**: 1.5.9 → **1.6.0**; new Linux/Proton telemetry keys `AntiCheat.Info.LinuxLaunchCompatInfo` + `AntiCheat.Info.LinuxPlatformRequirement`
+- Signing chain, driver altitude, cert pins, IOCTL base code, 15-IOCTL range, named objects, and EAC/BE handshake pipes remain unchanged across the drop.
+
+### Prior pin — Nov 2026 (SUPERSEDED, retained for diff reference)
 
 | Artifact | Size (B) | SHA256 | PE TimeDateStamp |
 |-|-|-|-|
-| `EasyAntiCheat_EOS.sys` (kernel driver) | 46,171,808 | `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b` | `0x6AFBE7DD` = 2026-11-17 05:36:29 UTC |
+| `EasyAntiCheat_EOS.sys` (kernel driver, Nov) | 46,171,808 | `3eabcfe97e8a2bde0b3db1ab1645c66c8183f053588699d3409d93d2235c5d2b` | `0x6AFBE7DD` = 2026-11-17 05:36:29 UTC |
 | `FortniteClient-Win64-Shipping_EAC_EOS.exe` (game-side EAC-aware launcher) | — | `ece78de48adf5793902f312ea520822530120c2ab240e016531daab21024283b` | signed 2026-11-26 |
 | `EOSSDK-Win64-Shipping.dll` (pinned reference build; current live DLL post-Nov-26 drifted) | 47,891,344 (latest signed) | `35d96029...635b60` (latest signed 2026-11-09); pinned pre-Nov-26 build `7c3310271c39c19b140554f7263813853ce3c116636f7cb1c85ba35c056811e2` | MSVC link.exe; VERSIONINFO leaks Perforce changelist `59613098@Fortnite` |
 | `eac_usermode_<13-digit>.dll` (rotating usermode stub, 8 Nt*VirtualMemory hooks) | 21,432 | `052c169c1f7384e119a75ca02e12e808237647076ac2522d0487e0a0fc527112` | signed by EasyAntiCheat Oy via DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1 |
-| `EasyAntiCheat_EOS.dll` (bundled scanner `b.dll`, **UNSIGNED**, loaded from service ciphertext at runtime, zero imports, 5 unnamed ordinals) | 24,245,760 | `c4d06ee450c2770588416228a5692265c68e9ae7cb199b19c19c8af8784b5dc0` *[unverified against current corpus — carried over from prior notes; corpus confirms bdll is unsigned and post-stripped (null RSDS GUID)]* |
-| `EasyAntiCheat.packed (1).dll` (launcher wrapper `a.dll`, post-stripped toolchain, null RSDS GUID, 20d 18h signing delay vs TDS flagged as anomaly) | 36,403,128 | `28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7` *[unverified against current corpus — hash carried over]* |
-| `EasyAntiCheat_EOS.exe` (user-mode service, 32-bit PE32, WOW64 `0x14C`) | 1,041,336 | `0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9` *[hash unverified against current corpus; service-EXE role + 32-bit shape are byte-confirmed]* |
+| `EasyAntiCheat_EOS.dll` (Nov `b.dll`, **UNSIGNED**, loaded from service ciphertext at runtime, zero imports, 5 unnamed ordinals) | 24,245,760 | `c4d06ee450c2770588416228a5692265c68e9ae7cb199b19c19c8af8784b5dc0` *[Nov pin — see Dec row above for current corpus]* |
+| `EasyAntiCheat.packed (1).dll` (Nov `a.dll`, post-stripped toolchain, null RSDS GUID, 20d 18h signing delay vs TDS flagged as anomaly) | 36,403,128 | `28b0756d2be21386ae826511deafec906976cf7e10db6e34856ad3b863ecd6e7` *[Nov pin — see Dec row above]* |
+| `EasyAntiCheat_EOS.exe` (Nov service, v1.5.9, 32-bit PE32, WOW64 `0x14C`) | 1,041,336 | `0bbe6d48f45fc155f1c1d029df8de67f221b7329010164eda2dd06d7978340b9` *[Nov pin — superseded by 1.6.0 Nov-23 drop above]* |
 
 Signing cert — current leaf (driver, EOSSDK, game-side launcher, service exe):
 - Subject: `CN=Epic Games Inc., O=Epic Games Inc., L=Cary, S=North Carolina, C=US`

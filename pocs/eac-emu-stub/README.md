@@ -33,7 +33,7 @@ Single-source **mock** replacement for `EasyAntiCheat_x64.dll`. Satisfies the *s
 |-|-|
 | [`eac_emu_stub.c`](eac_emu_stub.c) | The stub itself. ~200 lines of C. Implements the public EOS AntiCheat Client interface + classic EAC client exports. All functions return success. |
 | [`eac_emu_stub.def`](eac_emu_stub.def) | Module definition — exports with placeholder ordinals. Replace classic-EAC ordinals with ones lifted from your target build's real `EasyAntiCheat_x64.dll`. |
-| [`b_dll_ordinals.c`](b_dll_ordinals.c) | **Byte-verified ordinal-only stub** matching Nov 17 2026 `b.dll` (PE TimeDateStamp 2026-11-17 13:40:14 UTC; 5 unnamed ordinals at verified RVAs, RVA layout also cross-validated against the Feb 2026 reference sample). Build standalone to produce a `b.dll` replacement. |
+| [`b_dll_ordinals.c`](b_dll_ordinals.c) | **Byte-verified ordinal-only stub**. Source-level RVA constants currently pin the **Nov 17 2026** `b.dll` (PE TDS 2026-11-17 13:40:14 UTC, 24,245,760 B). The **Dec 2026 drop** (`b.dll` PE TDS 2026-12-07, 24,872,960 B) rotated all five ordinal RVAs to: ord 1 `0x13AB2E`, ord 2 `0x2483C0`, ord 3 `0x325060`, ord 4 `0x13A97C`, ord 5 `0x308510` (see `docs/64_dec_2026_update_delta.md` §7). The five `NONAME` ordinal **shape** is invariant Feb → Nov → Dec; RVA values rotate every drop — re-derive against your own sample before trusting any address. Build standalone to produce a `b.dll` replacement. |
 | [`b_dll_ordinals.def`](b_dll_ordinals.def) | `.def` for the ordinal-only stub — produces a DLL with 5 `NONAME` exports exactly matching the real agent's export table layout. |
 | [`build.bat`](build.bat) | MSVC build script. |
 
@@ -42,7 +42,7 @@ Single-source **mock** replacement for `EasyAntiCheat_x64.dll`. Satisfies the *s
 The stub in this directory replaces the client-side EOS SDK DLL. For complete on-host emulation:
 
 - [`../eac-service-emu/`](../eac-service-emu/) — service emulator (user-mode SCM name `EasyAntiCheat_EOS`; the previous `_EOSSys` name was wrong — see service-emu source's identity note), pipe server with synthetic 4-field wire format (not the `EACP` historical frame), named events, shared memory, 30× `ErrRpt_*` registry values (25 byte-confirmed + 5 inferred — see STATUS.md G.4), 6× setup CLI subcommands with scope caveats.
-- [`../eac-launcher-wrapper/`](../eac-launcher-wrapper/) — replacement for `a.dll` (launcher wrapper) with 5 named exports `a,b,c,d,e` matching Nov 17 2026 PE byte layout (TDS `2026-11-17 13:34:50 UTC`; file-system mtime ~Nov 20 2026).
+- [`../eac-launcher-wrapper/`](../eac-launcher-wrapper/) — replacement for `a.dll` (launcher wrapper) with 5 named exports `a,b,c,d,e`. Export names + ordinals byte-verified across Nov and Dec drops; RVAs rotate per build (Dec primary pin: PE TDS 2026-12-07, 37,152,184 B — see `docs/64` §6).
 
 All three PoCs together recreate the on-host stack. Server-side gate (Epic + EAC backend) still rejects — see [`../../docs/62_protocol_recreation.md`](../../docs/62_protocol_recreation.md) Part 13 for the hard limit.
 

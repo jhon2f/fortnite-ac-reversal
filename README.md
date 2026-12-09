@@ -3,8 +3,10 @@
 Reverse engineering of Fortnite's EasyAntiCheat-EOS stack — the driver,
 the manually-mapped agent, the launcher DLL, the service, the EOS SDK
 integration, the Fortnite integrity layer, and the HWID + telemetry
-surfaces the ban decision reads from. Nov 2026 build pass, pinned
-against the shipped sample.
+surfaces the ban decision reads from. Dec 2026 build pass, pinned
+against the shipped sample (Dec-7 driver + a.dll + b.dll; Nov-23
+service 1.6.0). Byte-level delta against the Nov-17 sample lives in
+[`docs/64_dec_2026_update_delta.md`](docs/64_dec_2026_update_delta.md).
 
 > **Evidence spectrum.** Some claims in this repo are **byte-verified**
 > (structural PE walk, byte-level string scan, section-table confirmation
@@ -35,18 +37,23 @@ against the shipped sample.
 > pipeline; no live creds, no license-check scaffolding, no account-takeover
 > helpers are in-scope.
 
-**Last pin:** 2026-12-08 (documentation consolidation + review-round fixes;
-**the last fresh technical audit against the Nov 17 PE sample was
-2026-12-05** — every `docs/` top-of-file "Last audit" date pins that; the
-2026-12-08 revision is scope-consolidation and review-response work, not a
-re-anchor of the byte-level claims).
-Driver `EasyAntiCheat_EOS.sys` TimeDateStamp `0x6AFBE7DD` (2026-11-17 05:36:29 UTC).
-Fortnite client signed 2026-11-26.
-Full per-file diary: [`CHANGELOG.md`](CHANGELOG.md).
+**Last pin:** 2026-12-09 (Dec-7 EAC update — static byte-diff pass; see
+`docs/64`). Prior pin 2026-12-08 was documentation consolidation +
+review-round fixes against the Nov-17 sample; the last fresh technical
+audit against that sample was 2026-12-05.
+
+**Current sample set (Dec pin):**
+- Driver `EasyAntiCheat_EOS.sys` TimeDateStamp `0x6B16DF11` = **2026-12-07 07:05:53 UTC** (SHA-256 prefix `3a2527b3…`, 46,965,920 B).
+- `a.dll` TDS `0x6B16EC65` = 2026-12-07 08:05:57 UTC (SHA prefix `6f8514ad…`).
+- `b.dll` TDS `0x6B16EC05` = 2026-12-07 08:04:21 UTC (SHA prefix `f4a01cb1…`).
+- Service EXE TDS `0x6B03D856` = 2026-11-23 06:08:22 UTC (**version 1.6.0**, SHA prefix `8f4a4434…`).
+
+Fortnite client signed 2026-11-26 (unchanged — client is not part of the Dec drop).
+Full per-file diary: [`CHANGELOG.md`](CHANGELOG.md). Claim-status matrix: [`STATUS.md`](STATUS.md).
 
 ```
-      driver  (.sys, 46 MB, VMP 3.x, 12,056 driver VMENTER sites —
-              18,844 is the cross-binary total across .sys + a.dll + b.dll)
+      driver  (.sys, 47 MB, VMP 3.x, driver VMENTER census pending for
+              Dec pin — Nov was 12,056 driver / 18,844 cross-binary total)
          │
          │  NtDeviceIoControl / 15 IOCTLs 0x22E007 – 0x22E06B
          │

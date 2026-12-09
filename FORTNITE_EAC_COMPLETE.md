@@ -1,9 +1,12 @@
 # Fortnite EasyAntiCheat (EAC-EOS) — Complete Reversal Dossier
 
-**Target:** EasyAntiCheat Easy-Online-Services variant protecting Fortnite (Nov 2026 build).
+**Target:** EasyAntiCheat Easy-Online-Services variant protecting Fortnite.
+**Primary pin (current):** Dec 2026 two-stage drop — service 1.6.0 PE TDS 2026-11-23, driver + `a.dll` + `b.dll` PE TDS 2026-12-07. Byte-level delta against the prior Nov pin is in `docs/64_dec_2026_update_delta.md`. STATUS.md is the single source of truth for per-claim evidence tier.
+**Prior pin (SUPERSEDED, retained for diff reference):** Nov 2026 — driver PE TDS 2026-11-17, service v1.5.9. The body of this dossier was written against the Nov sample; Dec-moved fields (hash constant, manifest offset, driver EP, section count, .pdata counts, service version, Linux telemetry keys) are flagged inline below. Fields not called out as Dec-moved remain invariant.
 **Corpus:** internal research tree (~188 k files, ~39 GB across binary samples, chain dumps, live captures).
-**Pinned binaries (SHA-256 prefixes):** driver `3EABCFE9…`, service `0BBE6D48…`, b.dll `C4D06EE4…`, a.dll (packed) `28B0756D…`, launcher `70AB63C1…`, EOSSDK `7C331027…`, usermode stub `052C169C…`, Fortnite shipping EXE `451F6188…`.
-**Capture date:** 2026-12-05 (LiveDump) · 2026-12-07 (fresh reversal pass).
+**Pinned binaries (SHA-256 prefixes, Nov pin):** driver `3EABCFE9…`, service `0BBE6D48…`, b.dll `C4D06EE4…`, a.dll (packed) `28B0756D…`, launcher `70AB63C1…`, EOSSDK `7C331027…`, usermode stub `052C169C…`, Fortnite shipping EXE `451F6188…`.
+**Pinned binaries (Dec pin — primary):** driver 46,965,920 B / `a.dll` 37,152,184 B / `b.dll` 24,872,960 B / service 1,043,896 B. SHA-256 prefixes under byte-diff — see `docs/64` §1.
+**Capture date:** 2026-12-05 (LiveDump cycle 3) · 2026-12-07 (fresh reversal pass, current pin) · 2026-12-09 (Dec-drop byte-diff propagation).
 **Scope:** every structural fact extracted from the research tree — binary internals, kernel driver, user-mode scanner, launcher, service EXE, EOSSDK integration, backend plane, network, HWID stack, VMProtect devirt, IPC lifecycle, detection taxonomy, bypass surface.
 
 ---
@@ -51,12 +54,12 @@
 - `CreateServiceW` params: `SERVICE_KERNEL_DRIVER`, `SERVICE_DEMAND_START`, `\SystemRoot\System32\drivers\EasyAntiCheat_EOS.sys`, LoadOrderGroup `Base`
 - SHA-256: `3EABCFE97E8A2BDE0B3DB1AB1645C66C8183F053588699D3409D93D2235C5D2B`
 - Compiler: Clang/LLD + MSVC remnants; PDB `Core.pdb`
-- 45-tag manifest at `.rdata 0x1402fe990` / file offset `0x303530` (down from 46; `IZ` removed):
+- 45-tag manifest at `.rdata 0x1402fe990` / file offset `0x303530` (down from 46; `IZ` removed) — *Dec 2026 drop: manifest file offset moved to `0x334AE0`; tag set unchanged. See `docs/64` §4.*:
   `ClfC ClfI ClfO Clfs CM11 CM13 CM16 CM17 CM20 CM25 CM26 CM27 CM28 CM29 CM31 CM32 CMAl CMCa CMSb CMSc Cont Dcdd Devi EtwB UdMI Uref UsbC WDIs Wdog WfpC WfpS ViMm Nhfs Ntf0 NtFB NtFf NtFL Obtb PcSi Uswd Plcl ScCB SmBf SmMm SmMs`
 
 ## 1.2 DriverEntry chain
 
-- PE EP `0x14027c438` (CRT prologue, saves rbx/rdi)
+- PE EP `0x14027c438` (CRT prologue, saves rbx/rdi) — *Dec 2026 drop: driver entry point moved to `0x2A37F8` (image-relative). See `docs/64` §5.*
 - → `__security_init_cookie` `0x14027c408` (global cookie `[rip+0xaad79]`, default `0x2b992ddfa232`)
 - → wrapper `0x14017d881`
 - → VMP ENTRY STUB `0x14046e812`: `lea rsp,[rsp-0x1c0]` (448 B VM frame) → `call 0x14038d063` (primary dispatcher) → `movabs rax, 0x43dfaad29144ae98` (initial VIP seed) → `and rsp,~0xF` → `sub rsp,8` → `jmp 0x142517718` (first VM handler)
@@ -181,8 +184,9 @@ Startup-path matcher `0x1400AB945` matches `\Microsoft\Windows\Start Menu\Progra
 
 The driver has ONE import. Every other kernel API is reached through runtime hash dispatch.
 
-- M1 constant `0xFF51AFD7ED558CCD` — byte-literal LE `CD 8C 55 ED D7 AF 51 FF`
-- Occurs **1,176 times** in driver `.text`; 1,132 (96.3%) exhibit `shr reg,0x3c + shr reg,cl` within 56 bytes
+- M1 constant `0xFF51AFD7ED558CCD` — byte-literal LE `CD 8C 55 ED D7 AF 51 FF` *(Nov pin — SUPERSEDED)*
+- **Dec 2026 drop: M1 rotated to `0xE56C1A3F52D83A47` — byte-literal LE `47 3A D8 52 3F 1A 6C E5`.** Constant is now also present in `a.dll` and `b.dll` (hash-dispatch spread beyond driver). Occurrence count + `shr reg,0x3c + shr reg,cl` finalizer skeleton re-census pending (STATUS.md § L.13). See `docs/64` §3.
+- Occurs **1,176 times** in driver `.text` (Nov pin); 1,132 (96.3%) exhibit `shr reg,0x3c + shr reg,cl` within 56 bytes
 - NOT canonical MurmurHash3 fmix64:
   - missing initial `h ^= h >> 33`
   - variable shift amount from top 4 bits of first multiply result
@@ -619,7 +623,7 @@ ProductId / SandboxId / DeploymentId / ClientId:
 `e2011457-1546-43c5-a5fe-008deee3d3f0`
 
 Example Product ID in svc: `95e760e6a6a447c28dc50db3e78d060f`.
-Internal version: `Service/1.5.9`.
+Internal version: `Service/1.5.9` *(Nov pin — SUPERSEDED by Service/1.6.0 in the Nov-23 drop; `docs/64` §8)*.
 User-Agents: `Easy Anti-Cheat EOS/1.0.0` (svc), `EasyAntiCheat-Client/1.0` (launcher), `Easy Anti-Cheat EOS Bootstrapper/2.0.0`.
 
 ---
@@ -1037,7 +1041,7 @@ https://datarouter.ol.epicgames.com/datarouter/api/v1/public/data
 ```
 
 - `Content-Type: application/json` (strictly enforced; 415 on others)
-- `User-Agent: Service/1.5.9` / `Easy Anti-Cheat EOS/1.0.0`
+- `User-Agent: Service/1.5.9` / `Easy Anti-Cheat EOS/1.0.0` *(Nov pin; expect `Service/1.6.0` in the Dec drop — bump to be live-verified on next capture)*
 - HTTP: statically-linked libcurl + Schannel; 35 Winsock funcs
 - Cert pinning: libcurl `CURLOPT_PINNEDPUBLICKEY` (pins not plaintext)
 - TLS 1.2 ONLY: ECDHE-RSA-AES-{128,256}-{CBC,GCM}-SHA{,256,384}; DHE-RSA-…; RSA-…; no TLS 1.3, no ChaCha20, no ECDSA
@@ -1772,7 +1776,7 @@ MinaMeow, MichButChina, yardiuu, Hug (Dread admin), Alex Ionescu, vmcall (secret
 # 24. Crypto summary
 
 ## 24.1 Hash algorithms
-- Driver API dispatch: Murmur fmix64 variant (M1 `0xFF51AFD7ED558CCD`, 1,176 sites); M2 `0xc4ceb9fe1a85ec53` unused
+- Driver API dispatch: Murmur fmix64 variant (M1 `0xFF51AFD7ED558CCD`, 1,176 sites — Nov pin) → **Dec 2026 drop: M1 rotated to `0xE56C1A3F52D83A47` and now present in `a.dll`/`b.dll` as well; site count re-census pending.** M2 `0xc4ceb9fe1a85ec53` unused in both pins.
 - b.dll PEB-walk dispatch: splitmix64-m2 (`0x94D049BB133111EB`, 1,973 sites)
 - xxHash64 at b.dll `0x18023f0a0` (memory fingerprinting)
 - Module baseline: SHA-256 Authenticode (PKCS#7 PE)
@@ -1833,7 +1837,7 @@ MinaMeow, MichButChina, yardiuu, Hug (Dread admin), Alex Ionescu, vmcall (secret
 - a.dll + b.dll: Nov 17 2026 13:34:50 / 13:40:14 UTC
 - Current build file-system mtimes: ~Nov 20 2026 22:26
 - Driver monster section grew 40,189,592 → 46,171,808 (+6 MB) since v3.2.0.0
-- svc_exe version: 1.5.9 (bundled Setup still 1.5.3 SHA-256 prefix `b8f03456...`, dated 2026-03-17)
+- svc_exe version: 1.5.9 (Nov pin — SUPERSEDED) → **1.6.0 in the Nov-23 drop** (bundled Setup still 1.5.3 SHA-256 prefix `b8f03456...`, dated 2026-03-17; Setup rev unchanged across the Dec drop)
 - Prior reference build: MinaMeow v3.2.0.0 (UC #781475, Nov 14 2026)
 
 ### Confirmed vs refuted hypotheses
@@ -1842,7 +1846,7 @@ MinaMeow, MichButChina, yardiuu, Hug (Dread admin), Alex Ionescu, vmcall (secret
 
 ### Attack-surface summary
 - **Only one import** in entire 46 MB driver (`FltRegisterFilter`)
-- **12,056 VMENTER sites** in driver; 100%-unique seeds
+- **12,056 VMENTER sites** in driver; 100%-unique seeds *(Nov pin — SUPERSEDED; Dec re-census pending, see STATUS.md § L.11)*
 - **1,176 Murmur fmix64** dispatch sites; API names non-recoverable (opaque nonces)
 - **1,973 splitmix64** sites in b.dll
 - **18,844 VMENTER** total across 3 binaries

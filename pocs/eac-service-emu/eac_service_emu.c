@@ -37,6 +37,18 @@
  * This is on-host emulation only. Server-side gate (Epic / EAC backend)
  * will reject any session this creates — see docs/62_protocol_recreation.md
  * Part 13 for the hard limit.
+ *
+ * Reference sample (what this emulator models the surface of):
+ *   - Nov pin: EasyAntiCheat_EOS.exe v1.5.9, PE TDS 2026-09-09, 1,041,336 B.
+ *   - Dec pin (current real): EasyAntiCheat_EOS.exe v1.6.0, PE TDS 2026-11-23,
+ *     1,043,896 B. The Dec drop adds two Linux/Proton telemetry metric keys
+ *     (AntiCheat.Info.LinuxLaunchCompatInfo,
+ *      AntiCheat.Info.LinuxPlatformRequirement). This emulator does not
+ *     yet model the Linux-path telemetry; the pipe + shared-memory +
+ *     ErrRpt_* surface is invariant across both pins. See
+ *     docs/64_dec_2026_update_delta.md sections 8 + G for the full delta
+ *     and STATUS.md section L.16 for the Linux-telemetry send-path trace
+ *     follow-up.
  */
 
 #define _CRT_SECURE_NO_WARNINGS

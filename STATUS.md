@@ -20,9 +20,20 @@ the author knows should not be propagated as fact without seeing this
 table. If you find a claim elsewhere that is not here but reads as more
 certain than the evidence supports, flag it — the omission is a bug.
 
-**Last pin.** 2026-12-08 (documentation consolidation + review rounds
-1–5). Last fresh technical audit against the Nov 17 PE sample:
-2026-12-05 (every `docs/` top-of-file "Last audit" date pins that).
+**Last pin.** **2026-12-09** (Dec-7 EAC update — static byte-diff pass against
+the new sample; see `docs/64_dec_2026_update_delta.md`). Prior pin
+2026-12-08 (documentation consolidation + review rounds 1-5). Last
+fresh technical audit against the Nov-17 PE sample: 2026-12-05 (every
+`docs/` top-of-file "Last audit" date pins that).
+
+**Current sample set (Dec 7 2026 build; service EXE separately pinned
+Nov 23 2026 — two-stage release).** Driver TDS `0x6B16DF11` =
+2026-12-07 07:05:53 UTC; a.dll TDS `0x6B16EC65` = 2026-12-07
+08:05:57 UTC; b.dll TDS `0x6B16EC05` = 2026-12-07 08:04:21 UTC;
+service EXE TDS `0x6B03D856` = 2026-11-23 06:08:22 UTC (version 1.6.0).
+SHA-256 prefixes: driver `3a2527b3…`, a.dll `6f8514ad…`, b.dll
+`f4a01cb1…`, service `8f4a4434…`. Full per-binary deltas in
+`docs/64_dec_2026_update_delta.md`.
 
 ---
 
@@ -30,29 +41,41 @@ certain than the evidence supports, flag it — the omission is a bug.
 
 | Claim | Status | Anchor / why |
 |-|-|-|
-| `EasyAntiCheat_EOS.sys` PE `TimeDateStamp = 0x6AFBE7DD` = **2026-11-17 05:36:29 UTC** | VERIFIED | PE header at the sample's file offset +0x8 of the COFF header. Earlier "Nov 20" claims were file-system mtime, not PE TDS. |
-| `a.dll` PE TDS 2026-11-17 13:34:50 UTC | VERIFIED | PE header. |
-| `b.dll` PE TDS 2026-11-17 13:40:14 UTC | VERIFIED | PE header. |
-| `EasyAntiCheat_EOS.sys` SHA-256 (full file) | PARTIAL | Prefix recorded in CHANGELOG; full 32-byte hash kept alongside the sample off-repo. |
-| Service EXE SHA-256 prefix `0bbe6d48...` | UNRESOLVED | Changelog says this value was retained from a previous fingerprint table rather than independently reaffirmed by the current corpus pin list. Re-anchoring plan: re-hash the Nov-17 service EXE sample and update `corpus/_manifests/POC_BUILD_VERIFY.md`. |
-| `a.dll` export RVAs (5 named exports `a..e`) | PARTIAL | Export *table* shape confirmed from PE walk; individual function *roles* inferred from RVA clustering + prior public RE. See `pocs/eac-launcher-wrapper/eac_launcher_wrapper.c` export-role note at the top of that file. |
-| `b.dll` 5 NONAME ordinals at `@1..5` | PARTIAL | Export table confirmed from PE walk; ordinal shape structurally stable since Feb 2026. Function semantics not byte-verified against the current sample. |
+| `EasyAntiCheat_EOS.sys` PE `TimeDateStamp = 0x6B16DF11` = **2026-12-07 07:05:53 UTC** (Dec pin) | VERIFIED | PE header; SHA-256 prefix `3a2527b3…`; size 46,965,920 B. Dec-7 EAC update per `docs/64`. |
+| `EasyAntiCheat_EOS.sys` PE TDS `0x6AFBE7DD` = 2026-11-17 05:36:29 UTC (legacy Nov pin) | SUPERSEDED | Prior sample; SHA-256 prefix `3eabcfe9…`; size 46,171,808 B. Retained for Nov → Dec delta cross-reference only. |
+| `a.dll` PE TDS `0x6B16EC65` = 2026-12-07 08:05:57 UTC (Dec pin) | VERIFIED | PE header; size 37,152,184 B; SHA prefix `6f8514ad…`. |
+| `a.dll` PE TDS 2026-11-17 13:34:50 UTC (legacy Nov pin) | SUPERSEDED | Prior sample; SHA prefix `28b0756d…`. |
+| `b.dll` PE TDS `0x6B16EC05` = 2026-12-07 08:04:21 UTC (Dec pin) | VERIFIED | PE header; size 24,872,960 B; SHA prefix `f4a01cb1…`. |
+| `b.dll` PE TDS 2026-11-17 13:40:14 UTC (legacy Nov pin) | SUPERSEDED | Prior sample; SHA prefix `c4d06ee4…`. |
+| Service EXE PE TDS `0x6B03D856` = 2026-11-23 06:08:22 UTC (Dec pin, two-stage release) | VERIFIED | PE header; size 1,043,896 B; SHA prefix `8f4a4434…`; **version 1.6.0**; embedded build string `Nov 23 2026 06:08:10`. Shipped ~2 weeks before the driver/a.dll/b.dll Dec-7 drop. |
+| Service EXE SHA-256 prefix `0bbe6d48...` (legacy Sep pin) | SUPERSEDED | Prior Sep-9 build; version 1.5.9. Was previously `UNRESOLVED` for re-anchor against the Nov-17 sample; the Nov sample never got a re-anchor because the Dec drop superseded it. |
+| `a.dll` export RVAs (Dec pin: `a=0xCCCAA`, `b=0xCCD15`, `c=0xCCD49`, `d=0x4D9AA`, `e=0xCCD86`) | PARTIAL | Export *table* shape + ordinals byte-verified from PE walk on the Dec sample; individual function *roles* inferred from RVA clustering + prior public RE. See `pocs/eac-launcher-wrapper/README.md`. |
+| `a.dll` export RVAs (legacy Nov pin: `a=0xC7837`, `b=0xC7892`, `c=0xC78C1`, `d=0x2DDB2`, `e=0xC78F3`) | SUPERSEDED | Rotated in Dec drop. |
+| `b.dll` 5 NONAME ordinals at `@1..5` (Dec pin: ord1 `0x13AB2E`, ord2 `0x2483C0`, ord3 `0x325060`, ord4 `0x13A97C`, ord5 `0x308510`) | PARTIAL | Export table + ordinals byte-verified from PE walk on the Dec sample; ordinal shape structurally stable since Feb 2026. Function semantics not byte-verified. |
+| `b.dll` 5 NONAME ordinals (legacy Nov pin: ord1 `0x4FEA3`, ord2 `0x22DE30`, ord3 `0x30A0E0`, ord4 `0x4FCE2`, ord5 `0x2F2760`) | SUPERSEDED | Rotated in Dec drop. |
 | Fortnite Release 44.00 current / 43.11 legacy | VERIFIED (current) / COMMUNITY (legacy) | `README.md` "Current-build anchors" pins 44.00; 43.11 appears in `HKCU GPUAnalytics` captures from the prior reversal cycle, retained for cross-reference only. |
 
 ## B. Driver internals
 
 | Claim | Status | Anchor / why |
 |-|-|-|
-| 12,056 driver VMENTER sites | VERIFIED | §23 cross-binary table. |
-| 18,844 total VMENTER sites (`.sys` + `a.dll` + `b.dll`) | VERIFIED | §23 cross-binary table. |
-| `12,956` driver VMENTER (older figure) | SUPERSEDED | Typo corrected in round 4. |
-| 15 IOCTL codes `0x22E007..0x22E06B` | VERIFIED | IOCTL inventory byte-walked. |
-| **Handler shapes** for all 15 IOCTLs | PARTIAL (2 of 15 resolved) | Only 2 handler bodies are resolved. The other 13 are known codes with unknown input/output semantics, pending live kernel debugging. See `docs/27_ioctl_handlers_full_walk.md`. |
-| RSA SPKI OID anchor at file offset `0x2C035B6` (driver) | PARTIAL / UNRESOLVED | The OID byte sequence `06 09 2A 86 48 86 F7 0D 01 01 01` is at that offset; whether the surrounding bytes belong to `.rdata` proper or to the Authenticode security directory (`0x2C03400 .. 0x2C086A0`) is unresolved pending a re-anchor against the PE section/directory table of the Nov 2026 driver sample. See `FORTNITE_EAC_COMPLETE.md` §24.4 note. |
-| secp256r1 OID at `0x303F8E` | COMMUNITY | Carried over from prior community notes; not re-fingerprinted against Nov 2026 image. |
-| 45-tag module manifest at `0x303530` | PARTIAL | Current rotation is 45 tags per CHANGELOG. Older 46-tag description survives in `docs/61_reversal_workflow.md` and is explicitly SUPERSEDED. Absolute manifest offset is identified as potentially stale. |
-| MurmurHash3 fmix64 M1 constant `0xFF51AFD7ED558CCD` | VERIFIED | 1,132 of 1,176 image-wide call sites in the driver confirm the custom finalizer variant (cycle 2 G022). |
-| splitmix64 M2 constant `0x9E3779B185EBCA87` | PARTIAL | 4 residual sites in `b.dll` in non-dispatch paths; not the primary dispatcher. |
+| Driver entry-point RVA (Dec pin: `0x2A37F8`) | VERIFIED | PE header optional-header `AddressOfEntryPoint`. |
+| Driver entry-point RVA (legacy Nov pin: `0x27C438`) | SUPERSEDED | Rotated in Dec drop. |
+| Driver section table **8** (Dec pin) | VERIFIED | One small unnamed section (31,744 B raw) removed from the Nov pin's 9. |
+| Driver section table **9** (legacy Nov pin) | SUPERSEDED | — |
+| Driver `.pdata` 5,546 RUNTIME_FUNCTIONs (Dec pin) | VERIFIED | −86 vs Nov pin despite `.text` growth. See `docs/64` §5. |
+| 12,056 driver VMENTER sites (Nov pin) | SUPERSEDED (new count pending) | Not re-run against the Dec driver in this static pass; follow-up listed in `docs/64` §12. |
+| 18,844 total VMENTER sites (Nov pin, cross-binary) | SUPERSEDED (new count pending) | Not re-run. |
+| 15 IOCTL codes `0x22E007..0x22E06B` | VERIFIED (Nov pin) / UNRESOLVED (Dec pin) | Byte-walked on Nov sample. Dec static scan had zero aligned-dword hits (codes computed inside VM); 3 unaligned candidates `0x22E0C3`, `0x22E0DB`, `0x22E0F3` above the Nov max — not statically confirmable. Dynamic re-anchor needed. |
+| **Handler shapes** for all 15 IOCTLs | PARTIAL (2 of 15 resolved) | Only 2 handler bodies are resolved on either sample. Pending live kernel debugging. See `docs/27_ioctl_handlers_full_walk.md`. |
+| RSA SPKI OID anchor at driver file offset `0x2C035B6` (Nov pin) | PARTIAL / UNRESOLVED (Nov) / UNRESOLVED (Dec, rotated) | Nov-pin unresolved per `FORTNITE_EAC_COMPLETE.md` §24.4 note (Authenticode-directory overlap). Dec-pin offset almost certainly different; not re-anchored in this pass. |
+| secp256r1 OID at `0x303F8E` (Nov pin) | COMMUNITY / SUPERSEDED (Dec) | Dec-pin offset not re-derived. |
+| 45-tag module manifest offset (Dec pin: `0x334AE0`) | VERIFIED | Tag list byte-identical to Nov; file offset moved. See `docs/64` §4. |
+| 45-tag module manifest offset (legacy Nov pin: `0x303530`) | SUPERSEDED | Moved in Dec drop. |
+| **Hash-dispatch finalizer constant (Dec pin: `0xE56C1A3F52D83A47`)** — custom, non-canonical | VERIFIED | 1,200 driver `.text` sites; **new user-mode surface: 561 sites in a.dll, 2,002 in b.dll**. See `docs/64` §3. |
+| MurmurHash3 fmix64 M1 constant `0xFF51AFD7ED558CCD` (legacy Nov pin) | SUPERSEDED | Zero residual occurrences in the Dec driver — clean rotation, not coexistence. |
+| splitmix64 32-bit golden `0x9E3779B1` in b.dll | VERIFIED (both pins) | ×160 occurrences in b.dll, invariant across Nov → Dec. |
+| splitmix64 64-bit golden `0x9E3779B97F4A7C15` in driver | PARTIAL | 1→2 occurrences Nov → Dec; not the primary dispatch primitive. |
 
 ## C. Private PKI
 
@@ -100,6 +123,7 @@ certain than the evidence supports, flag it — the omission is a bug.
 | Telemetry endpoint host `api.epicgames.dev` | VERIFIED (surface) | String match + static TLS pin walk; HTTP-level path semantics not byte-anchored. |
 | HTTPS over Schannel; TLS 1.2 RSA-only cipher-suite allowlist | VERIFIED | Static libcurl + Schannel confirmed in cycle 2 crypto scan. |
 | Theia telemetry semantics; flag-ID groupings; "event name → ban cause" causal claims | COMMUNITY | Presence of a telemetry string in a binary does not prove what the backend does with it. Keep as observed event names only; do not state that a particular event causes a ban or account review. |
+| New Linux/Proton telemetry keys in service 1.6.0: `AntiCheat.Info.LinuxLaunchCompatInfo`, `AntiCheat.Info.LinuxPlatformRequirement` | VERIFIED (presence) / COMMUNITY (semantics) | Strings byte-present in the Dec-pin service EXE `.rdata`. Send path + backend handling unverified. See `docs/64` §8. |
 | 25 (byte-confirmed) + 5 (inferred) ErrRpt_* registry values = 30 | PARTIAL | See `FORTNITE_EAC_COMPLETE.md` §4.5 — Info02..06 are inferred from a contiguous crash-frame-index assumption, not direct string-scan hits. |
 
 ## H. Fortnite-side integrity surface
@@ -141,7 +165,19 @@ certain than the evidence supports, flag it — the omission is a bug.
 
 The CHANGELOG lists these as open. They remain open. Do not read a documentation update elsewhere in the repo as closing one of them unless the row above moves to `VERIFIED`.
 
-1. Current `a.dll` / `b.dll` export/ordinal RVA re-anchoring against the Nov-17 PE sample (table rows A.7, A.8).
+**New opens from the Dec-7 drop** (added 2026-12-09, see `docs/64`):
+
+11. **VMENTER census for the Dec-7 driver.** Old 12,056 figure was byte-anchored against the Nov-17 sample; the Dec driver added +24 M1-constant sites and changed VMP region sizes. Not re-run statically. Needs NoVmp/Unicorn chain tooling.
+12. **Dispatcher base + K3 formula re-derivation** from the new VMP entry stub at driver RVA `0x2A37F8`. The Nov formula `next = K3 + K1 + VIP + 0x140003dc3` is unverified for the Dec sample.
+13. **Hash-dispatch catalog re-emission** for `0xE56C1A3F52D83A47` across all three major binaries (1,200 driver + 561 a.dll + 2,002 b.dll sites). The Nov catalog `EAC_HASH_DISPATCH_CATALOG.md` is stale. The user-mode extension (dispatch now protects user-mode scanners too) is a genuinely new research surface.
+14. **b.dll syscall-stub re-census** with the corpus's actual stub-prologue pattern (not the naive `B8 imm32; 0F 05; C3` regex). Nov figure: 106 stubs; Dec raw `0F 05` count rose 265 → 274.
+15. **`.pdata` −86 in driver vs +299 in b.dll** — strong signal of code migration from kernel to agent. Function-level diff worth a dedicated pass.
+16. **Linux/Proton telemetry send paths** — trace `AntiCheat.Info.LinuxLaunchCompatInfo` + `AntiCheat.Info.LinuxPlatformRequirement` in service 1.6.0 `.rdata` through the serializer into HTTPS transport; map the new event schema.
+17. **IOCTL set re-anchor for the Dec driver.** 3 unaligned candidates `0x22E0C3`, `0x22E0DB`, `0x22E0F3` above the Nov max; expected random-noise hits for a 46 MB blob are 2–3. Not statically confirmable; dynamic capture required.
+
+**Legacy opens** (carried forward from prior rounds):
+
+1. ~~Current `a.dll` / `b.dll` export/ordinal RVA re-anchoring~~ — **closed for Dec-7 sample** (new RVAs byte-verified in `docs/64` §6, §7). The Nov-17 RVA re-anchor was skipped because the Nov sample was superseded.
 2. Driver `.rdata` RSA / secp256r1 / module-manifest offsets (rows B.6, B.7, B.8).
 3. `pbrules.bin` / `game.bin` layout and the `EACRULES2026` info string (rows F.1, F.2, F.3).
 4. Historical named-pipe framing (row E.3).

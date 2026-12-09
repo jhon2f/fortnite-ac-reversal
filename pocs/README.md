@@ -5,24 +5,31 @@ the real EAC-EOS stack, or blind the real one from inside the kernel. Plus
 three helper kits — a named-object decrypt, a hash-dispatch call-site
 enumerator, and the TLS pin static-xref harness.
 
-### Sample-pin reconciliation (2026-12-05 review round 3)
+### Sample-pin reconciliation (updated 2026-12-09 — Dec 2026 drop added)
 
 The dates on the pinned samples come from three different sources and
 earlier drafts of this doc mixed them silently. Explicit mapping:
 
-| Sample | PE `TimeDateStamp` (authoritative) | File-system mtime | Source used in PoC |
+| Sample | PE `TimeDateStamp` (authoritative) — current Dec pin | PE `TimeDateStamp` — prior Nov pin (SUPERSEDED) | Source used in PoC |
 |-|-|-|-|
-| `EasyAntiCheat_EOS.sys` | `0x6AFBE7DD` = **2026-11-17 05:36:29 UTC** | ~2026-11-20 22:26 | **Nov 17 2026 build** (TDS is the ground truth) |
-| `a.dll` | **2026-11-17 13:34:50 UTC** | 2026-11-20 | Nov 17 2026 build |
-| `b.dll` | **2026-11-17 13:40:14 UTC** | 2026-11-20 | Nov 17 2026 build **for the Nov pin**; a **Feb 2026 b.dll** sample was also used by `pocs/eac-emu-stub/b_dll_ordinals.c` for the ordinal-RVA layout anchor, since the five NONAME exports have been structurally stable since Feb 2026 and were first validated against the Feb sample — the Nov-17 PE re-validates the same five RVAs. |
+| `EasyAntiCheat_EOS.sys` | **2026-12-07** (driver, 46,965,920 B) | `0x6AFBE7DD` = 2026-11-17 05:36:29 UTC (46,171,808 B) | **Dec-7 2026 build is the primary pin**; Nov-17 retained for diff reference — see `docs/64_dec_2026_update_delta.md` §5 for byte-level delta |
+| `a.dll` | **2026-12-07** (37,152,184 B) | 2026-11-17 13:34:50 UTC (36,403,128 B) | Dec-7 pin; export names `a,b,c,d,e` unchanged; RVAs moved — see `docs/64` §6 |
+| `b.dll` | **2026-12-07** (24,872,960 B) | 2026-11-17 13:40:14 UTC (24,245,760 B) | Dec-7 pin; 5 NONAME ordinal shape unchanged; RVAs moved + `.pdata` +299 — see `docs/64` §7. A **Feb 2026 b.dll** sample was historically used by `pocs/eac-emu-stub/b_dll_ordinals.c` for RVA-layout anchoring (NONAME shape has been structurally stable Feb → Nov → Dec; RVA values rotate every drop). |
+| `EasyAntiCheat_EOS.exe` (service) | **2026-11-23** (1,043,896 B, Service/1.6.0) | 1,041,336 B, Service/1.5.9 | Nov-23 stage of the two-stage Dec drop; new Linux/Proton telemetry keys — see `docs/64` §8 |
+
+The Dec 2026 drop ships in two PE-TDS stages: service EXE at 2026-11-23
+(v1.6.0 + new Linux/Proton telemetry keys), followed by driver + `a.dll`
++ `b.dll` at 2026-12-07. Signing chain, cert leaf, driver altitude, 15
+IOCTL range (base code `0x22E0`), named objects, pipe names, and
+EAC/BattlEye handshake all remain invariant across the drop.
 
 Prior drafts that said "Nov 20 2026 driver / b.dll / a.dll" conflated
 the file-system mtime with the PE timestamp; the PE TimeDateStamp is
-ground truth. **The current pin for every PoC below is the Nov 17 2026
-PE build** (file-system mtime ~Nov 20 2026). The Feb 2026 b.dll is a
-secondary historical reference used only to establish RVA-layout
-stability across builds. Offsets rotate per build; re-derive from
-your own sample before trusting any claim.
+ground truth. **The current pin for every PoC below is the Dec 2026
+drop.** Offsets rotate per build; re-derive from your own sample before
+trusting any claim. The per-PoC READMEs retain the Nov-17 pin as the
+diff baseline; see STATUS.md §A for the per-row evidence tier and
+`docs/64` for the full byte-level delta.
 
 | Dir | What | Build toolchain |
 |-|-|-|
@@ -87,4 +94,7 @@ record of the decision is not touched.
 
 Offset tuning: every PoC has at least one byte-pattern or RVA constant
 that must be re-derived per EAC build. Current pins in source are the
-Nov 17 2026 PE-build driver + a.dll + b.dll (see Sample-pin reconciliation above).
+**Dec 2026 drop** (driver + a.dll + b.dll PE TDS 2026-12-07, service
+PE TDS 2026-11-23); the Nov 17 2026 PE-build rows are retained only as
+the diff baseline. See Sample-pin reconciliation above and
+`docs/64_dec_2026_update_delta.md`.

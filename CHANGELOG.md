@@ -1,5 +1,91 @@
 # CHANGELOG
 
+## 2026-12-09 — Dec-7 EAC update: static byte-diff pass against the Nov pin
+
+EAC shipped in a two-stage drop between the Nov-17 pin and now:
+service EXE at PE TDS **2026-11-23** (v1.5.9 → **1.6.0**, bundled Linux /
+Proton telemetry keys added) followed by driver + `a.dll` + `b.dll` at
+PE TDS **2026-12-07**. This pass propagates the byte-level deltas across
+the repo without re-running the full dynamic census; dynamic follow-ups
+are explicitly tracked as open items in STATUS.md § L.11–L.17.
+
+**Added:**
+- `docs/64_dec_2026_update_delta.md` — 13-section delta dossier. Identity
+  anchors for the four binaries, hash-dispatch constant rotation + re-scan
+  recipe, manifest offset move, driver structural delta (sections 9 → 8,
+  VM-section growth, `.text` growth, `.pdata` −86 fns), full export RVA
+  table for `a.dll` (`a/b/c/d/e` all moved), full ordinal RVA table for
+  `b.dll` (all five NONAME ordinals moved, `.pdata` +299), service EXE
+  version bump + new Linux-telemetry keys, invariants list, STATUS.md
+  impact table, required follow-ups, local artifact inventory.
+
+**Rotated primary pin across the repo (Dec primary / Nov retained as diff
+reference):**
+- Driver entry point: `0x27C438` → **`0x2A37F8`**
+- Driver section count: 9 → **8** (VM-section consolidation)
+- Driver `.pdata` function count: 5,632 → **5,546** (−86)
+- `b.dll` `.pdata` function count: Dec pin **+299 vs Nov**
+- Hash-dispatch M1 constant: `0xFF51AFD7ED558CCD` → **`0xE56C1A3F52D83A47`**
+  (LE: `47 3A D8 52 3F 1A 6C E5`). Constant is now also present in
+  `a.dll` and `b.dll` — spread beyond driver, site-count re-census pending.
+- Module manifest file offset: `0x303530` → **`0x334AE0`** (45-tag set
+  unchanged)
+- `a.dll` export RVAs (a/b/c/d/e) all rotated — see `docs/64` §6
+- `b.dll` ordinal RVAs (all five NONAME) all rotated — see `docs/64` §7
+- Service version: 1.5.9 → **1.6.0**; new metric keys
+  `AntiCheat.Info.LinuxLaunchCompatInfo` and
+  `AntiCheat.Info.LinuxPlatformRequirement`
+
+**Invariants confirmed unchanged across the drop:** Epic Games Inc.
+signing leaf + full chain, driver altitude `395000` (community value,
+still unverified per STATUS.md I.1), 15 IOCTL range with base code
+`0x22E0` (specific IOCTL set unresolved for Dec — candidates
+`0x22E0C3` / `0x22E0DB` / `0x22E0F3` per STATUS.md B / § L.17),
+`\Device\EasyAntiCheat_EOS`, named-object set (`Global\EasyAntiCheat_EOSBin`
++ 3 events + registry keys), pipe names, cert / blacklist / error-code
+tables, EAC ↔ BattlEye handshake surface. Private PKI (`CA1` byte-verified
+Nov, `CA10` unresolved) carried forward unchanged.
+
+**Documents updated:**
+- `README.md` — opening description + last-pin block + ASCII architecture
+  diagram now carry the Dec pin with Nov as diff baseline.
+- `STATUS.md` — last-pin header updated, Current sample set block added,
+  section A rewritten as `(Dec VERIFIED / Nov SUPERSEDED)` pairs for the
+  four binary rows + both export-RVA rows, section B updated for driver
+  EP / section table / `.pdata` / VMENTER-census / IOCTL / manifest /
+  hash-dispatch, new Linux-telemetry row added to section G, seven new
+  open items 11–17 added to section L (VMENTER census, dispatcher base
+  re-derive, hash-catalog re-emission, syscall-stub re-census, kernel
+  → agent `.pdata` migration diff, Linux-telemetry send-path trace,
+  IOCTL-set re-anchor), legacy open item 1 marked closed-for-Dec.
+- `docs/63_build_timeline_and_history.md` — build-fingerprint header
+  rewritten with Dec pin + Nov retained for diff reference.
+- `FORTNITE_EAC_COMPLETE.md` — header refreshed; Dec-moved fields
+  (driver EP, manifest offset, hash constant, service version, VMENTER
+  count) flagged inline with cross-refs to `docs/64`.
+- `pocs/README.md` — sample-pin reconciliation table rewritten to
+  show Dec primary + Nov SUPERSEDED (all four binaries).
+- `pocs/eac-launcher-wrapper/README.md` — full Dec export RVA table
+  added (Nov retained as diff reference).
+- `pocs/eac-emu-stub/README.md` — `b_dll_ordinals.c` row now carries
+  both Nov pin (current source-level constants) and Dec RVAs.
+
+**Explicitly deferred to follow-ups (STATUS.md § L.11–L.17):** VMENTER
+census under the Dec driver + agent (prior counts 12,056 driver / 18,844
+cross-binary are SUPERSEDED), VMP dispatcher base re-derivation,
+hash-dispatch catalog re-emission (prior 1,176 driver / 1,973 agent
+counts SUPERSEDED), `b.dll` direct-syscall stub re-census (prior 106
+SUPERSEDED), `.pdata` diff (−86 kernel / +299 agent suggests code
+migration kernel → agent; routes to be identified), Linux-telemetry
+send-path trace, Dec IOCTL set re-anchor against candidates listed above.
+PoC source-level constants (`eac_launcher_wrapper.c`,
+`b_dll_ordinals.c`, driver EP + manifest offset in kernel-side PoCs)
+remain Nov-pinned at the source level; the Dec RVAs are documented in
+READMEs + `docs/64` and will be propagated into source on the next build
+pass.
+
+---
+
 ## 2026-12-07 — Nov 2026 pass rollup: numbered 50–55, research/, external_research/, pocs/
 
 Rolled the full Dec 1–7 research cycle into the repo. The additions are the
